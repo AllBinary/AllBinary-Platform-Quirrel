@@ -1,0 +1,93 @@
+/*
+ * 
+ * To change this license header, choose License Headers in Project Properties. 
+ * To change this template file, choose Tools | Templates 
+ * and open the template in the editor.  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.logic.system.security.licensing
+
+::InApplicationPurchaseFactory <- class(::JObject) {
+    static jclassname = "InApplicationPurchaseFactory";
+    static jpackage = "org.allbinary.logic.system.security.licensing";
+    static jinterfaces = " ";
+
+    function initFields_InApplicationPurchaseFactory() {
+    }
+    function staticGet_instance() {
+        if (!("InApplicationPurchaseFactory.instance" in ::jstatic)) {
+            ::jstatic["InApplicationPurchaseFactory.instance"] <- null;
+            ::jstatic["InApplicationPurchaseFactory.instance"] <- ::InApplicationPurchaseFactory().jinit_InApplicationPurchaseFactory_0();
+        }
+        return ::jstatic["InApplicationPurchaseFactory.instance"];
+    }
+    function staticSet_instance(value) {
+        ::jstatic["InApplicationPurchaseFactory.instance"] <- value;
+        return value;
+    };
+    
+
+    function getInstance_0() {
+        return ::InApplicationPurchaseFactory.staticGet_instance();
+    }
+    
+
+    function jinit_InApplicationPurchaseFactory_0() {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_InApplicationPurchaseFactory();
+        return this;
+    }
+    
+
+    function init_2(anyType, stateObject) {
+    }
+    
+
+    function onCreate_2(anyType, stateObject) {
+    }
+    
+
+    function onStart_0() {
+    }
+    
+
+    function onResult_3(requestCode, resultCode, data) {
+    }
+    
+
+    function onSaveState_1(anyType) {
+    }
+    
+
+    function onStop_0() {
+    }
+    
+
+    function onDestroy_0() {
+    }
+    
+
+    function purchase_1(lockableFeature) {
+    }
+    
+
+    function isPurchased_1(lockableFeature) {
+        return false;
+    }
+    
+
+    function add_1(lockableFeature) {
+    }
+    
+
+    function getUserName_0() {
+        return ::StringUtil.getInstance_0().EMPTY_STRING;
+    }
+    
+
+    function isEnabled_0() {
+        return false;
+    }
+}
+
+

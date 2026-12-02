@@ -1,0 +1,70 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2011 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.logic.java.exception
+
+//ActualPlatform
+::ExceptionUtil <- class(::JObject) {
+    static jclassname = "ExceptionUtil";
+    static jpackage = "org.allbinary.logic.java.exception";
+    static jinterfaces = " ";
+    NONE = null;
+
+    function initFields_ExceptionUtil() {
+        this.NONE = "No Stack Trace";
+    }
+    function staticGet_instance() {
+        if (!("ExceptionUtil.instance" in ::jstatic)) {
+            ::jstatic["ExceptionUtil.instance"] <- null;
+            ::jstatic["ExceptionUtil.instance"] <- ::ExceptionUtil().jinit_ExceptionUtil_0();
+        }
+        return ::jstatic["ExceptionUtil.instance"];
+    }
+    function staticSet_instance(value) {
+        ::jstatic["ExceptionUtil.instance"] <- value;
+        return value;
+    };
+    function staticGet_PRETEND_EXCEPTION() {
+        if (!("ExceptionUtil.PRETEND_EXCEPTION" in ::jstatic)) {
+            ::jstatic["ExceptionUtil.PRETEND_EXCEPTION"] <- null;
+            ::jstatic["ExceptionUtil.PRETEND_EXCEPTION"] <- ::Exception().jinit_Exception_1("Not Really An Exception");
+        }
+        return ::jstatic["ExceptionUtil.PRETEND_EXCEPTION"];
+    }
+    function staticSet_PRETEND_EXCEPTION(value) {
+        ::jstatic["ExceptionUtil.PRETEND_EXCEPTION"] <- value;
+        return value;
+    };
+    
+
+    function getInstance_0() {
+        return ::ExceptionUtil.staticGet_instance();
+    }
+    
+
+    function jinit_ExceptionUtil_0() {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_ExceptionUtil();
+        return this;
+    }
+    
+
+    function getStackTrace_1(e) {
+        e.printStackTrace_0();
+        return this.NONE;
+    }
+}
+
+

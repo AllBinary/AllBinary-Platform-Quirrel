@@ -1,0 +1,77 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.animation.special
+
+::SpecialAnimation <- class(::IndexedAnimation) {
+    static jclassname = "SpecialAnimation";
+    static jpackage = "org.allbinary.animation.special";
+    static jinterfaces = " SpecialAnimationInterface ";
+
+    function initFields_SpecialAnimation() {
+    }
+    function staticGet_NULL_SPECIAL_ANIMATION() {
+        if (!("SpecialAnimation.NULL_SPECIAL_ANIMATION" in ::jstatic)) {
+            ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- null;
+            ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- ::SpecialAnimation().jinit_SpecialAnimation_1(::IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250));
+        }
+        return ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"];
+    }
+    function staticSet_NULL_SPECIAL_ANIMATION(value) {
+        ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- value;
+        return value;
+    };
+    
+
+    function getInstance_0() {
+        return ::SpecialAnimation.staticGet_NULL_SPECIAL_ANIMATION();
+    }
+    
+
+    function jinit_SpecialAnimation_1(animationBehavior) {
+        ::IndexedAnimation.jinit_IndexedAnimation_1.call(this, animationBehavior);
+        this.initFields_SpecialAnimation();
+        return this;
+    }
+    
+
+    function nextFrame_0() {
+        local indexedAnimationBehavior = (this.animationBehaviorP);
+        indexedAnimationBehavior.loopIndex++;
+    }
+    
+
+    function setLastFrame_0() {
+    }
+    
+
+    function isComplete_0() {
+        return false;
+    }
+    
+
+    function open_0() {
+    }
+    
+
+    function close_0() {
+    }
+    
+
+    function process_0() {
+    }
+}
+
+

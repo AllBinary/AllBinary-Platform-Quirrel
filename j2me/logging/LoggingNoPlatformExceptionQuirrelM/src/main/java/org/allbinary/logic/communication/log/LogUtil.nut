@@ -1,0 +1,69 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.logic.communication.log
+
+//NoPlatform
+::LogUtil <- class(::JObject) {
+    static jclassname = "LogUtil";
+    static jpackage = "org.allbinary.logic.communication.log";
+    static jinterfaces = " ";
+
+    function initFields_LogUtil() {
+    }
+    function staticGet_instance() {
+        if (!("LogUtil.instance" in ::jstatic)) {
+            ::jstatic["LogUtil.instance"] <- null;
+            ::jstatic["LogUtil.instance"] <- ::LogUtil().jinit_LogUtil_0();
+        }
+        return ::jstatic["LogUtil.instance"];
+    }
+    function staticSet_instance(value) {
+        ::jstatic["LogUtil.instance"] <- value;
+        return value;
+    };
+    
+
+    function getInstance_0() {
+        return ::LogUtil.staticGet_instance();
+    }
+    
+
+    function jinit_LogUtil_0() {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_LogUtil();
+        return this;
+    }
+    
+
+    function putL_1(log) {
+        throw ::RuntimeException().jinit_RuntimeException_0();
+    }
+    
+
+    function putF_3(specialMessage, anyType, functionName) {
+    }
+    
+
+    function putFS_3(specialMessage, className, functionName) {
+    }
+    
+
+    function put_4(specialMessage, anyType, functionName, exception) {
+        throw ::RuntimeException().jinit_RuntimeException_0();
+    }
+}
+
+

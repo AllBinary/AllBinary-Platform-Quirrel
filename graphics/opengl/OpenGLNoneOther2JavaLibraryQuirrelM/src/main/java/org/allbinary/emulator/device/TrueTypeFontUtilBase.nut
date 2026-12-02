@@ -1,0 +1,44 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.emulator.device
+
+::TrueTypeFontUtilBase <- class(::JObject) {
+    static jclassname = "TrueTypeFontUtilBase";
+    static jpackage = "org.allbinary.emulator.device";
+    static jinterfaces = " ";
+
+    function initFields_TrueTypeFontUtilBase() {
+    }
+    
+
+    function jinit_TrueTypeFontUtilBase_1(scale) {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_TrueTypeFontUtilBase();
+        return this;
+    }
+    
+
+    function getAsTextureSize_1(textureSize) {
+        return ::jint(-1);
+    }
+    
+
+    function getCellSize_1(cellSize) {
+        return ::jint(-1);
+    }
+}
+
+

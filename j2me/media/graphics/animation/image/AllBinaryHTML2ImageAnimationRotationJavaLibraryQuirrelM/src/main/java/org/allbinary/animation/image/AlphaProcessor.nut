@@ -1,0 +1,54 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.animation.image
+
+::AlphaProcessor <- class(::AlphaBaseProcessor) {
+    static jclassname = "AlphaProcessor";
+    static jpackage = "org.allbinary.animation.image";
+    static jinterfaces = " ";
+
+    function initFields_AlphaProcessor() {
+    }
+
+    function jinit_AlphaProcessor_0() {
+        ::AlphaBaseProcessor.jinit_AlphaBaseProcessor_0.call(this);
+        this.initFields_AlphaProcessor();
+        return this;
+    }
+    function staticGet_instanceC() {
+        if (!("AlphaProcessor.instanceC" in ::jstatic)) {
+            ::jstatic["AlphaProcessor.instanceC"] <- null;
+            ::jstatic["AlphaProcessor.instanceC"] <- ::AlphaProcessor().jinit_AlphaProcessor_0();
+        }
+        return ::jstatic["AlphaProcessor.instanceC"];
+    }
+    function staticSet_instanceC(value) {
+        ::jstatic["AlphaProcessor.instanceC"] <- value;
+        return value;
+    };
+    
+
+    function getInstance_0() {
+        return ::AlphaProcessor.staticGet_instanceC();
+    }
+    
+
+    function setAlpha_4(imageModifierUtil, originalImage, imageToShow, alpha) {
+        imageModifierUtil.setAlpha3_2(imageToShow, alpha);
+    }
+}
+
+

@@ -1,0 +1,137 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.graphics.threed
+
+//OpenGLNone
+::SWTJOGLProcessor <- class(::JObject) {
+    static jclassname = "SWTJOGLProcessor";
+    static jpackage = "org.allbinary.graphics.threed";
+    static jinterfaces = " Runnable ";
+
+    function initFields_SWTJOGLProcessor() {
+    }
+
+    function jinit_SWTJOGLProcessor_0() {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_SWTJOGLProcessor();
+        return this;
+    }
+    function staticGet_instance() {
+        if (!("SWTJOGLProcessor.instance" in ::jstatic)) {
+            ::jstatic["SWTJOGLProcessor.instance"] <- null;
+            ::jstatic["SWTJOGLProcessor.instance"] <- ::SWTJOGLProcessor().jinit_SWTJOGLProcessor_0();
+        }
+        return ::jstatic["SWTJOGLProcessor.instance"];
+    }
+    function staticSet_instance(value) {
+        ::jstatic["SWTJOGLProcessor.instance"] <- value;
+        return value;
+    };
+    
+
+    function getInstance_0() {
+        return ::SWTJOGLProcessor.staticGet_instance();
+    }
+    
+
+    function init_2(display, comp) {
+    }
+    
+
+    function isHolderCreated_0() {
+        return true;
+    }
+    
+
+    function setRenderer_1(renderer) {
+    }
+    
+
+    function isJOGL_0() {
+        return false;
+    }
+    
+
+    function createSurface_0() {
+    }
+    
+
+    function onSurfaceCreated_0() {
+    }
+    
+
+    function onSurfaceChangedForEvent_1(event) {
+    }
+    
+
+    function onSurfaceChanged_0() {
+    }
+    
+
+    function onSurfaceChangedWH_2(width, height) {
+    }
+    
+
+    function addListener_0() {
+    }
+    
+
+    function addListeners_1(midlet) {
+    }
+    
+
+    function run_0() {
+    }
+    
+
+    function clear_0() {
+    }
+    
+
+    function setCustom_3(width, height, ratio) {
+    }
+    
+
+    function setRatioProcessor_1(ratioProcessor) {
+    }
+    
+
+    function isPortraitRatioProcessor_0() {
+        return true;
+    }
+    
+
+    function charWidth_2(font, ch) {
+        throw ::RuntimeException().jinit_RuntimeException_0();
+    }
+    
+
+    function charsWidth_4(font, ch, offset, length) {
+        throw ::RuntimeException().jinit_RuntimeException_0();
+    }
+    
+
+    function stringWidth_2(font, str) {
+        throw ::RuntimeException().jinit_RuntimeException_0();
+    }
+    
+
+    function substringWidth_4(font, str, offset, len) {
+        throw ::RuntimeException().jinit_RuntimeException_0();
+    }
+}
+
+

@@ -1,0 +1,73 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPlatformWithIntegrationPOMQuirrel</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPlatformWithIntegrationPOMQuirrel</name>
+    <url>http://www.allbinary.com/</url>
+    
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+        -->
+        <module>../../AllBinary-Platform-Integration</module>
+        
+<!--        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEBasePlatformJavaLibraryQuirrelM</module>-->
+        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEPlatformJavaLibraryQuirrelM</module>
+        
+        <module>../j2me/FullScreenJavaLibraryQuirrelM</module>
+
+        <module>../j2me/SWTToJ2MELibraryQuirrelM</module>
+        
+        <module>../j2me/media/graphics/ImageCacheOpenGLESJavaLibraryQuirrelM</module>
+        <module>../graphics/opengl/Min3dForNullJavaLibraryQuirrelM</module>
+        <module>../graphics/opengl/OpenGLESFileConfigurationJavaLibraryQuirrelM</module>
+        <module>../graphics/opengl/OpenGLESJavaLibraryQuirrelM</module>
+        <module>../j2me/media/graphics/animation/vector/SVGToAllBinaryJavaLibraryQuirrelM</module>
+        <module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryQuirrelM</module>
+
+        <module>../j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryQuirrelM</module>        
+        <module>../j2me/media/graphics/geography/map/GeographicMapLibraryQuirrelM</module>
+        <module>../j2me/media/graphics/geography/GeographicPathFindingLibraryQuirrelM</module>
+        <module>../j2me/media/graphics/geography/map/RaceTrackGeographicMapLibraryQuirrelM</module>
+        <module>../j2me/media/graphics/geography/map/BasicTopViewGeographicMapJavaLibraryQuirrelM</module>
+        <module>../j2me/games/arcade/platformer/TopViewGameBehaviorJavaLibraryQuirrelM</module>
+
+        <module>../j2me/games/GameJ2MEOptionalLibraryPOQuirrelM</module>
+
+        <module>../j2me/media/graphics/geography/map/GraphQuirrelP</module>
+        <module>../j2me/games/strategy/rts/RTSGameJavaLibraryQuirrelP</module>
+        
+        <!--<module>../j2me/android/AllBinaryPlatformAndroidLibraryPOQuirrelM</module>-->
+
+    </modules>
+
+    <dependencies>
+        
+    </dependencies>
+
+</project>
+

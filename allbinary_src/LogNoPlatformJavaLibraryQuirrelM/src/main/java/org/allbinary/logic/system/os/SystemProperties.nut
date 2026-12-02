@@ -1,0 +1,71 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.logic.system.os
+
+//NoPlatform
+::SystemProperties <- class(::JObject) {
+    static jclassname = "SystemProperties";
+    static jpackage = "org.allbinary.logic.system.os";
+    static jinterfaces = " ";
+
+    function initFields_SystemProperties() {
+    }
+    function staticGet_instance() {
+        if (!("SystemProperties.instance" in ::jstatic)) {
+            ::jstatic["SystemProperties.instance"] <- null;
+            ::jstatic["SystemProperties.instance"] <- ::SystemProperties().jinit_SystemProperties_0();
+        }
+        return ::jstatic["SystemProperties.instance"];
+    }
+    function staticSet_instance(value) {
+        ::jstatic["SystemProperties.instance"] <- value;
+        return value;
+    };
+    
+
+    function getInstance_0() {
+        return ::SystemProperties.staticGet_instance();
+    }
+    
+
+    function jinit_SystemProperties_0() {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_SystemProperties();
+        return this;
+    }
+    
+
+    function getName_0() {
+        throw ::RuntimeException().jinit_RuntimeException_0();
+    }
+    
+
+    function getArch_0() {
+        throw ::RuntimeException().jinit_RuntimeException_0();
+    }
+    
+
+    function getVersion_0() {
+        throw ::RuntimeException().jinit_RuntimeException_0();
+    }
+    
+
+    function getUserHomePath_0() {
+        throw ::RuntimeException().jinit_RuntimeException_0();
+    }
+}
+
+

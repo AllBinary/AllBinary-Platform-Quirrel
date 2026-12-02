@@ -1,0 +1,54 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.input.gyro
+
+::GyroSensorFactory <- class(::JObject) {
+    static jclassname = "GyroSensorFactory";
+    static jpackage = "org.allbinary.input.gyro";
+    static jinterfaces = " ";
+
+    function initFields_GyroSensorFactory() {
+    }
+
+    function jinit_GyroSensorFactory_0() {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_GyroSensorFactory();
+        return this;
+    }
+    function staticGet_allBinaryGyroSensor() {
+        if (!("GyroSensorFactory.allBinaryGyroSensor" in ::jstatic)) {
+            ::jstatic["GyroSensorFactory.allBinaryGyroSensor"] <- null;
+            ::jstatic["GyroSensorFactory.allBinaryGyroSensor"] <- null;
+        }
+        return ::jstatic["GyroSensorFactory.allBinaryGyroSensor"];
+    }
+    function staticSet_allBinaryGyroSensor(value) {
+        ::jstatic["GyroSensorFactory.allBinaryGyroSensor"] <- value;
+        return value;
+    };
+    
+
+    function init_0() {
+        ::GyroSensorFactory.staticSet_allBinaryGyroSensor(::NoGyroSensor().jinit_NoGyroSensor_0());
+    }
+    
+
+    function getInstance_0() {
+        return ::GyroSensorFactory.staticGet_allBinaryGyroSensor();
+    }
+}
+
+

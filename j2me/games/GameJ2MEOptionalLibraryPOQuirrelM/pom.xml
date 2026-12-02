@@ -1,0 +1,76 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>GameJ2MEOptionalLibraryPOMQuirrel</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>GameJ2MEOptionalLibraryPOMQuirrel</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+        
+        <!--<module>../../ProgressLazyJ2MEJavaLibraryQuirrelM</module>-->
+        <!--
+                <module>../../games/GameScoresBaseHTMLLibraryQuirrelM</module>
+                <module>../../games/GameScoresJ2MEJavaLibraryQuirrelM</module>
+                <module>../../../allbinary_src/licensing/RemoteXmlRpcJavaLibraryQuirrelM</module>
+                <module>../../games/GameScoresLocalLibraryQuirrelM</module>
+                <module>../../games/GameScoresRemoteAndLocalLibraryQuirrelM</module>
+        -->
+<!-- in GameJ2MELibraryPOM <module>../../media/graphics/ImageCacheJ2MEJavaLibraryQuirrelM</module>-->
+        <!--<module>../../media/graphics/ImageCacheLazyJ2MEJavaLibraryQuirrelM</module>-->
+        <!--        <module>../../media/graphics/ImageCacheOpenGLESJavaLibraryQuirrelM</module>-->
+        <module>../../media/graphics/LazyGameResourceNoneJavaLibraryQuirrelM</module>
+
+<!-- in GameJ2MELibraryPOM <module>../../../graphics/opengl/OpenGLNoneJavaLibraryQuirrelM</module>-->
+
+        <!--
+                <module>../../../graphics/opengl/OpenGLESJavaLibraryQuirrelM</module>
+        -->
+
+<!-- in GameJ2MELibraryPOM <module>../../input/JSEGyroSensorJavaLibraryQuirrelM</module>-->
+        <!--        
+                <module>../../ProgressJ2MEJavaLibraryQuirrelM</module>
+        -->
+        <!--        
+                //At some point the GameInput libraries were here
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../workquirrel/j2me/media/graphics/FormJMEJavaLibraryQuirrelM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../workquirrel/j2me/media/graphics/FormJSEJavaLibraryQuirrelM</module>
+        -->
+
+        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryQuirrelM</module>-->
+<!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryQuirrelM</module>-->
+        <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryQuirrelM</module>-->
+
+        <!--
+                <module>../../../../workquirrel/j2me/ScreenCaptureAndroidJavaLibraryQuirrelM</module>
+        -->
+    </modules>
+
+</project>
+

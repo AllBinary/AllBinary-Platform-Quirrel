@@ -1,0 +1,72 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>AllBinaryOnAllPlatformsJavaLibraryPOMQuirrel</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>AllBinaryOnAllPlatformsJavaLibraryPOMQuirrel</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        <module>../j2me/HTMLForJ2MEJavaLibraryQuirrelM</module>
+        -->
+        
+        <module>../../../games/PreGameJ2MEJavaLibraryQuirrelP</module>
+        <module>../../GameJ2MELibraryQuirrelP</module>
+        <module>../../CombatGameJavaLibraryPOQuirrelM</module>
+        <module>../../AdvancedCombatGameJavaLibraryQuirrelP</module>
+        
+        <module>../j2me/AllBinaryOnJ2MEBasePlatformJavaLibraryQuirrelM</module>
+        
+        <module>../j2me/AllBinaryOnJ2MEPlatformJavaLibraryQuirrelM</module>
+        
+        <module>../j2se/AllBinaryOnJ2SEBasePlatformJavaLibraryQuirrelM</module>
+        
+        <!--
+        <module>../j2se/AllBinaryOnJ2SEPlatformJavaLibraryQuirrelM</module>
+        
+        <module>../html/AllBinaryOnHTMLBasePlatformJavaLibraryQuirrelM</module>
+        <module>../html/AllBinaryOnHTMLPlatformJavaLibraryQuirrelM</module>
+
+        <module>../android/AllBinaryOnAndroidBasePlatformJavaLibraryQuirrelM</module>
+        <module>../android/AllBinaryOnAndroidBasePlatformDependenciesJavaLibraryQuirrelM</module>
+        <module>../android/AllBinaryOnAndroidPlatformJavaLibraryQuirrelM</module>
+        <module>../android/AllBinaryOnAndroidPlatformDependenciesJavaLibraryQuirrelM</module>
+        
+        -->
+        
+        <module>../AllBinaryOptionalBasePlatformJavaLibraryQuirrelM</module>
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+

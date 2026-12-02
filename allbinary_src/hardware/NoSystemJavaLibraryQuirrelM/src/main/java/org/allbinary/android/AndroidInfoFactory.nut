@@ -1,0 +1,56 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.android
+
+::AndroidInfoFactory <- class(::JObject) {
+    static jclassname = "AndroidInfoFactory";
+    static jpackage = "org.allbinary.android";
+    static jinterfaces = " ";
+    version = 0;
+
+    function initFields_AndroidInfoFactory() {
+        this.version = 8;
+    }
+
+    function jinit_AndroidInfoFactory_0() {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_AndroidInfoFactory();
+        return this;
+    }
+    function staticGet_instance() {
+        if (!("AndroidInfoFactory.instance" in ::jstatic)) {
+            ::jstatic["AndroidInfoFactory.instance"] <- null;
+            ::jstatic["AndroidInfoFactory.instance"] <- ::AndroidInfoFactory().jinit_AndroidInfoFactory_0();
+        }
+        return ::jstatic["AndroidInfoFactory.instance"];
+    }
+    function staticSet_instance(value) {
+        ::jstatic["AndroidInfoFactory.instance"] <- value;
+        return value;
+    };
+    
+
+    function getInstance_0() {
+        return ::AndroidInfoFactory.staticGet_instance();
+    }
+    
+
+    function getVersion_0() {
+        return this.version;
+    }
+}
+
+

@@ -1,0 +1,394 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.business.user.commerce.money.payment.gateway
+
+::PaymentGatewayData <- class(::JObject) {
+    static jclassname = "PaymentGatewayData";
+    static jpackage = "org.allbinary.business.user.commerce.money.payment.gateway";
+    static jinterfaces = " ";
+    key = null;
+
+    function initFields_PaymentGatewayData() {
+        ;
+    }
+    function staticGet_CRYPTNUM() {
+        if (!("PaymentGatewayData.CRYPTNUM" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.CRYPTNUM"] <- 0;
+            ::jstatic["PaymentGatewayData.CRYPTNUM"] <- 5;
+        }
+        return ::jstatic["PaymentGatewayData.CRYPTNUM"];
+    }
+    function staticSet_CRYPTNUM(value) {
+        ::jstatic["PaymentGatewayData.CRYPTNUM"] <- value;
+        return value;
+    };
+    function staticGet_ID() {
+        if (!("PaymentGatewayData.ID" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.ID"] <- null;
+            ::jstatic["PaymentGatewayData.ID"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_ID");
+        }
+        return ::jstatic["PaymentGatewayData.ID"];
+    }
+    function staticSet_ID(value) {
+        ::jstatic["PaymentGatewayData.ID"] <- value;
+        return value;
+    };
+    function staticGet_NAME() {
+        if (!("PaymentGatewayData.NAME" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.NAME"] <- null;
+            ::jstatic["PaymentGatewayData.NAME"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_NAME");
+        }
+        return ::jstatic["PaymentGatewayData.NAME"];
+    }
+    function staticSet_NAME(value) {
+        ::jstatic["PaymentGatewayData.NAME"] <- value;
+        return value;
+    };
+    function staticGet_VALUE() {
+        if (!("PaymentGatewayData.VALUE" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.VALUE"] <- null;
+            ::jstatic["PaymentGatewayData.VALUE"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_VALUE");
+        }
+        return ::jstatic["PaymentGatewayData.VALUE"];
+    }
+    function staticSet_VALUE(value) {
+        ::jstatic["PaymentGatewayData.VALUE"] <- value;
+        return value;
+    };
+    function staticGet_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE() {
+        if (!("PaymentGatewayData.PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE"] <- null;
+            ::jstatic["PaymentGatewayData.PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE");
+        }
+        return ::jstatic["PaymentGatewayData.PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE"];
+    }
+    function staticSet_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE(value) {
+        ::jstatic["PaymentGatewayData.PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE"] <- value;
+        return value;
+    };
+    function staticGet_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE() {
+        if (!("PaymentGatewayData.PAYMENTPROCESSORINTERFACEFACTORYINTERFACE" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.PAYMENTPROCESSORINTERFACEFACTORYINTERFACE"] <- null;
+            ::jstatic["PaymentGatewayData.PAYMENTPROCESSORINTERFACEFACTORYINTERFACE"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE");
+        }
+        return ::jstatic["PaymentGatewayData.PAYMENTPROCESSORINTERFACEFACTORYINTERFACE"];
+    }
+    function staticSet_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE(value) {
+        ::jstatic["PaymentGatewayData.PAYMENTPROCESSORINTERFACEFACTORYINTERFACE"] <- value;
+        return value;
+    };
+    function staticGet_MODE() {
+        if (!("PaymentGatewayData.MODE" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.MODE"] <- null;
+            ::jstatic["PaymentGatewayData.MODE"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("MODE");
+        }
+        return ::jstatic["PaymentGatewayData.MODE"];
+    }
+    function staticSet_MODE(value) {
+        ::jstatic["PaymentGatewayData.MODE"] <- value;
+        return value;
+    };
+    function staticGet_SERVERPROTOCOL() {
+        if (!("PaymentGatewayData.SERVERPROTOCOL" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SERVERPROTOCOL"] <- null;
+            ::jstatic["PaymentGatewayData.SERVERPROTOCOL"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SERVERPROTOCOL");
+        }
+        return ::jstatic["PaymentGatewayData.SERVERPROTOCOL"];
+    }
+    function staticSet_SERVERPROTOCOL(value) {
+        ::jstatic["PaymentGatewayData.SERVERPROTOCOL"] <- value;
+        return value;
+    };
+    function staticGet_SERVER() {
+        if (!("PaymentGatewayData.SERVER" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SERVER"] <- null;
+            ::jstatic["PaymentGatewayData.SERVER"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SERVER");
+        }
+        return ::jstatic["PaymentGatewayData.SERVER"];
+    }
+    function staticSet_SERVER(value) {
+        ::jstatic["PaymentGatewayData.SERVER"] <- value;
+        return value;
+    };
+    function staticGet_SERVERPORT() {
+        if (!("PaymentGatewayData.SERVERPORT" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SERVERPORT"] <- null;
+            ::jstatic["PaymentGatewayData.SERVERPORT"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SERVERPORT");
+        }
+        return ::jstatic["PaymentGatewayData.SERVERPORT"];
+    }
+    function staticSet_SERVERPORT(value) {
+        ::jstatic["PaymentGatewayData.SERVERPORT"] <- value;
+        return value;
+    };
+    function staticGet_SERVERPATH() {
+        if (!("PaymentGatewayData.SERVERPATH" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SERVERPATH"] <- null;
+            ::jstatic["PaymentGatewayData.SERVERPATH"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SERVERPATH");
+        }
+        return ::jstatic["PaymentGatewayData.SERVERPATH"];
+    }
+    function staticSet_SERVERPATH(value) {
+        ::jstatic["PaymentGatewayData.SERVERPATH"] <- value;
+        return value;
+    };
+    function staticGet_TESTPROTOCOL() {
+        if (!("PaymentGatewayData.TESTPROTOCOL" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.TESTPROTOCOL"] <- null;
+            ::jstatic["PaymentGatewayData.TESTPROTOCOL"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("TESTSERVERPROTOCOL");
+        }
+        return ::jstatic["PaymentGatewayData.TESTPROTOCOL"];
+    }
+    function staticSet_TESTPROTOCOL(value) {
+        ::jstatic["PaymentGatewayData.TESTPROTOCOL"] <- value;
+        return value;
+    };
+    function staticGet_TESTSERVER() {
+        if (!("PaymentGatewayData.TESTSERVER" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.TESTSERVER"] <- null;
+            ::jstatic["PaymentGatewayData.TESTSERVER"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("TESTSERVER");
+        }
+        return ::jstatic["PaymentGatewayData.TESTSERVER"];
+    }
+    function staticSet_TESTSERVER(value) {
+        ::jstatic["PaymentGatewayData.TESTSERVER"] <- value;
+        return value;
+    };
+    function staticGet_TESTPORT() {
+        if (!("PaymentGatewayData.TESTPORT" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.TESTPORT"] <- null;
+            ::jstatic["PaymentGatewayData.TESTPORT"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("TESTPORT");
+        }
+        return ::jstatic["PaymentGatewayData.TESTPORT"];
+    }
+    function staticSet_TESTPORT(value) {
+        ::jstatic["PaymentGatewayData.TESTPORT"] <- value;
+        return value;
+    };
+    function staticGet_TESTPATH() {
+        if (!("PaymentGatewayData.TESTPATH" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.TESTPATH"] <- null;
+            ::jstatic["PaymentGatewayData.TESTPATH"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("TESTSERVERPATH");
+        }
+        return ::jstatic["PaymentGatewayData.TESTPATH"];
+    }
+    function staticSet_TESTPATH(value) {
+        ::jstatic["PaymentGatewayData.TESTPATH"] <- value;
+        return value;
+    };
+    function staticGet_TIMEOUT() {
+        if (!("PaymentGatewayData.TIMEOUT" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.TIMEOUT"] <- null;
+            ::jstatic["PaymentGatewayData.TIMEOUT"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("TIMEOUT");
+        }
+        return ::jstatic["PaymentGatewayData.TIMEOUT"];
+    }
+    function staticSet_TIMEOUT(value) {
+        ::jstatic["PaymentGatewayData.TIMEOUT"] <- value;
+        return value;
+    };
+    function staticGet_PROXYPROTOCOL() {
+        if (!("PaymentGatewayData.PROXYPROTOCOL" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.PROXYPROTOCOL"] <- null;
+            ::jstatic["PaymentGatewayData.PROXYPROTOCOL"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPROTOCOL");
+        }
+        return ::jstatic["PaymentGatewayData.PROXYPROTOCOL"];
+    }
+    function staticSet_PROXYPROTOCOL(value) {
+        ::jstatic["PaymentGatewayData.PROXYPROTOCOL"] <- value;
+        return value;
+    };
+    function staticGet_PROXYSERVER() {
+        if (!("PaymentGatewayData.PROXYSERVER" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.PROXYSERVER"] <- null;
+            ::jstatic["PaymentGatewayData.PROXYSERVER"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYSERVER");
+        }
+        return ::jstatic["PaymentGatewayData.PROXYSERVER"];
+    }
+    function staticSet_PROXYSERVER(value) {
+        ::jstatic["PaymentGatewayData.PROXYSERVER"] <- value;
+        return value;
+    };
+    function staticGet_PROXYPATH() {
+        if (!("PaymentGatewayData.PROXYPATH" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.PROXYPATH"] <- null;
+            ::jstatic["PaymentGatewayData.PROXYPATH"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPATH");
+        }
+        return ::jstatic["PaymentGatewayData.PROXYPATH"];
+    }
+    function staticSet_PROXYPATH(value) {
+        ::jstatic["PaymentGatewayData.PROXYPATH"] <- value;
+        return value;
+    };
+    function staticGet_PROXYUSERNAME() {
+        if (!("PaymentGatewayData.PROXYUSERNAME" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.PROXYUSERNAME"] <- null;
+            ::jstatic["PaymentGatewayData.PROXYUSERNAME"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYUSERNAME");
+        }
+        return ::jstatic["PaymentGatewayData.PROXYUSERNAME"];
+    }
+    function staticSet_PROXYUSERNAME(value) {
+        ::jstatic["PaymentGatewayData.PROXYUSERNAME"] <- value;
+        return value;
+    };
+    function staticGet_PROXYPASSWORD() {
+        if (!("PaymentGatewayData.PROXYPASSWORD" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.PROXYPASSWORD"] <- null;
+            ::jstatic["PaymentGatewayData.PROXYPASSWORD"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPASSWORD");
+        }
+        return ::jstatic["PaymentGatewayData.PROXYPASSWORD"];
+    }
+    function staticSet_PROXYPASSWORD(value) {
+        ::jstatic["PaymentGatewayData.PROXYPASSWORD"] <- value;
+        return value;
+    };
+    function staticGet_PROXYPORT() {
+        if (!("PaymentGatewayData.PROXYPORT" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.PROXYPORT"] <- null;
+            ::jstatic["PaymentGatewayData.PROXYPORT"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPORT");
+        }
+        return ::jstatic["PaymentGatewayData.PROXYPORT"];
+    }
+    function staticSet_PROXYPORT(value) {
+        ::jstatic["PaymentGatewayData.PROXYPORT"] <- value;
+        return value;
+    };
+    function staticGet_PROXYTIMEOUT() {
+        if (!("PaymentGatewayData.PROXYTIMEOUT" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.PROXYTIMEOUT"] <- null;
+            ::jstatic["PaymentGatewayData.PROXYTIMEOUT"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYTIMEOUT");
+        }
+        return ::jstatic["PaymentGatewayData.PROXYTIMEOUT"];
+    }
+    function staticSet_PROXYTIMEOUT(value) {
+        ::jstatic["PaymentGatewayData.PROXYTIMEOUT"] <- value;
+        return value;
+    };
+    function staticGet_SPECIAL1() {
+        if (!("PaymentGatewayData.SPECIAL1" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SPECIAL1"] <- null;
+            ::jstatic["PaymentGatewayData.SPECIAL1"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL1");
+        }
+        return ::jstatic["PaymentGatewayData.SPECIAL1"];
+    }
+    function staticSet_SPECIAL1(value) {
+        ::jstatic["PaymentGatewayData.SPECIAL1"] <- value;
+        return value;
+    };
+    function staticGet_SPECIAL2() {
+        if (!("PaymentGatewayData.SPECIAL2" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SPECIAL2"] <- null;
+            ::jstatic["PaymentGatewayData.SPECIAL2"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL2");
+        }
+        return ::jstatic["PaymentGatewayData.SPECIAL2"];
+    }
+    function staticSet_SPECIAL2(value) {
+        ::jstatic["PaymentGatewayData.SPECIAL2"] <- value;
+        return value;
+    };
+    function staticGet_SPECIAL3() {
+        if (!("PaymentGatewayData.SPECIAL3" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SPECIAL3"] <- null;
+            ::jstatic["PaymentGatewayData.SPECIAL3"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL3");
+        }
+        return ::jstatic["PaymentGatewayData.SPECIAL3"];
+    }
+    function staticSet_SPECIAL3(value) {
+        ::jstatic["PaymentGatewayData.SPECIAL3"] <- value;
+        return value;
+    };
+    function staticGet_SPECIAL4() {
+        if (!("PaymentGatewayData.SPECIAL4" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SPECIAL4"] <- null;
+            ::jstatic["PaymentGatewayData.SPECIAL4"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL4");
+        }
+        return ::jstatic["PaymentGatewayData.SPECIAL4"];
+    }
+    function staticSet_SPECIAL4(value) {
+        ::jstatic["PaymentGatewayData.SPECIAL4"] <- value;
+        return value;
+    };
+    function staticGet_SPECIAL5() {
+        if (!("PaymentGatewayData.SPECIAL5" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SPECIAL5"] <- null;
+            ::jstatic["PaymentGatewayData.SPECIAL5"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL5");
+        }
+        return ::jstatic["PaymentGatewayData.SPECIAL5"];
+    }
+    function staticSet_SPECIAL5(value) {
+        ::jstatic["PaymentGatewayData.SPECIAL5"] <- value;
+        return value;
+    };
+    function staticGet_SPECIAL6() {
+        if (!("PaymentGatewayData.SPECIAL6" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SPECIAL6"] <- null;
+            ::jstatic["PaymentGatewayData.SPECIAL6"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL6");
+        }
+        return ::jstatic["PaymentGatewayData.SPECIAL6"];
+    }
+    function staticSet_SPECIAL6(value) {
+        ::jstatic["PaymentGatewayData.SPECIAL6"] <- value;
+        return value;
+    };
+    function staticGet_SPECIAL7() {
+        if (!("PaymentGatewayData.SPECIAL7" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SPECIAL7"] <- null;
+            ::jstatic["PaymentGatewayData.SPECIAL7"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL7");
+        }
+        return ::jstatic["PaymentGatewayData.SPECIAL7"];
+    }
+    function staticSet_SPECIAL7(value) {
+        ::jstatic["PaymentGatewayData.SPECIAL7"] <- value;
+        return value;
+    };
+    function staticGet_SPECIAL8() {
+        if (!("PaymentGatewayData.SPECIAL8" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SPECIAL8"] <- null;
+            ::jstatic["PaymentGatewayData.SPECIAL8"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL8");
+        }
+        return ::jstatic["PaymentGatewayData.SPECIAL8"];
+    }
+    function staticSet_SPECIAL8(value) {
+        ::jstatic["PaymentGatewayData.SPECIAL8"] <- value;
+        return value;
+    };
+    function staticGet_SPECIAL9() {
+        if (!("PaymentGatewayData.SPECIAL9" in ::jstatic)) {
+            ::jstatic["PaymentGatewayData.SPECIAL9"] <- null;
+            ::jstatic["PaymentGatewayData.SPECIAL9"] <- ::PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL9");
+        }
+        return ::jstatic["PaymentGatewayData.SPECIAL9"];
+    }
+    function staticSet_SPECIAL9(value) {
+        ::jstatic["PaymentGatewayData.SPECIAL9"] <- value;
+        return value;
+    };
+    
+
+    function jinit_PaymentGatewayData_1(value) {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_PaymentGatewayData();
+        this.key = value;
+        return this;
+    }
+    
+
+    function toString_0() {
+        return this.key;
+    }
+}
+
+

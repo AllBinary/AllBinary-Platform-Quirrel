@@ -1,0 +1,61 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.audio
+
+::SoundStrings <- class(::JObject) {
+    static jclassname = "SoundStrings";
+    static jpackage = "org.allbinary.media.audio";
+    static jinterfaces = " ";
+    STOP_ALL = null;
+    CLOSE_ALL = null;
+    SOUND = null;
+    INIT_SOUND = null;
+    STOPPING_SOUND = null;
+    CLOSING_SOUND = null;
+
+    function initFields_SoundStrings() {
+        this.STOP_ALL = "stopAll";
+        this.CLOSE_ALL = "closeAll";
+        this.SOUND = " Sound: ";
+        this.INIT_SOUND = "Initializing Sound: ";
+        this.STOPPING_SOUND = "Stopping Sound: ";
+        this.CLOSING_SOUND = "Closing Sound: ";
+    }
+
+    function jinit_SoundStrings_0() {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_SoundStrings();
+        return this;
+    }
+    function staticGet_instance() {
+        if (!("SoundStrings.instance" in ::jstatic)) {
+            ::jstatic["SoundStrings.instance"] <- null;
+            ::jstatic["SoundStrings.instance"] <- ::SoundStrings().jinit_SoundStrings_0();
+        }
+        return ::jstatic["SoundStrings.instance"];
+    }
+    function staticSet_instance(value) {
+        ::jstatic["SoundStrings.instance"] <- value;
+        return value;
+    };
+    
+
+    function getInstance_0() {
+        return ::SoundStrings.staticGet_instance();
+    }
+}
+
+

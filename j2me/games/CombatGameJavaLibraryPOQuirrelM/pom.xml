@@ -1,0 +1,142 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>CombatGameJavaLibraryPOMQuirrel</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>CombatGameJavaLibraryPOMQuirrel</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+
+        -->
+
+        <module>../../games/TickableJavaLibraryQuirrelM</module>
+
+        <module>../../games/CommonHeadsUpDisplayLibraryQuirrelM</module>
+
+        <module>../../../physics/MovementJavaLibraryQuirrelM</module>
+        <!--        -->
+        <module>../../games/PartsJavaLibraryQuirrelM</module>
+        <module>../../games/PickupGameJavaLibraryQuirrelM</module>
+
+        <module>../../../allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryQuirrelM</module>
+        <module>../../../allbinary_src/licensing/FileLicenseInitInfoJavaLibraryQuirrelM</module>
+        <module>../../../allbinary_src/licensing/ClientInfoLicensingJavaLibraryQuirrelM</module>
+
+        <module>../../games/licensing/PartnerJ2MEJavaLibraryQuirrelM</module>
+        <!--<module>../../games/licensing/PartnerHTMLJavaLibraryQuirrelM</module>-->
+        <!--<module>../../games/licensing/PartnerAndroidJavaLibraryQuirrelM</module>-->
+        <module>../../games/licensing/NoGameLicensingJavaLibraryQuirrelM</module>
+        <module>../../games/licensing/GameLicensingOnlyDemoJavaLibraryQuirrelM</module>
+        <!--<module>../../games/licensing/GameLicensingOnlyNormalJavaLibraryQuirrelM</module>-->
+        <module>../../games/licensing/GameLicensingBaseJavaLibraryQuirrelM</module>
+
+        <!--
+        <module>../../games/GameScoresBaseLibraryQuirrelM</module>
+        <module>../../games/GameScoresBaseHTMLLibraryQuirrelM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryQuirrelM</module>
+        -->
+        <module>../../games/GameScoresLocalJavaLibraryQuirrelM</module>
+        <!--<module>../../games/GameScoresRemoteAndLocalJavaLibraryQuirrelM</module>-->
+
+        <module>../../../store/ThirdPartyStoreJavaLibraryQuirrelM</module>
+        <module>../../../store/NoThirdPartyStoreJavaLibraryQuirrelM</module>
+
+        <module>../../media/graphics/layer/CollisionLayerJavaLibraryQuirrelM</module>
+        <module>../../games/CollisionLibraryQuirrelM</module>
+
+        <module>../../games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryQuirrelM</module>
+
+        <module>../../games/PickupLayerJavaLibraryQuirrelM</module>
+
+        <module>../../games/DamageGameJavaLibraryQuirrelM</module>
+        <module>../../games/DropJavaLibraryQuirrelM</module>
+        <module>../../games/WeaponLayerJavaLibraryQuirrelM</module>
+
+        <module>../../games/CombatGameJavaLibraryQuirrelM</module>
+        <module>../../games/LifeJavaLibraryQuirrelM</module>
+
+        <module>../../games/CommonHeadsUpDisplayCombatGameLibraryQuirrelM</module>
+        <module>../../games/LifeOrDeathDataJavaLibraryQuirrelM</module>
+
+        <module>../../games/BasicWeaponPartsJavaLibraryQuirrelM</module>
+        <module>../../games/weapon/WeaponPropertiesJavaLibraryQuirrelM</module>
+
+        <module>../../games/weapon/WeaponMineJavaLibraryQuirrelM</module>
+
+        <!--
+        <module>../../media/graphics/effects/fireworks/FireworksJavaLibraryQuirrelM</module>
+        -->
+
+        <module>../../media/graphics/geography/map/TerrainEventJavaLibraryQuirrelM</module>
+
+<!--
+        <module>../../media/graphics/geography/map/BasicPlatformGeographicMapJavaLibraryQuirrelM</module>
+        -->
+
+        <!--
+        <module>../../media/graphics/geography/map/RaceTrackQuirrelP</module>
+        -->
+
+        <!--
+        XmlRpcJavaLibrary
+        RemoteXmlRpcJavaLibrary
+
+        Since POMs are built before the other libs is it best to handle this differently
+        ../../
+        <module>../../../../workquirrel/j2me/games/strategy/rts/RTSGameJavaLibraryQuirrelP</module>
+        -->
+
+        <module>../../media/graphics/OtherGraphicsMediaLibraryQuirrelP</module>
+
+        <module>../../input/NoTouchButtonResourceAnimationJavaLibraryQuirrelM</module>
+        <module>../../input/TouchButtonResourceAnimationJavaLibraryQuirrelM</module>
+        <module>../../input/TouchButtonResourceOpenGLESAnimationJavaLibraryQuirrelM</module>
+
+        <module>../../input/TrackingEventJavaLibraryQuirrelM</module>
+        <module>../../../game/behavior/BehaviorLibraryQuirrelP</module>
+
+        <module>../../media/sound/OtherSoundMediaLibraryQuirrelP</module>
+
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryQuirrelM</module>
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryQuirrelM</module>
+        <!--<module>../../input/AllBinaryMagneticFieldSensorJavaLibraryQuirrelM</module>-->
+        <!--<module>../../android/VirtualKeyboardJavaLibraryQuirrelM</module>-->
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+

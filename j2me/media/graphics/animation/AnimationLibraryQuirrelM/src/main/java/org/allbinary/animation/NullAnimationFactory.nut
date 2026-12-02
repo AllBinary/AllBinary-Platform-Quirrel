@@ -1,0 +1,84 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.animation
+
+::NullAnimationFactory <- class(::JObject) {
+    static jclassname = "NullAnimationFactory";
+    static jpackage = "org.allbinary.animation";
+    static jinterfaces = " AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface ";
+    NULL_ANIMATION = null;
+    EMPTY_ARRAY = null;
+
+    function initFields_NullAnimationFactory() {
+        this.NULL_ANIMATION = (class(::Animation) {
+        
+
+        function paintXY_3(graphics, x, y) {
+        }
+    })().jinit_Animation_0();
+        this.EMPTY_ARRAY = ::jnewarray(0, null);
+    }
+    function staticGet_NULL_NOT_FOR_USE_ANIMATION_FACTORY() {
+        if (!("NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY" in ::jstatic)) {
+            ::jstatic["NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY"] <- null;
+            ::jstatic["NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY"] <- ::NullAnimationFactory().jinit_NullAnimationFactory_0();
+        }
+        return ::jstatic["NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY"];
+    }
+    function staticSet_NULL_NOT_FOR_USE_ANIMATION_FACTORY(value) {
+        ::jstatic["NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY"] <- value;
+        return value;
+    };
+    function staticGet_NULL_ANIMATION_FACTORY() {
+        if (!("NullAnimationFactory.NULL_ANIMATION_FACTORY" in ::jstatic)) {
+            ::jstatic["NullAnimationFactory.NULL_ANIMATION_FACTORY"] <- null;
+            ::jstatic["NullAnimationFactory.NULL_ANIMATION_FACTORY"] <- ::NullAnimationFactory().jinit_NullAnimationFactory_0();
+        }
+        return ::jstatic["NullAnimationFactory.NULL_ANIMATION_FACTORY"];
+    }
+    function staticSet_NULL_ANIMATION_FACTORY(value) {
+        ::jstatic["NullAnimationFactory.NULL_ANIMATION_FACTORY"] <- value;
+        return value;
+    };
+    
+
+    function jinit_NullAnimationFactory_0() {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_NullAnimationFactory();
+        return this;
+    }
+    
+
+    function getFactoryInstance_0() {
+        return ::NullAnimationFactory.staticGet_NULL_ANIMATION_FACTORY();
+    }
+    
+
+    function getInstance_1(instanceId) {
+        return this.NULL_ANIMATION;
+    }
+    
+
+    function getInstanceAnimation_1(animationInterface) {
+        return this.NULL_ANIMATION;
+    }
+    
+
+    function setInitialScale_1(scaleProperties) {
+    }
+}
+
+

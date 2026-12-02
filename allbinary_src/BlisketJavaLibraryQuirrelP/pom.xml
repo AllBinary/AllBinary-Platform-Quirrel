@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPQuirrel</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPQuirrel</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryQuirrelP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryQuirrelM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryQuirrelM</module>        
+
+        <module>../data/DataTableInterfacesQuirrelM</module>
+        
+        <module>../QueueJavaLibraryQuirrelM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryQuirrelM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryQuirrelM</module>
+
+        <module>../JavaUtilLibraryQuirrelM</module>
+        <module>../NullInitInfoJavaLibraryQuirrelM</module>        
+        <module>../InitInfoJavaLibraryQuirrelM</module>
+        <module>../PreLoaderHttpJavaLibraryQuirrelM</module>
+        
+        <module>../TagsBaseJavaLibraryQuirrelM</module>
+        <module>../CustomLoaderJavaLibraryQuirrelM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryQuirrelM</module>
+        <module>../logic/data/file/FileJavaLibraryQuirrelM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryQuirrelM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryQuirrelM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryQuirrelM</module>
+
+        <module>../VisualStyleJavaLibraryQuirrelM</module>
+
+        <module>../ConfigurationJavaLibraryQuirrelM</module>
+
+        <module>../VisualTransformBaseJavaLibraryQuirrelM</module>
+
+        <module>../CategoryBaseJavaLibraryQuirrelM</module>
+        <module>../CategoryJavaLibraryQuirrelM</module>
+
+        <module>../UserJavaLibraryQuirrelM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryQuirrelM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryQuirrelM</module>
+        <module>../PaymentGatewayJavaLibraryQuirrelM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryQuirrelM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryQuirrelM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryQuirrelM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryQuirrelM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryQuirrelM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryQuirrelM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryQuirrelM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryQuirrelM</module>
+        <module>../data/EntityVisualTransformJavaLibraryQuirrelM</module>
+        <module>../data/EntityUserJavaLibraryQuirrelM</module>
+        <module>../data/EntityWorkflowJavaLibraryQuirrelM</module>
+
+        <module>../SMTPConfigurationJavaLibraryQuirrelM</module>
+        <module>../SMTPBaseJavaLibraryQuirrelM</module>
+
+        <module>../VisualTransformJavaLibraryQuirrelM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryQuirrelM</module>
+        <module>../GatewayJavaLibraryQuirrelM</module>
+        
+        <module>../WorkflowBaseJavaLibraryQuirrelM</module>
+        <module>../WorkflowJavaLibraryQuirrelM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryQuirrelM</module>
+        <module>../BlisketPreVOJavaLibraryQuirrelM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryQuirrelM</module>
+
+        <module>../UserCommerceJavaLibraryQuirrelM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryQuirrelM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryQuirrelM</module>
+        <module>../BlisketBaseJavaLibraryQuirrelM</module>
+
+        <module>../logging/LoggingGAEAllQuirrelM</module>
+        <module>../BlisketJavaLibraryQuirrelM</module>
+        
+    </modules>
+
+</project>
+
