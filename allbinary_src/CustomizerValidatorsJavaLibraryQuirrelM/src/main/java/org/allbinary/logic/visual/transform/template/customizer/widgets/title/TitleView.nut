@@ -49,7 +49,8 @@
     }
     
 
-    function jinit_TitleView_1(node) {
+    // jquirrel overload: Node
+    function jinit_TitleView_1_jo1(node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TitleView();
         local titleTextNode = ::DomSearchHelper.getNode_2(::TitleData.getInstance_0().TEXT, node.getChildNodes_0());
@@ -65,7 +66,8 @@
     }
     
 
-    function jinit_TitleView_1(hashMap) {
+    // jquirrel overload: HashMap
+    function jinit_TitleView_1_jo2(hashMap) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TitleView();
         if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().VIEW)) {
@@ -73,6 +75,12 @@
         }
         this.getFormData_1(hashMap);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_TitleView_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_TitleView_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Node")) return this.jinit_TitleView_1_jo1(jarg0);
+        return this.jinit_TitleView_1_jo2(jarg0);
     }
     
 

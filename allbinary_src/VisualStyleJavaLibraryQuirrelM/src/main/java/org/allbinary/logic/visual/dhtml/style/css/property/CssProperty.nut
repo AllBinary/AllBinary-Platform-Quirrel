@@ -30,7 +30,8 @@
     }
     
 
-    function jinit_CssProperty_1(name) {
+    // jquirrel overload: String
+    function jinit_CssProperty_1_jo1(name) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CssProperty();
         this.propertyName = name;
@@ -39,7 +40,8 @@
     }
     
 
-    function jinit_CssProperty_1(node) {
+    // jquirrel overload: Node
+    function jinit_CssProperty_1_jo2(node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CssProperty();
         local propertyNode = ::DomSearchHelper.getNode_2(::DomData.staticGet_VALUE(), node.getChildNodes_0());
@@ -50,6 +52,12 @@
         local propertyValuesNode = ::DomSearchHelper.getNode_2(::CssPropertyData.getInstance_0().VALUES, node.getChildNodes_0());
         this.cssPropertyValues = ::CssPropertyValues().jinit_CssPropertyValues_1(propertyValuesNode);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_CssProperty_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_CssProperty_1(jarg0) {
+        if (::jquirreloverload([jarg0], "String")) return this.jinit_CssProperty_1_jo1(jarg0);
+        return this.jinit_CssProperty_1_jo2(jarg0);
     }
     
 

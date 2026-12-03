@@ -28,7 +28,8 @@
     }
     
 
-    function jinit_CssPropertyView_1(name) {
+    // jquirrel overload: String
+    function jinit_CssPropertyView_1_jo1(name) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CssPropertyView();
         this.cssProperty = ::CssProperty().jinit_CssProperty_1(name);
@@ -36,14 +37,22 @@
     }
     
 
+    // jquirrel overload: Node
     // Quirrel: jinit_CssPropertyView_1 (node) left out: Java overloads with the same arity and the same body as the jinit_CssPropertyView_1 above (Quirrel rejects a duplicate class member)
     
 
-    function jinit_CssPropertyView_1(cssProperty) {
+    // jquirrel overload: CssProperty
+    function jinit_CssPropertyView_1_jo2(cssProperty) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CssPropertyView();
         this.cssProperty = cssProperty;
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_CssPropertyView_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_CssPropertyView_1(jarg0) {
+        if (::jquirreloverload([jarg0], "String")) return this.jinit_CssPropertyView_1_jo1(jarg0);
+        return this.jinit_CssPropertyView_1_jo2(jarg0);
     }
     
 

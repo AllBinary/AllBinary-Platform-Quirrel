@@ -50,7 +50,8 @@
     }
     
 
-    function jinit_DownloadableItem_1(id) {
+    // jquirrel overload: String
+    function jinit_DownloadableItem_1_jo1(id) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DownloadableItem();
         local EMPTY_STRING = ::StringUtil.getInstance_0().EMPTY_STRING;
@@ -71,7 +72,8 @@
     }
     
 
-    function jinit_DownloadableItem_1(hashMap) {
+    // jquirrel overload: HashMap
+    function jinit_DownloadableItem_1_jo2(hashMap) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DownloadableItem();
         this.id = hashMap.get_1(::DownloadItemData.staticGet_ID());
@@ -105,6 +107,12 @@
         }
         this.retries = hashMap.get_1(::DownloadItemData.staticGet_RETRIES());
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_DownloadableItem_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_DownloadableItem_1(jarg0) {
+        if (::jquirreloverload([jarg0], "String")) return this.jinit_DownloadableItem_1_jo1(jarg0);
+        return this.jinit_DownloadableItem_1_jo2(jarg0);
     }
     
 

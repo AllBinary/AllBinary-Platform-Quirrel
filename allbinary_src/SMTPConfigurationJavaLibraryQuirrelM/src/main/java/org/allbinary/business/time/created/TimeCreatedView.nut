@@ -26,7 +26,8 @@
     }
     
 
-    function jinit_TimeCreatedView_1(timeCreated) {
+    // jquirrel overload: TimeCreated
+    function jinit_TimeCreatedView_1_jo1(timeCreated) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TimeCreatedView();
         this.setTimeCreated_1(timeCreated);
@@ -34,11 +35,18 @@
     }
     
 
-    function jinit_TimeCreatedView_1(node) {
+    // jquirrel overload: Node
+    function jinit_TimeCreatedView_1_jo2(node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TimeCreatedView();
         this.setTimeCreated_1(::TimeCreated().jinit_TimeCreated_1(::DomNodeHelper.getTextNodeValue_1(node)));
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_TimeCreatedView_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_TimeCreatedView_1(jarg0) {
+        if (::jquirreloverload([jarg0], "TimeCreated")) return this.jinit_TimeCreatedView_1_jo1(jarg0);
+        return this.jinit_TimeCreatedView_1_jo2(jarg0);
     }
     
 

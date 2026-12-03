@@ -26,6 +26,7 @@
     }
     
 
+    // jquirrel overload: String
     function jinit_Time_1(time) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Time();
@@ -34,6 +35,7 @@
     }
     
 
+    // jquirrel overload: long
     // Quirrel: jinit_Time_1 (time) left out: Java overloads with the same arity and the same body as the jinit_Time_1 above (Quirrel rejects a duplicate class member)
     
 

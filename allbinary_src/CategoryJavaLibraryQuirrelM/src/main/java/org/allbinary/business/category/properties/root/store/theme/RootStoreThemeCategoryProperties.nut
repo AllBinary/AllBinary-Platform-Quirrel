@@ -31,6 +31,7 @@
     }
     
 
+    // jquirrel overload: TransformInfoInterface AbPath
     function jinit_RootStoreThemeCategoryProperties_2(transformInfoInterface, abPath) {
         ::RootStoreCategoryProperties.jinit_RootStoreCategoryProperties_2.call(this, transformInfoInterface, abPath);
         this.initFields_RootStoreThemeCategoryProperties();
@@ -38,9 +39,11 @@
     }
     
 
+    // jquirrel overload: TransformInfoInterface Node
     // Quirrel: jinit_RootStoreThemeCategoryProperties_2 (transformInfoInterface, node) left out: Java overloads with the same arity and the same body as the jinit_RootStoreThemeCategoryProperties_2 above (Quirrel rejects a duplicate class member)
     
 
+    // jquirrel overload: TransformInfoInterface HashMap
     // Quirrel: jinit_RootStoreThemeCategoryProperties_2 (transformInfoInterface, categoryPropertiesHashMap) left out: Java overloads with the same arity and the same body as the jinit_RootStoreThemeCategoryProperties_2 above (Quirrel rejects a duplicate class member)
     
 

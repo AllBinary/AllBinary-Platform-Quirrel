@@ -62,7 +62,7 @@
     function createNamedFlagItem_3(flagResources, name, layerInterfaceFactoryInterface) {
         local IMAGE_CACHE = ::GameFeatureImageCacheFactory.getInstance_0();
         local image = IMAGE_CACHE.getWithKey_1(flagResources.RESOURCE_ICON);
-        local item = ::LayerInterfaceFactoryImageItem().jinit_LayerInterfaceFactoryImageItem_7(name, image, ::ImageItem.staticGet_LAYOUT_DEFAULT(), flagResources.NAME, this.basicColor, [::RTSLayerTextAnimation().jinit_RTSLayerTextAnimation_2(::RTSGameStrings.getInstance_0().DRAGGABLE, image)], layerInterfaceFactoryInterface);
+        local item = ::LayerInterfaceFactoryImageItem().jinit_LayerInterfaceFactoryImageItem_7(name, image, ::LcduiImageItem.staticGet_LAYOUT_DEFAULT(), flagResources.NAME, this.basicColor, [::RTSLayerTextAnimation().jinit_RTSLayerTextAnimation_2(::RTSGameStrings.getInstance_0().DRAGGABLE, image)], layerInterfaceFactoryInterface);
         return item;
     }
     

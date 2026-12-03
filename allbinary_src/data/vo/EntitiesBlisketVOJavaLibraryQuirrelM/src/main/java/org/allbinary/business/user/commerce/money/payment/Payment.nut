@@ -58,7 +58,8 @@
     }
     
 
-    function jinit_Payment_1(payment) {
+    // jquirrel overload: HashMap
+    function jinit_Payment_1_jo1(payment) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Payment();
         this.name = payment.get_1(::PaymentData.staticGet_NAME());
@@ -87,7 +88,8 @@
     }
     
 
-    function jinit_Payment_1(request) {
+    // jquirrel overload: ServletRequest
+    function jinit_Payment_1_jo2(request) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Payment();
         this.name = request.getParameter_1(::PaymentData.staticGet_NAME());
@@ -105,6 +107,12 @@
         this.driversLicense = request.getParameter_1(::PaymentData.staticGet_DRIVERSLICENSE());
         this.magneticInkCheckReader = request.getParameter_1(::PaymentData.staticGet_MAGNETICINKCHECKREADER());
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_Payment_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_Payment_1(jarg0) {
+        if (::jquirreloverload([jarg0], "HashMap")) return this.jinit_Payment_1_jo1(jarg0);
+        return this.jinit_Payment_1_jo2(jarg0);
     }
     
 

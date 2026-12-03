@@ -57,7 +57,8 @@
     }
     
 
-    function jinit_OrderHistory_2(basketInterface, orderHistory) {
+    // jquirrel overload: BasketInterface OrderHistory
+    function jinit_OrderHistory_2_jo1(basketInterface, orderHistory) {
         ::Order.jinit_Order_6.call(this, orderHistory.getStoreName_0(), basketInterface, orderHistory.getId_0(), orderHistory.getShippingMethod_0(), orderHistory.getSpecial_0(), orderHistory.getPaymentMethod_0());
         this.initFields_OrderHistory();
         this.userName = orderHistory.getUserName_0();
@@ -81,7 +82,8 @@
     }
     
 
-    function jinit_OrderHistory_2(basketInterface, orderHistoryHashMap) {
+    // jquirrel overload: BasketInterface HashMap
+    function jinit_OrderHistory_2_jo2(basketInterface, orderHistoryHashMap) {
         ::Order.jinit_Order_6.call(this, orderHistoryHashMap.get_1(::StoreFrontData.getInstance_0().NAME), basketInterface, orderHistoryHashMap.get_1(::OrderData.staticGet_ID()), orderHistoryHashMap.get_1(::ShippingMethodData.staticGet_NAME()), orderHistoryHashMap.get_1(::EntryData.getInstance_0().SPECIAL), orderHistoryHashMap.get_1(::PaymentData.staticGet_METHOD()));
         this.initFields_OrderHistory();
         this.shippingAddress = ::StreetAddress().jinit_StreetAddress_6(orderHistoryHashMap.get_1(::ShippingAddressData.staticGet_NAME()), orderHistoryHashMap.get_1(::ShippingAddressData.staticGet_STREET()), orderHistoryHashMap.get_1(::ShippingAddressData.staticGet_CITY()), orderHistoryHashMap.get_1(::ShippingAddressData.staticGet_STATE()), orderHistoryHashMap.get_1(::ShippingAddressData.staticGet_CODE()), orderHistoryHashMap.get_1(::ShippingAddressData.staticGet_COUNTRY()));
@@ -102,6 +104,12 @@
         ::Order.setStoreComments_1.call(this, orderHistoryHashMap.get_1(::OrderData.staticGet_STORECOMMENT()));
         ::Order.setStoreCancelComments_1.call(this, orderHistoryHashMap.get_1(::OrderData.staticGet_STORECANCELCOMMENT()));
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_OrderHistory_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_OrderHistory_2(jarg0, jarg1) {
+        if (::jquirreloverload([jarg0, jarg1], "BasketInterface OrderHistory")) return this.jinit_OrderHistory_2_jo1(jarg0, jarg1);
+        return this.jinit_OrderHistory_2_jo2(jarg0, jarg1);
     }
     
 

@@ -102,6 +102,15 @@
 
         </dependency>
 
+        <!-- Quirrel (as GNU Awk): AbPathData of LogJ2SEJavaLibraryQuirrel (getNameFromPath, getExtension, getExtensionIndex) is used by AbFilePath of BasePreloaderFileJavaLibraryQuirrel, which has it as an optional dependency (not transitive); the AbPathData of LogJ2MEJavaLibraryQuirrel lacks those methods, so the strict check reports them unresolved without it -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2SEJavaLibraryQuirrel</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

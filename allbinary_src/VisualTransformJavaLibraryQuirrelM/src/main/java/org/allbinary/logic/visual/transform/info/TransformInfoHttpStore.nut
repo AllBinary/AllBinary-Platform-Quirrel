@@ -36,7 +36,8 @@
     }
     
 
-    function jinit_TransformInfoHttpStore_3(databaseHashMap, propertiesHashMap, pageContext) {
+    // jquirrel overload: HashMap HashMap PageContext
+    function jinit_TransformInfoHttpStore_3_jo1(databaseHashMap, propertiesHashMap, pageContext) {
         ::TransformInfoHttp.jinit_TransformInfoHttp_3.call(this, databaseHashMap, propertiesHashMap, pageContext);
         this.initFields_TransformInfoHttpStore();
         if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().VIEW)) {
@@ -52,7 +53,8 @@
     }
     
 
-    function jinit_TransformInfoHttpStore_3(storeFrontInterface, propertiesHashMap, pageContext) {
+    // jquirrel overload: StoreFrontInterface HashMap PageContext
+    function jinit_TransformInfoHttpStore_3_jo2(storeFrontInterface, propertiesHashMap, pageContext) {
         ::TransformInfoHttp.jinit_TransformInfoHttp_2.call(this, propertiesHashMap, pageContext);
         this.initFields_TransformInfoHttpStore();
         if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().VIEW)) {
@@ -60,6 +62,12 @@
         }
         this.setStoreName_1(::jcall(storeFrontInterface, "getName_0"));
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_TransformInfoHttpStore_3 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_TransformInfoHttpStore_3(jarg0, jarg1, jarg2) {
+        if (::jquirreloverload([jarg0, jarg1, jarg2], "HashMap HashMap PageContext")) return this.jinit_TransformInfoHttpStore_3_jo1(jarg0, jarg1, jarg2);
+        return this.jinit_TransformInfoHttpStore_3_jo2(jarg0, jarg1, jarg2);
     }
     
 

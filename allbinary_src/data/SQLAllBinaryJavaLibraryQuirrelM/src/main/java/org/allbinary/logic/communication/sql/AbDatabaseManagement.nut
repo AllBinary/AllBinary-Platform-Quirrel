@@ -56,6 +56,7 @@
     }
     
 
+    // jquirrel overload: DatabaseConnectionInfoInterface
     function jinit_AbDatabaseManagement_1(databaseConnectionInfoInterface) {
         ::AbSqlBean.jinit_AbSqlBean_1.call(this, databaseConnectionInfoInterface);
         this.initFields_AbDatabaseManagement();
@@ -63,6 +64,7 @@
     }
     
 
+    // jquirrel overload: DbConnectionInfo
     // Quirrel: jinit_AbDatabaseManagement_1 (connectionInfo) left out: Java overloads with the same arity and the same body as the jinit_AbDatabaseManagement_1 above (Quirrel rejects a duplicate class member)
     
 

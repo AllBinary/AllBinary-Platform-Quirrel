@@ -36,7 +36,8 @@
     }
     
 
-    function jinit_PageValidation_1(document) {
+    // jquirrel overload: Document
+    function jinit_PageValidation_1_jo1(document) {
         ::Validation.jinit_Validation_0.call(this);
         this.initFields_PageValidation();
         local node = ::DomSearchHelper.getNode_2(::TitleData.getInstance_0().NAME, document.getElementsByTagName_1(::PageData.getInstance_0().NAME));
@@ -45,11 +46,18 @@
     }
     
 
-    function jinit_PageValidation_1(hashMap) {
+    // jquirrel overload: HashMap
+    function jinit_PageValidation_1_jo2(hashMap) {
         ::Validation.jinit_Validation_0.call(this);
         this.initFields_PageValidation();
         this.getFormData_1(hashMap);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_PageValidation_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_PageValidation_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Document")) return this.jinit_PageValidation_1_jo1(jarg0);
+        return this.jinit_PageValidation_1_jo2(jarg0);
     }
     
 

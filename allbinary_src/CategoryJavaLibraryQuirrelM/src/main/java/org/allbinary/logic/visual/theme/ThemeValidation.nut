@@ -56,7 +56,8 @@
     }
     
 
-    function jinit_ThemeValidation_2(transformInfoInterface, hashMap) {
+    // jquirrel overload: TransformInfoInterface HashMap
+    function jinit_ThemeValidation_2_jo1(transformInfoInterface, hashMap) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ThemeValidation();
         this.transformInfoInterface = transformInfoInterface;
@@ -80,7 +81,8 @@
     }
     
 
-    function jinit_ThemeValidation_2(storeThemeCategoryInterface, node) {
+    // jquirrel overload: StoreThemeCategoryInterface Node
+    function jinit_ThemeValidation_2_jo2(storeThemeCategoryInterface, node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ThemeValidation();
         this.transformInfoInterface = storeThemeCategoryInterface.getTransformInfoInterface_0();
@@ -94,6 +96,12 @@
         this.webAppAbPath = storeThemeCategoryInterface.getWebAppPath_0();
         this.init_1(storeThemeCategoryInterface);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_ThemeValidation_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_ThemeValidation_2(jarg0, jarg1) {
+        if (::jquirreloverload([jarg0, jarg1], "TransformInfoInterface HashMap")) return this.jinit_ThemeValidation_2_jo1(jarg0, jarg1);
+        return this.jinit_ThemeValidation_2_jo2(jarg0, jarg1);
     }
     
 

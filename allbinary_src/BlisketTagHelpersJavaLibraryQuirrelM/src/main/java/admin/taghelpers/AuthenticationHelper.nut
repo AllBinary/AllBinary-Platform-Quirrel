@@ -38,13 +38,15 @@
     }
     
 
-    function jinit_AuthenticationHelper_2(hashMap, pageContext) {
+    // jquirrel overload: HashMap PageContext
+    function jinit_AuthenticationHelper_2_jo1(hashMap, pageContext) {
         this.jinit_AuthenticationHelper_2(hashMap, pageContext.getRequest_0());
         return this;
     }
     
 
-    function jinit_AuthenticationHelper_2(hashMap, httpServletRequest) {
+    // jquirrel overload: HashMap HttpServletRequest
+    function jinit_AuthenticationHelper_2_jo2(hashMap, httpServletRequest) {
         ::TagHelper.jinit_TagHelper_0.call(this);
         this.initFields_AuthenticationHelper();
         this.weblisketSession = ::WeblisketSession().jinit_WeblisketSession_2(hashMap, httpServletRequest);
@@ -53,6 +55,12 @@
             this.logUtil.putF_3(this.outputSessionInfo_0(), this, this.commonStrings.CONSTRUCTOR);
         }
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_AuthenticationHelper_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_AuthenticationHelper_2(jarg0, jarg1) {
+        if (::jquirreloverload([jarg0, jarg1], "HashMap PageContext")) return this.jinit_AuthenticationHelper_2_jo1(jarg0, jarg1);
+        return this.jinit_AuthenticationHelper_2_jo2(jarg0, jarg1);
     }
     
 

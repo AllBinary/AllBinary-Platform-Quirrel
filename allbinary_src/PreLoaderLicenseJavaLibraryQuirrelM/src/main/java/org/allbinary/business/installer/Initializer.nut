@@ -140,7 +140,8 @@
     };
     
 
-    function jinit_Initializer_1(map) {
+    // jquirrel overload: Map
+    function jinit_Initializer_1_jo1(map) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Initializer();
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();
@@ -164,11 +165,18 @@
     }
     
 
-    function jinit_Initializer_1(initHashMap) {
+    // jquirrel overload: HashMap
+    function jinit_Initializer_1_jo2(initHashMap) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Initializer();
         this.getFormData_1(initHashMap);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_Initializer_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_Initializer_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Map")) return this.jinit_Initializer_1_jo1(jarg0);
+        return this.jinit_Initializer_1_jo2(jarg0);
     }
     
 

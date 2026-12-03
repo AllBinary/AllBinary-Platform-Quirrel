@@ -36,7 +36,8 @@
     }
     
 
-    function jinit_GenericBodyValidation_1(document) {
+    // jquirrel overload: Document
+    function jinit_GenericBodyValidation_1_jo1(document) {
         ::Validation.jinit_Validation_0.call(this);
         this.initFields_GenericBodyValidation();
         local nodeList = document.getElementsByTagName_1(::BodyData.getInstance_0().NAME);
@@ -49,11 +50,18 @@
     }
     
 
-    function jinit_GenericBodyValidation_1(hashMap) {
+    // jquirrel overload: HashMap
+    function jinit_GenericBodyValidation_1_jo2(hashMap) {
         ::Validation.jinit_Validation_0.call(this);
         this.initFields_GenericBodyValidation();
         this.getFormData_1(hashMap);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_GenericBodyValidation_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_GenericBodyValidation_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Document")) return this.jinit_GenericBodyValidation_1_jo1(jarg0);
+        return this.jinit_GenericBodyValidation_1_jo2(jarg0);
     }
     
 

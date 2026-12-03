@@ -31,6 +31,7 @@
     }
     
 
+    // jquirrel overload: Document
     function jinit_EditCssStyleValidation_1(document) {
         ::CssStyleValidation.jinit_CssStyleValidation_1.call(this, document);
         this.initFields_EditCssStyleValidation();
@@ -38,6 +39,7 @@
     }
     
 
+    // jquirrel overload: HashMap
     // Quirrel: jinit_EditCssStyleValidation_1 (hashMap) left out: Java overloads with the same arity and the same body as the jinit_EditCssStyleValidation_1 above (Quirrel rejects a duplicate class member)
     
 

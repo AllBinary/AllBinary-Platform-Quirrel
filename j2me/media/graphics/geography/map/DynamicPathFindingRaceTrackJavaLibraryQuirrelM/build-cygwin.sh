@@ -59,12 +59,18 @@ files="$object_dir/files.txt"
     # allbinary_java.nut first, then the java/... classes
     find "$short_tree/r" -maxdepth 1 -type f -name '*.nut' | sort
     find "$short_tree/r" -mindepth 2 -type f -name '*.nut' | sort
-    find "$short_tree/d" -type f -name '*.nut' | sort | while IFS= read -r file; do
-        if [ -s "$project_classes" ] && sed -n 's/^::\([A-Za-z0-9_]*\) <- class.*/\1/p' "$file" | grep -qxF -f "$project_classes"; then continue; fi
-        echo "$file"
-    done
+    # one grep and one awk for all dependency files (a process per file made the check take minutes per module in
+    # Cygwin): the files that declare a class of this project are left out
+    find "$short_tree/d" -type f -name '*.nut' | sort > "$object_dir/dependency-files.txt"
+    if [ -s "$object_dir/dependency-files.txt" ]; then
+        (cd "$short_tree/d" && find . -type f -name '*.nut' -exec grep -H -o '^::[A-Za-z0-9_]* <- class' {} + ) \
+            | sed 's|^\./||; s|:::\([A-Za-z0-9_]*\) <- class$| \1|' > "$object_dir/dependency-classes.txt"
+        awk -v prefix="$short_tree/d/" 'FILENAME == ARGV[1] { project[$0] = 1; next }
+            FILENAME == ARGV[2] { if ($2 in project) skip[prefix $1] = 1; next }
+            !($0 in skip) { print }' "$project_classes" "$object_dir/dependency-classes.txt" "$object_dir/dependency-files.txt"
+    fi
     find "$short_tree/p" -type f -name '*.nut' | sort
-} | while IFS= read -r file; do cygpath -m "$file"; done > "$files"
+} | cygpath -m -f - > "$files"
 
 project_prefix="$(cygpath -m "$short_tree/p")"
 driver="$short_tree/jcheck.nut"

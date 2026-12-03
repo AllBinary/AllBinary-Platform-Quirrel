@@ -43,7 +43,8 @@
     }
     
 
-    function jinit_RequestParams_1(request) {
+    // jquirrel overload: HttpServletRequest
+    function jinit_RequestParams_1_jo1(request) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RequestParams();
         this.map = request.getParameterMap_0();
@@ -52,12 +53,19 @@
     }
     
 
-    function jinit_RequestParams_1(pageContext) {
+    // jquirrel overload: PageContext
+    function jinit_RequestParams_1_jo2(pageContext) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RequestParams();
         this.map = pageContext.getRequest_0().getParameterMap_0();
         this.logUtil.putF_3(("Request Params Size: " + ::jstr(this.getMap_0().keySet_0().size_0())), this, this.commonStrings.CONSTRUCTOR);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_RequestParams_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_RequestParams_1(jarg0) {
+        if (::jquirreloverload([jarg0], "HttpServletRequest")) return this.jinit_RequestParams_1_jo1(jarg0);
+        return this.jinit_RequestParams_1_jo2(jarg0);
     }
     
 

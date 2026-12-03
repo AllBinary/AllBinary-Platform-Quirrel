@@ -55,7 +55,7 @@
             this.add_3(list, "Select A Saved Game", ::Choice.staticGet_EXCLUSIVE());
             this.areChoices = true;
         } else {
-            this.meUtil.appendItem_2(this, ::StringItem().jinit_StringItem_3("No Saved Games", ::StringUtil.getInstance_0().EMPTY_STRING, ::Item.staticGet_PLAIN()));
+            this.meUtil.appendItem_2(this, ::StringItem().jinit_StringItem_3("No Saved Games", ::StringUtil.getInstance_0().EMPTY_STRING, ::LcduiItem.staticGet_PLAIN()));
             this.areChoices = false;
         }
         ::CommandForm.update_0.call(this);

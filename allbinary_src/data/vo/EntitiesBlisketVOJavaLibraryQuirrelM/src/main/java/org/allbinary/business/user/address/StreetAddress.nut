@@ -49,7 +49,8 @@
     }
     
 
-    function jinit_StreetAddress_1(node) {
+    // jquirrel overload: Node
+    function jinit_StreetAddress_1_jo1(node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StreetAddress();
         local nameNode = ::DomSearchHelper.getNode_2(::StreetAddressData.staticGet_NAME(), node.getChildNodes_0());
@@ -69,7 +70,8 @@
     }
     
 
-    function jinit_StreetAddress_1(streetAddress) {
+    // jquirrel overload: StreetAddress
+    function jinit_StreetAddress_1_jo2(streetAddress) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StreetAddress();
         this.id = streetAddress.getId_0();
@@ -85,7 +87,8 @@
     }
     
 
-    function jinit_StreetAddress_1(request) {
+    // jquirrel overload: HttpServletRequest
+    function jinit_StreetAddress_1_jo3(request) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StreetAddress();
         this.setId_1(request.getParameter_1(::StreetAddressData.staticGet_ID()));
@@ -114,7 +117,8 @@
     }
     
 
-    function jinit_StreetAddress_1(address) {
+    // jquirrel overload: HashMap
+    function jinit_StreetAddress_1_jo4(address) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StreetAddress();
         this.id = address.get_1(::StreetAddressData.staticGet_ID());
@@ -132,6 +136,14 @@
         }
         this.log_0();
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_StreetAddress_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_StreetAddress_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Node")) return this.jinit_StreetAddress_1_jo1(jarg0);
+        if (::jquirreloverload([jarg0], "StreetAddress")) return this.jinit_StreetAddress_1_jo2(jarg0);
+        if (::jquirreloverload([jarg0], "HttpServletRequest")) return this.jinit_StreetAddress_1_jo3(jarg0);
+        return this.jinit_StreetAddress_1_jo4(jarg0);
     }
     
 

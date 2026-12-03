@@ -37,7 +37,8 @@
     }
     
 
-    function jinit_StoreThemeCategory_4(transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface) {
+    // jquirrel overload: TransformInfoInterface CategoryInterface CategoryInterface CategoryPropertiesFactoryInterface
+    function jinit_StoreThemeCategory_4_jo1(transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface) {
         ::Category.jinit_Category_3.call(this, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface);
         this.initFields_StoreThemeCategory();
         this.transformInfoInterface = transformInfoInterface;
@@ -46,13 +47,20 @@
     }
     
 
-    function jinit_StoreThemeCategory_4(transformInfoInterface, node, categoryPropertiesFactoryInterface, level) {
+    // jquirrel overload: TransformInfoInterface Node CategoryPropertiesFactoryInterface int
+    function jinit_StoreThemeCategory_4_jo2(transformInfoInterface, node, categoryPropertiesFactoryInterface, level) {
         ::Category.jinit_Category_2.call(this, categoryPropertiesFactoryInterface, level);
         this.initFields_StoreThemeCategory();
         this.transformInfoInterface = transformInfoInterface;
         this.themeVector = ::BasicArrayListD().jinit_BasicArrayListD_0();
         this.addThemes_1(node);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_StoreThemeCategory_4 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_StoreThemeCategory_4(jarg0, jarg1, jarg2, jarg3) {
+        if (::jquirreloverload([jarg0, jarg1, jarg2, jarg3], "TransformInfoInterface CategoryInterface CategoryInterface CategoryPropertiesFactoryInterface")) return this.jinit_StoreThemeCategory_4_jo1(jarg0, jarg1, jarg2, jarg3);
+        return this.jinit_StoreThemeCategory_4_jo2(jarg0, jarg1, jarg2, jarg3);
     }
     
 

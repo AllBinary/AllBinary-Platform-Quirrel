@@ -84,7 +84,8 @@
     };
     
 
-    function jinit_InitializerDatabase_2(abeClientInformation, map) {
+    // jquirrel overload: AbeClientInformationInterface Map
+    function jinit_InitializerDatabase_2_jo1(abeClientInformation, map) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InitializerDatabase();
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();
@@ -108,11 +109,18 @@
     }
     
 
-    function jinit_InitializerDatabase_2(abeClientInformation, initHashMap) {
+    // jquirrel overload: AbeClientInformationInterface HashMap
+    function jinit_InitializerDatabase_2_jo2(abeClientInformation, initHashMap) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InitializerDatabase();
         this.getFormData_2(abeClientInformation, initHashMap);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_InitializerDatabase_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_InitializerDatabase_2(jarg0, jarg1) {
+        if (::jquirreloverload([jarg0, jarg1], "AbeClientInformationInterface Map")) return this.jinit_InitializerDatabase_2_jo1(jarg0, jarg1);
+        return this.jinit_InitializerDatabase_2_jo2(jarg0, jarg1);
     }
     
 

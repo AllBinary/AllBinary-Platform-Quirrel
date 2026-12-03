@@ -36,6 +36,7 @@
     }
     
 
+    // jquirrel overload: TransformInfoInterface AbPath
     function jinit_RootStoreCategoryPropertiesFactory_2(transformInfoInterface, abPath) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RootStoreCategoryPropertiesFactory();
@@ -44,9 +45,11 @@
     }
     
 
+    // jquirrel overload: TransformInfoInterface Node
     // Quirrel: jinit_RootStoreCategoryPropertiesFactory_2 (transformInfoInterface, node) left out: Java overloads with the same arity and the same body as the jinit_RootStoreCategoryPropertiesFactory_2 above (Quirrel rejects a duplicate class member)
     
 
+    // jquirrel overload: TransformInfoInterface HashMap
     // Quirrel: jinit_RootStoreCategoryPropertiesFactory_2 (transformInfoInterface, categoryPropertiesHashMap) left out: Java overloads with the same arity and the same body as the jinit_RootStoreCategoryPropertiesFactory_2 above (Quirrel rejects a duplicate class member)
     
 

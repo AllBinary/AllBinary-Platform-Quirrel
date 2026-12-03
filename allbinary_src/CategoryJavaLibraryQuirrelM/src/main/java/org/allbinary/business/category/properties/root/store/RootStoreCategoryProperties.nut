@@ -53,7 +53,8 @@
     }
     
 
-    function jinit_RootStoreCategoryProperties_2(transformInfoInterface, categoryAbPath) {
+    // jquirrel overload: TransformInfoInterface AbPath
+    function jinit_RootStoreCategoryProperties_2_jo1(transformInfoInterface, categoryAbPath) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RootStoreCategoryProperties();
         this.transformInfoInterface = transformInfoInterface;
@@ -69,7 +70,8 @@
     }
     
 
-    function jinit_RootStoreCategoryProperties_2(transformInfoInterface, node) {
+    // jquirrel overload: TransformInfoInterface Node
+    function jinit_RootStoreCategoryProperties_2_jo2(transformInfoInterface, node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RootStoreCategoryProperties();
         this.transformInfoInterface = transformInfoInterface;
@@ -86,7 +88,8 @@
     }
     
 
-    function jinit_RootStoreCategoryProperties_2(transformInfoInterface, categoryPropertiesHashMap) {
+    // jquirrel overload: TransformInfoInterface HashMap
+    function jinit_RootStoreCategoryProperties_2_jo3(transformInfoInterface, categoryPropertiesHashMap) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RootStoreCategoryProperties();
         this.transformInfoInterface = transformInfoInterface;
@@ -100,6 +103,13 @@
         this.initPath_0();
         this.log_0();
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_RootStoreCategoryProperties_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_RootStoreCategoryProperties_2(jarg0, jarg1) {
+        if (::jquirreloverload([jarg0, jarg1], "TransformInfoInterface AbPath")) return this.jinit_RootStoreCategoryProperties_2_jo1(jarg0, jarg1);
+        if (::jquirreloverload([jarg0, jarg1], "TransformInfoInterface Node")) return this.jinit_RootStoreCategoryProperties_2_jo2(jarg0, jarg1);
+        return this.jinit_RootStoreCategoryProperties_2_jo3(jarg0, jarg1);
     }
     
 

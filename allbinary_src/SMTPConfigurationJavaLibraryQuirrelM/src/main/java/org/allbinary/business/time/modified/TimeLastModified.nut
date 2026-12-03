@@ -24,17 +24,25 @@
     }
     
 
-    function jinit_TimeLastModified_1(time) {
+    // jquirrel overload: String
+    function jinit_TimeLastModified_1_jo1(time) {
         ::Time.jinit_Time_1.call(this, ::Long.parseLong_1(time));
         this.initFields_TimeLastModified();
         return this;
     }
     
 
-    function jinit_TimeLastModified_1(time) {
+    // jquirrel overload: long
+    function jinit_TimeLastModified_1_jo2(time) {
         ::Time.jinit_Time_1.call(this, time);
         this.initFields_TimeLastModified();
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_TimeLastModified_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_TimeLastModified_1(jarg0) {
+        if (::jquirreloverload([jarg0], "String")) return this.jinit_TimeLastModified_1_jo1(jarg0);
+        return this.jinit_TimeLastModified_1_jo2(jarg0);
     }
 }
 

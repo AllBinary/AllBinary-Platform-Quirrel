@@ -39,7 +39,8 @@
     };
     
 
-    function jinit_CategoryProperties_1(name) {
+    // jquirrel overload: String
+    function jinit_CategoryProperties_1_jo1(name) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CategoryProperties();
         this.category = name;
@@ -47,7 +48,8 @@
     }
     
 
-    function jinit_CategoryProperties_1(node) {
+    // jquirrel overload: Node
+    function jinit_CategoryProperties_1_jo2(node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CategoryProperties();
         this.category = ::CategoryUtil.getNameFromNode_1(node);
@@ -55,11 +57,19 @@
     }
     
 
-    function jinit_CategoryProperties_1(categoryPropertiesHashMap) {
+    // jquirrel overload: HashMap
+    function jinit_CategoryProperties_1_jo3(categoryPropertiesHashMap) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CategoryProperties();
         this.category = ::jnewstring(categoryPropertiesHashMap.get_1(::CategoryData.getInstance_0().NAME));
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_CategoryProperties_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_CategoryProperties_1(jarg0) {
+        if (::jquirreloverload([jarg0], "String")) return this.jinit_CategoryProperties_1_jo1(jarg0);
+        if (::jquirreloverload([jarg0], "Node")) return this.jinit_CategoryProperties_1_jo2(jarg0);
+        return this.jinit_CategoryProperties_1_jo3(jarg0);
     }
     
 

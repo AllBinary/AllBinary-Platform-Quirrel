@@ -26,7 +26,8 @@
     }
     
 
-    function jinit_UserConfigurationView_1(node) {
+    // jquirrel overload: Node
+    function jinit_UserConfigurationView_1_jo1(node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_UserConfigurationView();
         this.userConfigurationInterface = ::UserConfiguration().jinit_UserConfiguration_0();
@@ -45,11 +46,18 @@
     }
     
 
-    function jinit_UserConfigurationView_1(userConfigurationInterface) {
+    // jquirrel overload: UserConfigurationInterface
+    function jinit_UserConfigurationView_1_jo2(userConfigurationInterface) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_UserConfigurationView();
         this.userConfigurationInterface = userConfigurationInterface;
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_UserConfigurationView_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_UserConfigurationView_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Node")) return this.jinit_UserConfigurationView_1_jo1(jarg0);
+        return this.jinit_UserConfigurationView_1_jo2(jarg0);
     }
     
 

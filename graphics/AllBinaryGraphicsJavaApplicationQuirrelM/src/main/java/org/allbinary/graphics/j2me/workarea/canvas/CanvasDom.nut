@@ -155,7 +155,8 @@
     };
     
 
-    function jinit_CanvasDom_1(canvasNode) {
+    // jquirrel overload: Node
+    function jinit_CanvasDom_1_jo1(canvasNode) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CanvasDom();
         this.grid = ::Grid().jinit_Grid_0();
@@ -205,7 +206,8 @@
     }
     
 
-    function jinit_CanvasDom_1(canvasJPanel) {
+    // jquirrel overload: CanvasJPanel
+    function jinit_CanvasDom_1_jo2(canvasJPanel) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CanvasDom();
         this.angle = canvasJPanel.getAngle_0();
@@ -214,6 +216,12 @@
         this.grid = ::Grid().jinit_Grid_1(canvasJPanel.getGrid_0());
         this.angle = canvasJPanel.getAngle_0();
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_CanvasDom_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_CanvasDom_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Node")) return this.jinit_CanvasDom_1_jo1(jarg0);
+        return this.jinit_CanvasDom_1_jo2(jarg0);
     }
     
 

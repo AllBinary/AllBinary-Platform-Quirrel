@@ -52,8 +52,7 @@
     
 
     // jquirrel overload: String
-    function write_1(str) {
-    }
+    // Quirrel: write_1 (str) left out: Java overloads with the same arity and the same body as the write_1 above (Quirrel rejects a duplicate class member)
     
 
     // jquirrel overload: String int int

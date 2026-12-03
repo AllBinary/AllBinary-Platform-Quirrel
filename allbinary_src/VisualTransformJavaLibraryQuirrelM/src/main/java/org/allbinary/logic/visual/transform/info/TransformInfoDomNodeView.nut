@@ -24,6 +24,7 @@
     }
     
 
+    // jquirrel overload: TransformInfoInterface String
     function jinit_TransformInfoDomNodeView_2(transformInfoInterface, mapping) {
         ::TransformInfoDomNode.jinit_TransformInfoDomNode_2.call(this, transformInfoInterface, mapping);
         this.initFields_TransformInfoDomNodeView();
@@ -31,20 +32,29 @@
     }
     
 
-    function jinit_TransformInfoDomNodeView_1(transformInfoInterface) {
+    // jquirrel overload: TransformInfoInterface
+    function jinit_TransformInfoDomNodeView_1_jo1(transformInfoInterface) {
         ::TransformInfoDomNode.jinit_TransformInfoDomNode_1.call(this, transformInfoInterface);
         this.initFields_TransformInfoDomNodeView();
         return this;
     }
     
 
+    // jquirrel overload: String String
     // Quirrel: jinit_TransformInfoDomNodeView_2 (name, mappedName) left out: Java overloads with the same arity and the same body as the jinit_TransformInfoDomNodeView_2 above (Quirrel rejects a duplicate class member)
     
 
-    function jinit_TransformInfoDomNodeView_1(name) {
+    // jquirrel overload: String
+    function jinit_TransformInfoDomNodeView_1_jo2(name) {
         ::TransformInfoDomNode.jinit_TransformInfoDomNode_2.call(this, name, null);
         this.initFields_TransformInfoDomNodeView();
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_TransformInfoDomNodeView_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_TransformInfoDomNodeView_1(jarg0) {
+        if (::jquirreloverload([jarg0], "TransformInfoInterface")) return this.jinit_TransformInfoDomNodeView_1_jo1(jarg0);
+        return this.jinit_TransformInfoDomNodeView_1_jo2(jarg0);
     }
     
 

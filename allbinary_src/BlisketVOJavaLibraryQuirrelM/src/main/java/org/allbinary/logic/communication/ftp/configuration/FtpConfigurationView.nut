@@ -26,7 +26,8 @@
     }
     
 
-    function jinit_FtpConfigurationView_1(node) {
+    // jquirrel overload: Node
+    function jinit_FtpConfigurationView_1_jo1(node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FtpConfigurationView();
         this.setFtpConfigurationInterface_1(::FtpConfiguration().jinit_FtpConfiguration_0());
@@ -43,11 +44,18 @@
     }
     
 
-    function jinit_FtpConfigurationView_1(ftpConfigurationInterface) {
+    // jquirrel overload: FtpConfigurationInterface
+    function jinit_FtpConfigurationView_1_jo2(ftpConfigurationInterface) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FtpConfigurationView();
         this.setFtpConfigurationInterface_1(ftpConfigurationInterface);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_FtpConfigurationView_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_FtpConfigurationView_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Node")) return this.jinit_FtpConfigurationView_1_jo1(jarg0);
+        return this.jinit_FtpConfigurationView_1_jo2(jarg0);
     }
     
 

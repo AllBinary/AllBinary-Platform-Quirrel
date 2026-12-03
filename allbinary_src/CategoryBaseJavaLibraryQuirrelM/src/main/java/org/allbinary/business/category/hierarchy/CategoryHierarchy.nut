@@ -40,7 +40,8 @@
     }
     
 
-    function jinit_CategoryHierarchy_3(rootCategoryInterface, parentCategoryInterface, level) {
+    // jquirrel overload: CategoryInterface CategoryInterface int
+    function jinit_CategoryHierarchy_3_jo1(rootCategoryInterface, parentCategoryInterface, level) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CategoryHierarchy();
         this.level = level;
@@ -50,7 +51,8 @@
     }
     
 
-    function jinit_CategoryHierarchy_3(rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap) {
+    // jquirrel overload: CategoryInterface CategoryInterface HashMap
+    function jinit_CategoryHierarchy_3_jo2(rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CategoryHierarchy();
         local levelString = ::StringUtil.getInstance_0().getNonNull_1(categoryPropertiesHashMap.get_1(::CategoryData.getInstance_0().LEVEL));
@@ -58,6 +60,12 @@
         this.setRoot_1(rootCategoryInterface);
         this.setParent_1(parentCategoryInterface);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_CategoryHierarchy_3 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_CategoryHierarchy_3(jarg0, jarg1, jarg2) {
+        if (::jquirreloverload([jarg0, jarg1, jarg2], "CategoryInterface CategoryInterface int")) return this.jinit_CategoryHierarchy_3_jo1(jarg0, jarg1, jarg2);
+        return this.jinit_CategoryHierarchy_3_jo2(jarg0, jarg1, jarg2);
     }
     
 

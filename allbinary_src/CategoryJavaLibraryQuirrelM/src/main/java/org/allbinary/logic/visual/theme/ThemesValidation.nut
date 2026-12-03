@@ -34,6 +34,7 @@
     }
     
 
+    // jquirrel overload: Node
     function jinit_ThemesValidation_1(node) {
         ::Validation.jinit_Validation_0.call(this);
         this.initFields_ThemesValidation();
@@ -41,6 +42,7 @@
     }
     
 
+    // jquirrel overload: HashMap
     // Quirrel: jinit_ThemesValidation_1 (hashMap) left out: Java overloads with the same arity and the same body as the jinit_ThemesValidation_1 above (Quirrel rejects a duplicate class member)
     
 

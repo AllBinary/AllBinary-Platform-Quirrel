@@ -28,7 +28,8 @@
     }
     
 
-    function jinit_GraphicsException_3(msg, obj, method) {
+    // jquirrel overload: String Any String
+    function jinit_GraphicsException_3_jo1(msg, obj, method) {
         ::Exception.jinit_Exception_1.call(this, msg);
         this.initFields_GraphicsException();
         try {
@@ -46,7 +47,8 @@
     }
     
 
-    function jinit_GraphicsException_3(msg, className, method) {
+    // jquirrel overload: String String String
+    function jinit_GraphicsException_3_jo2(msg, className, method) {
         ::Exception.jinit_Exception_1.call(this, msg);
         this.initFields_GraphicsException();
         try {
@@ -61,6 +63,12 @@
             }
         }
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_GraphicsException_3 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_GraphicsException_3(jarg0, jarg1, jarg2) {
+        if (::jquirreloverload([jarg0, jarg1, jarg2], "String Any String")) return this.jinit_GraphicsException_3_jo1(jarg0, jarg1, jarg2);
+        return this.jinit_GraphicsException_3_jo2(jarg0, jarg1, jarg2);
     }
 }
 

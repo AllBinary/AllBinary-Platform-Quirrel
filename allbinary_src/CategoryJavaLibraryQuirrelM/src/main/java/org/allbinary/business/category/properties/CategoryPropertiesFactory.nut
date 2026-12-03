@@ -28,6 +28,7 @@
     }
     
 
+    // jquirrel overload: String
     function jinit_CategoryPropertiesFactory_1(name) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CategoryPropertiesFactory();
@@ -36,9 +37,11 @@
     }
     
 
+    // jquirrel overload: Node
     // Quirrel: jinit_CategoryPropertiesFactory_1 (node) left out: Java overloads with the same arity and the same body as the jinit_CategoryPropertiesFactory_1 above (Quirrel rejects a duplicate class member)
     
 
+    // jquirrel overload: HashMap
     // Quirrel: jinit_CategoryPropertiesFactory_1 (categoryPropertiesHashMap) left out: Java overloads with the same arity and the same body as the jinit_CategoryPropertiesFactory_1 above (Quirrel rejects a duplicate class member)
     
 

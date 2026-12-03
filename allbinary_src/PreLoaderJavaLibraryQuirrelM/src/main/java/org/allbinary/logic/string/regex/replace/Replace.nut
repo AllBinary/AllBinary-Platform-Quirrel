@@ -36,7 +36,8 @@
     }
     
 
-    function jinit_Replace_2(key, value) {
+    // jquirrel overload: String String
+    function jinit_Replace_2_jo1(key, value) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Replace();
         this.hashMap = ::StdUtil.getInstance_0().createHashMap_0();
@@ -45,12 +46,19 @@
     }
     
 
-    function jinit_Replace_2(keys, values) {
+    // jquirrel overload: [] []
+    function jinit_Replace_2_jo2(keys, values) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Replace();
         this.hashMap = ::StdUtil.getInstance_0().createHashMap_0();
         this.hashMap.put_2(keys, values);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_Replace_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_Replace_2(jarg0, jarg1) {
+        if (::jquirreloverload([jarg0, jarg1], "String String")) return this.jinit_Replace_2_jo1(jarg0, jarg1);
+        return this.jinit_Replace_2_jo2(jarg0, jarg1);
     }
     
 

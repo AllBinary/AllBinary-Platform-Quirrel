@@ -26,7 +26,8 @@
     }
     
 
-    function jinit_TimeLastModifiedView_1(timeLastModified) {
+    // jquirrel overload: TimeLastModified
+    function jinit_TimeLastModifiedView_1_jo1(timeLastModified) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TimeLastModifiedView();
         this.setTimeLastModified_1(timeLastModified);
@@ -34,11 +35,18 @@
     }
     
 
-    function jinit_TimeLastModifiedView_1(node) {
+    // jquirrel overload: Node
+    function jinit_TimeLastModifiedView_1_jo2(node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TimeLastModifiedView();
         this.setTimeLastModified_1(::TimeLastModified().jinit_TimeLastModified_1(::DomNodeHelper.getTextNodeValue_1(node)));
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_TimeLastModifiedView_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_TimeLastModifiedView_1(jarg0) {
+        if (::jquirreloverload([jarg0], "TimeLastModified")) return this.jinit_TimeLastModifiedView_1_jo1(jarg0);
+        return this.jinit_TimeLastModifiedView_1_jo2(jarg0);
     }
     
 

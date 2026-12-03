@@ -28,7 +28,8 @@
     }
     
 
-    function jinit_InputAutomationModuleConfigurations_2(abeClientInformation, file) {
+    // jquirrel overload: AbeClientInformationInterface File
+    function jinit_InputAutomationModuleConfigurations_2_jo1(abeClientInformation, file) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InputAutomationModuleConfigurations();
         this.setHashMap_1(::HashMap().jinit_HashMap_0());
@@ -51,7 +52,8 @@
     }
     
 
-    function jinit_InputAutomationModuleConfigurations_2(abeClientInformation, document) {
+    // jquirrel overload: AbeClientInformationInterface Document
+    function jinit_InputAutomationModuleConfigurations_2_jo2(abeClientInformation, document) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InputAutomationModuleConfigurations();
         this.setHashMap_1(::HashMap().jinit_HashMap_0());
@@ -62,6 +64,12 @@
             this.add_1(::InputAutomationModuleConfiguration().jinit_InputAutomationModuleConfiguration_2(abeClientInformation, node));
         }
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_InputAutomationModuleConfigurations_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_InputAutomationModuleConfigurations_2(jarg0, jarg1) {
+        if (::jquirreloverload([jarg0, jarg1], "AbeClientInformationInterface File")) return this.jinit_InputAutomationModuleConfigurations_2_jo1(jarg0, jarg1);
+        return this.jinit_InputAutomationModuleConfigurations_2_jo2(jarg0, jarg1);
     }
     
 

@@ -32,7 +32,8 @@
     }
     
 
-    function jinit_TransactionResult_1(result) {
+    // jquirrel overload: String
+    function jinit_TransactionResult_1_jo1(result) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransactionResult();
         try {
@@ -56,12 +57,19 @@
     }
     
 
-    function jinit_TransactionResult_1(keyValuePairs) {
+    // jquirrel overload: HashMap
+    function jinit_TransactionResult_1_jo2(keyValuePairs) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransactionResult();
         keyValuePairs = keyValuePairs;
         this.result = "Needs to have the hashmap converted to string for other constructor";
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_TransactionResult_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_TransactionResult_1(jarg0) {
+        if (::jquirreloverload([jarg0], "String")) return this.jinit_TransactionResult_1_jo1(jarg0);
+        return this.jinit_TransactionResult_1_jo2(jarg0);
     }
     
 

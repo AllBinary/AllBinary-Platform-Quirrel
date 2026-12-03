@@ -32,7 +32,8 @@
     }
     
 
-    function jinit_GenericProfile_1(node) {
+    // jquirrel overload: Node
+    function jinit_GenericProfile_1_jo1(node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GenericProfile();
         this.setName_1(::DomNodeHelper.getTextNodeValue_1(node));
@@ -51,12 +52,19 @@
     }
     
 
-    function jinit_GenericProfile_1(name) {
+    // jquirrel overload: String
+    function jinit_GenericProfile_1_jo2(name) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GenericProfile();
         this.setName_1(name);
         this.vector = ::BasicArrayListD().jinit_BasicArrayListD_0();
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_GenericProfile_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_GenericProfile_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Node")) return this.jinit_GenericProfile_1_jo1(jarg0);
+        return this.jinit_GenericProfile_1_jo2(jarg0);
     }
     
 

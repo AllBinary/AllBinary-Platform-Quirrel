@@ -28,7 +28,8 @@
     }
     
 
-    function jinit_MultipartRequestParams_1(request) {
+    // jquirrel overload: HttpServletRequest
+    function jinit_MultipartRequestParams_1_jo1(request) {
         ::RequestParams.jinit_RequestParams_0.call(this);
         this.initFields_MultipartRequestParams();
         this.processMultipartRequest_1(request);
@@ -36,11 +37,18 @@
     }
     
 
-    function jinit_MultipartRequestParams_1(pageContext) {
+    // jquirrel overload: PageContext
+    function jinit_MultipartRequestParams_1_jo2(pageContext) {
         ::RequestParams.jinit_RequestParams_0.call(this);
         this.initFields_MultipartRequestParams();
         this.processMultipartRequest_1(pageContext.getRequest_0());
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_MultipartRequestParams_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_MultipartRequestParams_1(jarg0) {
+        if (::jquirreloverload([jarg0], "HttpServletRequest")) return this.jinit_MultipartRequestParams_1_jo1(jarg0);
+        return this.jinit_MultipartRequestParams_1_jo2(jarg0);
     }
     
 

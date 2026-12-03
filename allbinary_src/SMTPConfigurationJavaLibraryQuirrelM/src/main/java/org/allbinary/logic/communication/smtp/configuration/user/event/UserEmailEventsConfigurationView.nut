@@ -30,7 +30,8 @@
     }
     
 
-    function jinit_UserEmailEventsConfigurationView_1(node) {
+    // jquirrel overload: Node
+    function jinit_UserEmailEventsConfigurationView_1_jo1(node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_UserEmailEventsConfigurationView();
         this.userEmailEventsConfigurationInterface = ::UserEmailEventsConfiguration().jinit_UserEmailEventsConfiguration_0();
@@ -46,11 +47,18 @@
     }
     
 
-    function jinit_UserEmailEventsConfigurationView_1(userEmailEventsConfigurationInterface) {
+    // jquirrel overload: UserEmailEventsConfigurationInterface
+    function jinit_UserEmailEventsConfigurationView_1_jo2(userEmailEventsConfigurationInterface) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_UserEmailEventsConfigurationView();
         this.userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface;
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_UserEmailEventsConfigurationView_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_UserEmailEventsConfigurationView_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Node")) return this.jinit_UserEmailEventsConfigurationView_1_jo1(jarg0);
+        return this.jinit_UserEmailEventsConfigurationView_1_jo2(jarg0);
     }
     
 

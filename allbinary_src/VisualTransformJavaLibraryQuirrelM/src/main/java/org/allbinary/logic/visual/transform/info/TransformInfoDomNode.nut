@@ -30,7 +30,8 @@
     }
     
 
-    function jinit_TransformInfoDomNode_1(node) {
+    // jquirrel overload: Node
+    function jinit_TransformInfoDomNode_1_jo1(node) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformInfoDomNode();
         if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().VIEW)) {
@@ -82,16 +83,24 @@
     }
     
 
-    function jinit_TransformInfoDomNode_1(transformInfoInterface) {
+    // jquirrel overload: TransformInfoInterface
+    function jinit_TransformInfoDomNode_1_jo2(transformInfoInterface) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformInfoDomNode();
         this.transformInfoInterface = transformInfoInterface;
         this.mappedName = ::jcall(transformInfoInterface, "getName_0");
         return this;
     }
+
+    // Quirrel: Java overloads of jinit_TransformInfoDomNode_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_TransformInfoDomNode_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Node")) return this.jinit_TransformInfoDomNode_1_jo1(jarg0);
+        return this.jinit_TransformInfoDomNode_1_jo2(jarg0);
+    }
     
 
-    function jinit_TransformInfoDomNode_2(transformInfoInterface, mappedName) {
+    // jquirrel overload: TransformInfoInterface String
+    function jinit_TransformInfoDomNode_2_jo1(transformInfoInterface, mappedName) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformInfoDomNode();
         this.transformInfoInterface = transformInfoInterface;
@@ -100,12 +109,19 @@
     }
     
 
-    function jinit_TransformInfoDomNode_2(name, mappedName) {
+    // jquirrel overload: String String
+    function jinit_TransformInfoDomNode_2_jo2(name, mappedName) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformInfoDomNode();
         this.transformInfoInterface = ::TransformInfo().jinit_TransformInfo_1(name);
         this.mappedName = mappedName;
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_TransformInfoDomNode_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_TransformInfoDomNode_2(jarg0, jarg1) {
+        if (::jquirreloverload([jarg0, jarg1], "TransformInfoInterface String")) return this.jinit_TransformInfoDomNode_2_jo1(jarg0, jarg1);
+        return this.jinit_TransformInfoDomNode_2_jo2(jarg0, jarg1);
     }
     
 

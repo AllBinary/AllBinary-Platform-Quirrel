@@ -33,6 +33,7 @@
     }
     
 
+    // jquirrel overload: Node
     function jinit_TitleNotRequiredValidation_1(node) {
         ::TitleView.jinit_TitleView_1.call(this, node);
         this.initFields_TitleNotRequiredValidation();
@@ -40,6 +41,7 @@
     }
     
 
+    // jquirrel overload: HashMap
     // Quirrel: jinit_TitleNotRequiredValidation_1 (hashMap) left out: Java overloads with the same arity and the same body as the jinit_TitleNotRequiredValidation_1 above (Quirrel rejects a duplicate class member)
     
 

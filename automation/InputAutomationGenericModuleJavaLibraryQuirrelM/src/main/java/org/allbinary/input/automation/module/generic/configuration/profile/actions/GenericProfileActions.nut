@@ -57,7 +57,8 @@
     }
     
 
-    function jinit_GenericProfileActions_3(genericProfileActionsJPanel, abPath, name) {
+    // jquirrel overload: GenericProfileActionsJPanel AbPath String
+    function jinit_GenericProfileActions_3_jo1(genericProfileActionsJPanel, abPath, name) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GenericProfileActions();
         this.setName_1(name);
@@ -67,13 +68,20 @@
     }
     
 
-    function jinit_GenericProfileActions_3(genericProfileActionsJPanel, fileInputStream, name) {
+    // jquirrel overload: GenericProfileActionsJPanel FileInputStream String
+    function jinit_GenericProfileActions_3_jo2(genericProfileActionsJPanel, fileInputStream, name) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GenericProfileActions();
         this.setName_1(name);
         this.init_1(genericProfileActionsJPanel);
         this.fileInit_1(fileInputStream);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_GenericProfileActions_3 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_GenericProfileActions_3(jarg0, jarg1, jarg2) {
+        if (::jquirreloverload([jarg0, jarg1, jarg2], "GenericProfileActionsJPanel AbPath String")) return this.jinit_GenericProfileActions_3_jo1(jarg0, jarg1, jarg2);
+        return this.jinit_GenericProfileActions_3_jo2(jarg0, jarg1, jarg2);
     }
     
 

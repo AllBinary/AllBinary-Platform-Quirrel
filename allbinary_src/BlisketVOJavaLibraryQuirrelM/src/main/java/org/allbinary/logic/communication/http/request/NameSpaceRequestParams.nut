@@ -37,7 +37,8 @@
     }
     
 
-    function jinit_NameSpaceRequestParams_1(httpServletRequest) {
+    // jquirrel overload: HttpServletRequest
+    function jinit_NameSpaceRequestParams_1_jo1(httpServletRequest) {
         ::RequestParams.jinit_RequestParams_1.call(this, httpServletRequest);
         this.initFields_NameSpaceRequestParams();
         if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().HTTPREQUEST)) {
@@ -47,13 +48,20 @@
     }
     
 
-    function jinit_NameSpaceRequestParams_1(pageContext) {
+    // jquirrel overload: PageContext
+    function jinit_NameSpaceRequestParams_1_jo2(pageContext) {
         ::RequestParams.jinit_RequestParams_1.call(this, pageContext);
         this.initFields_NameSpaceRequestParams();
         if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().HTTPREQUEST)) {
             this.logUtil.putF_3("Constructing from PageContext", this, this.commonStrings.CONSTRUCTOR);
         }
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_NameSpaceRequestParams_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_NameSpaceRequestParams_1(jarg0) {
+        if (::jquirreloverload([jarg0], "HttpServletRequest")) return this.jinit_NameSpaceRequestParams_1_jo1(jarg0);
+        return this.jinit_NameSpaceRequestParams_1_jo2(jarg0);
     }
     
 

@@ -28,7 +28,8 @@
     }
     
 
-    function jinit_Money_1(money) {
+    // jquirrel overload: Money
+    function jinit_Money_1_jo1(money) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Money();
         this.units = money.getUnits_0();
@@ -44,7 +45,8 @@
     }
     
 
-    function jinit_Money_1(usDollarStr) {
+    // jquirrel overload: String
+    function jinit_Money_1_jo2(usDollarStr) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Money();
         if (((usDollarStr != null) && ::StringValidationUtil.getInstance_0().isNumber_1(usDollarStr))) {
@@ -54,11 +56,19 @@
     }
     
 
-    function jinit_Money_1(units) {
+    // jquirrel overload: long
+    function jinit_Money_1_jo3(units) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Money();
         this.units = units;
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_Money_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_Money_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Money")) return this.jinit_Money_1_jo1(jarg0);
+        if (::jquirreloverload([jarg0], "String")) return this.jinit_Money_1_jo2(jarg0);
+        return this.jinit_Money_1_jo3(jarg0);
     }
     
 

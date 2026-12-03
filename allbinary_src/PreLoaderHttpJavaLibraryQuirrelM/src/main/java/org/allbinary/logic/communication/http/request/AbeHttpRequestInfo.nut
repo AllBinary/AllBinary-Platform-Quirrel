@@ -42,7 +42,8 @@
     }
     
 
-    function jinit_AbeHttpRequestInfo_1(hashMap) {
+    // jquirrel overload: HashMap
+    function jinit_AbeHttpRequestInfo_1_jo1(hashMap) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbeHttpRequestInfo();
         local stringUtil = ::StringUtil.getInstance_0();
@@ -56,7 +57,8 @@
     }
     
 
-    function jinit_AbeHttpRequestInfo_1(httpServletRequest) {
+    // jquirrel overload: HttpServletRequest
+    function jinit_AbeHttpRequestInfo_1_jo2(httpServletRequest) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbeHttpRequestInfo();
         local stringUtil = ::StringUtil.getInstance_0();
@@ -75,6 +77,12 @@
         this.requestedFilePath = httpServletRequest.getServletPath_0();
         this.remotePort = ::Integer.toString_1(httpServletRequest.getRemotePort_0());
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_AbeHttpRequestInfo_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_AbeHttpRequestInfo_1(jarg0) {
+        if (::jquirreloverload([jarg0], "HashMap")) return this.jinit_AbeHttpRequestInfo_1_jo1(jarg0);
+        return this.jinit_AbeHttpRequestInfo_1_jo2(jarg0);
     }
     
 

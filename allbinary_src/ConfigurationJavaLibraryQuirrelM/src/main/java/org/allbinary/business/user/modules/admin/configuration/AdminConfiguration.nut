@@ -39,7 +39,8 @@
     }
     
 
-    function jinit_AdminConfiguration_1(request) {
+    // jquirrel overload: HttpServletRequest
+    function jinit_AdminConfiguration_1_jo1(request) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AdminConfiguration();
         this.logUtil.putF_3(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
@@ -48,12 +49,19 @@
     }
     
 
-    function jinit_AdminConfiguration_1(storeHashMap) {
+    // jquirrel overload: HashMap
+    function jinit_AdminConfiguration_1_jo2(storeHashMap) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AdminConfiguration();
         this.logUtil.putF_3(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.getFormData_1(storeHashMap);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_AdminConfiguration_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_AdminConfiguration_1(jarg0) {
+        if (::jquirreloverload([jarg0], "HttpServletRequest")) return this.jinit_AdminConfiguration_1_jo1(jarg0);
+        return this.jinit_AdminConfiguration_1_jo2(jarg0);
     }
     
 

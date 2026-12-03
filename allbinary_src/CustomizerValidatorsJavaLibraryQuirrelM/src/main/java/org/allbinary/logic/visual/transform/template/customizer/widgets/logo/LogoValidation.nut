@@ -44,7 +44,8 @@
     }
     
 
-    function jinit_LogoValidation_1(node) {
+    // jquirrel overload: Node
+    function jinit_LogoValidation_1_jo1(node) {
         ::Validation.jinit_Validation_0.call(this);
         this.initFields_LogoValidation();
         this.isFile = false;
@@ -54,12 +55,19 @@
     }
     
 
-    function jinit_LogoValidation_1(hashMap) {
+    // jquirrel overload: HashMap
+    function jinit_LogoValidation_1_jo2(hashMap) {
         ::Validation.jinit_Validation_0.call(this);
         this.initFields_LogoValidation();
         this.isFile = true;
         this.getFormData_1(hashMap);
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_LogoValidation_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_LogoValidation_1(jarg0) {
+        if (::jquirreloverload([jarg0], "Node")) return this.jinit_LogoValidation_1_jo1(jarg0);
+        return this.jinit_LogoValidation_1_jo2(jarg0);
     }
     
 

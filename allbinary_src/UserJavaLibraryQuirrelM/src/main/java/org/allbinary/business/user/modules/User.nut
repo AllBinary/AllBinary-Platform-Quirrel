@@ -81,7 +81,8 @@
     }
     
 
-    function jinit_User_1(request) {
+    // jquirrel overload: HttpServletRequest
+    function jinit_User_1_jo1(request) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_User();
         this.getFormData_1(::RequestParams().jinit_RequestParams_1(request).toHashMap_0());
@@ -90,12 +91,19 @@
     }
     
 
-    function jinit_User_1(userHashMap) {
+    // jquirrel overload: HashMap
+    function jinit_User_1_jo2(userHashMap) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_User();
         this.getFormData_1(userHashMap);
         this.userConfigurationInterface = ::UserConfigurationInterfaceFactory.getInstance_1(this.getRole_0());
         return this;
+    }
+
+    // Quirrel: Java overloads of jinit_User_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
+    function jinit_User_1(jarg0) {
+        if (::jquirreloverload([jarg0], "HttpServletRequest")) return this.jinit_User_1_jo1(jarg0);
+        return this.jinit_User_1_jo2(jarg0);
     }
     
 
