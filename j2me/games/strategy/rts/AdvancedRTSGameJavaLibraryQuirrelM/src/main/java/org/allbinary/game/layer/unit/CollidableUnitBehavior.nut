@@ -49,7 +49,7 @@
         local unitLayer = collidableInterfaceCompositeInterface;
         local angleInfo2 = unitLayer.getRotationAnimationInterface_0().getAngleInfoP_0();
         local angleInfo = ownerUnitLayer.getRotationAnimationInterface_0().getAngleInfoP_0();
-        local angle = ::jint(angleInfo.getAngle_0() - angleInfo2.getAngle_0());
+        local angle = (angleInfo.getAngle_0() - angleInfo2.getAngle_0());
         if (((angle < 90) || (angle > 270))) {
             return true;
         } else if (((angle >= 90) || (angle <= 270))) {
@@ -88,7 +88,7 @@
             local diff = ::jint(ownerLayer.getWidth_0() + 1);
             this.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, ownerLayer, ::jint(-diff), 0, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)) {
-                local x = ::jint(unitLayer.getXP_0() - diff);
+                local x = (unitLayer.getXP_0() - diff);
                 local y = ownerLayer.getYP_0();
                 x = tiledLayerUtil.keepOnMapX_3(tiledLayer, x, ownerLayer.getWidth_0());
                 y = tiledLayerUtil.keepOnMapY_3(tiledLayer, y, ownerLayer.getHeight_0());
@@ -96,7 +96,7 @@
             }
             this.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, unitLayer, diff, 0, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)) {
-                local x = ::jint(unitLayer.getXP_0() + diff);
+                local x = (unitLayer.getXP_0() + diff);
                 local y = unitLayer.getYP_0();
                 x = tiledLayerUtil.keepOnMapX_3(tiledLayer, x, unitLayer.getWidth_0());
                 y = tiledLayerUtil.keepOnMapY_3(tiledLayer, y, unitLayer.getHeight_0());
@@ -108,7 +108,7 @@
             this.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, ownerLayer, 0, ::jint(-diff), partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)) {
                 local x = ownerLayer.getXP_0();
-                local y = ::jint(unitLayer.getYP_0() - diff);
+                local y = (unitLayer.getYP_0() - diff);
                 x = tiledLayerUtil.keepOnMapX_3(tiledLayer, x, ownerLayer.getWidth_0());
                 y = tiledLayerUtil.keepOnMapY_3(tiledLayer, y, ownerLayer.getHeight_0());
                 ownerLayer.setPosition_3(x, y, ownerLayer.getZP_0());
@@ -116,7 +116,7 @@
             this.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, unitLayer, 0, diff, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)) {
                 local x = unitLayer.getXP_0();
-                local y = ::jint(unitLayer.getYP_0() + diff);
+                local y = (unitLayer.getYP_0() + diff);
                 x = tiledLayerUtil.keepOnMapX_3(tiledLayer, x, unitLayer.getWidth_0());
                 y = tiledLayerUtil.keepOnMapY_3(tiledLayer, y, unitLayer.getHeight_0());
                 unitLayer.setPosition_3(x, y, unitLayer.getZP_0());

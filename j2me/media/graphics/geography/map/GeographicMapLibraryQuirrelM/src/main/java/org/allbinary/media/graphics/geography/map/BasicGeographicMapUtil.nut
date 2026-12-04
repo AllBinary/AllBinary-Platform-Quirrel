@@ -57,9 +57,9 @@
         case 1:
                 return oldGeographicMapCellPosition.getRow_0();
         case 2:
-                return ::jint(oldGeographicMapCellPosition.getRow_0() + LOCATION_CHANGE);
+                return (oldGeographicMapCellPosition.getRow_0() + LOCATION_CHANGE);
         case 3:
-                return ::jint(oldGeographicMapCellPosition.getRow_0() - LOCATION_CHANGE);
+                return (oldGeographicMapCellPosition.getRow_0() - LOCATION_CHANGE);
         default:
                 throw ::Exception().jinit_Exception_1("Only Four Directions");
         }
@@ -70,9 +70,9 @@
         local LOCATION_CHANGE = 1;
         switch (direction) {
         case 0:
-                return ::jint(oldGeographicMapCellPosition.getColumn_0() - LOCATION_CHANGE);
+                return (oldGeographicMapCellPosition.getColumn_0() - LOCATION_CHANGE);
         case 1:
-                return ::jint(oldGeographicMapCellPosition.getColumn_0() + LOCATION_CHANGE);
+                return (oldGeographicMapCellPosition.getColumn_0() + LOCATION_CHANGE);
         case 2:
                 return oldGeographicMapCellPosition.getColumn_0();
         case 3:

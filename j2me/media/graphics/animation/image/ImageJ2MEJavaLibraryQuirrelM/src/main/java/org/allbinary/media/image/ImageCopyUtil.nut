@@ -86,8 +86,8 @@
             this.logUtil.put_4(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR, ::Exception().jinit_Exception_0());
             return originalImage;
         }
-        local newWidth = ::jd2i((::jtofloat(::jtofloat(originalImage.getWidth_0()) * canvasScale)));
-        local newHeight = ::jd2i((::jtofloat(::jtofloat(originalImage.getHeight_0()) * canvasScale)));
+        local newWidth = ::jint(((originalImage.getWidth_0() * canvasScale)));
+        local newHeight = ::jint(((originalImage.getHeight_0() * canvasScale)));
         if (resize) {
             if ((newWidth < newHeight)) {
                 newWidth = newHeight;
@@ -98,8 +98,8 @@
         }
         local image = this.imageCreationUtil.createImageWH_2(newWidth, newHeight);
         if (image.isMutable_0()) {
-            local halfWidthDelta = ::jint((::jint(newWidth - originalImage.getWidth_0())) / 2);
-            local halfHeightDelta = ::jint((::jint(newHeight - originalImage.getHeight_0())) / 2);
+            local halfWidthDelta = (((newWidth - originalImage.getWidth_0())) / 2);
+            local halfHeightDelta = (((newHeight - originalImage.getHeight_0())) / 2);
             local graphics = image.getGraphics_0();
             graphics.drawImage_4(originalImage, halfWidthDelta, halfHeightDelta, this.anchor);
             return image;

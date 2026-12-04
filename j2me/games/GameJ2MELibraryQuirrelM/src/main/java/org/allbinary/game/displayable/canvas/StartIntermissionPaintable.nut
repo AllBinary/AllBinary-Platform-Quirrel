@@ -88,7 +88,7 @@
         local beginWidth = 0;
         for (local index = ::jint(this.lineYOffsetArray.len() - 1); (index >= 0); index--) {
             if (this.hasChanged) {
-                this.lastWidth[index] = ((graphics.getFont_0().stringWidth_1(this.stringArray[index]) >> (1 & 31)));
+                this.lastWidth[index] = ((graphics.getFont_0().stringWidth_1(this.stringArray[index]) >> 1));
             }
             beginWidth = this.lastWidth[index];
             graphics.drawString_4(this.stringArray[index], ::jint(displayInfo.getLastHalfWidth_0() - beginWidth), ::jint(displayInfo.getLastHalfHeight_0() - this.lineYOffsetArray[index]), this.anchor);

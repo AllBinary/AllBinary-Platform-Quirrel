@@ -52,7 +52,7 @@
         if ((gameCanvasInterface != ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             local geographicMapCompositeInterface = gameCanvasInterface.getLayerManager_0();
             local geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0];
-            this.newGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY_2(::jint(layer.getXP_0() + layer.getHalfWidth_0()), ::jint(layer.getYP_0() + layer.getHalfHeight_0()));
+            this.newGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY_2((layer.getXP_0() + layer.getHalfWidth_0()), (layer.getYP_0() + layer.getHalfHeight_0()));
             if ((this.newGeographicMapCellPosition != this.currentGeographicMapCellPosition)) {
                 this.currentGeographicMapCellPosition = this.newGeographicMapCellPosition;
                 return true;

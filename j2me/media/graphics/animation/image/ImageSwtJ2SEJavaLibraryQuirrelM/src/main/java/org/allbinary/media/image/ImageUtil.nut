@@ -82,8 +82,8 @@
         for (local index = 0; (index < size); index++) {
             bufferedImage = bufferedImageArray[index];
             imageData = bufferedImage.getImageData_0();
-            local newWidth = (::jint(::jint(imageData.width * percent) / 100));
-            local newHeight = (::jint(::jint(imageData.height * percent) / 100));
+            local newWidth = ::jint((((imageData.width * percent) / 100)));
+            local newHeight = ::jint((((imageData.height * percent) / 100)));
             scaledBufferedImageArray[index] = this.createBufferedImage5_4(bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
@@ -98,8 +98,8 @@
         for (local index = 0; (index < size); index++) {
             bufferedImage = bufferedImageArray[index];
             imageData = bufferedImage.getImageData_0();
-            local newWidth = ::jd2i((::jtofloat(::jtofloat(imageData.width) * percent)));
-            local newHeight = ::jd2i((::jtofloat(::jtofloat(imageData.height) * percent)));
+            local newWidth = ::jint(((imageData.width * percent)));
+            local newHeight = ::jint(((imageData.height * percent)));
             scaledBufferedImageArray[index] = this.createBufferedImage5_4(bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
@@ -128,8 +128,8 @@
 
     function createBufferedImage6_5(bufferedImage, newWidth, newHeight, scale, allowTranslate) {
         local imageData = bufferedImage.getImageData_0();
-        local width = ::jtofloat(imageData.width);
-        local height = ::jtofloat(imageData.height);
+        local width = imageData.width;
+        local height = imageData.height;
         local d_newWidth = ::jtofloat(newWidth);
         local d_newHeight = ::jtofloat(newHeight);
         local widthRatio = ::jtofloat(d_newWidth / width);
@@ -186,11 +186,11 @@
         local imageData = bufferedImage.getImageData_0();
         stringBuffer.append_1(" org.eclipse.swt.graphics.Image: ");
         stringBuffer.append_1(commonLabels.WIDTH_LABEL);
-        stringBuffer.appendint_1(imageData.width);
+        stringBuffer.appendint_1(::jint(imageData.width));
         stringBuffer.append_1(commonLabels.HEIGHT_LABEL);
-        stringBuffer.appendint_1(imageData.height);
+        stringBuffer.appendint_1(::jint(imageData.height));
         stringBuffer.append_1(" Type: ");
-        stringBuffer.appendint_1(imageData.type_);
+        stringBuffer.appendint_1(::jint(imageData.type_));
         return ::jcall(stringBuffer, "toString_0");
     }
 }

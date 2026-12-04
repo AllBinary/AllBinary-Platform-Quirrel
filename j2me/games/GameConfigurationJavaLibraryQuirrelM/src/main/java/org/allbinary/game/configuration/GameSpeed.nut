@@ -43,13 +43,13 @@
 
     function getSpeed_0() {
         local speedGameConfiguration = ::GameConfigurationCentral.getInstance_0().SPEED;
-        return (::jint(::jint(::jcall(speedGameConfiguration.getMaxValue_0(), "intValue_0") - ::jcall(speedGameConfiguration.getValue_0(), "intValue_0")) + 1));
+        return (((::jcall(speedGameConfiguration.getMaxValue_0(), "intValue_0") - ::jcall(speedGameConfiguration.getValue_0(), "intValue_0")) + 1));
     }
     
 
     function getDelay_0() {
         local speedGameConfiguration = ::GameConfigurationCentral.getInstance_0().SPEED;
-        return ::jint(19 * (::jint(::jcall(speedGameConfiguration.getMaxValue_0(), "intValue_0") - ::jcall(speedGameConfiguration.getValue_0(), "intValue_0"))));
+        return (19 * ((::jcall(speedGameConfiguration.getMaxValue_0(), "intValue_0") - ::jcall(speedGameConfiguration.getValue_0(), "intValue_0"))));
     }
     
 

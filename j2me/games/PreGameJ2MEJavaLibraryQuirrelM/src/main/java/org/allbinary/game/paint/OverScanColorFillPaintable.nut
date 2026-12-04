@@ -33,7 +33,7 @@
 
     function paint_1(graphics) {
         graphics.setColor_1(this.colorP);
-        graphics.fillRect_4(::jint(-graphics.getClipX_0()), ::jint(-graphics.getClipY_0()), ::jint(this.displayInfoSingleton.getLastWidth_0() + (::jint(graphics.getClipX_0() * 2))), ::jint(this.displayInfoSingleton.getLastHeight_0() + (::jint(graphics.getClipY_0() * 2))));
+        graphics.fillRect_4(-graphics.getClipX_0(), -graphics.getClipY_0(), (this.displayInfoSingleton.getLastWidth_0() + ((graphics.getClipX_0() * 2))), (this.displayInfoSingleton.getLastHeight_0() + ((graphics.getClipY_0() * 2))));
     }
 }
 

@@ -53,8 +53,8 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.updateMaxWidth = ::jint(font.getSize_0() * 5);
-        this.offset = ::jint(font.stringWidth_1(this.TIME_STRING) + ::MyFontProcessor.defaultStringWidth_2(font, 3));
+        this.updateMaxWidth = (font.getSize_0() * 5);
+        this.offset = (font.stringWidth_1(this.TIME_STRING) + ::MyFontProcessor.defaultStringWidth_2(font, 3));
         ::BasicHud.updateMeasurement_1.call(this, graphics);
     }
     

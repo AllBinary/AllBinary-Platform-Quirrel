@@ -78,7 +78,7 @@
     function paint_1(graphics) {
         this.myFontProcessor.process_1(graphics);
         local width = this.displayInfoSingleton.getLastWidth_0();
-        local topScoresWidth = ((graphics.getFont_0().stringWidth_1(this.INSTRUCTIONS) >> (1 & 31)));
+        local topScoresWidth = ((graphics.getFont_0().stringWidth_1(this.INSTRUCTIONS) >> 1));
         graphics.drawString_4(this.INSTRUCTIONS, ::jint(((width >> (1 & 31))) - topScoresWidth), ::jint(this.fontHeight * 2), this.anchor);
     }
 }

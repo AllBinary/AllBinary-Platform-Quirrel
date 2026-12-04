@@ -31,8 +31,8 @@
     function jinit_RaceTrackFrictionProperties_2(roadFriction, groundFriction) {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RaceTrackFrictionProperties();
-        this.ROAD_FRICTION_NOMINATOR = ::jint(::FrictionData.getFrictionDenominator_0() - roadFriction);
-        this.GROUND_FRICTION_NOMINATOR = ::jint(::FrictionData.getFrictionDenominator_0() - groundFriction);
+        this.ROAD_FRICTION_NOMINATOR = (::FrictionData.getFrictionDenominator_0() - roadFriction);
+        this.GROUND_FRICTION_NOMINATOR = (::FrictionData.getFrictionDenominator_0() - groundFriction);
         return this;
     }
     

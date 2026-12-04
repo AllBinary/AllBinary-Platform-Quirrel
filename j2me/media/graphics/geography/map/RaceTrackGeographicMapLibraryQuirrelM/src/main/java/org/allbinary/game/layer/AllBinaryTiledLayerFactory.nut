@@ -42,7 +42,7 @@
     function getMiniInstance_1(raceTrackData) {
         local smallIntegerSingletonFactory = ::SmallIntegerSingletonFactory.getInstance_0();
         local tiledLayer = ::TiledLayerFactory().jinit_TiledLayerFactory_0().getMiniInstance_1(raceTrackData);
-        local allbinaryTiledLayer = ::AllBinaryJ2METiledLayer().jinit_AllBinaryJ2METiledLayer_4(smallIntegerSingletonFactory.getAt_1(::jint(::jint(::jcall(raceTrackData.getId_0(), "intValue_0") + 100) + 1)), tiledLayer, raceTrackData.getMapArray_0(), ::jcall(::BasicColorFactory.getInstance_0().RED, "intValue_0"));
+        local allbinaryTiledLayer = ::AllBinaryJ2METiledLayer().jinit_AllBinaryJ2METiledLayer_4(smallIntegerSingletonFactory.getAt_1(((::jcall(raceTrackData.getId_0(), "intValue_0") + 100) + 1)), tiledLayer, raceTrackData.getMapArray_0(), ::jcall(::BasicColorFactory.getInstance_0().RED, "intValue_0"));
         allbinaryTiledLayer.setCells_1(raceTrackData.getMapArray_0());
         return allbinaryTiledLayer;
     }

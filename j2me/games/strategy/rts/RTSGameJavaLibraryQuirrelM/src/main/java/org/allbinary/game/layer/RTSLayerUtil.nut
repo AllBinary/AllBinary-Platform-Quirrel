@@ -59,7 +59,7 @@
         } else if ((lastLevel < currentLevel)) {
             reloadTime = (reloadTime - 50);
         }
-        local newWeaponProperties = ::WeaponProperties().jinit_WeaponProperties_5(reloadTime, weaponProperties.getTargetingTime_0(), weaponProperties.getSpeed_0().getUnscaled_0(), ::jint(::jint(weaponProperties.getDamage_0() / lastLevel) * currentLevel), weaponProperties.getDissipation_0());
+        local newWeaponProperties = ::WeaponProperties().jinit_WeaponProperties_5(reloadTime, weaponProperties.getTargetingTime_0(), weaponProperties.getSpeed_0().getUnscaled_0(), ((weaponProperties.getDamage_0() / lastLevel) * currentLevel), weaponProperties.getDissipation_0());
         return newWeaponProperties;
     }
     
@@ -96,7 +96,7 @@
     
 
     function getWeaponPropertiesCost_1(weaponProperties) {
-        local cost = ((::jint(weaponProperties.getDamage_0() + weaponProperties.getRange_0()) + ((((this.MAX_RELOAD_TIME / weaponProperties.getReloadTime_0())) >> (1 & 63)))));
+        local cost = (((weaponProperties.getDamage_0() + weaponProperties.getRange_0()) + ((((this.MAX_RELOAD_TIME / weaponProperties.getReloadTime_0())) >> 1))));
         cost = this.getCostExponential_1(cost);
         return ::jint(cost);
     }

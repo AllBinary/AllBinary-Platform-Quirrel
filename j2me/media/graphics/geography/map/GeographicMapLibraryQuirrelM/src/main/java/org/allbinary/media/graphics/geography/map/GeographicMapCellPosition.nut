@@ -31,8 +31,8 @@
     function jinit_GeographicMapCellPosition_6(column, row, columns, rows, width, height) {
         ::CellPosition.jinit_CellPosition_4.call(this, column, row, columns, rows);
         this.initFields_GeographicMapCellPosition();
-        local x = ::jint(this.getColumn_0() * width);
-        local y = ::jint(this.getRow_0() * height);
+        local x = (this.getColumn_0() * width);
+        local y = (this.getRow_0() * height);
         local pointFactory = ::PointFactory.getInstance_0();
         this.point = pointFactory.createXY_2(x, y);
         this.midPoint = pointFactory.createXY_2(::jint(x + ((width >> (1 & 31)))), ::jint(y + ((height >> (1 & 31)))));

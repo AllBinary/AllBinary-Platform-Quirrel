@@ -75,11 +75,11 @@
         local randomCell = this.myRandomFactory.getAbsoluteNextInt_1(this.totalCells);
         local row = this.rowArray[randomCell];
         local column = this.columnArray[randomCell];
-        local x = ::jint(point.getX_0() + (::jint(row * this.cellWidth)));
-        local y = ::jint(point.getY_0() + (::jint(column * this.cellHeight)));
+        local x = (point.getX_0() + (::jint(row * this.cellWidth)));
+        local y = (point.getY_0() + (::jint(column * this.cellHeight)));
         local pickedUpLayerInterfaceFactory = ::DropLayerFactory.getInstance_0().getRandomInstance_0();
         local tiledLayer = this.raceTrackGeographicMap.getAllBinaryTiledLayer_0();
-        local pickupLayer = ::PickupLayerCircularStaticPool.getInstance_0().getInstanceXYZ_4(pickedUpLayerInterfaceFactory, x, y, ::jint(tiledLayer.getZP_0() + 3));
+        local pickupLayer = ::PickupLayerCircularStaticPool.getInstance_0().getInstanceXYZ_4(pickedUpLayerInterfaceFactory, x, y, (tiledLayer.getZP_0() + 3));
         pickupLayer.setTiledLayer_1(tiledLayer);
         allBinaryLayerManager.append_1(pickupLayer);
     }

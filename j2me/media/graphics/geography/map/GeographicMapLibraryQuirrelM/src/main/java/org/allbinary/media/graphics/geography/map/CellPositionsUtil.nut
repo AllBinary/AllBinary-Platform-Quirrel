@@ -53,14 +53,14 @@
     function getAll_5(geographicMapInterface, topRightGeographicMapCellPosition, columns, rows, reusableList) {
         reusableList.clear_0();
         local geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory_0();
-        local lastColumn = ::jint(topRightGeographicMapCellPosition.getColumn_0() + columns);
-        local lastRow = ::jint(topRightGeographicMapCellPosition.getRow_0() + rows);
+        local lastColumn = (topRightGeographicMapCellPosition.getColumn_0() + columns);
+        local lastRow = (topRightGeographicMapCellPosition.getRow_0() + rows);
         if (((((columns > 1) && (lastColumn > geographicMapInterface.getAllBinaryTiledLayer_0().getColumns_0()))) || (((rows > 1) && (lastRow > geographicMapInterface.getAllBinaryTiledLayer_0().getRows_0()))))) {
             return reusableList;
         }
         for (local rowIndex = 0; (rowIndex < rows); rowIndex++) {
             for (local columnIndex = 0; (columnIndex < columns); columnIndex++) {
-                local geographicMapCellPosition = geographicMapCellPositionFactory.getAt_2(::jint(topRightGeographicMapCellPosition.getColumn_0() + columnIndex), ::jint(topRightGeographicMapCellPosition.getRow_0() + rowIndex));
+                local geographicMapCellPosition = geographicMapCellPositionFactory.getAt_2((topRightGeographicMapCellPosition.getColumn_0() + columnIndex), (topRightGeographicMapCellPosition.getRow_0() + rowIndex));
                 reusableList.add_1(geographicMapCellPosition);
             }
         }

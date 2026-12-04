@@ -39,7 +39,7 @@
     
 
     function translate_4(gl, openGLESImage, x, y) {
-        openGLESImage.imageProcessor.translate_3(gl, ::jtofloat(this.translateX + (::jtofloat(openGLESImage.openGLESImageProperties.scaleX * x))), ::jtofloat(this.translateY + (::jtofloat(openGLESImage.openGLESImageProperties.scaleY * y))));
+        openGLESImage.imageProcessor.translate_3(gl, (this.translateX + ((openGLESImage.openGLESImageProperties.scaleX * x))), (this.translateY + ((openGLESImage.openGLESImageProperties.scaleY * y))));
     }
     
 

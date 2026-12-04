@@ -44,9 +44,9 @@
     function getAll_3(geographicMapInterface, layerInterface, reusableList) {
         reusableList.clear_0();
         local topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(layerInterface.getXP_0(), layerInterface.getYP_0());
-        local topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(::jint(layerInterface.getXP_0() + layerInterface.getWidth_0()), layerInterface.getYP_0());
-        local bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(layerInterface.getXP_0(), ::jint(layerInterface.getYP_0() + layerInterface.getHeight_0()));
-        local bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(::jint(layerInterface.getXP_0() + layerInterface.getWidth_0()), ::jint(layerInterface.getYP_0() + layerInterface.getHeight_0()));
+        local topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((layerInterface.getXP_0() + layerInterface.getWidth_0()), layerInterface.getYP_0());
+        local bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(layerInterface.getXP_0(), (layerInterface.getYP_0() + layerInterface.getHeight_0()));
+        local bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((layerInterface.getXP_0() + layerInterface.getWidth_0()), (layerInterface.getYP_0() + layerInterface.getHeight_0()));
         if ((topLeftGeographicMapCellPosition != ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             reusableList.add_1(topLeftGeographicMapCellPosition);
         }
@@ -65,10 +65,10 @@
 
     function getAllDXY_5(geographicMapInterface, layerInterface, dx, dy, reusableList) {
         reusableList.clear_0();
-        local topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(::jint(layerInterface.getXP_0() + dx), ::jint(layerInterface.getYP_0() + dy));
-        local topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(::jint(::jint(layerInterface.getXP_0() + layerInterface.getWidth_0()) + dx), ::jint(layerInterface.getYP_0() + dy));
-        local bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(::jint(layerInterface.getXP_0() + dx), ::jint(::jint(layerInterface.getYP_0() + layerInterface.getHeight_0()) + dy));
-        local bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(::jint(::jint(layerInterface.getXP_0() + layerInterface.getWidth_0()) + dx), ::jint(::jint(layerInterface.getYP_0() + layerInterface.getHeight_0()) + dy));
+        local topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((layerInterface.getXP_0() + dx), (layerInterface.getYP_0() + dy));
+        local topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(((layerInterface.getXP_0() + layerInterface.getWidth_0()) + dx), (layerInterface.getYP_0() + dy));
+        local bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((layerInterface.getXP_0() + dx), ((layerInterface.getYP_0() + layerInterface.getHeight_0()) + dy));
+        local bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(((layerInterface.getXP_0() + layerInterface.getWidth_0()) + dx), ((layerInterface.getYP_0() + layerInterface.getHeight_0()) + dy));
         if ((topLeftGeographicMapCellPosition != ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             reusableList.add_1(topLeftGeographicMapCellPosition);
         }

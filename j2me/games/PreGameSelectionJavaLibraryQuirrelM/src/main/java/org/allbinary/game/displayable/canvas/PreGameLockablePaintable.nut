@@ -32,14 +32,14 @@
         ::LockablePaintable.jinit_LockablePaintable_1.call(this, lockedIndex);
         this.initFields_PreGameLockablePaintable();
         this.paintableForm = paintableForm;
-        this.halfWidth = ::jint(::GameFeatureImageCacheFactory.getInstance_0().getWithKey_1(::LockedResources.getInstance_0().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth_0() / 2);
+        this.halfWidth = (::GameFeatureImageCacheFactory.getInstance_0().getWithKey_1(::LockedResources.getInstance_0().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth_0() / 2);
         return this;
     }
     
 
     function paint_4(graphics, currentIndex, x, y) {
         if ((::LockedUtil.getInstance_0().isLocked_0() && (this.getPaintableForm_0().getSelectedIndex_0() >= this.getLockedIndex_0()))) {
-            this.getAnimation_0().paintXY_3(graphics, ::jint(this.getPaintableForm_0().getDx_0() - this.halfWidth), ::jint(this.getPaintableForm_0().getDy_0() + 34));
+            this.getAnimation_0().paintXY_3(graphics, (this.getPaintableForm_0().getDx_0() - this.halfWidth), (this.getPaintableForm_0().getDy_0() + 34));
         }
     }
     

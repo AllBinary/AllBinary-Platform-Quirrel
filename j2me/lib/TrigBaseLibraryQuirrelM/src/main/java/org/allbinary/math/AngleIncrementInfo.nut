@@ -78,16 +78,16 @@
 
     function getClosestGeneralDirection_1(angle) {
         local closestDirection = ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(360);
-        if ((::jint(::jcall(this.UP_FRAME, "intValue_0") - ::jint(angle)) < ::jint(::jcall(closestDirection, "intValue_0") - ::jint(angle)))) {
+        if (((::jcall(this.UP_FRAME, "intValue_0") - angle) < (::jcall(closestDirection, "intValue_0") - angle))) {
             closestDirection = this.UP_FRAME;
         }
-        if ((::jint(::jcall(this.DOWN_FRAME, "intValue_0") - ::jint(angle)) < ::jint(::jcall(closestDirection, "intValue_0") - ::jint(angle)))) {
+        if (((::jcall(this.DOWN_FRAME, "intValue_0") - angle) < (::jcall(closestDirection, "intValue_0") - angle))) {
             closestDirection = this.DOWN_FRAME;
         }
-        if ((::jint(::jcall(this.LEFT_FRAME, "intValue_0") - ::jint(angle)) < ::jint(::jcall(closestDirection, "intValue_0") - ::jint(angle)))) {
+        if (((::jcall(this.LEFT_FRAME, "intValue_0") - angle) < (::jcall(closestDirection, "intValue_0") - angle))) {
             closestDirection = this.LEFT_FRAME;
         }
-        if ((::jint(::jcall(this.RIGHT_FRAME, "intValue_0") - ::jint(angle)) < ::jint(::jcall(closestDirection, "intValue_0") - ::jint(angle)))) {
+        if (((::jcall(this.RIGHT_FRAME, "intValue_0") - angle) < (::jcall(closestDirection, "intValue_0") - angle))) {
             closestDirection = this.RIGHT_FRAME;
         }
         return ::jcall(closestDirection, "intValue_0");

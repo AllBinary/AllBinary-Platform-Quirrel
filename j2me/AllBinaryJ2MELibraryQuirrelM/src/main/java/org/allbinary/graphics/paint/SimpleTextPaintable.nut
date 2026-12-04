@@ -51,7 +51,7 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.topScoresWidth = ((font.stringWidth_1(this.text) >> (1 & 31)));
+        this.topScoresWidth = ((font.stringWidth_1(this.text) >> 1));
         this.fontHeight = font.getHeight_0();
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }

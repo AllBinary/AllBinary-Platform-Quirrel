@@ -245,10 +245,10 @@
     
 
     function paintNotVisitedRelativeToPoint_3(graphics, tiledLayer, point) {
-        local x = ::jint(point.getX_0() - tiledLayer.getXP_0());
-        local y = ::jint(point.getY_0() - tiledLayer.getYP_0());
+        local x = (point.getX_0() - tiledLayer.getXP_0());
+        local y = (point.getY_0() - tiledLayer.getYP_0());
         if ((this.halfWidth == 0)) {
-            this.halfWidth = ((graphics.getFont_0().stringWidth_1(this.MISSED_INFO) >> (1 & 31)));
+            this.halfWidth = ((graphics.getFont_0().stringWidth_1(this.MISSED_INFO) >> 1));
         }
         local height = ::jint(2 * this.fontHeight);
         this.animation.paintXY_3(graphics, ::jint(x + this.halfWidth), ::jint(y + (height)));

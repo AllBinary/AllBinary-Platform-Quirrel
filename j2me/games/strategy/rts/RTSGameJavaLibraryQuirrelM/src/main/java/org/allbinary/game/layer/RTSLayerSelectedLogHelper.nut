@@ -96,7 +96,7 @@
         stringBuffer.append_1(" movementAngle: ");
         stringBuffer.append_1(movementAngle.name);
         stringBuffer.append_1(this.commonSeps.FORWARD_SLASH);
-        stringBuffer.appendshort_1(movementAngle.getValue_0());
+        stringBuffer.appendshort_1(::jshort(movementAngle.getValue_0()));
         if ((angleInfo != null)) {
             local angleIncrement = angleInfo.getAngleIncrementInfo_0().getAngleIncrement_0();
             stringBuffer.append_1(" angleIncrement: ");
@@ -159,7 +159,7 @@
     
 
     function handle_2(associatedAdvancedRTSGameLayer, movementAngle) {
-        this.logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(::jcall(associatedAdvancedRTSGameLayer, "getName_0")).append_1(" steering - movementAngle: ").append_1(movementAngle.name).append_1(this.commonSeps.FORWARD_SLASH).appendshort_1(movementAngle.getValue_0()), "toString_0"), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(::jcall(associatedAdvancedRTSGameLayer, "getName_0")).append_1(" steering - movementAngle: ").append_1(movementAngle.name).append_1(this.commonSeps.FORWARD_SLASH).appendshort_1(::jshort(movementAngle.getValue_0())), "toString_0"), this, this.TRACKTO_TURNTO);
     }
     
 

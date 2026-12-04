@@ -61,7 +61,7 @@
         local commonStrings = ::CommonStrings.getInstance_0();
         this.logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.HASHTABLE_LABEL).append_1(::jcall(::StringUtil.getInstance_0(), "toString_1", hashtable)), "toString_0"), this, commonStrings.GET_INSTANCE);
         local typeInteger = hashtable.get_1(::Layer.staticGet_ID());
-        local layerInterfaceFactoryInterface = this.list.objectArray[::jint(::jcall(typeInteger, "intValue_0") - 1)];
+        local layerInterfaceFactoryInterface = this.list.objectArray[(::jcall(typeInteger, "intValue_0") - 1)];
         return layerInterfaceFactoryInterface.getNextInstance_4(hashtable, x, y, z);
     }
     

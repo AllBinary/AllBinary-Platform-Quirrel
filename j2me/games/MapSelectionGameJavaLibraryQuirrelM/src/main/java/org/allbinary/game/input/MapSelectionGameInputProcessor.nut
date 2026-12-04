@@ -126,7 +126,7 @@
             try {
                 this.setRunning_1(true);
                 ::SecondaryPlayerQueueFactory.getInstance_0().add_1(::SelectSound.getInstance_0());
-                local track = ::jint(this.inputProcessor.preGameSelectorPaintable.getPreGameSelectionForm_0().getSelectedIndex_0() + 1);
+                local track = (this.inputProcessor.preGameSelectorPaintable.getPreGameSelectionForm_0().getSelectedIndex_0() + 1);
                 local wave = this.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface.getFirstWaveWithTrack_1(track);
                 this.inputProcessor.gameCanvas.getLayerManager_0().getGameInfo_0().setCurrentLevel_1(wave);
                 this.inputProcessor.gameCanvas.buildGameInit_1(false);

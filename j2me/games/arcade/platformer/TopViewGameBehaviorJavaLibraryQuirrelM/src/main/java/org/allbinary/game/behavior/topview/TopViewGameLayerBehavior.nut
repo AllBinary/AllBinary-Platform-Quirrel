@@ -67,7 +67,7 @@
     function up_4(velocityProperties, acceleration, jumpBehavior, accelerationMultiplier) {
         if (!this.isJumpOver) {
             if ((this.gravityActionIndex < this.maxGravityActionIndex)) {
-                local acceleration2 = ::jint(::jint(-acceleration.getForward_0()) * accelerationMultiplier);
+                local acceleration2 = (-acceleration.getForward_0() * accelerationMultiplier);
                 velocityProperties.getVelocityYBasicDecimalP_0().addint_1(acceleration2);
                 velocityProperties.limitXYToForwardAndReverseMaxVelocity_0();
                 this.gravityActionIndex++;

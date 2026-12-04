@@ -51,8 +51,8 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.Y = ::jint(4 * font.getHeight_0());
-        this.beginWidth = ((font.stringWidth_1(this.FULLSCREEN_TEXT) >> (1 & 31)));
+        this.Y = (4 * font.getHeight_0());
+        this.beginWidth = ((font.stringWidth_1(this.FULLSCREEN_TEXT) >> 1));
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }
     

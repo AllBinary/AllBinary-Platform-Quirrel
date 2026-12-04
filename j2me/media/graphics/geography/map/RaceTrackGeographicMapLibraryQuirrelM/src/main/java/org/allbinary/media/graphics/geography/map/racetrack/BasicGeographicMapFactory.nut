@@ -31,7 +31,7 @@
     
 
     function getInstance_5(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory) {
-        return ::BasicGeographicMap().jinit_BasicGeographicMap_9(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(::jint(::jint(::jcall(raceTrackInfo.getId_0(), "intValue_0") + 100) + 1)), ::jcall(raceTrackInfo, "getName_0"), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray_0(), tiledLayerFactoryInterface.getMiniInstance_1(raceTrackData), ::BasicColorFactory.getInstance_0().CLEAR_COLOR, ::BasicColorFactory.getInstance_0().CLEAR_COLOR, geographicMapCellPositionFactoryInterface, ::GeographicMapCellPositionBaseFactory().jinit_GeographicMapCellPositionBaseFactory_0(), geographicMapCellTypeFactory);
+        return ::BasicGeographicMap().jinit_BasicGeographicMap_9(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(((::jcall(raceTrackInfo.getId_0(), "intValue_0") + 100) + 1)), ::jcall(raceTrackInfo, "getName_0"), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray_0(), tiledLayerFactoryInterface.getMiniInstance_1(raceTrackData), ::BasicColorFactory.getInstance_0().CLEAR_COLOR, ::BasicColorFactory.getInstance_0().CLEAR_COLOR, geographicMapCellPositionFactoryInterface, ::GeographicMapCellPositionBaseFactory().jinit_GeographicMapCellPositionBaseFactory_0(), geographicMapCellTypeFactory);
     }
 }
 

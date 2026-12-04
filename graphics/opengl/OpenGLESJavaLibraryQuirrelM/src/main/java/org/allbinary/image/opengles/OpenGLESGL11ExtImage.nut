@@ -35,7 +35,7 @@
         ::OpenGLESImage.jinit_OpenGLESImage_3.call(this, image, bitmapFactory, textureFactory);
         this.initFields_OpenGLESGL11ExtImage();
         this.onDisplayChangeEvent_1(::DisplayInfoSingleton.getInstance_0().displayChangeEvent);
-        this.rectangle = [0, this.getHeight_0(), this.getWidth_0(), ::jint(-this.getHeight_0())];
+        this.rectangle = [0, this.getHeight_0(), this.getWidth_0(), -this.getHeight_0()];
         return this;
     }
     
@@ -43,7 +43,7 @@
     function onDisplayChangeEvent_1(displayChangeEvent) {
         try {
             this.logUtil.putF_3(this.commonStrings.START, this, "onResize");
-            this.a = ::jint(::DisplayInfoSingleton.getInstance_0().getLastHeight_0() - this.getHeight_0());
+            this.a = (::DisplayInfoSingleton.getInstance_0().getLastHeight_0() - this.getHeight_0());
         } catch (jcaught0v) {
             local jcaught0 = ::jcatch(jcaught0v);
             if (::jinstanceof(jcaught0, "Exception")) {

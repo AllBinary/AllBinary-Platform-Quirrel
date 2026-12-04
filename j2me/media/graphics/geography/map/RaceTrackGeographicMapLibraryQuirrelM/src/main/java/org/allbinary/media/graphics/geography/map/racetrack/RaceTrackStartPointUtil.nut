@@ -35,7 +35,7 @@
         local startPathFindingNode = list.get_1(index);
         local geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition;
         local point = geographicMapCellPosition.getPoint_0();
-        return ::PointFactory.getInstance_0().createXY_2(point.getX_0(), ::jint(point.getY_0() + geographicMapInterface.getAllBinaryTiledLayer_0().getHalfCellHeight_0()));
+        return ::PointFactory.getInstance_0().createXY_2(point.getX_0(), (point.getY_0() + geographicMapInterface.getAllBinaryTiledLayer_0().getHalfCellHeight_0()));
     }
 }
 

@@ -55,7 +55,7 @@
             this.regionTextureRectangleFloatArray[7] = this.regionTextureRectangleFloatArray[5];
             local u_center = (((this.regionTextureRectangleFloatArray[0] + this.regionTextureRectangleFloatArray[2])) / ::jtofloat(2.0));
             local v_center = (((this.regionTextureRectangleFloatArray[5] + this.regionTextureRectangleFloatArray[1])) / ::jtofloat(2.0));
-            this.glUtil.rotateUVs_4(this.regionTextureRectangleFloatArray, ::jtofloat(::jint(-this.openGLESImageProperties.angle)), u_center, v_center);
+            this.glUtil.rotateUVs_4(this.regionTextureRectangleFloatArray, ::jtofloat(-this.openGLESImageProperties.angle), u_center, v_center);
             gl.glPushMatrix_0();
             local imageProcessor = this.imageProcessor;
             this.openGLESImageTranslate.translate_4(gl, this, ::jtofloat(x), ::jtofloat(-y));
@@ -110,7 +110,7 @@
             gl.glEnable_1(::GL10.staticGet_GL_TEXTURE_2D());
             gl.glBindTexture_2(::GL10.staticGet_GL_TEXTURE_2D(), this.openGLESImageProperties.textureID);
             gl.glEnableClientState_1(::GL10.staticGet_GL_TEXTURE_COORD_ARRAY());
-            this.glUtil.rotateUVs_4(this.regionTextureRectangleFloatArray, ::jtofloat(::jint(-this.openGLESImageProperties.angle)), ::jtofloat(0.5), ::jtofloat(0.5));
+            this.glUtil.rotateUVs_4(this.regionTextureRectangleFloatArray, ::jtofloat(-this.openGLESImageProperties.angle), ::jtofloat(0.5), ::jtofloat(0.5));
             this.glUtil.position_2(this.textureVertexFloatBuffer, 0);
             this.textureVertexFloatBuffer.put_1(this.regionTextureRectangleFloatArray);
             this.glUtil.position_2(this.textureVertexFloatBuffer, 0);

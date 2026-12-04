@@ -47,8 +47,8 @@
         ::Layer.setPosition_3.call(this, 0, 0, 0);
         this.cellWidth = cellWidth;
         this.cellHeight = cellHeight;
-        this.halfWidth = ((this.getWidth_0() >> (1 & 31)));
-        this.halfHeight = ((this.getHeight_0() >> (1 & 31)));
+        this.halfWidth = ((this.getWidth_0() >> 1));
+        this.halfHeight = ((this.getHeight_0() >> 1));
         this.halfCellWidth = ((cellWidth >> (1 & 31)));
         this.halfCellHeight = ((cellHeight >> (1 & 31)));
         return this;

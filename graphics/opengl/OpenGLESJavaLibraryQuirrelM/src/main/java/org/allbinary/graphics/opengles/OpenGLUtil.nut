@@ -60,7 +60,7 @@
         try {
             if (!this.created) {
                 this.created = true;
-                ::PreLogUtil.put_3((::CommonLabels.getInstance_0().START_LABEL + ::jcall(::OpenGLCapabilities.getInstance_0(), "toString_0")), this, this.renderStrings.ON_SURFACE_CREATED);
+                ::PreLogUtil.put_3((::jstr(::CommonLabels.getInstance_0().START_LABEL) + ::jcall(::OpenGLCapabilities.getInstance_0(), "toString_0")), this, this.renderStrings.ON_SURFACE_CREATED);
             }
         } catch (jcaught0v) {
             local jcaught0 = ::jcatch(jcaught0v);

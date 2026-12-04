@@ -97,7 +97,7 @@
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();
         stringBuffer.append_1(::JObject.toString_0.call(this));
         stringBuffer.append_1(commonLabels.HEIGHT_LABEL);
-        stringBuffer.appendint_1(this.image.getHeight_0());
+        stringBuffer.appendint_1(::jint(this.image.getHeight_0()));
         stringBuffer.append_1(commonSeps.SPACE);
         stringBuffer.append_1(::jcall(this.animationFactoryInitializationVisitor, "toString_0"));
         return ::jcall(stringBuffer, "toString_0");

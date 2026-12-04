@@ -67,7 +67,7 @@
         local sourceLayerInterface = hashtable.get_1(this.smallIntegerSingletonFactory.getAt_1(0));
         local angle = hashtable.get_1(this.smallIntegerSingletonFactory.getAt_1(1));
         local scoreableInterface = sourceLayerInterface;
-        return this.weaponLayerCircularStaticPool.getInstanceWeaponLayer_8(sourceLayerInterface, x, y, z, ::jcall(angle, "intValue_0"), 0, this.weaponProperties, scoreableInterface);
+        return this.weaponLayerCircularStaticPool.getInstanceWeaponLayer_8(sourceLayerInterface, x, y, z, ::jint(::jcall(angle, "intValue_0")), 0, this.weaponProperties, scoreableInterface);
     }
 }
 

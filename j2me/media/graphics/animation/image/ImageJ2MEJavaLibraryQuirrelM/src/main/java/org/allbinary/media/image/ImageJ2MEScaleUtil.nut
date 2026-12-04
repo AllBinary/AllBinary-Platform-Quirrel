@@ -59,7 +59,7 @@
     function scale_3(image, width, height) {
         local sourceWidth = image.getWidth_0();
         local sourceHeight = image.getHeight_0();
-        local originalData = ::jnewarray(::jint(image.getWidth_0() * image.getHeight_0()), 0);
+        local originalData = ::jnewarray((image.getWidth_0() * image.getHeight_0()), 0);
         image.getRGB_7(originalData, 0, image.getWidth_0(), 0, 0, image.getWidth_0(), image.getHeight_0());
         local scaledData = ::jnewarray(::jint(width * height), 0);
         local heightRatioFactor = ::jint((::jint(8 * sourceHeight)) / height);

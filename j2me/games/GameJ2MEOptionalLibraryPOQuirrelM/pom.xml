@@ -63,7 +63,7 @@
         <module>../../../../workquirrel/j2me/media/graphics/FormJSEJavaLibraryQuirrelM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryQuirrelM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryQuirrelM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryQuirrelM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryQuirrelM</module>-->
 

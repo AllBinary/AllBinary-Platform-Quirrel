@@ -151,8 +151,8 @@
             local neighbor = null;
             local neighborInfo = null;
             local calculatedCost = 0;
-            for (local column = ::jint(current.geographicMapCellPosition.getColumn_0() - 1); (column < ::jint(current.geographicMapCellPosition.getColumn_0() + 2)); column++) {
-                for (local row = ::jint(current.geographicMapCellPosition.getRow_0() - 1); (row < ::jint(current.geographicMapCellPosition.getRow_0() + 2)); row++) {
+            for (local column = (current.geographicMapCellPosition.getColumn_0() - 1); (column < (current.geographicMapCellPosition.getColumn_0() + 2)); column++) {
+                for (local row = (current.geographicMapCellPosition.getRow_0() - 1); (row < (current.geographicMapCellPosition.getRow_0() + 2)); row++) {
                     if ((((((column > 0) && (row > 0)) && (column < allBinaryTiledLayer.getColumns_0())) && (row < allBinaryTiledLayer.getRows_0())) && geographicMapInterface.isOnMap_1(basicGeographicMapCellPositionFactory.getAt_2(column, row)))) {
                         neighbor = this.costArray[column][row];
                         if (::jcall(this.closedSet, "contains_1", neighbor)) {
@@ -216,8 +216,8 @@
             local neighbor = null;
             local neighborInfo = null;
             local calculatedCost = 0;
-            for (local column = ::jint(current.geographicMapCellPosition.getColumn_0() - 1); (column < ::jint(current.geographicMapCellPosition.getColumn_0() + 2)); column++) {
-                for (local row = ::jint(current.geographicMapCellPosition.getRow_0() - 1); (row < ::jint(current.geographicMapCellPosition.getRow_0() + 2)); row++) {
+            for (local column = (current.geographicMapCellPosition.getColumn_0() - 1); (column < (current.geographicMapCellPosition.getColumn_0() + 2)); column++) {
+                for (local row = (current.geographicMapCellPosition.getRow_0() - 1); (row < (current.geographicMapCellPosition.getRow_0() + 2)); row++) {
                     if ((((((column > 0) && (row > 0)) && (column < allBinaryTiledLayer.getColumns_0())) && (row < allBinaryTiledLayer.getRows_0())) && geographicMapInterface.isOnMap_1(basicGeographicMapCellPositionFactory.getAt_2(column, row)))) {
                         neighbor = this.costArray[column][row];
                         if (::jcall(this.closedSet, "contains_1", neighbor)) {

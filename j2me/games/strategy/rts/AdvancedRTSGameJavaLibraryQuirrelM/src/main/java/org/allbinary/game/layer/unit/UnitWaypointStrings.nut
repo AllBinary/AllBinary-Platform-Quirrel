@@ -52,7 +52,7 @@
         this.ALL_VISITED = "All Visited";
         this.ALREADY_THERE_SHORT = "Again?";
         this.ALREADY_THERE = "Already There";
-        this.NEXT_PATH_NODE = (::CommonLabels.getInstance_0().NEXT + " Path Node");
+        this.NEXT_PATH_NODE = (::jstr(::CommonLabels.getInstance_0().NEXT) + " Path Node");
         this._ALL_VISITED_SHORT = " Arrived";
         this._ALREADY_THERE_SHORT = " Again?";
         this.VISITED_MOST_OF_THE_PATH = " visited most of the path";

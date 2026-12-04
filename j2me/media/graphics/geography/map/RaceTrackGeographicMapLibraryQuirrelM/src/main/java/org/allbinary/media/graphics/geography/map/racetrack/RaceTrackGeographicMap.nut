@@ -44,7 +44,7 @@
         if ((geographicMapCellPosition.getColumn_0() >= customMapArray[0].len())) {
             local stringBuffer = ::StringMaker().jinit_StringMaker_0();
             stringBuffer.append_1("Column: ");
-            stringBuffer.appendint_1(geographicMapCellPosition.getColumn_0());
+            stringBuffer.appendint_1(::jint(geographicMapCellPosition.getColumn_0()));
             stringBuffer.append_1(" not in: ");
             stringBuffer.appendint_1(customMapArray[0].len());
             this.logUtil.putF_3(::jcall(stringBuffer, "toString_0"), this, this.commonStrings.IS_VALID);
@@ -56,7 +56,7 @@
         } else if ((geographicMapCellPosition.getRow_0() > customMapArray.len())) {
             local stringBuffer = ::StringMaker().jinit_StringMaker_0();
             stringBuffer.append_1("Row: ");
-            stringBuffer.appendint_1(geographicMapCellPosition.getRow_0());
+            stringBuffer.appendint_1(::jint(geographicMapCellPosition.getRow_0()));
             stringBuffer.append_1(" not in: ");
             stringBuffer.appendint_1(customMapArray.len());
             this.logUtil.putF_3(::jcall(stringBuffer, "toString_0"), this, this.commonStrings.IS_VALID);

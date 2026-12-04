@@ -31,7 +31,7 @@
     
 
     function getInstance_0() {
-        local likelyhoodIntegerArray = ::jnewarray2(::jint(::Canvas.staticGet_KEY_NUM9() + 1), 2, null);
+        local likelyhoodIntegerArray = ::jnewarray2((::Canvas.staticGet_KEY_NUM9() + 1), 2, null);
         local smallIntegerSingletonFactory = ::SmallIntegerSingletonFactory.getInstance_0();
         likelyhoodIntegerArray[::Canvas.staticGet_UP()][0] = smallIntegerSingletonFactory.getAt_1(0);
         likelyhoodIntegerArray[::Canvas.staticGet_UP()][1] = smallIntegerSingletonFactory.getAt_1(10);
@@ -47,7 +47,7 @@
         likelyhoodIntegerArray[::Canvas.staticGet_KEY_NUM9()][1] = smallIntegerSingletonFactory.getAt_1(30);
         likelyhoodIntegerArray[::Canvas.staticGet_KEY_NUM1()][0] = smallIntegerSingletonFactory.getAt_1(30);
         likelyhoodIntegerArray[::Canvas.staticGet_KEY_NUM1()][1] = smallIntegerSingletonFactory.getAt_1(40);
-        local repeatLikelyhoodIntegerArray = ::jnewarray(::jint(::Canvas.staticGet_KEY_NUM9() + 1), null);
+        local repeatLikelyhoodIntegerArray = ::jnewarray((::Canvas.staticGet_KEY_NUM9() + 1), null);
         repeatLikelyhoodIntegerArray[::Canvas.staticGet_UP()] = smallIntegerSingletonFactory.getAt_1(0);
         repeatLikelyhoodIntegerArray[::Canvas.staticGet_DOWN()] = smallIntegerSingletonFactory.getAt_1(0);
         repeatLikelyhoodIntegerArray[::Canvas.staticGet_LEFT()] = smallIntegerSingletonFactory.getAt_1(0);

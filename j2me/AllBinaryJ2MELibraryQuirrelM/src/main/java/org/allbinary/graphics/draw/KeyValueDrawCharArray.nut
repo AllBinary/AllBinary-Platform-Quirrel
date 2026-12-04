@@ -46,7 +46,7 @@
     
 
     function updateMeasurement_1(graphics) {
-        local labelWidth = ::jint(graphics.getFont_0().stringWidth_1(this.LABEL) - ::jcall(this.LABEL, "length_0"));
+        local labelWidth = (graphics.getFont_0().stringWidth_1(this.LABEL) - ::jcall(this.LABEL, "length_0"));
         this.valueX = ::jint(labelWidth + this.labelX);
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }

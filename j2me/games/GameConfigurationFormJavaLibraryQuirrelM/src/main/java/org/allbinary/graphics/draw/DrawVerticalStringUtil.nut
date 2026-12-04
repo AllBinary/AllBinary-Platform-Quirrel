@@ -76,7 +76,7 @@
         for (local index = ::jint(size - 1); (index >= 0); index--) {
             aChar = ::jcall(string, "charAt_1", index);
             if (openGLFeatureUtil.isAnyThreed_0()) {
-                offsetXArray[index] = ::jint(font.charWidth_1(aChar) / 2);
+                offsetXArray[index] = (font.charWidth_1(aChar) / 2);
             }
         }
         this.offsetXArray = offsetXArray;
@@ -94,7 +94,7 @@
     
 
     function drawCenterString_6(graphics, string, offset, length, x, y) {
-        local width = ((graphics.getFont_0().substringWidth_3(string, offset, length) >> (1 & 31)));
+        local width = ((graphics.getFont_0().substringWidth_3(string, offset, length) >> 1));
         try {
             graphics.drawSubstring_6(string, offset, length, ::jint(x - width), y, this.anchor);
         } catch (jcaught0v) {

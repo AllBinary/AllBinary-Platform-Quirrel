@@ -25,7 +25,7 @@
     
 
     function jinit_GameConfigurationGauge_1(gameConfiguration) {
-        ::Gauge.jinit_Gauge_4.call(this, ::jcall(gameConfiguration, "getName_0"), ::jcall(gameConfiguration.isModifiable_0(), "booleanValue_0"), ::jint(::jcall(gameConfiguration.getMaxValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")), ::jint(::jcall(gameConfiguration.getValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
+        ::Gauge.jinit_Gauge_4.call(this, ::jcall(gameConfiguration, "getName_0"), ::jcall(gameConfiguration.isModifiable_0(), "booleanValue_0"), (::jcall(gameConfiguration.getMaxValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")), (::jcall(gameConfiguration.getValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
         this.initFields_GameConfigurationGauge();
         return this;
     }

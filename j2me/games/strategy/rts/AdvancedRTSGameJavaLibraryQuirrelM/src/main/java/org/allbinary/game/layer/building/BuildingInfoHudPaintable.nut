@@ -93,7 +93,7 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        local totalLength = ::jint(::jcall(this.HEALTH, "length_0") + ::MathUtil.getInstance_0().getTotalDigits_1(this.currentHealth));
+        local totalLength = (::jcall(this.HEALTH, "length_0") + ::MathUtil.getInstance_0().getTotalDigits_1(this.currentHealth));
         this.maxHealthHud.setX_1((this.textX + ::MyFontProcessor.defaultStringWidth_2(font, totalLength)));
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }

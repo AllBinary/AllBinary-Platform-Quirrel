@@ -75,9 +75,9 @@
         stringBuffer.append_1(this.GAUGE_UPDATE);
         stringBuffer.append_1(::jcall(gameConfiguration, "getName_0"));
         stringBuffer.append_1(this.FROM);
-        stringBuffer.appendint_1(::jcall(gameConfiguration.getValue_0(), "intValue_0"));
+        stringBuffer.appendint_1(::jint(::jcall(gameConfiguration.getValue_0(), "intValue_0")));
         stringBuffer.append_1(this.TO);
-        stringBuffer.appendint_1(::jcall(value, "intValue_0"));
+        stringBuffer.appendint_1(::jint(::jcall(value, "intValue_0")));
         this.logUtil.putF_3(::jcall(stringBuffer, "toString_0"), this, this.commonStrings.UPDATE);
         gameConfiguration.setValue_1(value);
     }
@@ -90,9 +90,9 @@
         stringBuffer.append_1("Gauge Default: ");
         stringBuffer.append_1(::jcall(gameConfiguration, "getName_0"));
         stringBuffer.append_1(this.TO);
-        stringBuffer.appendint_1(::jcall(gameConfiguration.getDefaultValue_0(), "intValue_0"));
+        stringBuffer.appendint_1(::jint(::jcall(gameConfiguration.getDefaultValue_0(), "intValue_0")));
         this.logUtil.putF_3(::jcall(stringBuffer, "toString_0"), this, "setDefault");
-        gauge.setValue_1(::jint(::jcall(gameConfiguration.getDefaultValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
+        gauge.setValue_1((::jcall(gameConfiguration.getDefaultValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
         gameConfiguration.setValue_1(gameConfiguration.getDefaultValue_0());
     }
     
@@ -114,13 +114,13 @@
                     local name = item.getLabel_0();
                     local nextGameConfiguration = gameConfigurationSingleton.getInstanceByName_1(name);
                     if ((nextGameConfiguration == gameConfigurationCentral.COLLIDE_DAMAGE)) {
-                        gauge.setValue_1(::jint(::jcall(gameConfigurationCentral.COLLIDE_DAMAGE.getValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
+                        gauge.setValue_1((::jcall(gameConfigurationCentral.COLLIDE_DAMAGE.getValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
                     } else if ((nextGameConfiguration == gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL)) {
-                        gauge.setValue_1(::jint(::jcall(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
+                        gauge.setValue_1((::jcall(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
                     } else if ((nextGameConfiguration == gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL)) {
-                        gauge.setValue_1(::jint(::jcall(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
+                        gauge.setValue_1((::jcall(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
                     } else if ((nextGameConfiguration == gameConfigurationCentral.SPEED_CHALLENGE_LEVEL)) {
-                        gauge.setValue_1(::jint(::jcall(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
+                        gauge.setValue_1((::jcall(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue_0(), "intValue_0") - ::jcall(gameConfiguration.getMinValue_0(), "intValue_0")));
                     }
                 }
             }
@@ -131,7 +131,7 @@
     function updateCompetitionValue_0() {
         this.logUtil.putF_3(this.commonStrings.START, this, "updateCompetitionValue");
         local gameConfigurationCentral = ::GameConfigurationCentral.getInstance_0();
-        this.COMPETITION_VALUE = ::jint(::jint(::jint(::jcall(gameConfigurationCentral.COLLIDE_DAMAGE.getValue_0(), "intValue_0") + ::jcall(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue_0(), "intValue_0")) + ::jcall(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue_0(), "intValue_0")) + ::jcall(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue_0(), "intValue_0"));
+        this.COMPETITION_VALUE = (((::jcall(gameConfigurationCentral.COLLIDE_DAMAGE.getValue_0(), "intValue_0") + ::jcall(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue_0(), "intValue_0")) + ::jcall(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue_0(), "intValue_0")) + ::jcall(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue_0(), "intValue_0"));
         this.COMPETITION_VALUE = ((this.COMPETITION_VALUE >> (2 & 31)));
     }
     

@@ -78,8 +78,8 @@
                 local geographicMapCompositeInterface = layerManager;
                 local geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0];
                 local allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0();
-                local x = ::jint(point.getX_0() + allBinaryTiledLayer.getXP_0());
-                local y = ::jint(point.getY_0() + allBinaryTiledLayer.getYP_0());
+                local x = (point.getX_0() + allBinaryTiledLayer.getXP_0());
+                local y = (point.getY_0() + allBinaryTiledLayer.getYP_0());
                 local geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY_2(x, y);
                 this.processCellPosition_3(rtsPlayerLayerInterface, layerManager, geographicMapCellPosition);
             } else {

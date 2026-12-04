@@ -79,12 +79,12 @@
         this.regionRectangleFloatArray[6] = ::jtofloat(x);
         this.regionRectangleFloatArray[9] = this.regionRectangleFloatArray[3];
         this.regionRectangleFloatArray[10] = this.regionRectangleFloatArray[7];
-        this.regionTextureRectangleFloatArray[0] = ::jtofloat(x_src / ::jtofloat(this.getWidth_0()));
-        this.regionTextureRectangleFloatArray[1] = ::jtofloat((::jtofloat(y_src + height)) / ::jtofloat(this.getHeight_0()));
-        this.regionTextureRectangleFloatArray[2] = ::jtofloat((::jtofloat(x_src + width)) / ::jtofloat(this.getWidth_0()));
+        this.regionTextureRectangleFloatArray[0] = (x_src / this.getWidth_0());
+        this.regionTextureRectangleFloatArray[1] = ((::jtofloat(y_src + height)) / this.getHeight_0());
+        this.regionTextureRectangleFloatArray[2] = ((::jtofloat(x_src + width)) / this.getWidth_0());
         this.regionTextureRectangleFloatArray[3] = this.regionTextureRectangleFloatArray[1];
         this.regionTextureRectangleFloatArray[4] = this.regionTextureRectangleFloatArray[0];
-        this.regionTextureRectangleFloatArray[5] = ::jtofloat(y_src / ::jtofloat(this.getHeight_0()));
+        this.regionTextureRectangleFloatArray[5] = (y_src / this.getHeight_0());
         this.regionTextureRectangleFloatArray[6] = this.regionTextureRectangleFloatArray[2];
         this.regionTextureRectangleFloatArray[7] = this.regionTextureRectangleFloatArray[5];
         this.glUtil.position_2(this.regionRectangleVertexFloatBuffer, 0);
@@ -104,9 +104,9 @@
 
     function draw_4(gl, x, y, z) {
         this.regionRectangleFloatArray[0] = ::jtofloat(x);
-        this.regionRectangleFloatArray[7] = ::jtofloat((::jint(::DisplayInfoSingleton.getInstance_0().getLastHeight_0() - y)));
-        this.regionRectangleFloatArray[1] = ::jtofloat(this.regionRectangleFloatArray[7] - ::jtofloat(this.getHeight_0()));
-        this.regionRectangleFloatArray[3] = ::jtofloat((::jint(x + this.getWidth_0())));
+        this.regionRectangleFloatArray[7] = ::jtofloat(((::DisplayInfoSingleton.getInstance_0().getLastHeight_0() - y)));
+        this.regionRectangleFloatArray[1] = (this.regionRectangleFloatArray[7] - this.getHeight_0());
+        this.regionRectangleFloatArray[3] = ::jtofloat(((x + this.getWidth_0())));
         this.regionRectangleFloatArray[4] = this.regionRectangleFloatArray[1];
         this.regionRectangleFloatArray[6] = ::jtofloat(x);
         this.regionRectangleFloatArray[9] = this.regionRectangleFloatArray[3];

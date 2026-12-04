@@ -138,8 +138,8 @@
         for (local index = 0; (index < this.size); index++) {
             this.characterArray[0] = ::jcall(this.pattern, "charAt_1", index);
             this._characterWidth[index] = bounds.getMaxX_0();
-            if ((::jint(bounds.getMaxY_0() - bounds.getPoint_0().getX_0()) > biggestHeight)) {
-                biggestHeight = ::jint(bounds.getMaxY_0() - bounds.getPoint_0().getX_0());
+            if (((bounds.getMaxY_0() - bounds.getPoint_0().getX_0()) > biggestHeight)) {
+                biggestHeight = (bounds.getMaxY_0() - bounds.getPoint_0().getX_0());
             }
             x = (((index % this.CELLS_PER_ROW)) * cellSize);
             x = ::jint(x + ((cellSize >> (1 & 31))));

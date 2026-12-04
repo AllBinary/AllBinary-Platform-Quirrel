@@ -58,10 +58,10 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.updateMaxWidth = ::jint(font.getSize_0() * (::jint(::jint(5 + ::MathUtil.getInstance_0().getTotalDigits_1(this.powerOfTenVelocity)) + 1)));
+        this.updateMaxWidth = (font.getSize_0() * (((5 + ::MathUtil.getInstance_0().getTotalDigits_1(this.powerOfTenVelocity)) + 1)));
         ::BasicHud.updateMeasurement_1.call(this, graphics);
-        this.offset = ::jint(::MyFontProcessor.defaultStringWidth_2(font, this.primitiveLongUtil.getMaxDigits_0()) + ::MyFontProcessor.defaultStringWidth_2(font, 2));
-        this.offset2 = ::jint(::jint(this.offset - ::MyFontProcessor.defaultStringWidth_2(font, this.totalDigits)) - ::MyFontProcessor.defaultStringWidth_2(font, 2));
+        this.offset = (::MyFontProcessor.defaultStringWidth_2(font, this.primitiveLongUtil.getMaxDigits_0()) + ::MyFontProcessor.defaultStringWidth_2(font, 2));
+        this.offset2 = ((this.offset - ::MyFontProcessor.defaultStringWidth_2(font, this.totalDigits)) - ::MyFontProcessor.defaultStringWidth_2(font, 2));
     }
     
 
@@ -84,7 +84,7 @@
         if ((lastVelocity != this.velocity)) {
             this.string = this.primitiveLongUtil.getCharArray_1(::jint(this.velocity * 18));
             if (::OpenGLFeatureUtil.getInstance_0().isAnyThreed_0()) {
-                this.totalDigits = ::jint(this.primitiveLongUtil.getCurrentTotalDigits_0() + 1);
+                this.totalDigits = (this.primitiveLongUtil.getCurrentTotalDigits_0() + 1);
             } else {
                 this.totalDigits = this.primitiveLongUtil.getCurrentTotalDigits_0();
             }

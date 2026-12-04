@@ -51,7 +51,7 @@
     function paintXY_3(graphics, x, y) {
         this.myFontProcessor.process_1(graphics);
         ::Animation.paintXY_3.call(this, graphics, x, y);
-        local adjustedCostY = ::jint(this.image.getHeight_0() - this.fontHeight);
+        local adjustedCostY = (this.image.getHeight_0() - this.fontHeight);
         graphics.drawString_4(this.text, x, ::jint(y + adjustedCostY), 0);
     }
 }

@@ -64,7 +64,7 @@
         if ((this.value != value)) {
             local oldValue = this.value;
             this.value = value;
-            ::GameFeatureEventHandler.getInstance_0().fireEvent_1(::GameFeatureEvent().jinit_GameFeatureEvent_2(this, ::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.name).append_1(" value: from: ").appendint_1(::jcall(oldValue, "intValue_0")).append_1(" to ").appendint_1(::jcall(this.value, "intValue_0")), "toString_0")));
+            ::GameFeatureEventHandler.getInstance_0().fireEvent_1(::GameFeatureEvent().jinit_GameFeatureEvent_2(this, ::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.name).append_1(" value: from: ").appendint_1(::jint(::jcall(oldValue, "intValue_0"))).append_1(" to ").appendint_1(::jint(::jcall(this.value, "intValue_0"))), "toString_0")));
         }
     }
     
@@ -124,13 +124,13 @@
         stringBuffer.append_1("Name: ");
         stringBuffer.append_1(this.name);
         stringBuffer.append_1(" Min: ");
-        stringBuffer.appendint_1(::jcall(this.getMinValue_0(), "intValue_0"));
+        stringBuffer.appendint_1(::jint(::jcall(this.getMinValue_0(), "intValue_0")));
         stringBuffer.append_1(" Max: ");
-        stringBuffer.appendint_1(::jcall(this.getMaxValue_0(), "intValue_0"));
+        stringBuffer.appendint_1(::jint(::jcall(this.getMaxValue_0(), "intValue_0")));
         stringBuffer.append_1(" Value: ");
-        stringBuffer.appendint_1(::jcall(this.getValue_0(), "intValue_0"));
+        stringBuffer.appendint_1(::jint(::jcall(this.getValue_0(), "intValue_0")));
         stringBuffer.append_1(" Default: ");
-        stringBuffer.appendint_1(::jcall(this.getDefaultValue_0(), "intValue_0"));
+        stringBuffer.appendint_1(::jint(::jcall(this.getDefaultValue_0(), "intValue_0")));
         stringBuffer.append_1(" Modifiable: ");
         stringBuffer.appendboolean_1(::jcall(this.isModifiable_0(), "booleanValue_0"));
         return ::jcall(stringBuffer, "toString_0");

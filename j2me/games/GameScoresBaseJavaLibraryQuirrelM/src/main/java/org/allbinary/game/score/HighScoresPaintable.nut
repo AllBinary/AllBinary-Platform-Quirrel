@@ -62,7 +62,7 @@
         local height = this.displayInfoSingleton.getLastHeight_0();
         graphics.setColor_1(::jcall(this.getBasicColorP_0(), "intValue_0"));
         local heading = this.highScores.getHeading_0();
-        local topScoresWidth = ((graphics.getFont_0().stringWidth_1(heading) >> (1 & 31)));
+        local topScoresWidth = ((graphics.getFont_0().stringWidth_1(heading) >> 1));
         local charHeight = this.charHeight;
         graphics.drawString_4(heading, ::jint(((width >> (1 & 31))) - topScoresWidth), charHeight, this.anchor);
         graphics.drawString_4(this.highScores.getColumnOneHeading_0(), 10, ::jint(charHeight * 3), this.anchor);

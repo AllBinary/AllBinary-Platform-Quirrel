@@ -62,7 +62,7 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.setXOffset_1(::jint(font.charsWidth_3(this.totalString, 0, this.primitiveLongUtil.getCurrentTotalDigits_0()) + ((font.getSize_0() >> (1 & 31)))));
+        this.setXOffset_1((font.charsWidth_3(this.totalString, 0, this.primitiveLongUtil.getCurrentTotalDigits_0()) + ((font.getSize_0() >> 1))));
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }
     

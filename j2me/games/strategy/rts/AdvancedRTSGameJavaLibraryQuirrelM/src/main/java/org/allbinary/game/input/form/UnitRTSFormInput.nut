@@ -78,7 +78,7 @@
         }
         local cellPoint = geographicMapCellPosition.getMidPoint_0();
         local rtsLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex];
-        rtsLayer.setPosition_3(::jint(cellPoint.getX_0() - rtsLayer.getHalfWidth_0()), ::jint(cellPoint.getY_0() - rtsLayer.getHalfHeight_0()), rtsLayer.getZP_0());
+        rtsLayer.setPosition_3(::jint(cellPoint.getX_0() - rtsLayer.getHalfWidth_0()), (cellPoint.getY_0() - rtsLayer.getHalfHeight_0()), rtsLayer.getZP_0());
         this.attemptBuild_5(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex);
     }
     

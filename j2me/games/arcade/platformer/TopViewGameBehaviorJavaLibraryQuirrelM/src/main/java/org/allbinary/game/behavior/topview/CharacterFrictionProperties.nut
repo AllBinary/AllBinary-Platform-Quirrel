@@ -33,9 +33,9 @@
     function jinit_CharacterFrictionProperties_3(airFriction, waterFriction, collisionFriction) {
         ::FrictionProperties.jinit_FrictionProperties_0.call(this);
         this.initFields_CharacterFrictionProperties();
-        this.AIR_FRICTION_NOMINATOR = ::jint(::FrictionData.getFrictionDenominator_0() - airFriction);
-        this.COLLISION_FRICTION_NOMINATOR = ::jint(::FrictionData.getFrictionDenominator_0() - collisionFriction);
-        this.WATER_FRICTION_NOMINATOR = ::jint(::FrictionData.getFrictionDenominator_0() - waterFriction);
+        this.AIR_FRICTION_NOMINATOR = (::FrictionData.getFrictionDenominator_0() - airFriction);
+        this.COLLISION_FRICTION_NOMINATOR = (::FrictionData.getFrictionDenominator_0() - collisionFriction);
+        this.WATER_FRICTION_NOMINATOR = (::FrictionData.getFrictionDenominator_0() - waterFriction);
         return this;
     }
     

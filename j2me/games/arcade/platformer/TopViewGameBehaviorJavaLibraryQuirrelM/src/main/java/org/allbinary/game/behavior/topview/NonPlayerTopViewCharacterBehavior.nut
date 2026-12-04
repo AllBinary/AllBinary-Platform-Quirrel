@@ -40,9 +40,9 @@
             local nextTerrainGeographicMapCellPosition = ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
             local geographicMapCellPositionFactory = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory_0();
             if ((direction == ::DirectionFactory.getInstance_0().LEFT)) {
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt_2(::jint(geographicMapCellPosition.getColumn_0() - 1), geographicMapCellPosition.getRow_0());
+                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt_2((geographicMapCellPosition.getColumn_0() - 1), geographicMapCellPosition.getRow_0());
             } else if ((direction == ::DirectionFactory.getInstance_0().RIGHT)) {
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt_2(::jint(geographicMapCellPosition.getColumn_0() + 1), geographicMapCellPosition.getRow_0());
+                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt_2((geographicMapCellPosition.getColumn_0() + 1), geographicMapCellPosition.getRow_0());
             }
             this.geographicMapBehavior.getCellTypeAt_3(geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition);
             local hasSolidBlock = this.hasSolidBlock_2(geographicMapInterfaceArray, geographicMapCellTypeArray);

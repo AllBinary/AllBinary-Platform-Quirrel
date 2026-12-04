@@ -47,7 +47,7 @@
     
 
     function paint_4(graphics, point, nextPoint, tiledLayer) {
-        graphics.drawLine_4(::jint(nextPoint.getX_0() - tiledLayer.getXP_0()), ::jint(nextPoint.getY_0() - tiledLayer.getYP_0()), ::jint(point.getX_0() - tiledLayer.getXP_0()), ::jint(point.getY_0() - tiledLayer.getYP_0()));
+        graphics.drawLine_4((nextPoint.getX_0() - tiledLayer.getXP_0()), (nextPoint.getY_0() - tiledLayer.getYP_0()), (point.getX_0() - tiledLayer.getXP_0()), (point.getY_0() - tiledLayer.getYP_0()));
     }
 }
 

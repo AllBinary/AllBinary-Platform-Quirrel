@@ -48,7 +48,7 @@
 
     function keepOnBorderdMapX_4(terrainTiledLayer, x, width, mapBorderBufferWidth) {
         local newX = x;
-        local maxRight = ::jint(::jint(terrainTiledLayer.getWidth_0() - width) - mapBorderBufferWidth);
+        local maxRight = ((terrainTiledLayer.getWidth_0() - width) - mapBorderBufferWidth);
         if ((::jint(x + width) > maxRight)) {
             newX = maxRight;
         }
@@ -61,7 +61,7 @@
 
     function keepOnBorderdMapY_4(terrainTiledLayer, y, height, mapBorderBufferHeight) {
         local newY = y;
-        local maxBottom = ::jint(::jint(terrainTiledLayer.getHeight_0() - height) - mapBorderBufferHeight);
+        local maxBottom = ((terrainTiledLayer.getHeight_0() - height) - mapBorderBufferHeight);
         if ((::jint(y + height) > maxBottom)) {
             newY = maxBottom;
         }
@@ -74,7 +74,7 @@
 
     function keepOnMapX_3(terrainTiledLayer, x, width) {
         local newX = x;
-        local maxRight = ::jint(terrainTiledLayer.getWidth_0() - width);
+        local maxRight = (terrainTiledLayer.getWidth_0() - width);
         if ((x >= maxRight)) {
             newX = maxRight;
         }
@@ -87,7 +87,7 @@
 
     function keepOnMapY_3(terrainTiledLayer, y, height) {
         local newY = y;
-        local maxBottom = ::jint(terrainTiledLayer.getHeight_0() - height);
+        local maxBottom = (terrainTiledLayer.getHeight_0() - height);
         if ((y >= maxBottom)) {
             newY = maxBottom;
         }

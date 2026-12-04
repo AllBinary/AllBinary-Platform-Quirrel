@@ -60,22 +60,22 @@
     
 
     function getPosition_4(geographicMapInterfaceArray, layer, x, y) {
-        local xCellPosition = ::jint(::jint(layer.getXP_0() + ::jint(-x)) + layer.getWidth_0());
-        local yCellPosition = ::jint(::jint(layer.getYP_0() + ::jint(-y)) + layer.getHeight_0());
+        local xCellPosition = ((layer.getXP_0() + ::jint(-x)) + layer.getWidth_0());
+        local yCellPosition = ((layer.getYP_0() + ::jint(-y)) + layer.getHeight_0());
         return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow_2(xCellPosition, yCellPosition);
     }
     
 
     function getLeftPosition_2(geographicMapInterfaceArray, layer) {
         local xCellPosition = layer.getXP_0();
-        local yCellPosition = ::jint(layer.getYP_0() + layer.getHeight_0());
+        local yCellPosition = (layer.getYP_0() + layer.getHeight_0());
         return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow_2(xCellPosition, yCellPosition);
     }
     
 
     function getRightPosition_2(geographicMapInterfaceArray, layer) {
-        local xCellPosition = ::jint(layer.getXP_0() + layer.getWidth_0());
-        local yCellPosition = ::jint(layer.getYP_0() + layer.getHeight_0());
+        local xCellPosition = (layer.getXP_0() + layer.getWidth_0());
+        local yCellPosition = (layer.getYP_0() + layer.getHeight_0());
         return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow_2(xCellPosition, yCellPosition);
     }
     
@@ -126,7 +126,7 @@
     function left_4(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer) {
         local geographicMapCellPosition = this.getLeftPosition_2(geographicMapInterfaceArray, layer);
         if ((geographicMapCellPosition != ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
-            local possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory_0().getAt_2(geographicMapCellPosition.getColumn_0(), ::jint(geographicMapCellPosition.getRow_0() - 1));
+            local possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory_0().getAt_2(geographicMapCellPosition.getColumn_0(), (geographicMapCellPosition.getRow_0() - 1));
             this.geographicMapBehavior.getCellTypeAt_3(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
             local hasSolidBlock = this.hasSolidBlock_2(geographicMapInterfaceArray, geographicMapCellTypeArray);
             if (hasSolidBlock) {
@@ -147,7 +147,7 @@
     function right_4(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer) {
         local geographicMapCellPosition = this.getRightPosition_2(geographicMapInterfaceArray, layer);
         if ((geographicMapCellPosition != ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
-            local possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory_0().getAt_2(geographicMapCellPosition.getColumn_0(), ::jint(geographicMapCellPosition.getRow_0() - 1));
+            local possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory_0().getAt_2(geographicMapCellPosition.getColumn_0(), (geographicMapCellPosition.getRow_0() - 1));
             this.geographicMapBehavior.getCellTypeAt_3(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
             local hasSolidBlock = this.hasSolidBlock_2(geographicMapInterfaceArray, geographicMapCellTypeArray);
             if (hasSolidBlock) {

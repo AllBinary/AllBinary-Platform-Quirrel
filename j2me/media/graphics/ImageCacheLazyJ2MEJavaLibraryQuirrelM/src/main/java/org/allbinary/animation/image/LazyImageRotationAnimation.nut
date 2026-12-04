@@ -59,7 +59,7 @@
         imageCache.add_1(this);
         this.scaleProperties = scaleProperties;
         this.NULL_INDEX_ANIMATION = ::NullRotationAnimationFactory.getFactoryInstance_0().getInstance_1(0);
-        local ActualRotationAnimation = class(::RotationAnimation) {
+        ::ActualRotationAnimation <- class(::RotationAnimation) {
     static jclassname = "ActualRotationAnimation";
     static jpackage = "org.allbinary.animation.image";
     static jinterfaces = " ";
@@ -346,7 +346,7 @@
     function toString_0() {
         local commonSeps = ::CommonSeps.getInstance_0();
         local image = this.animationInterfaceFactoryInterface.getImage_0();
-        return ::jcall(::StringMaker().jinit_StringMaker_0().append_1(::RotationAnimation.toString_0.call(this)).append_1(commonSeps.SPACE).append_1(::jcall(image, "getName_0")).append_1(commonSeps.SPACE).appendint_1(::jint(image.getWidth_0())).append_1(commonSeps.SPACE).appendint_1(image.getHeight_0()), "toString_0");
+        return ::jcall(::StringMaker().jinit_StringMaker_0().append_1(::RotationAnimation.toString_0.call(this)).append_1(commonSeps.SPACE).append_1(::jcall(image, "getName_0")).append_1(commonSeps.SPACE).appendint_1(::jint(image.getWidth_0())).append_1(commonSeps.SPACE).appendint_1(::jint(image.getHeight_0())), "toString_0");
     }
 }
 

@@ -78,12 +78,12 @@
     
 
     function setExpirationCalendar_7(calendar, yearsString, monthsString, daysString, hoursString, minutesString, secondsString) {
-        local year = ::jint(calendar.get_1(::Calendar.staticGet_YEAR()) + ::jcall(yearsString, "intValue_0"));
-        local month = ::jint(calendar.get_1(::Calendar.staticGet_MONTH()) + ::jcall(monthsString, "intValue_0"));
-        local day = ::jint(calendar.get_1(::Calendar.staticGet_DAY_OF_MONTH()) + ::jcall(daysString, "intValue_0"));
-        local hour = ::jint(calendar.get_1(::Calendar.staticGet_HOUR()) + ::jcall(hoursString, "intValue_0"));
-        local minute = ::jint(calendar.get_1(::Calendar.staticGet_MINUTE()) + ::jcall(minutesString, "intValue_0"));
-        local second = ::jint(calendar.get_1(::Calendar.staticGet_SECOND()) + ::jcall(secondsString, "intValue_0"));
+        local year = (calendar.get_1(::Calendar.staticGet_YEAR()) + ::jcall(yearsString, "intValue_0"));
+        local month = (calendar.get_1(::Calendar.staticGet_MONTH()) + ::jcall(monthsString, "intValue_0"));
+        local day = (calendar.get_1(::Calendar.staticGet_DAY_OF_MONTH()) + ::jcall(daysString, "intValue_0"));
+        local hour = (calendar.get_1(::Calendar.staticGet_HOUR()) + ::jcall(hoursString, "intValue_0"));
+        local minute = (calendar.get_1(::Calendar.staticGet_MINUTE()) + ::jcall(minutesString, "intValue_0"));
+        local second = (calendar.get_1(::Calendar.staticGet_SECOND()) + ::jcall(secondsString, "intValue_0"));
         calendar.set_6(year, month, day, hour, minute, second);
     }
     

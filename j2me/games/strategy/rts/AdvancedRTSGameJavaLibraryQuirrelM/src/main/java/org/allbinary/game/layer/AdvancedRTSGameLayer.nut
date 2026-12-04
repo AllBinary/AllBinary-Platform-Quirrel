@@ -146,7 +146,7 @@
         local geographicMapCellPosition = this.getCurrentGeographicMapCellPosition_0();
         local buildingDirection = ::GeographicMapDirectionUtil.getInstance_0().getDirectionFromCellPositionToAdjacentCellPosition_2(geographicMapCellPosition, cellPosition);
         local angleInfo = this.getRotationAnimationInterface_0().getAngleInfoP_0();
-        local angle = ::FrameUtil.getInstance_0().adjustAngleToFrameAngle_1(::jint(::jint(angleInfo.getAngle_0()) + 90));
+        local angle = ::FrameUtil.getInstance_0().adjustAngleToFrameAngle_1((angleInfo.getAngle_0() + 90));
         local gameKeyEventFactory = ::GameKeyEventFactory.getInstance_0();
         if ((buildingDirection == ::DirectionFactory.getInstance_0().UP)) {
             this.rtsLayer2LogHelper.buildingAbove_1(this);

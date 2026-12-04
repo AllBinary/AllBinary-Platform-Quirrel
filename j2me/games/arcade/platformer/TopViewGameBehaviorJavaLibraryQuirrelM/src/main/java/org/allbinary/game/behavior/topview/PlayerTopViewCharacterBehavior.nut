@@ -48,7 +48,7 @@
     
 
     function isTiledLayerMoveable_3(terrainTiledLayer, x, y) {
-        return ((((::jint(terrainTiledLayer.getXP_0() + ::DisplayInfoSingleton.getInstance_0().getLastWidth_0()) < terrainTiledLayer.getWidth_0()) || (x < 0))) && (((terrainTiledLayer.getXP_0() > 0) || (x > 0))));
+        return (((((terrainTiledLayer.getXP_0() + ::DisplayInfoSingleton.getInstance_0().getLastWidth_0()) < terrainTiledLayer.getWidth_0()) || (x < 0))) && (((terrainTiledLayer.getXP_0() > 0) || (x > 0))));
     }
 }
 

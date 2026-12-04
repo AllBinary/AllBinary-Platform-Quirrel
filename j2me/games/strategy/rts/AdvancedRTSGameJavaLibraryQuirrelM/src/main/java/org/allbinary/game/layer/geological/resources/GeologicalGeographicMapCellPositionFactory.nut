@@ -36,7 +36,7 @@
 
     function getInstance_7(geographicMapInterface, i_column, i_row, columns, rows, width, height) {
         local tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0();
-        local resources = ::jint(this.resourcePerMapCellType[tiledLayer.getCell_2(i_column, i_row)] + ::MyRandomFactory.getInstance_0().getAbsoluteNextInt_1(1000));
+        local resources = (this.resourcePerMapCellType[tiledLayer.getCell_2(i_column, i_row)] + ::MyRandomFactory.getInstance_0().getAbsoluteNextInt_1(1000));
         return ::GeologicalGeographicMapCellPosition().jinit_GeologicalGeographicMapCellPosition_7(i_column, i_row, columns, rows, width, height, ::GeologicalResource().jinit_GeologicalResource_1(resources));
     }
 }

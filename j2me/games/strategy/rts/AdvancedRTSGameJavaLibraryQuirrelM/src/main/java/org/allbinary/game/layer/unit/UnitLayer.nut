@@ -325,7 +325,7 @@
         if (!this.getHealthInterface_0().isAlive_0()) {
             if (this.isReadyForExplosion_0()) {
                 local currentFrame = this.destroyAnimationInterface.getFrame_0();
-                local size = (this.destroyAnimationInterface.getSize_0() - 1);
+                local size = ::jint(this.destroyAnimationInterface.getSize_0() - 1);
                 if ((currentFrame == size)) {
                     if (!this.getHealthInterface_0().isAlive_0()) {
                         this.setDestroyed_1(true);
@@ -350,7 +350,7 @@
 
     function teleportTo_1(geographicMapCellPosition) {
         local point = geographicMapCellPosition.getMidPoint_0();
-        this.setPosition_3(::jint(point.getX_0() - this.getHalfWidth_0()), ::jint(point.getY_0() - this.getHalfHeight_0()), this.z);
+        this.setPosition_3((point.getX_0() - this.getHalfWidth_0()), (point.getY_0() - this.getHalfHeight_0()), this.z);
     }
     
 
@@ -438,7 +438,7 @@
     function fireAll_1(layerManager) {
         local angleInfo = this.rotationAnimationInterfaceP.getAngleInfoP_0();
         local angle = ::jint(((angleInfo.getAngle_0() + this.slightAngle)));
-        this.hashtable.put_2(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(1), ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(::jint(::AngleFactory.getInstance_0().getAt_1(angle).getValue_0())));
+        this.hashtable.put_2(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(1), ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(::AngleFactory.getInstance_0().getAt_1(angle).getValue_0()));
         local salvoInterface = this.getPartInterfaceArray_0()[0];
         salvoInterface.process_3(layerManager, ::jshort(angle), ::jshort(90));
     }
@@ -467,8 +467,8 @@
         local waypointBehaviorBase = this.waypointBehaviorBase;
         local nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition_0();
         local point = nextUnvisitedPathGeographicMapCellPosition.getMidPoint_0();
-        local dx = ::jint((::jint(this.getXP_0() + this.getHalfWidth_0())) - point.getX_0());
-        local dy = ::jint((::jint(this.getYP_0() + this.getHalfHeight_0())) - point.getY_0());
+        local dx = (((this.getXP_0() + this.getHalfWidth_0())) - point.getX_0());
+        local dy = (((this.getYP_0() + this.getHalfHeight_0())) - point.getY_0());
         this.rtsLogHelper.trackTo_5(this, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason);
         this.trackToDXY_2(dx, dy);
     }
@@ -490,13 +490,13 @@
             targetAngle = ::jint(targetAngle + 180);
         }
         local angleInfo = this.rotationAnimationInterfaceP.getAngleInfoP_0();
-        local angle = ::FrameUtil.getInstance_0().adjustAngleToFrameAngle_1(::jint(::jint(angleInfo.getAngle_0()) - 270));
+        local angle = ::FrameUtil.getInstance_0().adjustAngleToFrameAngle_1((angleInfo.getAngle_0() - 270));
         this.rtsLogHelper.turnTo_8(this, dx, dy, angleInfo, angle, this.movementAngle, evading, targetAngle);
         local gameKeyEventFactory = ::GameKeyEventFactory.getInstance_0();
         if (((dx == 0) && (dy == 0))) {
             this.rtsLogHelper.doneMoving_1(this);
             return true;
-        } else if (((::jint(this.movementAngle.getValue_0())) == angle)) {
+        } else if (((this.movementAngle.getValue_0()) == angle)) {
             if (((dx > 0) && (this.movementAngle == this.angleFactory.LEFT))) {
                 this.rtsLogHelper.movingLeft_1(this);
                 return false;
@@ -531,7 +531,7 @@
                         this.handleDeltalY_2(dx, dy);
                     }
                 }
-                local deltaAngle2 = (this.movementAngle.getValue_0() - angle);
+                local deltaAngle2 = ::jint(this.movementAngle.getValue_0() - angle);
                 if ((deltaAngle2 > 0)) {
                     this.rtsLogHelper.rotateRight_1(this);
                     this.getGameKeyEventList_0().add_1(gameKeyEventFactory.getInstanceForKey_2(this, ::Canvas.staticGet_RIGHT()));

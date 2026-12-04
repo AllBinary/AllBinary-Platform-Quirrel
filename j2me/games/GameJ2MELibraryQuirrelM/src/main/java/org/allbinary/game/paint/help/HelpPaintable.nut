@@ -55,11 +55,11 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.titleBeginWidth = ((font.stringWidth_1(this.title) >> (1 & 31)));
+        this.titleBeginWidth = ((font.stringWidth_1(this.title) >> 1));
         this.charHeight = font.getHeight_0();
         local size = this.inputInfo.len();
         for (local index = 0; (index < size); index++) {
-            this.beginWidthArray[index] = ((font.stringWidth_1(this.inputInfo[index]) >> (1 & 31)));
+            this.beginWidthArray[index] = ((font.stringWidth_1(this.inputInfo[index]) >> 1));
         }
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }

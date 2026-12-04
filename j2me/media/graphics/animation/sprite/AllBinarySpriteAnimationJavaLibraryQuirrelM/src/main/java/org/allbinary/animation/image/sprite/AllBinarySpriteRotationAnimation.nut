@@ -25,7 +25,7 @@
     
 
     function jinit_AllBinarySpriteRotationAnimation_3(sprite, image, animationBehavior) {
-        ::HackRotationSpriteIndexedAnimation.jinit_HackRotationSpriteIndexedAnimation_4.call(this, sprite, image, ::AngleInfo.getInstance_1(::jshort((::jint(::jint(::AngleFactory.getInstance_0().TOTAL_ANGLE) / sprite.getRawFrameCount_0())))), animationBehavior);
+        ::HackRotationSpriteIndexedAnimation.jinit_HackRotationSpriteIndexedAnimation_4.call(this, sprite, image, ::AngleInfo.getInstance_1(::jshort(((::AngleFactory.getInstance_0().TOTAL_ANGLE / sprite.getRawFrameCount_0())))), animationBehavior);
         this.initFields_AllBinarySpriteRotationAnimation();
         this.angleInfo.adjustAngle_1(this.sprite.getFrame_0());
         return this;

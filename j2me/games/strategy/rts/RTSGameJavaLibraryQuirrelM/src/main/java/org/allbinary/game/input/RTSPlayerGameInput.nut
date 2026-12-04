@@ -158,8 +158,8 @@
         local geographicMapCompositeInterface = this.gameCanvas.getLayerManager_0();
         local geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0];
         local allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0();
-        local x = ::jint(point.getX_0() + allBinaryTiledLayer.getXP_0());
-        local y = ::jint(point.getY_0() + allBinaryTiledLayer.getYP_0());
+        local x = (point.getX_0() + allBinaryTiledLayer.getXP_0());
+        local y = (point.getY_0() + allBinaryTiledLayer.getYP_0());
         local geographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(x, y);
         if ((geographicMapCellPosition != ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             ::SecondaryPlayerQueueFactory.getInstance_0().add_1(::SelectSound.getInstance_0());
@@ -197,13 +197,13 @@
                 local rtsLayer = list.get_1(index);
                 width = rtsLayer.getWidth_0();
                 height = rtsLayer.getHeight_0();
-                graphics.drawRect_4(::jint(rtsLayer.getXP_0() - allBinaryTiledLayer.getXP_0()), ::jint(rtsLayer.getYP_0() - allBinaryTiledLayer.getYP_0()), width, height);
+                graphics.drawRect_4((rtsLayer.getXP_0() - allBinaryTiledLayer.getXP_0()), (rtsLayer.getYP_0() - allBinaryTiledLayer.getYP_0()), width, height);
             }
         } else if ((geographicMapCellPosition != ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             local point = geographicMapCellPosition.getPoint_0();
             width = allBinaryTiledLayer.getCellWidth_0();
             height = allBinaryTiledLayer.getCellHeight_0();
-            graphics.drawRect_4(::jint(point.getX_0() - allBinaryTiledLayer.getXP_0()), ::jint(point.getY_0() - allBinaryTiledLayer.getYP_0()), width, height);
+            graphics.drawRect_4((point.getX_0() - allBinaryTiledLayer.getXP_0()), (point.getY_0() - allBinaryTiledLayer.getYP_0()), width, height);
         }
     }
     

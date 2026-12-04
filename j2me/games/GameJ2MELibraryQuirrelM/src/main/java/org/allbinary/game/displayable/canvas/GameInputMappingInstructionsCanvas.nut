@@ -87,7 +87,7 @@
         this.myFontProcessor.process_1(graphics);
         this.colorFillPaintable.paint_1(graphics);
         local halfWidth = this.displayInfo.getLastHalfWidth_0();
-        local beginWidth = ((graphics.getFont_0().stringWidth_1(this.TITLE) >> (1 & 31)));
+        local beginWidth = ((graphics.getFont_0().stringWidth_1(this.TITLE) >> 1));
         graphics.setColor_1(this.foregroundColor);
         graphics.drawString_4(this.TITLE, ::jint(halfWidth - beginWidth), this.fontHeight, this.anchor);
         this.drawStringUtil.drawCenterStrings_6(graphics, this.instructions, this.displayInfo.getLastWidth_0(), this.fontHeight, halfWidth, (3 * this.fontHeight));

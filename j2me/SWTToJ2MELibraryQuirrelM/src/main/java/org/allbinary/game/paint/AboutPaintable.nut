@@ -66,14 +66,14 @@
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
         this.charHeight = font.getHeight_0();
-        this.aboutBeginWidth = ((font.stringWidth_1(this.ABOUT) >> (1 & 31)));
+        this.aboutBeginWidth = ((font.stringWidth_1(this.ABOUT) >> 1));
         local infoSize = this.info.len();
         for (local index = 0; (index < infoSize); index++) {
-            this.infoBeginWidth[index] = ((font.stringWidth_1(this.info[index]) >> (1 & 31)));
+            this.infoBeginWidth[index] = ((font.stringWidth_1(this.info[index]) >> 1));
         }
         local size = this.developers.len();
         for (local index = 0; (index < size); index++) {
-            this.developersBeginWidth[index] = ((font.stringWidth_1(this.developers[index]) >> (1 & 31)));
+            this.developersBeginWidth[index] = ((font.stringWidth_1(this.developers[index]) >> 1));
         }
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }

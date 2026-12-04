@@ -57,8 +57,8 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.COPYRIGHT_Y = ::jint(2 * font.getHeight_0());
-        this.beginWidth = ((font.stringWidth_1(this.COPYRIGHT) >> (1 & 31)));
+        this.COPYRIGHT_Y = (2 * font.getHeight_0());
+        this.beginWidth = ((font.stringWidth_1(this.COPYRIGHT) >> 1));
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }
     

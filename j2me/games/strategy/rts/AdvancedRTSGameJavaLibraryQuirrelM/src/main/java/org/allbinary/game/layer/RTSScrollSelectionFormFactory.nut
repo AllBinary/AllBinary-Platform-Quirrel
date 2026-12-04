@@ -34,8 +34,8 @@
         local basicColorFactory = ::BasicColorFactory.getInstance_0();
         local touchButtonLocationHelper = ::TouchButtonLocationHelper().jinit_TouchButtonLocationHelper_0();
         local displayInfo = ::DisplayInfoSingleton.getInstance_0();
-        local menuX = ::jint(::CommonButtons.getInstance_0().STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf_0());
-        local width = ::jint(displayInfo.getLastWidth_0() - (::jint(menuX * 2)));
+        local menuX = (::CommonButtons.getInstance_0().STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf_0());
+        local width = (displayInfo.getLastWidth_0() - (::jint(menuX * 2)));
         local menuRectangle = ::Rectangle().jinit_Rectangle_3(::PointFactory.getInstance_0().createXY_2(menuX, 16), width, ::CommonButtons.getInstance_0().STANDARD_BUTTON_SIZE);
         return ::MultipleScrollSelectionHorizontalForm.createForm_7(formLabel, items, menuRectangle, ::FormTypeFactory.getInstance_0().HORIZONTAL_FORM, 0, basicColorFactory.BLACK, basicColorFactory.WHITE);
     }

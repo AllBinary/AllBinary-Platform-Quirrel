@@ -78,7 +78,7 @@
             local index3 = 0;
             for (local index = 0; (index < width); index++) {
                 for (local index2 = 0; (index2 < height); index2++) {
-                    index3 = ::jint((::jint(index2 * imageData.bytesPerLine)) + (::jint(index * 4)));
+                    index3 = (((index2 * imageData.bytesPerLine)) + (::jint(index * 4)));
                     rx = (((imageData.data[index3] & 0xFF)) << 16);
                     gx = (((imageData.data[::jint(index3 + 1)] & 0xFF)) << 8);
                     bx = ((imageData.data[::jint(index3 + 2)] & 0xFF));

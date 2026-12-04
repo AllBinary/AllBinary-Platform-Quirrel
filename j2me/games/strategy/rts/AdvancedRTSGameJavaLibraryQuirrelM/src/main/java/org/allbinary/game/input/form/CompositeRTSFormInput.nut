@@ -68,7 +68,7 @@
 
     function processGameSpecific_5(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index) {
         local commonStrings = ::CommonStrings.getInstance_0();
-        this.logUtil.putF_3((((::CommonLabels.getInstance_0().INDEX_LABEL + ::jstr(index)) + " > ") + ::jstr(this.itemIndex[0])), this, commonStrings.PROCESS);
+        this.logUtil.putF_3(((::jstr((::CommonLabels.getInstance_0().INDEX_LABEL + index)) + " > ") + ::jstr(this.itemIndex[0])), this, commonStrings.PROCESS);
         if ((this.isStickyItemSelected_0() && (associatedRtsLayer == ::CollidableDestroyableDamageableLayer.getNullInstance_0()))) {
             if ((this.getSelectedStickyItemIndex_0() <= this.itemIndex[0])) {
                 this.rtsFormInputArray[0].processGameSpecific_5(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);

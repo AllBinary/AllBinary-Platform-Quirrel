@@ -101,12 +101,12 @@
         this.line.setP1_1(this.previous);
         this.line.setP2_1(current);
         local minimumMotionGesture = ::MotionGestureConfigurationFactory.getInstance_0().getMinimumMotionGesture_0();
-        if (((this.j2seMath.abs_1(::jtofloat(this.line.getDeltaX_0())) < minimumMotionGesture) && (this.j2seMath.abs_1(::jtofloat(this.line.getDeltaY_0())) < minimumMotionGesture))) {
+        if (((this.j2seMath.abs_1(::jtofloat(this.line.getDeltaX_0())) < ::jtofloat(minimumMotionGesture)) && (this.j2seMath.abs_1(::jtofloat(this.line.getDeltaY_0())) < ::jtofloat(minimumMotionGesture)))) {
             this.intermediate = current;
             return;
         }
         local gradient = this.line.getGradient_0();
-        local absGradient = (this.j2seMath.abs_1(::jtofloat(gradient))).tofloat();
+        local absGradient = this.j2seMath.abs_1(::jtofloat(gradient));
         local conf = ::MotionGestureConfigurationFactory.getInstance_0();
         local touchMotionGestureFactory = ::TouchMotionGestureFactory.getInstance_0();
         local newMotionGesture = touchMotionGestureFactory.NO_MOTION;

@@ -56,8 +56,8 @@
 
     function getAll_4(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList) {
         reusableList.clear_0();
-        local columns = ::jint(layerInterface.getWidth_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellWidth_0());
-        local rows = ::jint(layerInterface.getHeight_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellHeight_0());
+        local columns = (layerInterface.getWidth_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellWidth_0());
+        local rows = (layerInterface.getHeight_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellHeight_0());
         if ((columns == 0)) {
             columns = 1;
         }
