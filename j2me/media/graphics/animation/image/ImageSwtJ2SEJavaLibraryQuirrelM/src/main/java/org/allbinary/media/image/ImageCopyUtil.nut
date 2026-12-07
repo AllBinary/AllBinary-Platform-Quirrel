@@ -168,35 +168,35 @@
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2;
                 openGLESImageProperties.scaleY2 = (::jtofloat((::jtofloat(height)) / ::jtofloat(openGLHeight)));
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2;
-                openGLESImageProperties.scaleX = (openGLESImageProperties.scaleX * ::jtofloat(0.75));
-                openGLESImageProperties.scaleY = (openGLESImageProperties.scaleY * ::jtofloat(0.75));
+                openGLESImageProperties.scaleX = ::jtofloat(openGLESImageProperties.scaleX * ::jtofloat(0.75));
+                openGLESImageProperties.scaleY = ::jtofloat(openGLESImageProperties.scaleY * ::jtofloat(0.75));
                 if (((originalImage.getHeight_0() % 2) != 0)) {
-                    openGLESImageProperties.scaleX2 = (openGLESImageProperties.scaleX2 + ::jtofloat(::jtofloat(1.0) / ::jtofloat(openGLWidth)));
-                    openGLESImageProperties.scaleY2 = (openGLESImageProperties.scaleY2 + ::jtofloat(::jtofloat(1.0) / ::jtofloat(openGLHeight)));
+                    openGLESImageProperties.scaleX2 = ::jtofloat(openGLESImageProperties.scaleX2 + ::jtofloat(::jtofloat(1.0) / ::jtofloat(openGLWidth)));
+                    openGLESImageProperties.scaleY2 = ::jtofloat(openGLESImageProperties.scaleY2 + ::jtofloat(::jtofloat(1.0) / ::jtofloat(openGLHeight)));
                 }
                 image = ::SwtOpenGLESImageBridge.asImage_1(openGLESImage);
             } else {
                 image = originalImage;
                 local openGLESImage = ::SwtOpenGLESImageBridge.getOpenGLESImage_1(::SwtOpenGLESImageBridge.addImage_2(this.openGLUtil, image));
                 local openGLESImageProperties = openGLESImage.openGLESImageProperties;
-                openGLESImageProperties.scaleX2 = ::jtofloat((((::jtofloat(width)) / openGLESImage.getWidth_0())));
+                openGLESImageProperties.scaleX2 = (::jtofloat((::jtofloat(width)) / ::jtofloat(openGLESImage.getWidth_0())));
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2;
-                openGLESImageProperties.scaleY2 = ::jtofloat((((::jtofloat(height)) / openGLESImage.getHeight_0())));
+                openGLESImageProperties.scaleY2 = (::jtofloat((::jtofloat(height)) / ::jtofloat(openGLESImage.getHeight_0())));
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2;
                 if (::jcall(::jcall(image, "getName_0"), "startsWith_1", this.INFORMATION)) {
                     openGLESImage.openGLESImageTranslate = ::OpenGLESDeviceImageTranslate().jinit_OpenGLESDeviceImageTranslate_0();
                     local openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate;
-                    openGLESDeviceImageTranslate.translateX = ((displayInfoSingleton.getLastWidth_0() / ::jtofloat(1.4)) / openGLESImageProperties.scaleX);
-                    openGLESDeviceImageTranslate.translateY = ((displayInfoSingleton.getLastHeight_0() / 4) / openGLESImageProperties.scaleY);
-                    openGLESImageProperties.scaleX = (openGLESImageProperties.scaleX * ::jtofloat(0.25));
-                    openGLESImageProperties.scaleY = (openGLESImageProperties.scaleY * ::jtofloat(0.25));
+                    openGLESDeviceImageTranslate.translateX = ::jtofloat(::jtofloat(::jtofloat(displayInfoSingleton.getLastWidth_0()) / ::jtofloat(1.4)) / openGLESImageProperties.scaleX);
+                    openGLESDeviceImageTranslate.translateY = ::jtofloat(::jtofloat(::jint(displayInfoSingleton.getLastHeight_0() / 4)) / openGLESImageProperties.scaleY);
+                    openGLESImageProperties.scaleX = ::jtofloat(openGLESImageProperties.scaleX * ::jtofloat(0.25));
+                    openGLESImageProperties.scaleY = ::jtofloat(openGLESImageProperties.scaleY * ::jtofloat(0.25));
                 } else {
-                    openGLESImageProperties.scaleX = (openGLESImageProperties.scaleX * ::jtofloat(0.75));
-                    openGLESImageProperties.scaleY = (openGLESImageProperties.scaleY * ::jtofloat(0.75));
+                    openGLESImageProperties.scaleX = ::jtofloat(openGLESImageProperties.scaleX * ::jtofloat(0.75));
+                    openGLESImageProperties.scaleY = ::jtofloat(openGLESImageProperties.scaleY * ::jtofloat(0.75));
                     if (::jcall(::jcall(image, "getName_0"), "startsWith_1", this.LEADERBOARD)) {
                         openGLESImage.openGLESImageTranslate = ::OpenGLESDeviceImageTranslate().jinit_OpenGLESDeviceImageTranslate_0();
                         local openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate;
-                        openGLESDeviceImageTranslate.translateX = ((-displayInfoSingleton.getLastWidth_0() / 40) / openGLESImageProperties.scaleX);
+                        openGLESDeviceImageTranslate.translateX = ::jtofloat(::jtofloat(::jint(::jint(-displayInfoSingleton.getLastWidth_0()) / 40)) / openGLESImageProperties.scaleX);
                     }
                     if (::jcall(::jcall(image, "getName_0"), "startsWith_1", this.LEADERBOARD)) {
                     } else {
@@ -237,8 +237,8 @@
             this.logUtil.putF_3(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return originalImage;
         }
-        local newWidth = ::jint(((originalImage.getWidth_0() * canvasScale)));
-        local newHeight = ::jint(((originalImage.getHeight_0() * canvasScale)));
+        local newWidth = ::jd2i((::jtofloat(::jtofloat(originalImage.getWidth_0()) * canvasScale)));
+        local newHeight = ::jd2i((::jtofloat(::jtofloat(originalImage.getHeight_0()) * canvasScale)));
         if (resize) {
             if ((newWidth < newHeight)) {
                 newWidth = newHeight;
@@ -251,10 +251,10 @@
         if (image.isMutable_0()) {
             local originalImageData = (originalImage.getImage_0()).getImageData_0();
             local mutableImage2 = image;
-            local halfWidthDelta = (((newWidth - originalImage.getWidth_0())) / 2);
-            local halfHeightDelta = (((newHeight - originalImage.getHeight_0())) / 2);
-            local originalPixelArray = ::jnewarray((originalImage.getWidth_0() * originalImage.getHeight_0()), 0);
-            local newPixelArray = ::jnewarray((image.getWidth_0() * image.getHeight_0()), 0);
+            local halfWidthDelta = ::jint((::jint(newWidth - originalImage.getWidth_0())) / 2);
+            local halfHeightDelta = ::jint((::jint(newHeight - originalImage.getHeight_0())) / 2);
+            local originalPixelArray = ::jnewarray(::jint(originalImage.getWidth_0() * originalImage.getHeight_0()), 0);
+            local newPixelArray = ::jnewarray(::jint(image.getWidth_0() * image.getHeight_0()), 0);
             local width = originalImage.getWidth_0();
             local height = originalImage.getHeight_0();
             for (local i = 0; (i < height); i++) {
@@ -270,10 +270,10 @@
         } else {
             local originalImmutableImage = image;
             local originalImageData = (originalImage.getImage_0()).getImageData_0();
-            local halfWidthDelta = (((newWidth - originalImage.getWidth_0())) / 2);
-            local halfHeightDelta = (((newHeight - originalImage.getHeight_0())) / 2);
-            local originalPixelArray = ::jnewarray((originalImage.getWidth_0() * originalImage.getHeight_0()), 0);
-            local newPixelArray = ::jnewarray((image.getWidth_0() * image.getHeight_0()), 0);
+            local halfWidthDelta = ::jint((::jint(newWidth - originalImage.getWidth_0())) / 2);
+            local halfHeightDelta = ::jint((::jint(newHeight - originalImage.getHeight_0())) / 2);
+            local originalPixelArray = ::jnewarray(::jint(originalImage.getWidth_0() * originalImage.getHeight_0()), 0);
+            local newPixelArray = ::jnewarray(::jint(image.getWidth_0() * image.getHeight_0()), 0);
             local width = originalImage.getWidth_0();
             local height = originalImage.getHeight_0();
             for (local i = 0; (i < height); i++) {

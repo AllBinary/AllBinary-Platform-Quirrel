@@ -70,7 +70,7 @@
 
     function create_2(width, height) {
         local display = ::BareMain.staticGet_shell().getDisplay_0();
-        return ::Image().jinit_Image_3(display, width, height);
+        return ::EclipseImage().jinit_EclipseImage_3(display, width, height);
     }
     
 
@@ -82,8 +82,8 @@
         for (local index = 0; (index < size); index++) {
             bufferedImage = bufferedImageArray[index];
             imageData = bufferedImage.getImageData_0();
-            local newWidth = ::jint((((imageData.width * percent) / 100)));
-            local newHeight = ::jint((((imageData.height * percent) / 100)));
+            local newWidth = (::jint(::jint(imageData.width * percent) / 100));
+            local newHeight = (::jint(::jint(imageData.height * percent) / 100));
             scaledBufferedImageArray[index] = this.createBufferedImage5_4(bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
@@ -98,8 +98,8 @@
         for (local index = 0; (index < size); index++) {
             bufferedImage = bufferedImageArray[index];
             imageData = bufferedImage.getImageData_0();
-            local newWidth = ::jint(((imageData.width * percent)));
-            local newHeight = ::jint(((imageData.height * percent)));
+            local newWidth = ::jd2i((::jtofloat(::jtofloat(imageData.width) * percent)));
+            local newHeight = ::jd2i((::jtofloat(::jtofloat(imageData.height) * percent)));
             scaledBufferedImageArray[index] = this.createBufferedImage5_4(bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
@@ -128,8 +128,8 @@
 
     function createBufferedImage6_5(bufferedImage, newWidth, newHeight, scale, allowTranslate) {
         local imageData = bufferedImage.getImageData_0();
-        local width = imageData.width;
-        local height = imageData.height;
+        local width = ::jtofloat(imageData.width);
+        local height = ::jtofloat(imageData.height);
         local d_newWidth = ::jtofloat(newWidth);
         local d_newHeight = ::jtofloat(newHeight);
         local widthRatio = ::jtofloat(d_newWidth / width);
@@ -148,7 +148,7 @@
             dy = ::jtofloat((::jtofloat(::jtofloat(newHeight) - height)) / 2.0);
             this.logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1("Translate dx: ").appendfloat_1(dx).append_1(" dy: ").appendfloat_1(dy), "toString_0"), this, this.CREATE_BUFFERED_IMAGE);
         }
-        local newBufferedImage = ::Image().jinit_Image_3(::BareMain.staticGet_shell().getDisplay_0(), newWidth, newHeight);
+        local newBufferedImage = ::EclipseImage().jinit_EclipseImage_3(::BareMain.staticGet_shell().getDisplay_0(), newWidth, newHeight);
         local gc = ::GC().jinit_GC_1(newBufferedImage);
         local affineTransform = ::Transform().jinit_Transform_1(gc.getDevice_0());
         affineTransform.scale_2(ratioX, ratioY);
@@ -163,7 +163,7 @@
     
 
     function drawTransformedImage_6(image, parent, dx, dy, width, height) {
-        local imageCanvas = ::Canvas().jinit_Canvas_2(parent, ::SWT.staticGet_NONE());
+        local imageCanvas = ::EclipseCanvas().jinit_EclipseCanvas_2(parent, ::SWT.staticGet_NONE());
         imageCanvas.addPaintListener_1((class(::PaintListener) {
             
 
@@ -186,11 +186,11 @@
         local imageData = bufferedImage.getImageData_0();
         stringBuffer.append_1(" org.eclipse.swt.graphics.Image: ");
         stringBuffer.append_1(commonLabels.WIDTH_LABEL);
-        stringBuffer.appendint_1(::jint(imageData.width));
+        stringBuffer.appendint_1(imageData.width);
         stringBuffer.append_1(commonLabels.HEIGHT_LABEL);
-        stringBuffer.appendint_1(::jint(imageData.height));
+        stringBuffer.appendint_1(imageData.height);
         stringBuffer.append_1(" Type: ");
-        stringBuffer.appendint_1(::jint(imageData.type_));
+        stringBuffer.appendint_1(imageData.type_);
         return ::jcall(stringBuffer, "toString_0");
     }
 }

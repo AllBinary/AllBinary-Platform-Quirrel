@@ -63,7 +63,11 @@
         function process_0() {
             this.pathFindingThreadPool.runAPriorityTask_0();
         }
-    })().jinit_Processor_0();
+    function janoninit() {
+            this.pathFindingThreadPool = ::PathFindingThreadPool.getInstance_0();
+        return this;
+    }
+    })().jinit_Processor_0().janoninit();
         this.inGameProcessor = ::Processor.getInstance_0();
         this.progressEndListener = ::ProgressEndListener.staticGet_instance();
         this.backgroundLabel = "Background AI Game Loading...";

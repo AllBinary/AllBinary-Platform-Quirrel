@@ -112,7 +112,7 @@
         }
         local firstBufferedImage = bufferedImageArray[0];
         local imageData = firstBufferedImage.getImageData_0();
-        local bufferedImage = this.imageUtil.create_2((imageData.width * columns), (imageData.height * rows));
+        local bufferedImage = this.imageUtil.create_2(::jint(imageData.width * columns), ::jint(imageData.height * rows));
         local gc = ::GC().jinit_GC_1(bufferedImage);
         gc.setAntialias_1(::SWT.staticGet_ON());
         gc.setInterpolation_1(::SWT.staticGet_HIGH());
@@ -126,7 +126,7 @@
             }
             nextBufferedImage = bufferedImageArray[index];
             imageData = nextBufferedImage.getImageData_0();
-            gc.drawImage_9(bufferedImage, 0, 0, bufferedImage.getBounds_0().width, bufferedImage.getBounds_0().height, (imageData.width * columnIndex), (imageData.height * rowIndex), imageData.width, imageData.height);
+            gc.drawImage_9(bufferedImage, 0, 0, bufferedImage.getBounds_0().width, bufferedImage.getBounds_0().height, ::jint(imageData.width * columnIndex), ::jint(imageData.height * rowIndex), imageData.width, imageData.height);
             columnIndex++;
         }
         gc.dispose_0();

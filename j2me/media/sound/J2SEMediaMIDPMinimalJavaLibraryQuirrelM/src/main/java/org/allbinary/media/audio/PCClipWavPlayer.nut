@@ -58,23 +58,7 @@
     
 
     function close_0() {
-        ::MusicThreadPool.getInstance_0().runTask_1((class(::ARunnable) {
-            
-
-            function run_0() {
-                try {
-                    this.close2_0();
-                } catch (jcaught1v) {
-                    local jcaught1 = ::jcatch(jcaught1v);
-                    if (::jinstanceof(jcaught1, "Exception")) {
-                        local e = jcaught1;
-                    ::PreLogUtil.putOE_4(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
-                    } else {
-                        throw jcaught1;
-                    }
-                }
-            }
-        })().jinit_ARunnable_0());
+        ::MusicThreadPool.getInstance_0().runTask_1(::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1().jinit_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1_1(this));
     }
     
 
@@ -91,23 +75,7 @@
     
 
     function start_0() {
-        ::MusicThreadPool.getInstance_0().runTask_1((class(::ARunnable) {
-            
-
-            function run_0() {
-                try {
-                    this.start2_0();
-                } catch (jcaught2v) {
-                    local jcaught2 = ::jcatch(jcaught2v);
-                    if (::jinstanceof(jcaught2, "Exception")) {
-                        local e = jcaught2;
-                    ::PreLogUtil.putOE_4(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
-                    } else {
-                        throw jcaught2;
-                    }
-                }
-            }
-        })().jinit_ARunnable_0());
+        ::MusicThreadPool.getInstance_0().runTask_1(::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1().jinit_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1_1(this));
     }
     
 
@@ -128,23 +96,7 @@
     
 
     function stop_0() {
-        ::MusicThreadPool.getInstance_0().runTask_1((class(::ARunnable) {
-            
-
-            function run_0() {
-                try {
-                    this.stop2_0();
-                } catch (jcaught3v) {
-                    local jcaught3 = ::jcatch(jcaught3v);
-                    if (::jinstanceof(jcaught3, "Exception")) {
-                        local e = jcaught3;
-                    ::PreLogUtil.putOE_4(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
-                    } else {
-                        throw jcaught3;
-                    }
-                }
-            }
-        })().jinit_ARunnable_0());
+        ::MusicThreadPool.getInstance_0().runTask_1(::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1().jinit_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1_1(this));
     }
     
 
@@ -198,6 +150,108 @@
             }
         }
     }
+}
+
+::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 <- class(::ARunnable) {
+    static jclassname = "PCClipWavPlayer_PCClipWavPlayer_Anon_close_1";
+    static jpackage = "org.allbinary.media.audio";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1() {
+            ;
+    }
+        
+
+        function jinit_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1_1(jouter) {
+            ::ARunnable.jinit_ARunnable_0.call(this);
+            this.initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function run_0() {
+            try {
+                this.jouter.close2_0();
+            } catch (jcaught1v) {
+                local jcaught1 = ::jcatch(jcaught1v);
+                if (::jinstanceof(jcaught1, "Exception")) {
+                    local e = jcaught1;
+                ::PreLogUtil.putOE_4(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+                } else {
+                    throw jcaught1;
+                }
+            }
+        }
+}
+
+::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 <- class(::ARunnable) {
+    static jclassname = "PCClipWavPlayer_PCClipWavPlayer_Anon_start_1";
+    static jpackage = "org.allbinary.media.audio";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1() {
+            ;
+    }
+        
+
+        function jinit_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1_1(jouter) {
+            ::ARunnable.jinit_ARunnable_0.call(this);
+            this.initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function run_0() {
+            try {
+                this.jouter.start2_0();
+            } catch (jcaught2v) {
+                local jcaught2 = ::jcatch(jcaught2v);
+                if (::jinstanceof(jcaught2, "Exception")) {
+                    local e = jcaught2;
+                ::PreLogUtil.putOE_4(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+                } else {
+                    throw jcaught2;
+                }
+            }
+        }
+}
+
+::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 <- class(::ARunnable) {
+    static jclassname = "PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1";
+    static jpackage = "org.allbinary.media.audio";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1() {
+            ;
+    }
+        
+
+        function jinit_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1_1(jouter) {
+            ::ARunnable.jinit_ARunnable_0.call(this);
+            this.initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function run_0() {
+            try {
+                this.jouter.stop2_0();
+            } catch (jcaught3v) {
+                local jcaught3 = ::jcatch(jcaught3v);
+                if (::jinstanceof(jcaught3, "Exception")) {
+                    local e = jcaught3;
+                ::PreLogUtil.putOE_4(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+                } else {
+                    throw jcaught3;
+                }
+            }
+        }
 }
 
 

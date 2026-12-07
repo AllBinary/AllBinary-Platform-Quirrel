@@ -121,7 +121,18 @@
             gl.glDisable_1(::GL10.staticGet_GL_TEXTURE_2D());
             gl.glPopMatrix_0();
         }
-    })().jinit_OpenGLESImageDraw_0();
+    function janoninit() {
+            this.glUtil = ::GLUtil.getInstance_0();
+            this.displayInfoSingleton = ::DisplayInfoSingleton.getInstance_0();
+            this.textureVertexFloatBuffer = this.textureVertexFloatBuffer;
+            this.regionTextureRectangleFloatArray = ::jnewarray(8, 0.0);
+            this.regionTextureVertexFloatBuffer = ::ByteBuffer.allocateDirect_1(::jint(::jint(4 * 4) * 2)).order_1(::ByteOrder.nativeOrder_0()).asFloatBuffer_0();
+            this.regionRectangleFloatArray = [::jtofloat(0.0), ::jtofloat(0.0), ::jtofloat(0.0), ::jtofloat(0.0), ::jtofloat(0.0), ::jtofloat(0.0), ::jtofloat(0.0), ::jtofloat(0.0), ::jtofloat(0.0), ::jtofloat(0.0), ::jtofloat(0.0), ::jtofloat(0.0)];
+            this.regionRectangleVertexFloatBuffer = ::ByteBuffer.allocateDirect_1(::jint(::jint(4 * 4) * 3)).order_1(::ByteOrder.nativeOrder_0()).asFloatBuffer_0();
+            this.openGLESImageProperties = this.openGLESImageProperties;
+        return this;
+    }
+    })().jinit_OpenGLESImageDraw_0().janoninit();
         this.openGLESImageDraw = ::OpenGLESImageDraw.getInstance_0();
     }
     

@@ -88,16 +88,16 @@
         local commonSeps = ::CommonSeps.getInstance_0();
         local index = ::jcall(resource, "indexOf_1", commonSeps.COLON);
         local resourcePath = ::jcall(resource, "substring_1", ::jint(index + startIndex));
-        local inputStream = ::jgetclass(resource).getResourceAsStream_1(resourcePath);
+        local inputStream = ::ClassLoader.getClassResourceAsStream_2(::jgetclass(resource), resourcePath);
         if ((inputStream != null)) {
             return inputStream;
         }
         local classLoader = ::ResourceUtil.staticGet_classLoader();
-        inputStream = classLoader.getResourceAsStream_1(resourcePath);
+        inputStream = ::jcall(classLoader, "getResourceAsStream_1", resourcePath);
         if ((inputStream != null)) {
             return inputStream;
         }
-        inputStream = ::Thread.currentThread_0().getContextClassLoader_0().getResourceAsStream_1(resourcePath);
+        inputStream = ::jcall(::Thread.currentThread_0().getContextClassLoader_0(), "getResourceAsStream_1", resourcePath);
         if ((inputStream != null)) {
             return inputStream;
         }
