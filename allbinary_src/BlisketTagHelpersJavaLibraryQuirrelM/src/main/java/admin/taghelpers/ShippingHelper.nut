@@ -30,11 +30,11 @@
     function initFields_ShippingHelper() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.storeFrontInterface = null;
-        this.propertiesHashMap = null;
         ;
         ;
-        this.shippingType = null;
+        ;
+        ;
+        ;
     }
     
 

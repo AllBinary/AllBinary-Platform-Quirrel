@@ -254,7 +254,7 @@
             local backupFile = ::AbFile.createAbFile_2(path, (tableName + this.EXTENSION));
             local bufferedLineReader = ::BufferedLineReader().jinit_BufferedLineReader_1(backupFile);
             local size = bufferedLineReader.getSize_0();
-            local section = ((size / ::jcall(portion.getTotal_0(), "intValue_0")) + 1);
+            local section = (::jldiv(size, ::jcall(portion.getTotal_0(), "intValue_0")) + 1);
             local start = (section * current);
             local end = (start + section);
             if ((end > size)) {

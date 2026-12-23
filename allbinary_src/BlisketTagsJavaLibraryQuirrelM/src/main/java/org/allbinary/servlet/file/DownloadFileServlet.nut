@@ -40,14 +40,14 @@
 
     function processRequest_2(request, response) {
         local inputStream = null;
-        local jthrown0 = null;
+        local jthrown0 = null; local jfin0 = null; local jret0 = null;
         try {
             try {
             ::BlisketServletUtil.getInstance_0().init_1(request);
             local requestPath = request.getRequestURI_0();
             if ((requestPath == null)) {
                 response.sendError_1(::HttpServletResponse.staticGet_SC_NOT_FOUND());
-                return;
+                { jret0 = null; jfin0 = "r:"; throw ::jfinallyjump; }
             }
             local beginIndex = ::jcall(requestPath, "indexOf_1", this.DOWNLOAD);
             local filePath = ::StringUtil.getInstance_0().EMPTY_STRING;
@@ -59,7 +59,7 @@
             local file = ::AbFile.createAbFile_1((::URLGLOBALS.getWebappPath_0() + filePath));
             if (!file.exists_0()) {
                 response.sendError_1(::HttpServletResponse.staticGet_SC_NOT_FOUND());
-                return;
+                { jret0 = null; jfin0 = "r:"; throw ::jfinallyjump; }
             }
             local hashMap = ::StdUtil.getInstance_0().createHashMap_0();
             local authenticationHelper = ::AuthenticationHelperFactory().jinit_AuthenticationHelperFactory_0().getInstance_2(hashMap, request);
@@ -99,12 +99,15 @@
             }
         }
         } catch (jfinally0) {
-            jthrown0 = jfinally0;
+            if (jfinally0 != ::jfinallyjump) jthrown0 = jfinally0;
         }
             ::StreamUtil.getInstance_0().close_1(response.getOutputStream_0());
             if (!::StreamUtil.getInstance_0().close_1(inputStream)) {
             }
         if (jthrown0 != null) throw jthrown0;
+        if (jfin0 != null) {
+            if (jfin0 == "r:") return jret0;
+        }
     }
     
 

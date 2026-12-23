@@ -23,8 +23,8 @@
     name = null;
 
     function initFields_PaymentGatewayPrimaryKey() {
-        this.storeName = null;
-        this.name = null;
+        ;
+        ;
     }
     
 
@@ -59,8 +59,8 @@
 
     function toString_0() {
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();
-        stringBuffer.append_1(::jcall("PaymentGatewayPrimaryKey", "getName_0"));
-        stringBuffer.append_1(::jcall("StoreFront", "getName_0"));
+        stringBuffer.append_1(::jcall("org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPrimaryKey", "getName_0"));
+        stringBuffer.append_1(::jcall("org.allbinary.business.context.modules.storefront.StoreFront", "getName_0"));
         stringBuffer.append_1(" =");
         stringBuffer.append_1(this.getStoreName_0());
         stringBuffer.append_1(::CommonSeps.getInstance_0().SPACE);

@@ -78,7 +78,7 @@
             if ((::jcall(::TsUtil.getInstance_0(), "compareTo_2", resource, ::Manager.staticGet_TONE_DEVICE_LOCATOR()) == 0)) {
                 return ::Manager.createPlayer_1(resource);
             } else {
-                local inputStream = ::ResourceUtil.getInstance_0().getResourceAsStream_1(resource);
+                local inputStream = ::jcall(::ResourceUtil.getInstance_0(), "getResourceAsStream_1", resource);
                 return ::MIDPUtil.getInstance_0().createPlayerFromInputStream_2(inputStream, ::jcall(::AudioContentTypeDataFactory.getInstance_0().MIME_AUDIO_WAV, "getName_0"));
             }
         } else {

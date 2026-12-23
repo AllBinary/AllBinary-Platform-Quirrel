@@ -10,7 +10,7 @@
 
     function initFields_StringMaker() {
         ;
-        this.currentLength = 0;
+        ;
     }
     
 

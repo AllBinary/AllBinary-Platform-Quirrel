@@ -23,8 +23,8 @@
     reverse = 0;
 
     function initFields_BasicAccelerationProperties() {
-        this.forward = 0;
-        this.reverse = 0;
+        ;
+        ;
     }
     
 

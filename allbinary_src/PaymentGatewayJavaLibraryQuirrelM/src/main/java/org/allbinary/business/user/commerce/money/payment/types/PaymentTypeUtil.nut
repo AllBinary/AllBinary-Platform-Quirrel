@@ -50,6 +50,8 @@
     
 
     function jstaticinit() {
+        {
+        }
     }
     
 

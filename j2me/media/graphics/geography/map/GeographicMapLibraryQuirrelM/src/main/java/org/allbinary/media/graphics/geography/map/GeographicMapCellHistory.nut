@@ -39,7 +39,7 @@
         this.MISSED_INFO = "Missed";
         this.animation = ::TextAnimation().jinit_TextAnimation_2(this.MISSED_INFO, ::AnimationBehavior.getInstance_0());
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
-        this.totalVisited = 0;
+        ;
         this.halfWidth = 0;
         this.fontHeight = 0;
         this.RED = ::jcall(::BasicColorFactory.getInstance_0().RED, "intValue_0");
@@ -194,7 +194,7 @@
             local TRUE = this.booleanFactory.TRUE;
             if ((value != TRUE)) {
                 this.visitedList.set_2(index, TRUE);
-                this.totalVisited++;
+                this.totalVisited += (this.totalVisited != 2147483647 ? 1 : -4294967295);
                 return true;
             }
         } else {
@@ -245,10 +245,10 @@
     
 
     function paintNotVisitedRelativeToPoint_3(graphics, tiledLayer, point) {
-        local x = (point.getX_0() - tiledLayer.getXP_0());
-        local y = (point.getY_0() - tiledLayer.getYP_0());
+        local x = ::jint(point.getX_0() - tiledLayer.getXP_0());
+        local y = ::jint(point.getY_0() - tiledLayer.getYP_0());
         if ((this.halfWidth == 0)) {
-            this.halfWidth = ((graphics.getFont_0().stringWidth_1(this.MISSED_INFO) >> 1));
+            this.halfWidth = ((graphics.getFont_0().stringWidth_1(this.MISSED_INFO) >> (1 & 31)));
         }
         local height = ::jint(2 * this.fontHeight);
         this.animation.paintXY_3(graphics, ::jint(x + this.halfWidth), ::jint(y + (height)));
@@ -263,7 +263,7 @@
             local size = localVisitedList.size_0();
             local geographicMapCellPosition = null;
             local isCellVisitedBoolean = null;
-            for (local index = size; (--index >= 0); ) {
+            for (local index = size; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
                 geographicMapCellPosition = this.list.get_1(index);
                 isCellVisitedBoolean = localVisitedList.get_1(index);
                 if (!::jcall(isCellVisitedBoolean, "booleanValue_0")) {

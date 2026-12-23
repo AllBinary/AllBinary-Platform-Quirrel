@@ -50,7 +50,7 @@
     function scaleArray_3(images, width, height) {
         for (local index = 0; (index < images.len()); index++) {
             local image = images[index];
-            images[index] = ::ImageScaleUtil.getInstance_0().createImage2_7(::GameFeatureImageCacheFactory.getInstance_0(), image, ::jtofloat(::jtofloat(width) / 2.0), ::jtofloat(image.getWidth_0()), ::jtofloat(height), ::jtofloat(image.getHeight_0()), false);
+            images[index] = ::ImageScaleUtil.getInstance_0().createImage2_7(::GameFeatureImageCacheFactory.getInstance_0(), image, ::jtofloat((::jtofloat(width) / (2.0).tofloat())), ::jtofloat(image.getWidth_0()), ::jtofloat(height), ::jtofloat(image.getHeight_0()), false);
         }
         return images;
     }

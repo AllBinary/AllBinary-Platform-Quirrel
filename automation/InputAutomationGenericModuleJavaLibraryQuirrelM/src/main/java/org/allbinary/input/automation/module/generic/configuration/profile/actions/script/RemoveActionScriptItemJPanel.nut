@@ -28,7 +28,7 @@
         this.logUtil = ::LogUtil.getInstance_0();
         ;
         ;
-        this.removeJButton = null;
+        ;
     }
     
 
@@ -46,13 +46,7 @@
         this.removeJButton = ::JButton().jinit_JButton_0();
         this.setLayout_1(::GridLayout().jinit_GridLayout_0());
         this.removeJButton.setText_1("Remove");
-        this.removeJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.removeJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.removeJButton.addActionListener_1(::RemoveActionScriptItemJPanel_RemoveActionScriptItemJPanel_Anon_initComponents_1().jinit_RemoveActionScriptItemJPanel_RemoveActionScriptItemJPanel_Anon_initComponents_1_1(this));
         this.add_1(this.removeJButton);
     }
     
@@ -66,6 +60,30 @@
         genericProfileAction.getGenericProfileActionScript_0().removeCondition_1(this.profileActionScriptConditionInterface);
         this.genericProfileActionJPanel.updateProfileActionUI_0();
     }
+}
+
+::RemoveActionScriptItemJPanel_RemoveActionScriptItemJPanel_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "RemoveActionScriptItemJPanel_RemoveActionScriptItemJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile.actions.script";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_RemoveActionScriptItemJPanel_RemoveActionScriptItemJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_RemoveActionScriptItemJPanel_RemoveActionScriptItemJPanel_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_RemoveActionScriptItemJPanel_RemoveActionScriptItemJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.removeJButtonActionPerformed_1(evt);
+        }
 }
 
 

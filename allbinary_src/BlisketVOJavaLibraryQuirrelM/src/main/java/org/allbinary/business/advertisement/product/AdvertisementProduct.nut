@@ -25,10 +25,10 @@
     constraint = null;
 
     function initFields_AdvertisementProduct() {
-        this.type_ = null;
-        this.link = null;
-        this.number = 0;
-        this.constraint = null;
+        ;
+        ;
+        ;
+        ;
     }
     
 

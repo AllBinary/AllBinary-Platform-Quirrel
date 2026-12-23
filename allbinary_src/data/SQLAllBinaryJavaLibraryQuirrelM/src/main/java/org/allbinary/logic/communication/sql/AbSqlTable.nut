@@ -28,7 +28,7 @@
 
     function initFields_AbSqlTable() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.tableName = null;
+        ;
         this.METHOD_CREATED_TABLE = "createTable()";
         this.METHOD_DROP_TABLE = "dropTable()";
         this.TABLE_CREATION_SUCCESS = "Table Creation Successful: ";

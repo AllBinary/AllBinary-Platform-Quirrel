@@ -25,8 +25,8 @@
 
     function initFields_AlwaysActionScriptCondition() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.alwaysActionScriptConditionJPanel = null;
-        this.isOn = false;
+        ;
+        ;
     }
     function staticGet_NAME() {
         if (!("AlwaysActionScriptCondition.NAME" in ::jstatic)) {

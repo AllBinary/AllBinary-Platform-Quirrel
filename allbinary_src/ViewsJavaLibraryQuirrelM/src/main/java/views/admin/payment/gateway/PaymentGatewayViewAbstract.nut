@@ -22,7 +22,7 @@
     paymentGatewayPrimaryKey = null;
 
     function initFields_PaymentGatewayViewAbstract() {
-        this.paymentGatewayPrimaryKey = null;
+        ;
     }
     
 

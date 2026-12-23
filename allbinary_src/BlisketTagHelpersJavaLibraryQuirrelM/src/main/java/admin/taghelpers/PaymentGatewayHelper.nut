@@ -26,9 +26,9 @@
 
     function initFields_PaymentGatewayHelper() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.weblisketSession = null;
-        this.httpServletRequest = null;
-        this.portion = null;
+        ;
+        ;
+        ;
     }
     
 

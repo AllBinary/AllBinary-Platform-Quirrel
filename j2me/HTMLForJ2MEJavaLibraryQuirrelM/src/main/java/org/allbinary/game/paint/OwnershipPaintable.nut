@@ -36,8 +36,8 @@
         this.basicColor = ::BasicColorFactory.getInstance_0().WHITE;
         this.color = ::jcall(this.basicColor, "intValue_0");
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
-        this.COPYRIGHT_Y = 0;
-        this.beginWidth = 0;
+        ;
+        ;
     }
     
 

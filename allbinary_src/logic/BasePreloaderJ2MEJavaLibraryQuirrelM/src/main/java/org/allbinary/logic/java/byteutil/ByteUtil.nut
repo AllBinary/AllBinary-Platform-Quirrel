@@ -55,7 +55,7 @@
         while ((index < size)) {
             currentByte = array_[index];
             bytes[index] = ::jbyte(((currentByte ^ mask)));
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return bytes;
     }
@@ -67,7 +67,7 @@
         local index = 0;
         while ((index < size)) {
             bytes[index] = ::jbyte(~array_[index]);
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return bytes;
     }
@@ -133,7 +133,7 @@
             if ((newByteArray[index] != oldByteArray[index])) {
                 return false;
             }
-            stats[1]++;
+            stats[1] += (stats[1] != 2147483647 ? 1 : -4294967295);
         }
         return true;
     }

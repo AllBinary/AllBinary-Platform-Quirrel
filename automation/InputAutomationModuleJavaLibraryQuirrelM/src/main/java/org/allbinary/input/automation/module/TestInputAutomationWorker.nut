@@ -28,8 +28,8 @@
 
     function initFields_TestInputAutomationWorker() {
         ;
-        this.imageComparisonWorker = null;
-        this.motionRectanglesWorker = null;
+        ;
+        ;
         ;
         ;
         ;

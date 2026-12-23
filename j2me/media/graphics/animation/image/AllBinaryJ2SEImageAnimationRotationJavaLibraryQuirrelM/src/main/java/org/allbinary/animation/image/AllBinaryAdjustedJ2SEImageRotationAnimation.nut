@@ -23,8 +23,8 @@
     dy = 0;
 
     function initFields_AllBinaryAdjustedJ2SEImageRotationAnimation() {
-        this.dx = 0;
-        this.dy = 0;
+        ;
+        ;
     }
     
 

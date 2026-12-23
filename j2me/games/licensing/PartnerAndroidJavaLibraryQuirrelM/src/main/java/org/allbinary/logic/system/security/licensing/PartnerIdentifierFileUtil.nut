@@ -53,7 +53,7 @@
     function get_0() {
         try {
             local resourceUtil = ::ResourceUtil.getInstance_0();
-            local inputStream = resourceUtil.getResourceAsStream_1(this.FILE_NAME);
+            local inputStream = ::jcall(resourceUtil, "getResourceAsStream_1", this.FILE_NAME);
             local inputStreamReader = ::InputStreamReader().jinit_InputStreamReader_1(inputStream);
             local chars = ::jnewarray(30, 0);
             local size = inputStreamReader.read_1(chars);

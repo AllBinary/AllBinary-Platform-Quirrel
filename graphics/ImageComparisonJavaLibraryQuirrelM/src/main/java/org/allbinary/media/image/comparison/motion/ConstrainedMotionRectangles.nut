@@ -24,7 +24,7 @@
 
     function initFields_ConstrainedMotionRectangles() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.motionRectangleConstraintsInterface = null;
+        ;
     }
     function staticGet_NAME() {
         if (!("ConstrainedMotionRectangles.NAME" in ::jstatic)) {

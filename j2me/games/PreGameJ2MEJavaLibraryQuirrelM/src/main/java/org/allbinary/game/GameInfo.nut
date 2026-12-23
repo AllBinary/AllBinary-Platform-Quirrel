@@ -36,7 +36,7 @@
         ;
         ;
         ;
-        this.highestLevel = 0;
+        ;
         ;
         this.NEW_LEVEL = "New Level: ";
         this.SET_CURRENT_LEVEL = "setCurrentLevel";
@@ -116,7 +116,7 @@
 
     function nextGameLevel_0() {
         if ((this.getCurrentLevel_0() < this.getHighestLevel_0())) {
-            this.currentLevel++;
+            this.currentLevel += (this.currentLevel != 2147483647 ? 1 : -4294967295);
         }
         this.logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(::CommonLabels.getInstance_0().NEXT).append_1(::CommonSeps.getInstance_0().SPACE).append_1(this.NEW_LEVEL).appendint_1(this.getCurrentLevel_0()), "toString_0"), this, this.NEXT_GAME_LEVEL);
     }
@@ -124,7 +124,7 @@
 
     function previousGameLevel_0() {
         if ((this.getCurrentLevel_0() > 1)) {
-            this.currentLevel--;
+            this.currentLevel -= (this.currentLevel != -2147483648 ? 1 : -4294967295);
         }
     }
     

@@ -24,7 +24,7 @@
 
     function initFields_OrderHistoryTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.status = null;
+        ;
     }
     
 

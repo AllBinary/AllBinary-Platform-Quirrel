@@ -25,8 +25,8 @@
     paymentGatewayDomNodeFactoryInterface = null;
 
     function initFields_BasicPaymentType() {
-        this.name = null;
-        this.value = null;
+        ;
+        ;
         ;
         ;
     }

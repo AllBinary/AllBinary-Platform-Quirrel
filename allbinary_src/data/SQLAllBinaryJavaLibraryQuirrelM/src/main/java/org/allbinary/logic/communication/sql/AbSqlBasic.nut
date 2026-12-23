@@ -147,7 +147,7 @@
             try {
                 ::Thread.currentThread_0().sleep_1(2000);
                 if ((this.connectAttemptCounter < 10)) {
-                    this.connectAttemptCounter++;
+                    this.connectAttemptCounter += (this.connectAttemptCounter != 2147483647 ? 1 : -4294967295);
                     this.initialize_0();
                 }
             } catch (jcaught3v) {
@@ -174,7 +174,7 @@
                 try {
                     local loader = ::Thread.currentThread_0().getContextClassLoader_0();
                     local jdbcDriverClass = loader.loadClass_1(this.getDatabaseConnectionInfoInterface_0().getJdbcDriver_0());
-                    jdbcDriverClass.newInstance_0();
+                    ::jcall(jdbcDriverClass, "newInstance_0");
                 } catch (jcaught5v) {
                     local jcaught5 = ::jcatch(jcaught5v);
                     if (::jinstanceof(jcaught5, "Exception")) {

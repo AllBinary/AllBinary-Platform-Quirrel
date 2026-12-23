@@ -106,7 +106,7 @@
 
     function accelerate_0() {
         if ((this.currentSpeedDivisor > 1)) {
-            this.currentSpeedDivisor--;
+            this.currentSpeedDivisor -= (this.currentSpeedDivisor != -2147483648 ? 1 : -4294967295);
         }
     }
     

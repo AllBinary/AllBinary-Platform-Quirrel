@@ -34,7 +34,7 @@
         this.downGameKeyEventHandler = ::DownGameKeyEventHandler.getInstance_0();
         this.lastPressedTouchButtonInput = ::BasicTouchInputFactory.getInstance_0().NONE;
         this.currentlyPressedTouchButtonSingleton = ::CurrentlyPressedTouchButtonSingleton.getInstance_0();
-        this.releaseHelper = null;
+        ;
     }
     
 

@@ -32,11 +32,11 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.basicItemData = ::BasicItemData.getInstance_0();
         ;
-        this.id = null;
-        this.className = null;
-        this.packageName = null;
-        this.timeEntered = null;
-        this.lastModified = null;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

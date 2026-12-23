@@ -24,7 +24,7 @@
 
     function initFields_CapturedImageWorkerResultsEvent() {
         ;
-        this.bufferedImage = null;
+        ;
     }
     
 

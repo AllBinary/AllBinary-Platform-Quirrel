@@ -132,7 +132,7 @@
             while (this.enumerationUtil.hasMoreElements_1(enumeration)) {
                 mappedToInput = this.enumerationUtil.nextElement_1(enumeration);
                 gameActionInput = hashtable.get_1(mappedToInput);
-                totalMappedTo++;
+                totalMappedTo += (totalMappedTo != 2147483647 ? 1 : -4294967295);
                 this.getInputMapping_0().add_2(gameActionInput, mappedToInput);
             }
         }

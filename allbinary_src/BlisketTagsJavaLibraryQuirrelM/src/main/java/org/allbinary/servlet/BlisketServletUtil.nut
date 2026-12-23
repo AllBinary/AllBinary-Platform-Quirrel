@@ -50,7 +50,7 @@
         local urlGlobals = ::AppUrlGlobals().jinit_AppUrlGlobals_0();
         urlGlobals.setWebappPath_1(request.getServletContext_0().getRealPath_1(::AbPathData.getInstance_0().SEPARATOR));
         ::URLGLOBALS.init_1(urlGlobals);
-        ::WebappClassLoaderInfo.setLoader_1(::jgetclass(this).getClassLoader_0());
+        ::WebappClassLoaderInfo.setLoader_1(::jcall(::jgetclass(this), "getClassLoader_0"));
     }
 }
 

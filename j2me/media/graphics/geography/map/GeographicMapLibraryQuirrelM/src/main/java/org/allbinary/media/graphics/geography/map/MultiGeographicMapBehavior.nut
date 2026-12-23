@@ -33,7 +33,7 @@
     function getCellTypeAt_3(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition) {
         local size = geographicMapInterfaceArray.len();
         local cellType = ::GeographicMapCellType.staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE();
-        for (local index = size; (--index >= 0); ) {
+        for (local index = size; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             cellType = geographicMapInterfaceArray[index].getCellTypeAt_1(geographicMapCellPosition);
             geographicMapCellTypeArray[index] = cellType;
         }

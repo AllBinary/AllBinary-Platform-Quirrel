@@ -52,31 +52,31 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.inputAutomationModuleConfigurations = ::InputAutomationModuleConfigurations().jinit_InputAutomationModuleConfigurations_0();
-        this.inputAutomationModuleFactory = null;
-        this.inputAutomationModuleInterface = null;
-        this.runnableInterface = null;
-        this.thread = null;
+        ;
+        ;
+        ;
+        ;
         ;
         this.uri = ::URI().jinit_URI_1("http://geocities.com/allbinary/");
-        this.aboutJMenuItem = null;
-        this.automationModuleConfigurationJPanel = null;
-        this.gameRobotJTabbedPane = null;
-        this.helpJMenuItem = null;
-        this.inputAutomationModuleJList = null;
-        this.inputAutomationModuleJPanel = null;
-        this.jScrollPane1 = null;
-        this.mainJMenuBar = null;
-        this.modulesJMenuItem = null;
-        this.noModuleSelectedJDialog = null;
-        this.noModuleSelectedJLabel = null;
-        this.optionsJMenu = null;
-        this.processingJMenu = null;
-        this.startJMenuItem = null;
-        this.stopJMenuItem = null;
-        this.stopOnFocusJCheckBoxMenuItem = null;
-        this.subscriptionJMenuItem = null;
-        this.toolsJMenu = null;
-        this.updatesJMenuItem = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_INPUTAUTOMATION_JFRAME() {
         if (!("InputAutomationJFrame.INPUTAUTOMATION_JFRAME" in ::jstatic)) {
@@ -95,10 +95,10 @@
         ::JFrame.jinit_JFrame_0.call(this);
         this.initFields_InputAutomationJFrame();
         this.initComponents_0();
-        local url = ::jgetclass(this).getResource_1("/help/Help.hs");
+        local url = ::jcall(::jgetclass(this), "getResource_1", "/help/Help.hs");
         this.logUtil.putF_3(("URL: " + ::jstr(url)), this, this.commonStrings.CONSTRUCTOR);
         this.helpSet = ::JavaHelpUtil.getInstance_0().getHelpSet_1(url);
-        url = ::jgetclass(this).getResource_1("/resources/allbinaryicon8bit.jpg");
+        url = ::jcall(::jgetclass(this), "getResource_1", "/resources/allbinaryicon8bit.jpg");
         local imageIcon = ::ImageIcon().jinit_ImageIcon_1(url);
         this.setIconImage_1(imageIcon.getImage_0());
         this.init_0();
@@ -160,39 +160,11 @@
         this.setDefaultCloseOperation_1(::WindowConstants.staticGet_EXIT_ON_CLOSE());
         this.setMinimumSize_1(::Dimension().jinit_Dimension_2(325, 215));
         this.setResizable_1(false);
-        this.addWindowFocusListener_1((class(::WindowFocusListener) {
-            
-
-            function windowGainedFocus_1(evt) {
-                this.formWindowGainedFocus_1(evt);
-            }
-            
-
-            function windowLostFocus_1(evt) {
-                this.formWindowLostFocus_1(evt);
-            }
-        })().jinit_WindowFocusListener_0());
-        this.addFocusListener_1((class(::FocusAdapter) {
-            
-
-            function focusGained_1(evt) {
-                this.formFocusGained_1(evt);
-            }
-            
-
-            function focusLost_1(evt) {
-                this.formFocusLost_1(evt);
-            }
-        })().jinit_FocusAdapter_0());
+        this.addWindowFocusListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1_1(this));
+        this.addFocusListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2_1(this));
         this.gameRobotJTabbedPane.setMinimumSize_1(::Dimension().jinit_Dimension_2(320, 200));
         this.inputAutomationModuleJList.setMinimumSize_1(::Dimension().jinit_Dimension_2(200, 0));
-        this.inputAutomationModuleJList.addListSelectionListener_1((class(::ListSelectionListener) {
-            
-
-            function valueChanged_1(evt) {
-                this.inputAutomationModuleJListValueChanged_1(evt);
-            }
-        })().jinit_ListSelectionListener_0());
+        this.inputAutomationModuleJList.addListSelectionListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3_1(this));
         this.jScrollPane1.setViewportView_1(this.inputAutomationModuleJList);
         local inputAutomationModuleJPanelLayout = ::GroupLayout().jinit_GroupLayout_1(this.inputAutomationModuleJPanel);
         this.inputAutomationModuleJPanel.setLayout_1(inputAutomationModuleJPanelLayout);
@@ -207,89 +179,35 @@
         this.processingJMenu.setText_1("Processing");
         this.processingJMenu.setToolTipText_1("Set module processing state");
         this.startJMenuItem.setText_1(this.commonStrings.START);
-        this.startJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.startJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.startJMenuItem.addActionListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4_1(this));
         this.processingJMenu.add_1(this.startJMenuItem);
         this.stopJMenuItem.setText_1("Stop");
-        this.stopJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.stopJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.stopJMenuItem.addActionListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5_1(this));
         this.processingJMenu.add_1(this.stopJMenuItem);
         this.mainJMenuBar.add_1(this.processingJMenu);
         this.optionsJMenu.setText_1("Options");
-        this.optionsJMenu.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.optionsJMenuActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.optionsJMenu.addActionListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6_1(this));
         this.stopOnFocusJCheckBoxMenuItem.setSelected_1(true);
         this.stopOnFocusJCheckBoxMenuItem.setEnabled_1(false);
         this.stopOnFocusJCheckBoxMenuItem.setLabel_1("Stop Module On Focus");
-        this.stopOnFocusJCheckBoxMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.stopOnFocusJCheckBoxMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.stopOnFocusJCheckBoxMenuItem.addActionListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7_1(this));
         this.optionsJMenu.add_1(this.stopOnFocusJCheckBoxMenuItem);
         this.mainJMenuBar.add_1(this.optionsJMenu);
         this.toolsJMenu.setText_1("Help");
         this.helpJMenuItem.setText_1("Help");
-        this.helpJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.helpJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.helpJMenuItem.addActionListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8_1(this));
         this.toolsJMenu.add_1(this.helpJMenuItem);
         this.updatesJMenuItem.setText_1("Updates");
-        this.updatesJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.updatesJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.updatesJMenuItem.addActionListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9_1(this));
         this.toolsJMenu.add_1(this.updatesJMenuItem);
         this.subscriptionJMenuItem.setText_1("Subscription");
-        this.subscriptionJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.subscriptionJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.subscriptionJMenuItem.addActionListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10_1(this));
         this.toolsJMenu.add_1(this.subscriptionJMenuItem);
         this.modulesJMenuItem.setText_1("Module Manager");
-        this.modulesJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.modulesJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.modulesJMenuItem.addActionListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11_1(this));
         this.toolsJMenu.add_1(this.modulesJMenuItem);
         this.aboutJMenuItem.setText_1("About");
-        this.aboutJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.aboutJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.aboutJMenuItem.addActionListener_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12_1(this));
         this.toolsJMenu.add_1(this.aboutJMenuItem);
         this.mainJMenuBar.add_1(this.toolsJMenu);
         this.setJMenuBar_1(this.mainJMenuBar);
@@ -472,33 +390,8 @@
         local appUrlGlobals = ::AppUrlGlobals().jinit_AppUrlGlobals_0();
         appUrlGlobals.setWebappPath_1("G:/mnt/bc/mydev/work_automation/automation/run/");
         ::URLGLOBALS.init_1(appUrlGlobals);
-        ::WebappClassLoaderInfo.setLoader_1(::jgetclass(appUrlGlobals).getClassLoader_0());
-        ::EventQueue.invokeLater_1((class(::ARunnable) {
-            
-
-            function run_0() {
-                local logUtil = ::LogUtil.getInstance_0();
-                local commonStrings = ::CommonStrings.getInstance_0();
-                try {
-                    logUtil.putF_3("Running", this, commonStrings.RUN);
-                    ::InputAutomationJFrame.staticSet_INPUTAUTOMATION_JFRAME(::InputAutomationJFrame().jinit_InputAutomationJFrame_0());
-                    ::InputRobotFactory.getInstance_0().addListener_1(::InputAutomationJFrame.getInstance_0());
-                    if ((inputAutomationBundleActivatorListenerInterface != null)) {
-                        inputAutomationBundleActivatorListenerInterface.registerAsService_0();
-                        inputAutomationBundleActivatorListenerInterface.useServices_0();
-                    }
-                    ::InputAutomationJFrame.staticGet_INPUTAUTOMATION_JFRAME().setVisible_1(true);
-                } catch (jcaught5v) {
-                    local jcaught5 = ::jcatch(jcaught5v);
-                    if (::jinstanceof(jcaught5, "Exception")) {
-                        local e = jcaught5;
-                    logUtil.put_4(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                    } else {
-                        throw jcaught5;
-                    }
-                }
-            }
-        })().jinit_ARunnable_0());
+        ::WebappClassLoaderInfo.setLoader_1(::jcall(::jgetclass(appUrlGlobals), "getClassLoader_0"));
+        ::EventQueue.invokeLater_1(::InputAutomationJFrame_InputAutomationJFrame_Anon_create_1().jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_create_1_1(inputAutomationBundleActivatorListenerInterface));
     }
     
 
@@ -522,13 +415,13 @@
         try {
             this.logUtil.putF_3(this.commonStrings.START, this, "onAdd");
             ::InputRobotFactory.getInstance_0().add_1(inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper_0().getInputRobotInterface_0());
-        } catch (jcaught6v) {
-            local jcaught6 = ::jcatch(jcaught6v);
-            if (::jinstanceof(jcaught6, "Exception")) {
-                local e = jcaught6;
+        } catch (jcaught5v) {
+            local jcaught5 = ::jcatch(jcaught5v);
+            if (::jinstanceof(jcaught5, "Exception")) {
+                local e = jcaught5;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "onAdd", e);
             } else {
-                throw jcaught6;
+                throw jcaught5;
             }
         }
     }
@@ -539,13 +432,13 @@
         try {
             this.logUtil.putF_3(this.commonStrings.START, this, "onRemove");
             ::InputRobotFactory.getInstance_0().add_1(inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper_0().getInputRobotInterface_0());
-        } catch (jcaught7v) {
-            local jcaught7 = ::jcatch(jcaught7v);
-            if (::jinstanceof(jcaught7, "Exception")) {
-                local e = jcaught7;
+        } catch (jcaught6v) {
+            local jcaught6 = ::jcatch(jcaught6v);
+            if (::jinstanceof(jcaught6, "Exception")) {
+                local e = jcaught6;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "onRemove", e);
             } else {
-                throw jcaught7;
+                throw jcaught6;
             }
         }
     }
@@ -557,13 +450,13 @@
             this.logUtil.putF_3(this.commonStrings.START, this, "onAdd");
             this.inputAutomationModuleConfigurations.add_1(inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration_0());
             this.init_0();
-        } catch (jcaught8v) {
-            local jcaught8 = ::jcatch(jcaught8v);
-            if (::jinstanceof(jcaught8, "Exception")) {
-                local e = jcaught8;
+        } catch (jcaught7v) {
+            local jcaught7 = ::jcatch(jcaught7v);
+            if (::jinstanceof(jcaught7, "Exception")) {
+                local e = jcaught7;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "onAdd", e);
             } else {
-                throw jcaught8;
+                throw jcaught7;
             }
         }
     }
@@ -590,13 +483,13 @@
             local inputAutomationModuleConfigurations = ::InputAutomationModuleConfigurations().jinit_InputAutomationModuleConfigurations_1(inputAutomationConfiguration.getInputAutomationModuleConfigurationList_0());
             inputAutomationModuleConfigurations.remove_1(inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration_0());
             this.init_0();
-        } catch (jcaught9v) {
-            local jcaught9 = ::jcatch(jcaught9v);
-            if (::jinstanceof(jcaught9, "Exception")) {
-                local e = jcaught9;
+        } catch (jcaught8v) {
+            local jcaught8 = ::jcatch(jcaught8v);
+            if (::jinstanceof(jcaught8, "Exception")) {
+                local e = jcaught8;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "onRemove", e);
             } else {
-                throw jcaught9;
+                throw jcaught8;
             }
         }
     }
@@ -606,6 +499,347 @@
         if (::jquirreloverload([jarg0], "InputAutomationRobotChangeEvent")) return this.onRemove_1_jo1(jarg0);
         return this.onRemove_1_jo2(jarg0);
     }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " WindowFocusListener ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function windowGainedFocus_1(evt) {
+            this.jouter.formWindowGainedFocus_1(evt);
+        }
+        
+
+        function windowLostFocus_1(evt) {
+            this.jouter.formWindowLostFocus_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2 <- class(::FocusAdapter) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2_1(jouter) {
+            ::FocusAdapter.jinit_FocusAdapter_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function focusGained_1(evt) {
+            this.jouter.formFocusGained_1(evt);
+        }
+        
+
+        function focusLost_1(evt) {
+            this.jouter.formFocusLost_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3 <- class(::JObject) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ListSelectionListener ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_3();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function valueChanged_1(evt) {
+            this.jouter.inputAutomationModuleJListValueChanged_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4 <- class(::JObject) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_4();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.startJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5 <- class(::JObject) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_5();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.stopJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6 <- class(::JObject) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_6();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.optionsJMenuActionPerformed_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7 <- class(::JObject) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_7();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.stopOnFocusJCheckBoxMenuItemActionPerformed_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8 <- class(::JObject) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_8();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.helpJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9 <- class(::JObject) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_9();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.updatesJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10 <- class(::JObject) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_10();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.subscriptionJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11 <- class(::JObject) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_11();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.modulesJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12 <- class(::JObject) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_initComponents_12();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.aboutJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::InputAutomationJFrame_InputAutomationJFrame_Anon_create_1 <- class(::ARunnable) {
+    static jclassname = "InputAutomationJFrame_InputAutomationJFrame_Anon_create_1";
+    static jpackage = "org.allbinary.input.automation";
+    static jinterfaces = " ";
+    inputAutomationBundleActivatorListenerInterface = null;
+
+    function initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_create_1() {
+            ;
+    }
+        
+
+        function jinit_InputAutomationJFrame_InputAutomationJFrame_Anon_create_1_1(inputAutomationBundleActivatorListenerInterface) {
+            ::ARunnable.jinit_ARunnable_0.call(this);
+            this.initFields_InputAutomationJFrame_InputAutomationJFrame_Anon_create_1();
+            this.inputAutomationBundleActivatorListenerInterface = inputAutomationBundleActivatorListenerInterface;
+            return this;
+        }
+        
+
+        function run_0() {
+            local logUtil = ::LogUtil.getInstance_0();
+            local commonStrings = ::CommonStrings.getInstance_0();
+            try {
+                logUtil.putF_3("Running", this, commonStrings.RUN);
+                ::InputAutomationJFrame.staticSet_INPUTAUTOMATION_JFRAME(::InputAutomationJFrame().jinit_InputAutomationJFrame_0());
+                ::InputRobotFactory.getInstance_0().addListener_1(::InputAutomationJFrame.getInstance_0());
+                if ((this.inputAutomationBundleActivatorListenerInterface != null)) {
+                    this.inputAutomationBundleActivatorListenerInterface.registerAsService_0();
+                    this.inputAutomationBundleActivatorListenerInterface.useServices_0();
+                }
+                ::InputAutomationJFrame.staticGet_INPUTAUTOMATION_JFRAME().setVisible_1(true);
+            } catch (jcaught9v) {
+                local jcaught9 = ::jcatch(jcaught9v);
+                if (::jinstanceof(jcaught9, "Exception")) {
+                    local e = jcaught9;
+                logUtil.put_4(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
+                } else {
+                    throw jcaught9;
+                }
+            }
+        }
 }
 
 

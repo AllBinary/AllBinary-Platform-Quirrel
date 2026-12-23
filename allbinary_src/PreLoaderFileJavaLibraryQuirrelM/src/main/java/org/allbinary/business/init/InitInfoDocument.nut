@@ -22,7 +22,7 @@
     initInfoDocument = null;
 
     function initFields_InitInfoDocument() {
-        this.initInfoDocument = null;
+        ;
     }
     
 

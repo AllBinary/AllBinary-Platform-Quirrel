@@ -86,9 +86,9 @@
     function changeColor_4(unusedOriginalImage, image, imageIndex, basicColor) {
         local newBufferedImage = this.imageUtil.getBufferedImage_1(image);
         local MAX = 255.0;
-        local r = ::jtofloat((::jtofloat(basicColor.red)) / MAX);
-        local g = ::jtofloat((::jtofloat(basicColor.green)) / MAX);
-        local b = ::jtofloat((::jtofloat(basicColor.blue)) / MAX);
+        local r = ::jtofloat((MAX != 0 ? (::jtofloat(basicColor.red)) / MAX : ::jfdiv((::jtofloat(basicColor.red)), MAX)));
+        local g = ::jtofloat((MAX != 0 ? (::jtofloat(basicColor.green)) / MAX : ::jfdiv((::jtofloat(basicColor.green)), MAX)));
+        local b = ::jtofloat((MAX != 0 ? (::jtofloat(basicColor.blue)) / MAX : ::jfdiv((::jtofloat(basicColor.blue)), MAX)));
         local width = image.getWidth_0();
         local height = image.getHeight_0();
         local colorModel = null;

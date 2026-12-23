@@ -68,7 +68,7 @@
         local raceTrackGeographicMapCellTypeFactory = baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory_0();
         local geographicMapCellPosition = null;
         local raceTrackGeographicMapCellType = null;
-        for (local index = this.surroundingCellPositions.len(); (--index >= 0); ) {
+        for (local index = this.surroundingCellPositions.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             geographicMapCellPosition = this.surroundingCellPositions[index];
             raceTrackGeographicMapCellType = this.raceTrackGeographicMap.getCellTypeAt_1(geographicMapCellPosition);
             if (!raceTrackGeographicMapCellTypeFactory.isPath_1(raceTrackGeographicMapCellType)) {
@@ -112,7 +112,7 @@
                 return;
             }
             local geographicMapCellType = null;
-            for (local index2 = list.size_0(); (--index2 >= 0); ) {
+            for (local index2 = list.size_0(); ((--index2 == -2147483649 ? (index2 += 4294967296) : index2) >= 0); ) {
                 geographicMapCellType = this.raceTrackGeographicMap.getCellTypeAt_1(list.get_1(index2));
                 if (this.raceTrackGeographicMapCellTypeFactory.isPath_1(geographicMapCellType)) {
                     return;

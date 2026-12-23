@@ -34,27 +34,42 @@
     
 
     function main_1(args) {
-        ::EventQueue.invokeLater_1((class(::ARunnable) {
-            
+        ::EventQueue.invokeLater_1(::ImageTool_ImageTool_Anon_main_1().jinit_ImageTool_ImageTool_Anon_main_1_0());
+    }
+}
 
-            function run_0() {
-                local logUtil = ::LogUtil.getInstance_0();
-                local commonStrings = ::CommonStrings.getInstance_0();
-                try {
-                    logUtil.putF_3(commonStrings.START, this, commonStrings.RUN);
-                    ::ImageToolJFrame().jinit_ImageToolJFrame_0().setVisible_1(true);
-                } catch (jcaught0v) {
-                    local jcaught0 = ::jcatch(jcaught0v);
-                    if (::jinstanceof(jcaught0, "Exception")) {
-                        local e = jcaught0;
-                    logUtil.put_4(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                    } else {
-                        throw jcaught0;
-                    }
+::ImageTool_ImageTool_Anon_main_1 <- class(::ARunnable) {
+    static jclassname = "ImageTool_ImageTool_Anon_main_1";
+    static jpackage = "org.allbinary.image";
+    static jinterfaces = " ";
+
+    function initFields_ImageTool_ImageTool_Anon_main_1() {
+    }
+        
+
+        function jinit_ImageTool_ImageTool_Anon_main_1_0() {
+            ::ARunnable.jinit_ARunnable_0.call(this);
+            this.initFields_ImageTool_ImageTool_Anon_main_1();
+            return this;
+        }
+        
+
+        function run_0() {
+            local logUtil = ::LogUtil.getInstance_0();
+            local commonStrings = ::CommonStrings.getInstance_0();
+            try {
+                logUtil.putF_3(commonStrings.START, this, commonStrings.RUN);
+                ::ImageToolJFrame().jinit_ImageToolJFrame_0().setVisible_1(true);
+            } catch (jcaught0v) {
+                local jcaught0 = ::jcatch(jcaught0v);
+                if (::jinstanceof(jcaught0, "Exception")) {
+                    local e = jcaught0;
+                logUtil.put_4(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
+                } else {
+                    throw jcaught0;
                 }
             }
-        })().jinit_ARunnable_0());
-    }
+        }
 }
 
 

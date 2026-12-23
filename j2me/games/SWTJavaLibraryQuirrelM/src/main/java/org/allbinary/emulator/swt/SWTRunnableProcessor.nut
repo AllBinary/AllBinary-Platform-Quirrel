@@ -48,6 +48,7 @@
     
 
     function process_1(display) {
+        if (display != null && !::jinstanceof(display, "EclipseDisplay")) return ::SWTProcessor.process_1.call(this, display);
         this.runnable.run_0();
     }
 }

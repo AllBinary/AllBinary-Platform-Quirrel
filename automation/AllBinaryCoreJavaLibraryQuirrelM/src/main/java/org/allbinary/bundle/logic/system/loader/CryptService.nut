@@ -33,7 +33,7 @@
     function jinit_CryptService_0() {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CryptService();
-        ::Globals.getInstance_0().init_2(::jgetclass(this).getClassLoader_0(), "./");
+        ::Globals.getInstance_0().init_2(::jcall(::jgetclass(this), "getClassLoader_0"), "./");
         this.logUtil.putF_3(("Set Globals: " + ::URLGLOBALS.getWebappPath_0()), this, this.commonStrings.CONSTRUCTOR);
         return this;
     }

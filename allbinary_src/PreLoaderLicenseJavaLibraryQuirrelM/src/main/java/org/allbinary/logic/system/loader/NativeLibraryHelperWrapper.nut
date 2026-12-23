@@ -24,9 +24,9 @@
     anyType = null;
 
     function initFields_NativeLibraryHelperWrapper() {
-        this.libraryName = null;
-        this.loader = null;
-        this.anyType = null;
+        ;
+        ;
+        ;
     }
     
 
@@ -43,10 +43,10 @@
         params[0] = this.getLibraryName_0();
         local classes = ::jnewarray(1, null);
         classes[0] = ::jgetclass(this.getLibraryName_0());
-        this.loader = ::NativeLibraryClassLoader().jinit_NativeLibraryClassLoader_1(::jgetclass(this).getClassLoader_0());
+        this.loader = ::NativeLibraryClassLoader().jinit_NativeLibraryClassLoader_1(::jcall(::jgetclass(this), "getClassLoader_0"));
         local myClass = this.loader.loadClass_1("dynamic.NativeLibraryHelper");
         local constructor_ = myClass.getConstructor_1(classes);
-        this.anyType = constructor_.newInstance_1(params);
+        this.anyType = ::jcall(constructor_, "newInstance_1", params);
         local commonStrings = ::CommonStrings.getInstance_0();
         local method = ::jgetclass(this.anyType).getMethod_2(commonStrings.LOAD, null);
         method.invoke_2(this.anyType, null);

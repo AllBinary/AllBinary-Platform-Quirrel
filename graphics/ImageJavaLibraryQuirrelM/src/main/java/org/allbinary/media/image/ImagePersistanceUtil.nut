@@ -72,13 +72,13 @@
     function saveWithImageIO_2_jo2(file, bufferedImage) {
         local writer = null;
         local ios = null;
-        local jthrown1 = null;
+        local jthrown1 = null; local jfin1 = null; local jret1 = null;
         try {
             try {
             local iter = ::ImageIO.getImageWritersByFormatName_1("jpeg");
             if (!iter.hasNext_0()) {
                 this.logUtil.putF_3("Unable to save image to jpeg file type.", this, this.commonStrings.SAVE);
-                return;
+                { jret1 = null; jfin1 = "r:"; throw ::jfinallyjump; }
             }
             writer = iter.next_0();
             ios = ::ImageIO.createImageOutputStream_1(file);
@@ -98,7 +98,7 @@
             }
         }
         } catch (jfinally1) {
-            jthrown1 = jfinally1;
+            if (jfinally1 != ::jfinallyjump) jthrown1 = jfinally1;
         }
             try {
                 if ((ios != null)) {
@@ -131,6 +131,9 @@
                 }
             }
         if (jthrown1 != null) throw jthrown1;
+        if (jfin1 != null) {
+            if (jfin1 == "r:") return jret1;
+        }
     }
 
     // Quirrel: Java overloads of saveWithImageIO_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)

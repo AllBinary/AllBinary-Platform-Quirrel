@@ -26,7 +26,7 @@
 
     function initFields_ColorAtActionScriptCondition() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.colorAtActionScriptConditionJPanel = null;
+        ;
         ;
         this.colorRangeInterface = ::ColorRange().jinit_ColorRange_0();
     }
@@ -54,10 +54,10 @@
                 local childNode = nodeList.item_1(index);
                 if ((::jcall(childNode.getNodeName_0(), "compareTo_1", ::ColorAtActionScriptConditionData.staticGet_LOCATION_X()) == 0)) {
                     local locationX = ::DomNodeHelper.getTextNodeValue_1(childNode);
-                    this.point.x = ::Integer.valueOf_1(locationX);
+                    { let jso1 = this.point; jso1.x = ::Integer.valueOf_1(locationX) };
                 } else if ((::jcall(childNode.getNodeName_0(), "compareTo_1", ::ColorAtActionScriptConditionData.staticGet_LOCATION_Y()) == 0)) {
                     local locationY = ::DomNodeHelper.getTextNodeValue_1(childNode);
-                    this.point.y = ::Integer.valueOf_1(locationY);
+                    { let jso1 = this.point; jso1.y = ::Integer.valueOf_1(locationY) };
                 } else if ((::jcall(childNode.getNodeName_0(), "compareTo_1", ::ColorAtActionScriptConditionData.staticGet_MIN_RED()) == 0)) {
                     local string = ::DomNodeHelper.getTextNodeValue_1(childNode);
                     this.getColorRangeInterface_0().setMinRed_1(::Integer.valueOf_1(string));

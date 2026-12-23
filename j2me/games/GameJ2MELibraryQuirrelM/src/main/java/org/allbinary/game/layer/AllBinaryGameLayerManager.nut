@@ -91,7 +91,7 @@
 
     function setBackgroundBasicColor_1(backgroundBasicColor) {
         this.backgroundBasicColor = backgroundBasicColor;
-        ::ItemColorFactory.getInstance_0().INVERT_PAINT = ::jcall(this.backgroundBasicColor, "intValue_0");
+        { let jso1 = ::ItemColorFactory.getInstance_0(); jso1.INVERT_PAINT = ::jcall(this.backgroundBasicColor, "intValue_0") };
     }
     
 
@@ -102,7 +102,7 @@
 
     function setForegroundBasicColor_1(foregroundBasicColor) {
         this.foregroundBasicColor = foregroundBasicColor;
-        ::ItemColorFactory.getInstance_0().PAINT = ::jcall(this.foregroundBasicColor, "intValue_0");
+        { let jso1 = ::ItemColorFactory.getInstance_0(); jso1.PAINT = ::jcall(this.foregroundBasicColor, "intValue_0") };
     }
     
 

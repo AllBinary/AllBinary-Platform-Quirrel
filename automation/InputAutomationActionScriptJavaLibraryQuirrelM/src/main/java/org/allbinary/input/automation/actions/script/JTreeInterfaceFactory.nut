@@ -14,7 +14,7 @@
     jTreeInterface = null;
 
     function initFields_JTreeInterfaceFactory() {
-        this.jTreeInterface = null;
+        ;
     }
 
     function jinit_JTreeInterfaceFactory_0() {

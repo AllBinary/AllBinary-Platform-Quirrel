@@ -89,7 +89,7 @@
                         }
                     }
                 }
-                current++;
+                current += (current != 2147483647 ? 1 : -4294967295);
             }
             streamUtil.close_1(outputStream);
         } catch (jcaught0v) {
@@ -114,7 +114,9 @@
             local zipEntry = null;
             local stringBuffer = ::StringMaker().jinit_StringMaker_0();
             local fileUtil = ::FileUtil.getInstance_0();
-            while ((((zipEntry = inputStream.getNextEntry_0())) != null)) {
+            while (true) {
+                let jloopTestN73660 = (((function() { local jassign = inputStream.getNextEntry_0(); zipEntry = jassign; return jassign; }).call(this)) != null);
+                if (!jloopTestN73660) break;
                 local entryName = ::jcall(zipEntry, "getName_0");
                 if (zipEntry.isDirectory_0()) {
                 } else {

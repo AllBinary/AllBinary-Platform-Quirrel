@@ -23,8 +23,8 @@
     dy = 0;
 
     function initFields_AllBinaryAdjustedHTMLImageRotationAnimation() {
-        this.dx = 0;
-        this.dy = 0;
+        ;
+        ;
     }
     
 

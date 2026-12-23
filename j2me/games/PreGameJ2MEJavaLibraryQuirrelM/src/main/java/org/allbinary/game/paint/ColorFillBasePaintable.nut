@@ -24,7 +24,7 @@
 
     function initFields_ColorFillBasePaintable() {
         this.basicColor = ::BasicColorFactory.getInstance_0().WHITE;
-        this.colorP = 0;
+        ;
     }
     
 

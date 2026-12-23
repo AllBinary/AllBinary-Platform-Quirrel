@@ -54,7 +54,7 @@
         local index = 0;
         local size = nameSpaceWithPropertiesVector.size_0();
         while ((index < size)) {
-            local nameSpaceWithProperties = nameSpaceWithPropertiesVector.get_1(index++);
+            local nameSpaceWithProperties = nameSpaceWithPropertiesVector.get_1((index++ == 2147483647 ? (index -= 4294967296) + 4294967295 : index - 1));
             list.clear_0();
             local nameSpaceAndPropertiesVector = nameSpaceAndPropertiesTokenizer.getTokensFromString_2(nameSpaceWithProperties, list);
             if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().HTTPREQUEST)) {
@@ -71,7 +71,7 @@
                     local packagePropertiesHashMap = this.generatePackagePropertiesHashMap_1(properties);
                     this.nameSpacePropertiesHashMap.put_2(::Integer.toString_1(packageIndex), packagePropertiesHashMap);
                 }
-                packageIndex++;
+                packageIndex += (packageIndex != 2147483647 ? 1 : -4294967295);
             }
         }
         if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().HTTPREQUEST)) {
@@ -123,9 +123,9 @@
             local propertyNameValueVector = propertyTokenizer.getTokensFromString_2(property, list);
             local index2 = 0;
             while ((index2 < propertyNameValueVector.size_0())) {
-                local propertyName = propertyNameValueVector.get_1(index2++);
+                local propertyName = propertyNameValueVector.get_1((index2++ == 2147483647 ? (index2 -= 4294967296) + 4294967295 : index2 - 1));
                 if ((propertyNameValueVector.size_0() > 1)) {
-                    local propertyValue = propertyNameValueVector.get_1(index2++);
+                    local propertyValue = propertyNameValueVector.get_1((index2++ == 2147483647 ? (index2 -= 4294967296) + 4294967295 : index2 - 1));
                     if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().HTTPREQUEST)) {
                         this.logUtil.putF_3(((("\nProperty Name: " + propertyName) + "\nProperty Value: ") + propertyValue), this, "generatePackagePropertiesHashMap()");
                     }

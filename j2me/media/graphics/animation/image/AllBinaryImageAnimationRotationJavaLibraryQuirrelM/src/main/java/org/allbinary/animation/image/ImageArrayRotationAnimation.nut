@@ -22,7 +22,7 @@
     expectedTotalFrames = 0;
 
     function initFields_ImageArrayRotationAnimation() {
-        this.expectedTotalFrames = 0;
+        ;
     }
     
 

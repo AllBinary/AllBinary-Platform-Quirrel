@@ -43,14 +43,14 @@
         this.DOLLAR = "$";
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         this.costString = ::CharArrayFactory.getInstance_0().getZeroCharArray_0();
-        this.costLength = 0;
+        ;
         this.levelString = ::CharArrayFactory.getInstance_0().getZeroCharArray_0();
-        this.levelLength = 0;
-        this.adjustedCostLabelY = 0;
-        this.adjustedCostX = 0;
-        this.adjustedCostY = 0;
-        this.adjustedLevelX = 0;
-        this.adjustedLevelY = 0;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

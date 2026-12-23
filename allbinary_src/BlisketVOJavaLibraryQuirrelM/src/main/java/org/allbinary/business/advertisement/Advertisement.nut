@@ -34,18 +34,18 @@
     displayInBrowserContraintsInterface = null;
 
     function initFields_Advertisement() {
-        this.artist = null;
-        this.artistLink = null;
-        this.title = null;
-        this.dateAdded = null;
-        this.directory = null;
-        this.framedLink = null;
-        this.rank = 0;
-        this.listPrice = null;
-        this.ourPrice = null;
-        this.image = null;
-        this.product = null;
-        this.thumbnail = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         ;
     }
     

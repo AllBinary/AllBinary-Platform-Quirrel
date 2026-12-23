@@ -28,7 +28,7 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.resourceCallbackStrings = ::ResourceCallbackStrings.getInstance_0();
-        this.alphaArray = null;
+        ;
     }
 
     function jinit_ImageModifierUtil_0() {
@@ -53,7 +53,7 @@
 
     function setAlpha_4(originalImage, image, imageIndex, alpha) {
         local alphaF = ::jtofloat(alpha);
-        local alphaFloat = ::jtofloat(alphaF / 255.0);
+        local alphaFloat = ::jtofloat((alphaF / (255.0).tofloat()));
         this.setAlphaF_4(originalImage, image, imageIndex, alphaFloat);
     }
     
@@ -79,7 +79,7 @@
 
     function setAlpha3_2(image, alpha) {
         local alphaF = alpha;
-        local alphaFloat = ::jtofloat(alphaF / 255.0);
+        local alphaFloat = ::jtofloat((alphaF / (255.0).tofloat()));
         local htmlImage = image;
         local canvasImage = htmlImage.getImage_0();
         local canvas = canvasImage.canvas_0();
@@ -105,21 +105,7 @@
             if (((image3.isReady_0() || ((image3.width_0() + image3.height_0()) <= 0)) || (::jcall(image, "getName_0") == this.resourceCallbackStrings.FROM_DATA))) {
                 this.copy_4(imageArray, index, image, image3);
             } else {
-                local callback = (class(::Callback) {
-                    
-
-                    function onSuccess_1(resource) {
-                        local logUtil = ::LogUtil.getInstance_0();
-                        logUtil.putF_3((this.resourceCallbackStrings.DONE + ::jcall(image, "getName_0")), this, this.resourceCallbackStrings.HANDLE_IMAGE);
-                        this.copy_4(imageArray, index, image, image3);
-                    }
-                    
-
-                    function onFailure_1(e) {
-                        local logUtil = ::LogUtil.getInstance_0();
-                        logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.commonStrings.EXCEPTION_LABEL).append_1(this.resourceCallbackStrings.ERROR).append_1(::jcall(image, "getName_0")), "toString_0"), this, this.resourceCallbackStrings.HANDLE_IMAGE);
-                    }
-                })().jinit_Callback_0();
+                local callback = ::ImageModifierUtil_ImageModifierUtil_Anon_handleImage_1().jinit_ImageModifierUtil_ImageModifierUtil_Anon_handleImage_1_5(image, imageArray, index, image3, this);
                 image3.addCallback_1(callback);
             }
         } else {
@@ -152,6 +138,50 @@
             this.alphaArray[index] = true;
         }
     }
+}
+
+::ImageModifierUtil_ImageModifierUtil_Anon_handleImage_1 <- class(::Callback) {
+    static jclassname = "ImageModifierUtil_ImageModifierUtil_Anon_handleImage_1";
+    static jpackage = "org.allbinary.media.image";
+    static jinterfaces = " ";
+    image = null;
+    imageArray = null;
+    index = 0;
+    image3 = null;
+    jouter = null;
+
+    function initFields_ImageModifierUtil_ImageModifierUtil_Anon_handleImage_1() {
+            ;
+            ;
+            ;
+            ;
+            ;
+    }
+        
+
+        function jinit_ImageModifierUtil_ImageModifierUtil_Anon_handleImage_1_5(image, imageArray, index, image3, jouter) {
+            ::Callback.jinit_Callback_0.call(this);
+            this.initFields_ImageModifierUtil_ImageModifierUtil_Anon_handleImage_1();
+            this.image = image;
+            this.imageArray = imageArray;
+            this.index = index;
+            this.image3 = image3;
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function onSuccess_1(resource) {
+            local logUtil = ::LogUtil.getInstance_0();
+            logUtil.putF_3((this.jouter.resourceCallbackStrings.DONE + ::jcall(this.image, "getName_0")), this, this.jouter.resourceCallbackStrings.HANDLE_IMAGE);
+            this.jouter.copy_4(this.imageArray, this.index, this.image, this.image3);
+        }
+        
+
+        function onFailure_1(e) {
+            local logUtil = ::LogUtil.getInstance_0();
+            logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.jouter.commonStrings.EXCEPTION_LABEL).append_1(this.jouter.resourceCallbackStrings.ERROR).append_1(::jcall(this.image, "getName_0")), "toString_0"), this, this.jouter.resourceCallbackStrings.HANDLE_IMAGE);
+        }
 }
 
 

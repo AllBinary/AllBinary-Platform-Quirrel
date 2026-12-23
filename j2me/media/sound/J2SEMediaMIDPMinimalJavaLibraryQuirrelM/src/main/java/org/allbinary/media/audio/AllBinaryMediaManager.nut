@@ -85,11 +85,11 @@
     
 
     function createPlayer_1(resource) {
-        if (::jcall(resource, "startsWith_1", ::Manager.staticGet_TONE_DEVICE_LOCATOR())) {
+        if ((((resource != null) && (::Manager.staticGet_TONE_DEVICE_LOCATOR() != null)) && ::jcall(resource, "startsWith_1", ::Manager.staticGet_TONE_DEVICE_LOCATOR()))) {
             return ::AllBinaryMediaManager.createPlayerFromInputStream_2(::ByteArrayInputStream().jinit_ByteArrayInputStream_1(::NullUtil.getInstance_0().NULL_BYTE_ARRAY), ::jcall(::AudioContentTypeDataFactory.getInstance_0().MIME_AUDIO_TONE, "getName_0"));
         } else if (::Features.getInstance_0().isFeature_1(::GameFeatureFactory.getInstance_0().SOUND)) {
             try {
-                local inputStream = ::ResourceUtil.getInstance_0().getResourceAsStream_1(resource);
+                local inputStream = ::jcall(::ResourceUtil.getInstance_0(), "getResourceAsStream_1", resource);
                 local bufferedInputStream = ::BufferedInputStream().jinit_BufferedInputStream_1(inputStream);
                 return ::PCClipWavPlayer().jinit_PCClipWavPlayer_1(bufferedInputStream);
             } catch (jcaught0v) {

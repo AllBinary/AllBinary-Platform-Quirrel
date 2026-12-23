@@ -74,7 +74,7 @@
 
     function start_0() {
         this.player = ::MediaPlayer.create_2(this, this.songId);
-        this.player.setVolume_2(::jtofloat((::jtofloat(this.leftVolume)) / ::jtofloat(100.0)), ::jtofloat((::jtofloat(this.rightVolume)) / ::jtofloat(100.0)));
+        this.player.setVolume_2(::jtofloat(::jfdiv((::jtofloat(this.leftVolume)), ::jtofloat(100.0))), ::jtofloat(::jfdiv((::jtofloat(this.rightVolume)), ::jtofloat(100.0))));
         this.player.setLooping_1(false);
         this.player.start_0();
     }
@@ -117,7 +117,7 @@
             if (((this.player != ::NullAndroidCanvas.staticGet_NULL_MEDIA_PLAYER()) && this.player.isPlaying_0())) {
                 local player = this.player;
                 this.logUtil.putF_3(this.ALREADY_PLAYING, this, this.commonStateStrings.ON_START_COMMAND);
-                local runnable = ::MusicRunnable().jinit_MusicRunnable_3(this, player, intent);
+                local runnable = ::BaseMusicService_MusicRunnable().jinit_BaseMusicService_MusicRunnable_3(this, player, intent);
                 local thread = ::Thread().jinit_Thread_1(runnable);
                 thread.start_0();
                 return;
@@ -128,24 +128,24 @@
 }
 
 //A member class instead of a local class using the method's player and intent since most of the converted languages do not have local classes.
-::MusicRunnable <- class(::ARunnable) {
-    static jclassname = "MusicRunnable";
+::BaseMusicService_MusicRunnable <- class(::ARunnable) {
+    static jclassname = "BaseMusicService_MusicRunnable";
     static jpackage = "org.allbinary.media.audio.music";
     static jinterfaces = " ";
     baseMusicService = null;
     player = null;
     intent = null;
 
-    function initFields_MusicRunnable() {
+    function initFields_BaseMusicService_MusicRunnable() {
             ;
             ;
             ;
     }
         
 
-        function jinit_MusicRunnable_3(baseMusicService, player, intent) {
+        function jinit_BaseMusicService_MusicRunnable_3(baseMusicService, player, intent) {
             ::ARunnable.jinit_ARunnable_0.call(this);
-            this.initFields_MusicRunnable();
+            this.initFields_BaseMusicService_MusicRunnable();
             this.baseMusicService = baseMusicService;
             this.player = player;
             this.intent = intent;

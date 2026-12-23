@@ -78,13 +78,13 @@
         if ((layerPlacementType == ::LayerPlacementTypeFactory.getInstance_0().MAP)) {
             local width = layerPlacementInterface.getWidth_0();
             local height = layerPlacementInterface.getHeight_0();
-            local x = (::jint((::jint(this.dimension.getX_0() - width)) / 2));
-            local y = (::jint((::jint(this.dimension.getY_0() - height)) / 2));
+            local x = (((::jint(this.dimension.getX_0() - width)) / 2));
+            local y = (((::jint(this.dimension.getY_0() - height)) / 2));
             return pointFactory.createXY_2(x, y);
         } else if ((layerPlacementType == ::LayerPlacementTypeFactory.getInstance_0().UP)) {
             local width = layerPlacementInterface.getWidth_0();
             local height = layerPlacementInterface.getHeight_0();
-            local x = (::jint((::jint(this.dimension.getX_0() - width)) / 2));
+            local x = (((::jint(this.dimension.getX_0() - width)) / 2));
             local y = ::jint(-height);
             return pointFactory.createXY_2(x, y);
         } else {

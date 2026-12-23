@@ -108,7 +108,7 @@
         while ((index < size)) {
             startIndex = index;
             while (((index < ::jint(size - 1)) && (byteArray[index] != ::jbyte('\n')))) {
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
             }
             if ((includeReturnLine == 0)) {
                 if (((index > 0) && (byteArray[::jint(index - 1)] == ::jbyte('\r')))) {
@@ -119,7 +119,7 @@
             }
             local s = ::jnewstring(byteArray, startIndex, (::jint(::jint(::jint(index + includeReturnLine) - returnLine) - startIndex)));
             stringList.add_1(s);
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return stringList;
     }

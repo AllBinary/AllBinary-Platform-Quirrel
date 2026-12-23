@@ -24,9 +24,9 @@
     avgBlue = 0.0;
 
     function initFields_ColorAverage() {
-        this.avgRed = 0.0;
-        this.avgGreen = 0.0;
-        this.avgBlue = 0.0;
+        ;
+        ;
+        ;
     }
     
 

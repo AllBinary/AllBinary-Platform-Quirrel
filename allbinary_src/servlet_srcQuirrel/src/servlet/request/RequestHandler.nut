@@ -58,13 +58,13 @@
             if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().SERVLETERROR)) {
                 this.logUtil.put_4("Servlet LicensingException", this, "processRequest()", e);
             }
-            response.sendRedirect_1(this.abcs.globals.URLGLOBALS.LICENSEERRORPAGE);
+            response.sendRedirect_1(::URLGLOBALS.staticGet_LICENSEERRORPAGE());
             } else if (::jinstanceof(jcaught0, "Exception")) {
                 local e = jcaught0;
             if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().SERVLETERROR)) {
                 this.logUtil.put_4("Servlet Exception", this, "processRequest()", e);
             }
-            response.sendRedirect_1(this.abcs.globals.URLGLOBALS.ERRORPAGE);
+            response.sendRedirect_1(::URLGLOBALS.staticGet_ERRORPAGE());
             } else {
                 throw jcaught0;
             }

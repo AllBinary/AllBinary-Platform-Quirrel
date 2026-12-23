@@ -23,7 +23,7 @@
     MIN = 0;
 
     function initFields_OrientationToGameKeyEvent() {
-        this.allBinaryGyroSensor = null;
+        ;
         this.MIN = 15;
     }
     

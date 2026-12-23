@@ -174,7 +174,9 @@
     // Quirrel: Java overloads of search_2 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
     function search_2(jarg0, jarg1) {
         if (::jquirreloverload([jarg0, jarg1], "FileFilter AbFile")) return this.search_2_jo1(jarg0, jarg1);
-        return this.search_2_jo2(jarg0, jarg1);
+        if (::jquirreloverload([jarg0, jarg1], "AbFile boolean")) return this.search_2_jo2(jarg0, jarg1);
+        if (::jquirreloverload([jarg0, jarg1], "String AbFile")) return this.search_2_jo1(jarg0, jarg1);
+        return this.search_2_jo1(jarg0, jarg1);
     }
     
 

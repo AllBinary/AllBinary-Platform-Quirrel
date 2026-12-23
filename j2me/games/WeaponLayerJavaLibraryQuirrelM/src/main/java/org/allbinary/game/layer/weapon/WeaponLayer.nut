@@ -37,8 +37,8 @@
         ;
         ;
         this.sourceLayerInterface = ::AllBinaryLayer.staticGet_NULL_ALLBINARY_LAYER();
-        this.totalDamage = 0;
-        this.initDamage = 0;
+        ;
+        ;
         this.destroyed = true;
         this.scoreableInterface = ::NoScoreable.getInstance_0();
         ;

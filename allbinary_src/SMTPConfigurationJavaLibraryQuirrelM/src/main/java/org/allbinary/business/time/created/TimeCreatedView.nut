@@ -22,7 +22,7 @@
     timeCreated = null;
 
     function initFields_TimeCreatedView() {
-        this.timeCreated = null;
+        ;
     }
     
 

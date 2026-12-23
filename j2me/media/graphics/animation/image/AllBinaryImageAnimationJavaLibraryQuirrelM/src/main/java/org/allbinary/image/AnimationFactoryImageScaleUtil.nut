@@ -51,8 +51,8 @@
     function createImage_5(image, width, height, scaleWidth, scaleHeight) {
         local scaledImage = null;
         if (((scaleWidth != 0) && (scaleHeight != 0))) {
-            local scaleX = ::jtofloat((::jtofloat(scaleWidth)) / (::jtofloat(width)));
-            local scaleY = ::jtofloat((::jtofloat(scaleHeight)) / (::jtofloat(height)));
+            local scaleX = ::jtofloat(::jfdiv((::jtofloat(scaleWidth)), (::jtofloat(width))));
+            local scaleY = ::jtofloat(::jfdiv((::jtofloat(scaleHeight)), (::jtofloat(height))));
             if (((((scaleX == ::jtofloat(1.0)) && (scaleY == ::jtofloat(1.0)))) || (((scaleX == ::jtofloat(0.0)) || (scaleY == ::jtofloat(0.0)))))) {
                 scaledImage = image;
             } else {
@@ -71,8 +71,8 @@
         local scaleProperties = baseImageAnimationFactory.getScalePropertiesP_0();
         if (((scaleProperties.scaleWidth != 0) && (scaleProperties.scaleHeight != 0))) {
             local animationFactoryInitializationVisitor = baseImageAnimationFactory.getAnimationFactoryInitializationVisitorP_0();
-            local scaleX = ::jtofloat((::jtofloat(scaleProperties.scaleWidth)) / (::jtofloat(animationFactoryInitializationVisitor.width)));
-            local scaleY = ::jtofloat((::jtofloat(scaleProperties.scaleHeight)) / (::jtofloat(animationFactoryInitializationVisitor.height)));
+            local scaleX = ::jtofloat(::jfdiv((::jtofloat(scaleProperties.scaleWidth)), (::jtofloat(animationFactoryInitializationVisitor.width))));
+            local scaleY = ::jtofloat(::jfdiv((::jtofloat(scaleProperties.scaleHeight)), (::jtofloat(animationFactoryInitializationVisitor.height))));
             if (((((scaleX == ::jtofloat(1.0)) && (scaleY == ::jtofloat(1.0)))) || (((scaleX == ::jtofloat(0.0)) || (scaleY == ::jtofloat(0.0)))))) {
             } else {
                 animationFactoryInitializationVisitor.dx = ::jd2i((::jtofloat(::jtofloat(animationFactoryInitializationVisitor.originalDx) * scaleX)));

@@ -95,7 +95,7 @@
     
 
     function getClassClassLoader_1(anyType) {
-        return ::jgetclass(anyType).getClassLoader_0();
+        return ::jcall(::jgetclass(anyType), "getClassLoader_0");
     }
     
 

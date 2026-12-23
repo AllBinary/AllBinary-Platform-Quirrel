@@ -51,26 +51,26 @@
         this.commonSeps = ::CommonSeps.getInstance_0();
         this.imageStrings = ::ImageStrings.getInstance_0();
         ;
-        this.result = null;
-        this.generateJButton = null;
-        this.heightReductionTextField = null;
-        this.increaseHeightTextField = null;
-        this.increaseWidthTextField = null;
-        this.jLabel1 = null;
-        this.jLabel2 = null;
-        this.jLabel3 = null;
-        this.jLabel4 = null;
-        this.jLabel5 = null;
-        this.jLabel6 = null;
-        this.jLabel7 = null;
-        this.jLabel8 = null;
-        this.jPanel1 = null;
-        this.jPanel2 = null;
-        this.spriteTypeJComboBox = null;
-        this.totalAnimationsJComboBox = null;
-        this.totalFramesJComboBox = null;
-        this.widthReductionTextField = null;
-        this.writeOverOriginalJCheckBox = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 
@@ -84,32 +84,7 @@
     
 
     function process_0() {
-        (class(::Thread) {
-            
-
-            function run_0() {
-                local logUtil = ::LogUtil.getInstance_0();
-                try {
-                    local spriteSplitterUtil = ::SpriteSplitterUtil.getInstance_0();
-                    local spriteType = this.spriteTypeJComboBox.getSelectedItem_0();
-                    local totalFrames = ::Integer.valueOf_1(this.totalFramesJComboBox.getSelectedItem_0());
-                    local totalAnimations = ::Integer.valueOf_1(this.totalAnimationsJComboBox.getSelectedItem_0());
-                    local widthReduction = ::Integer.valueOf_1(this.widthReductionTextField.getText_0());
-                    local heightReduction = ::Integer.valueOf_1(this.heightReductionTextField.getText_0());
-                    local increaseWidth = ::Integer.valueOf_1(this.increaseWidthTextField.getText_0());
-                    local increaseHeight = ::Integer.valueOf_1(this.increaseHeightTextField.getText_0());
-                    spriteSplitterUtil.process_9(this.getImageProcessorInput_0(), totalFrames, totalAnimations, widthReduction, heightReduction, increaseWidth, increaseHeight, spriteType, this);
-                } catch (jcaught0v) {
-                    local jcaught0 = ::jcatch(jcaught0v);
-                    if (::jinstanceof(jcaught0, "Exception")) {
-                        local e = jcaught0;
-                    logUtil.put_4(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
-                    } else {
-                        throw jcaught0;
-                    }
-                }
-            }
-        })().jinit_Thread_0().start_0();
+        ::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_process_1().jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_process_1_1(this).start_0();
     }
     
 
@@ -117,15 +92,7 @@
         this.writeOverOriginalJCheckBox = ::JCheckBox().jinit_JCheckBox_0();
         this.widthReductionTextField = ::JTextField().jinit_JTextField_0();
         this.jLabel5 = ::JLabel().jinit_JLabel_0();
-        this.jPanel1 = (class(::JPanel) {
-            
-
-            function paint_1(graphics) {
-                if ((this.result != null)) {
-                    graphics.drawImage_6(this.result, 0, 0, this.result.getWidth_1(null), this.result.getHeight_1(null), null);
-                }
-            }
-        })().jinit_JPanel_0();
+        this.jPanel1 = ::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_1().jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_1_1(this);
         this.jLabel4 = ::JLabel().jinit_JLabel_0();
         this.jLabel6 = ::JLabel().jinit_JLabel_0();
         this.heightReductionTextField = ::JTextField().jinit_JTextField_0();
@@ -154,21 +121,9 @@
         this.jLabel8 = ::JLabel().jinit_JLabel_0();
         this.increaseHeightTextField = ::JTextField().jinit_JTextField_0();
         this.writeOverOriginalJCheckBox.setText_1("Write Over Original");
-        this.writeOverOriginalJCheckBox.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.writeOverOriginalJCheckBoxActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.writeOverOriginalJCheckBox.addActionListener_1(::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_2().jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_2_1(this));
         this.widthReductionTextField.setText_1(::CommonPhoneStrings.getInstance_0().ZERO);
-        this.widthReductionTextField.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.widthReductionTextFieldActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.widthReductionTextField.addActionListener_1(::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_3().jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_3_1(this));
         this.jLabel5.setText_1("Less Width:");
         this.jLabel4.setText_1("Results:");
         local jPanel1Layout = ::GroupLayout().jinit_GroupLayout_1(this.jPanel1);
@@ -178,52 +133,22 @@
         this.jLabel6.setText_1("Less Height:");
         this.heightReductionTextField.setText_1(::CommonPhoneStrings.getInstance_0().ZERO);
         this.generateJButton.setText_1("Generate");
-        this.generateJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.generateJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.generateJButton.addActionListener_1(::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_4().jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_4_1(this));
         this.jLabel1.setText_1("Row Total:");
         this.totalFramesJComboBox.setSelectedIndex_1(1);
-        this.totalFramesJComboBox.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.totalFramesJComboBoxActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.totalFramesJComboBox.addActionListener_1(::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_5().jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_5_1(this));
         this.jLabel2.setText_1("Column Total :");
         this.totalAnimationsJComboBox.setSelectedIndex_1(3);
-        this.totalAnimationsJComboBox.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.totalAnimationsJComboBoxActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.totalAnimationsJComboBox.addActionListener_1(::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_6().jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_6_1(this));
         this.jLabel3.setText_1("Type:");
-        this.spriteTypeJComboBox.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.spriteTypeJComboBoxActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.spriteTypeJComboBox.addActionListener_1(::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_7().jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_7_1(this));
         local jPanel2Layout = ::GroupLayout().jinit_GroupLayout_1(this.jPanel2);
         this.jPanel2.setLayout_1(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup_1(jPanel2Layout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGroup_2(::GroupLayout.staticGet_Alignment().TRAILING, jPanel2Layout.createSequentialGroup_0().addContainerGap_0().addComponent_1(this.jLabel1).addPreferredGap_1(::LayoutStyle.staticGet_ComponentPlacement().RELATED).addComponent_4(this.totalFramesJComboBox, ::GroupLayout.staticGet_PREFERRED_SIZE(), 48, ::GroupLayout.staticGet_PREFERRED_SIZE()).addPreferredGap_1(::LayoutStyle.staticGet_ComponentPlacement().RELATED).addComponent_1(this.jLabel2).addPreferredGap_1(::LayoutStyle.staticGet_ComponentPlacement().RELATED).addComponent_4(this.totalAnimationsJComboBox, ::GroupLayout.staticGet_PREFERRED_SIZE(), 39, ::GroupLayout.staticGet_PREFERRED_SIZE()).addPreferredGap_1(::LayoutStyle.staticGet_ComponentPlacement().RELATED).addComponent_1(this.jLabel3).addPreferredGap_1(::LayoutStyle.staticGet_ComponentPlacement().RELATED).addComponent_4(this.spriteTypeJComboBox, ::GroupLayout.staticGet_PREFERRED_SIZE(), 172, ::GroupLayout.staticGet_PREFERRED_SIZE()).addContainerGap_2(::GroupLayout.staticGet_DEFAULT_SIZE(), ::Short.staticGet_MAX_VALUE())));
         jPanel2Layout.setVerticalGroup_1(jPanel2Layout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGroup_1(jPanel2Layout.createSequentialGroup_0().addContainerGap_2(::GroupLayout.staticGet_DEFAULT_SIZE(), ::Short.staticGet_MAX_VALUE()).addGroup_1(jPanel2Layout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().BASELINE).addComponent_1(this.jLabel1).addComponent_4(this.totalFramesJComboBox, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE()).addComponent_1(this.jLabel2).addComponent_4(this.totalAnimationsJComboBox, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE()).addComponent_1(this.jLabel3).addComponent_4(this.spriteTypeJComboBox, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE()))));
         this.jLabel7.setText_1("More Width:");
         this.increaseWidthTextField.setText_1(::CommonPhoneStrings.getInstance_0().ZERO);
-        this.increaseWidthTextField.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.increaseWidthTextFieldActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.increaseWidthTextField.addActionListener_1(::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_8().jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_8_1(this));
         this.jLabel8.setText_1("More Height:");
         this.increaseHeightTextField.setText_1(::CommonPhoneStrings.getInstance_0().ZERO);
         local layout = ::GroupLayout().jinit_GroupLayout_1(this);
@@ -289,6 +214,243 @@
         local isWritten = ::ImageIO.write_3(this.result, this.imageStrings.PNG, file);
         this.logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1("File: ").append_1(::jcall(::StringUtil.getInstance_0(), "toString_1", file)).append_1(" Wrote: ").appendboolean_1(isWritten), "toString_0"), this, this.commonStrings.RUN);
     }
+}
+
+::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_process_1 <- class(::Thread) {
+    static jclassname = "SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_process_1";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_process_1() {
+            ;
+    }
+        
+
+        function jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_process_1_1(jouter) {
+            ::Thread.jinit_Thread_0.call(this);
+            this.initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_process_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function run_0() {
+            local logUtil = ::LogUtil.getInstance_0();
+            try {
+                local spriteSplitterUtil = ::SpriteSplitterUtil.getInstance_0();
+                local spriteType = this.jouter.spriteTypeJComboBox.getSelectedItem_0();
+                local totalFrames = ::Integer.valueOf_1(this.jouter.totalFramesJComboBox.getSelectedItem_0());
+                local totalAnimations = ::Integer.valueOf_1(this.jouter.totalAnimationsJComboBox.getSelectedItem_0());
+                local widthReduction = ::Integer.valueOf_1(this.jouter.widthReductionTextField.getText_0());
+                local heightReduction = ::Integer.valueOf_1(this.jouter.heightReductionTextField.getText_0());
+                local increaseWidth = ::Integer.valueOf_1(this.jouter.increaseWidthTextField.getText_0());
+                local increaseHeight = ::Integer.valueOf_1(this.jouter.increaseHeightTextField.getText_0());
+                spriteSplitterUtil.process_9(this.jouter.getImageProcessorInput_0(), totalFrames, totalAnimations, widthReduction, heightReduction, increaseWidth, increaseHeight, spriteType, this.jouter);
+            } catch (jcaught0v) {
+                local jcaught0 = ::jcatch(jcaught0v);
+                if (::jinstanceof(jcaught0, "Exception")) {
+                    local e = jcaught0;
+                logUtil.put_4(this.jouter.commonStrings.EXCEPTION, this, this.jouter.commonStrings.RUN, e);
+                } else {
+                    throw jcaught0;
+                }
+            }
+        }
+}
+
+::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_1 <- class(::JPanel) {
+    static jclassname = "SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_1_1(jouter) {
+            ::JPanel.jinit_JPanel_0.call(this);
+            this.initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function paint_1(graphics) {
+            if ((this.jouter.result != null)) {
+                graphics.drawImage_6(this.jouter.result, 0, 0, this.jouter.result.getWidth_1(null), this.jouter.result.getHeight_1(null), null);
+            }
+        }
+}
+
+::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_2 <- class(::JObject) {
+    static jclassname = "SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_2";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_2_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.writeOverOriginalJCheckBoxActionPerformed_1(evt);
+        }
+}
+
+::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_3 <- class(::JObject) {
+    static jclassname = "SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_3";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_3() {
+            ;
+    }
+        
+
+        function jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_3_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_3();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.widthReductionTextFieldActionPerformed_1(evt);
+        }
+}
+
+::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_4 <- class(::JObject) {
+    static jclassname = "SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_4";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_4() {
+            ;
+    }
+        
+
+        function jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_4_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_4();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.generateJButtonActionPerformed_1(evt);
+        }
+}
+
+::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_5 <- class(::JObject) {
+    static jclassname = "SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_5";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_5() {
+            ;
+    }
+        
+
+        function jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_5_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_5();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.totalFramesJComboBoxActionPerformed_1(evt);
+        }
+}
+
+::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_6 <- class(::JObject) {
+    static jclassname = "SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_6";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_6() {
+            ;
+    }
+        
+
+        function jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_6_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_6();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.totalAnimationsJComboBoxActionPerformed_1(evt);
+        }
+}
+
+::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_7 <- class(::JObject) {
+    static jclassname = "SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_7";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_7() {
+            ;
+    }
+        
+
+        function jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_7_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_7();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.spriteTypeJComboBoxActionPerformed_1(evt);
+        }
+}
+
+::SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_8 <- class(::JObject) {
+    static jclassname = "SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_8";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_8() {
+            ;
+    }
+        
+
+        function jinit_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_8_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_SpriteSplitterImageJPanel_SpriteSplitterImageJPanel_Anon_initComponents_8();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.increaseWidthTextFieldActionPerformed_1(evt);
+        }
 }
 
 

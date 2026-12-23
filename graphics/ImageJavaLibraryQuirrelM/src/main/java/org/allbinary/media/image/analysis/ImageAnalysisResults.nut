@@ -26,7 +26,7 @@
     function initFields_ImageAnalysisResults() {
         ;
         ;
-        this.averageAmbientLevel = 0.0;
+        ;
     }
     
 

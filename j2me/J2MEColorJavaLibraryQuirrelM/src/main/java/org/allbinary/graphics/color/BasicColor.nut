@@ -61,16 +61,16 @@
         }
         local alphaInt = ((((tempValue >> (24 & 31))) & 255));
         this.alpha = ::jshort(alphaInt);
-        this.alphaComponent = ::jtofloat((::jtofloat(alphaInt)) / 255.0);
+        this.alphaComponent = ::jtofloat(((::jtofloat(alphaInt)) / (255.0).tofloat()));
         local redInt = ((((tempValue >> (16 & 31))) & 255));
         this.red = ::jshort(redInt);
-        this.redComponent = ::jtofloat((::jtofloat(redInt)) / 255.0);
+        this.redComponent = ::jtofloat(((::jtofloat(redInt)) / (255.0).tofloat()));
         local greenInt = ((((tempValue >> (8 & 31))) & 255));
         this.green = ::jshort(greenInt);
-        this.greenComponent = ::jtofloat((::jtofloat(greenInt)) / 255.0);
+        this.greenComponent = ::jtofloat(((::jtofloat(greenInt)) / (255.0).tofloat()));
         local blueInt = (((tempValue) & 255));
         this.blue = ::jshort(blueInt);
-        this.blueComponent = ::jtofloat((::jtofloat(blueInt)) / 255.0);
+        this.blueComponent = ::jtofloat(((::jtofloat(blueInt)) / (255.0).tofloat()));
         this.value = tempValue;
         return this;
     }

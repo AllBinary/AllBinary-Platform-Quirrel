@@ -28,8 +28,8 @@
     function initFields_DrawVerticalStringUtil() {
         this.EMPTY_STRING = ::StringUtil.getInstance_0().EMPTY_STRING;
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
-        this.charHeight = 0;
-        this.offsetY = 0;
+        ;
+        ;
         this.offsetXArray = ::NullUtil.getInstance_0().NULL_INT_ARRAY;
     }
 
@@ -62,12 +62,12 @@
         this.charHeight = font.getHeight_0();
         this.offsetY = 0;
         if (::J2MEUtil.isHTML_0()) {
-            this.charHeight = ::jint(this.charHeight + 1);
+            this.charHeight += (this.charHeight <= 2147483646 ? 1 : 1 - 4294967296);
         } else if (openGLFeatureUtil.isAnyThreed_0()) {
-            this.charHeight = ::jint(this.charHeight + 2);
+            this.charHeight += (this.charHeight <= 2147483645 ? 2 : 2 - 4294967296);
             if (::AndroidUtil.isAndroid_0()) {
             } else {
-                this.offsetY = ::jint(2 + (::jint(::jint(this.charHeight * 2) / 3)));
+                this.offsetY = ::jint(2 + ((::jint(this.charHeight * 2) / 3)));
             }
         }
         local size = ::jcall(string, "length_0");
@@ -94,7 +94,7 @@
     
 
     function drawCenterString_6(graphics, string, offset, length, x, y) {
-        local width = ((graphics.getFont_0().substringWidth_3(string, offset, length) >> 1));
+        local width = ((graphics.getFont_0().substringWidth_3(string, offset, length) >> (1 & 31)));
         try {
             graphics.drawSubstring_6(string, offset, length, ::jint(x - width), y, this.anchor);
         } catch (jcaught0v) {
@@ -129,17 +129,17 @@
                     }
                     if ((::jint(offset + currentLength) != size)) {
                         while (((currentLength > 0) && (::jcall(stringArray[index], "charAt_1", ::jint(offset + currentLength)) != ' '))) {
-                            currentLength--;
+                            currentLength -= (currentLength != -2147483648 ? 1 : -4294967295);
                         }
                         if ((currentLength <= 4)) {
                             currentLength = linePortion;
                         }
                     }
-                    this.drawCenterString_6(graphics, string, offset, currentLength, x, ::jint(y + (::jint((::jint(index + extraLines++)) * this.charHeight))));
+                    this.drawCenterString_6(graphics, string, offset, currentLength, x, ::jint(y + (::jint((::jint(index + (extraLines++ == 2147483647 ? (extraLines -= 4294967296) + 4294967295 : extraLines - 1))) * this.charHeight))));
                     offset = ::jint(offset + currentLength);
                     currentLength = linePortion;
                 }
-                extraLines--;
+                extraLines -= (extraLines != -2147483648 ? 1 : -4294967295);
             }
         }
     }

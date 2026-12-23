@@ -14,9 +14,9 @@
     function initFields_AnalogLocationInput() {
         ;
         ;
-        this.rz = 0;
-        this.rightTrigger = 0;
-        this.leftTrigger = 0;
+        ;
+        ;
+        ;
     }
     function staticGet_NULL_ANALOG_LOCATION_INPUT() {
         if (!("AnalogLocationInput.NULL_ANALOG_LOCATION_INPUT" in ::jstatic)) {

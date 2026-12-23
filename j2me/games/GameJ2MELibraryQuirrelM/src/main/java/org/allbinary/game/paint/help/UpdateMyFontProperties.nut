@@ -34,7 +34,7 @@
         this.inputDeltaXArray = ::NullUtil.getInstance_0().NULL_INT_ARRAY_ARRAY;
         this.sepArray = ::StringUtil.getInstance_0().ONE_EMPTY_STRING_ARRAY_OF_ARRAYS;
         this.sepWidthArray = ::NullUtil.getInstance_0().NULL_INT_ARRAY_ARRAY;
-        this.charHeight = 0;
+        ;
     }
 
     function jinit_UpdateMyFontProperties_0() {

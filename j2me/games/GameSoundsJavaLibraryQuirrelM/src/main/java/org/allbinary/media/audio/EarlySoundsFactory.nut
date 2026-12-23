@@ -44,8 +44,8 @@
     function getSoundInterfaceArray_0() {
         local soundInterfaceArray = ::jnewarray(2, null);
         local index = 0;
-        soundInterfaceArray[index++] = ::SelectSound.getInstance_0();
-        soundInterfaceArray[index++] = ::ErrorSound.getInstance_0();
+        { let jix1 = index++; soundInterfaceArray[jix1] = ::SelectSound.getInstance_0() };
+        { let jix1 = index++; soundInterfaceArray[jix1] = ::ErrorSound.getInstance_0() };
         return soundInterfaceArray;
     }
     

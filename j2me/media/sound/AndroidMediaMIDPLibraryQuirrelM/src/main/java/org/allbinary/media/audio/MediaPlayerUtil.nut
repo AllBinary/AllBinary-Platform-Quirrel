@@ -55,7 +55,7 @@
         while ((mediaPlayer.isPlaying_0() && (index < 50))) {
             this.logUtil.putF_3(MESSAGE, this, METHOD_NAME);
             ::Thread.sleep_1(100);
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
     }
 }

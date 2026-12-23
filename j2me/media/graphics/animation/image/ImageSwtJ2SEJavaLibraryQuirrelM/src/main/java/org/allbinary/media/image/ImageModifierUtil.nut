@@ -98,9 +98,9 @@
             if ((image.getType_0() >= ::OpenGLESImage.staticGet_TYPE())) {
                 local openGLESImage = ::SwtOpenGLESImageBridge.getOpenGLESImage_1(image);
                 openGLESImage.imageProcessor = ::ModifierOpenGLESImageProcessor.getInstance_0();
-                openGLESImage.openGLESImageProperties.redf = basicColor.getRedComponent_0();
-                openGLESImage.openGLESImageProperties.greenf = basicColor.getGreenComponent_0();
-                openGLESImage.openGLESImageProperties.bluef = basicColor.getBlueComponent_0();
+                { let jso1 = openGLESImage.openGLESImageProperties; jso1.redf = basicColor.getRedComponent_0() };
+                { let jso1 = openGLESImage.openGLESImageProperties; jso1.greenf = basicColor.getGreenComponent_0() };
+                { let jso1 = openGLESImage.openGLESImageProperties; jso1.bluef = basicColor.getBlueComponent_0() };
                 return;
             }
         }
@@ -113,16 +113,16 @@
             newBufferedImage = swtImage.getImage_0();
         }
         local MAX = 255.0;
-        local r = ::jtofloat((::jtofloat(basicColor.red)) / MAX);
-        local g = ::jtofloat((::jtofloat(basicColor.green)) / MAX);
-        local b = ::jtofloat((::jtofloat(basicColor.blue)) / MAX);
+        local r = ::jtofloat((MAX != 0 ? (::jtofloat(basicColor.red)) / MAX : ::jfdiv((::jtofloat(basicColor.red)), MAX)));
+        local g = ::jtofloat((MAX != 0 ? (::jtofloat(basicColor.green)) / MAX : ::jfdiv((::jtofloat(basicColor.green)), MAX)));
+        local b = ::jtofloat((MAX != 0 ? (::jtofloat(basicColor.blue)) / MAX : ::jfdiv((::jtofloat(basicColor.blue)), MAX)));
         local rx = 0;
         local gx = 0;
         local bx = 0;
         local imageData = newBufferedImage.getImageData_0();
         if ((imageData.depth == 24)) {
             local size = imageData.data.len();
-            for (local index = 0; (index < size); index = ::jint(index + 4)) {
+            for (local index = 0; (index < size); index += (index <= 2147483643 ? 4 : 4 - 4294967296)) {
                 rx = (((imageData.data[index] & 0xFF)) << 16);
                 gx = (((imageData.data[::jint(index + 1)] & 0xFF)) << 8);
                 bx = ((imageData.data[::jint(index + 2)] & 0xFF));
@@ -142,7 +142,7 @@
             if ((image.getType_0() >= ::OpenGLESImage.staticGet_TYPE())) {
                 local openGLESImage = ::SwtOpenGLESImageBridge.getOpenGLESImage_1(image);
                 openGLESImage.imageProcessor = ::ModifierOpenGLESImageProcessor.getInstance_0();
-                openGLESImage.openGLESImageProperties.alphaf = ::jtofloat((::jtofloat(alphaInt)) / ::jtofloat(255.0));
+                openGLESImage.openGLESImageProperties.alphaf = ::jtofloat(::jfdiv((::jtofloat(alphaInt)), ::jtofloat(255.0)));
                 return;
             }
         }

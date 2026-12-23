@@ -30,7 +30,7 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
         ;
         ;
-        this.outputTypeName = null;
+        ;
     }
     
 

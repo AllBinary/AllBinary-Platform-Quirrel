@@ -32,13 +32,13 @@
     function initFields_AbstractInputAutomationWorker() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.index = 0;
-        this.running = false;
-        this.inputAutomationActionInterface = null;
-        this.captureWorkerInterface = null;
-        this.imageComparisonWorker = null;
-        this.motionRectanglesWorker = null;
-        this.captureThread = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

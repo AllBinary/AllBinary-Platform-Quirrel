@@ -40,7 +40,7 @@
         this.POST = "POST\"";
         this.METHODS = [this.GET, this.POST];
         this.METHOD = "METHOD=\"";
-        this.method = null;
+        ;
         ;
         ;
     }

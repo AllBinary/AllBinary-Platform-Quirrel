@@ -30,9 +30,9 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.defaultMutableTreeNode = ::DefaultMutableTreeNode().jinit_DefaultMutableTreeNode_1("Root");
-        this.genericProfileActionScript = null;
-        this.actionScriptJTree = null;
-        this.jScrollPane1 = null;
+        ;
+        ;
+        ;
     }
     
 
@@ -78,18 +78,7 @@
         this.actionScriptJTree = ::JTree().jinit_JTree_0();
         this.setLayout_1(::GridLayout().jinit_GridLayout_2(1, 0));
         this.actionScriptJTree.setPreferredSize_1(::Dimension().jinit_Dimension_2(500, 500));
-        this.actionScriptJTree.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mouseClicked_1(evt) {
-                this.actionScriptJTreeMouseClicked_1(evt);
-            }
-            
-
-            function mouseReleased_1(evt) {
-                this.actionScriptJTreeMouseReleased_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.actionScriptJTree.addMouseListener_1(::GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1().jinit_GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1_1(this));
         this.jScrollPane1.setViewportView_1(this.actionScriptJTree);
         this.add_1(this.jScrollPane1);
     }
@@ -113,6 +102,35 @@
 
     function actionScriptJTreeMouseClicked_1(evt) {
     }
+}
+
+::GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1 <- class(::MouseAdapter) {
+    static jclassname = "GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile.actions.script";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_GenericProfileActionScriptJPanel_GenericProfileActionScriptJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mouseClicked_1(evt) {
+            this.jouter.actionScriptJTreeMouseClicked_1(evt);
+        }
+        
+
+        function mouseReleased_1(evt) {
+            this.jouter.actionScriptJTreeMouseReleased_1(evt);
+        }
 }
 
 

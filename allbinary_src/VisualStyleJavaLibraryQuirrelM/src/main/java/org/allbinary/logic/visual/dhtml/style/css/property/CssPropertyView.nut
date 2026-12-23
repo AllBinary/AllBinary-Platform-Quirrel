@@ -52,6 +52,7 @@
     // Quirrel: Java overloads of jinit_CssPropertyView_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
     function jinit_CssPropertyView_1(jarg0) {
         if (::jquirreloverload([jarg0], "String")) return this.jinit_CssPropertyView_1_jo1(jarg0);
+        if (::jquirreloverload([jarg0], "Node")) return this.jinit_CssPropertyView_1_jo1(jarg0);
         return this.jinit_CssPropertyView_1_jo2(jarg0);
     }
     

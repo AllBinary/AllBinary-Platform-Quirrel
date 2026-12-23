@@ -26,7 +26,7 @@
 
     function initFields_ImageArrayAnimation() {
         this.imageArray = ::NullImage.staticGet_NULL_IMAGE_ARRAY();
-        this.totalFrames = 0;
+        ;
         this.circularIndexUtil = ::CircularIndexUtil.staticGet_NULL_CIRCULAR_INDEX_UTIL();
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
     }

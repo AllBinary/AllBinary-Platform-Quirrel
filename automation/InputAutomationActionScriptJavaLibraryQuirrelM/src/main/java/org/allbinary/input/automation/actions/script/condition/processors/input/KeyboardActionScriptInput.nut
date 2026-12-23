@@ -30,9 +30,9 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.keyArray = [::KeySingletonFactory.getInstance_1(::KeyEvent.staticGet_VK_0())];
         ;
-        this.press = false;
-        this.release = false;
-        this.delayBetweenKeys = 0;
+        ;
+        ;
+        ;
     }
     function staticGet_NAME() {
         if (!("KeyboardActionScriptInput.NAME" in ::jstatic)) {
@@ -180,7 +180,7 @@
             } else {
                 stringBuffer.append_1((("&#" + ::jstr(nextInteger)) + ";"));
             }
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return ::jcall(stringBuffer, "toString_0");
     }
@@ -204,8 +204,8 @@
                     }
                 }
             }
-            vector.add_1(::KeySingletonFactory.getHashtable_0().get_1(::String.valueOf_1(aChar)));
-            index++;
+            vector.add_1(::KeySingletonFactory.getHashtable_0().get_1(::String.valueOf_1((aChar).tochar())));
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         local integerArray = vector.toArrayType_1(::jnewarray(vector.size_0(), null));
         return integerArray;

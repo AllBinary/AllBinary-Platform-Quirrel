@@ -35,7 +35,7 @@
     
 
     function paint_1(graphics) {
-        for (local index = this.paintableArray.len(); (--index >= 0); ) {
+        for (local index = this.paintableArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.paintableArray[index].paint_1(graphics);
         }
     }
@@ -43,7 +43,7 @@
 
     function paintThreed_1(graphics) {
         local paintableInterface = null;
-        for (local index = this.paintableArray.len(); (--index >= 0); ) {
+        for (local index = this.paintableArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             paintableInterface = this.paintableArray[index];
             paintableInterface.paintThreed_1(graphics);
         }

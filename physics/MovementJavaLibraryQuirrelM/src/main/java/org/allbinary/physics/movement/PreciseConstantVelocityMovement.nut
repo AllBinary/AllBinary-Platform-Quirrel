@@ -11,9 +11,9 @@
     factorValue = 0;
 
     function initFields_PreciseConstantVelocityMovement() {
-        this.accumulatedX = 0;
-        this.accumulatedY = 0;
-        this.accumulatedZ = 0;
+        ;
+        ;
+        ;
         this.factorValue = ::ScaleFactorFactory.getInstance_0().DEFAULT_SCALE_VALUE;
     }
     

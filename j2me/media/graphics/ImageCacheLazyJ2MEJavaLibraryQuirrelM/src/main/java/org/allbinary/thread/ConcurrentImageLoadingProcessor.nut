@@ -31,7 +31,7 @@
     function jinit_ConcurrentImageLoadingProcessor_1(imageCache) {
         ::BaseImageLoadingProcessor.jinit_BaseImageLoadingProcessor_0.call(this);
         this.initFields_ConcurrentImageLoadingProcessor();
-        this.runnable = ::ImageCacheRunnable().jinit_ImageCacheRunnable_1(imageCache);
+        this.runnable = ::ConcurrentImageLoadingProcessor_ImageCacheRunnable().jinit_ConcurrentImageLoadingProcessor_ImageCacheRunnable_2(this, imageCache);
         return this;
     }
     
@@ -43,20 +43,23 @@
     }
 }
 
-::ImageCacheRunnable <- class(::ABRunnable) {
-    static jclassname = "ImageCacheRunnable";
+::ConcurrentImageLoadingProcessor_ImageCacheRunnable <- class(::ABRunnable) {
+    static jclassname = "ConcurrentImageLoadingProcessor_ImageCacheRunnable";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    jouter = null;
     imageCache = null;
 
-    function initFields_ImageCacheRunnable() {
+    function initFields_ConcurrentImageLoadingProcessor_ImageCacheRunnable() {
+            ;
             ;
     }
         
 
-        function jinit_ImageCacheRunnable_1(imageCache) {
+        function jinit_ConcurrentImageLoadingProcessor_ImageCacheRunnable_2(jouter, imageCache) {
             ::ABRunnable.jinit_ABRunnable_0.call(this);
-            this.initFields_ImageCacheRunnable();
+            this.initFields_ConcurrentImageLoadingProcessor_ImageCacheRunnable();
+            this.jouter = jouter;
             this.imageCache = imageCache;
             return this;
         }

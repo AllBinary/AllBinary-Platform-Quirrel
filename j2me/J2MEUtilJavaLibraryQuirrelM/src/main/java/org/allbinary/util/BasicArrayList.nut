@@ -48,7 +48,7 @@
         this.ensureCapacity_1(::jint(this.currentIndex + 1));
         ::System.arraycopy_5(this.objectArray, index, this.objectArray, ::jint(index + 1), ::jint(this.currentIndex - index));
         this.objectArray[index] = element;
-        this.currentIndex++;
+        this.currentIndex += (this.currentIndex != 2147483647 ? 1 : -4294967295);
     }
     
 

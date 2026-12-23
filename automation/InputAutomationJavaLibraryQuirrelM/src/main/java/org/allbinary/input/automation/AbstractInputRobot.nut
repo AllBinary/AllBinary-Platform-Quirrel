@@ -24,7 +24,7 @@
 
     function initFields_AbstractInputRobot() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.helpSet = null;
+        ;
     }
     
 

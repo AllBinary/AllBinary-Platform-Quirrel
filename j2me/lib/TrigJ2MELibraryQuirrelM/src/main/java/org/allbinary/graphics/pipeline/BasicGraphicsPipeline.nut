@@ -86,7 +86,7 @@
                 y = (secondPoint.getY_0() * sin);
                 secondX = (((secondPoint.getX_0() * cos)) - y);
                 secondY = (((secondPoint.getX_0() * sin)) + ((secondPoint.getY_0() * cos)));
-                point = pointFactory.createXY_2(::jint(::jint(secondX) / 10000), ::jint(::jint(secondY) / 10000));
+                point = pointFactory.createXY_2((::jint(secondX) / 10000), (::jint(secondY) / 10000));
                 newBasicArrayList.add_1(point);
             } else {
                 newBasicArrayList.add_1(secondPoint);

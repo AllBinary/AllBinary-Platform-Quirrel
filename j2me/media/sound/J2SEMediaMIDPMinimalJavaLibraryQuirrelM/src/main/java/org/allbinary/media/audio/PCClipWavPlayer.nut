@@ -117,13 +117,13 @@
     
 
     function setVolume_2(leftVolume, rightVolume) {
-        this.setVolumeF_1(::jtofloat((::jtofloat(leftVolume)) / ::jtofloat(100.0)));
+        this.setVolumeF_1(::jtofloat(::jfdiv((::jtofloat(leftVolume)), ::jtofloat(100.0))));
     }
     
 
     function getVolume_0() {
         local masterGainFloatControl = this.clip.getControl_1(::FloatControl.staticGet_Type().MASTER_GAIN);
-        return ::jtofloat(::Math.pow_2(::jtofloat(10.0), (masterGainFloatControl.getValue_0() / ::jtofloat(20.0))));
+        return ::jtofloat(::Math.pow_2(::jtofloat(10.0), ::jfdiv(masterGainFloatControl.getValue_0(), ::jtofloat(20.0))));
     }
     
 

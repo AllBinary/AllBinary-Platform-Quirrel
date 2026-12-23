@@ -24,7 +24,7 @@
 
     function initFields_PathFindingNodeCostInfoData() {
         this.MAX_TOTAL_COST = ::Integer.staticGet_MAX_VALUE();
-        this.MAX_NODE_COST = ::jint(::Integer.staticGet_MAX_VALUE() / 10000);
+        this.MAX_NODE_COST = (::Integer.staticGet_MAX_VALUE() / 10000);
     }
     function staticGet_instance() {
         if (!("PathFindingNodeCostInfoData.instance" in ::jstatic)) {

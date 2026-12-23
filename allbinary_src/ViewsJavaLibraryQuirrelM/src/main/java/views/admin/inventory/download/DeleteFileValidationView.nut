@@ -22,7 +22,7 @@
     downloadItemId = null;
 
     function initFields_DeleteFileValidationView() {
-        this.downloadItemId = null;
+        ;
     }
     
 

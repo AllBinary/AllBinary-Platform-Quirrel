@@ -30,7 +30,7 @@
         this.MESSAGE = "message";
         this.isFirstException = true;
         this.timeDelayHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(200000);
-        this.abeClientInformation = null;
+        ;
         this.stringBuffer = ::StringMaker().jinit_StringMaker_0();
     }
     function staticGet_instance() {
@@ -80,10 +80,10 @@
 
     function put_4(specialMessage, anyType, functionName, exception) {
         if ((exception != null)) {
-            if ((::jcall(::jcall(::jgetclass(exception), "getName_0"), "compareTo_1", ::jcall("XmlRpcException", "getName_0")) == 0)) {
+            if ((::jcall(::jcall(::jgetclass(exception), "getName_0"), "compareTo_1", ::jcall("org.apache.xmlrpc.XmlRpcException", "getName_0")) == 0)) {
                 return;
             }
-            if ((::jcall(::jcall(::jgetclass(exception), "getName_0"), "compareTo_1", ::jcall("IOException", "getName_0")) == 0)) {
+            if ((::jcall(::jcall(::jgetclass(exception), "getName_0"), "compareTo_1", ::jcall("java.io.IOException", "getName_0")) == 0)) {
                 return;
             }
             if ((this.isFirstException || this.timeDelayHelper.isTimeTNT_0())) {

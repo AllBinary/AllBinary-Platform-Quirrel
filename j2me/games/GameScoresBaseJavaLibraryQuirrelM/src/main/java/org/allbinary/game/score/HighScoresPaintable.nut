@@ -32,7 +32,7 @@
         this.basicColor = ::BasicColorFactory.getInstance_0().WHITE;
         this.highScores = ::NullHighScoresSingletonFactory.getInstance_0();
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
-        this.charHeight = 0;
+        ;
     }
     
 
@@ -62,7 +62,7 @@
         local height = this.displayInfoSingleton.getLastHeight_0();
         graphics.setColor_1(::jcall(this.getBasicColorP_0(), "intValue_0"));
         local heading = this.highScores.getHeading_0();
-        local topScoresWidth = ((graphics.getFont_0().stringWidth_1(heading) >> 1));
+        local topScoresWidth = ((graphics.getFont_0().stringWidth_1(heading) >> (1 & 31)));
         local charHeight = this.charHeight;
         graphics.drawString_4(heading, ::jint(((width >> (1 & 31))) - topScoresWidth), charHeight, this.anchor);
         graphics.drawString_4(this.highScores.getColumnOneHeading_0(), 10, ::jint(charHeight * 3), this.anchor);
@@ -81,15 +81,15 @@
             if ((nextScoreWidth > largestSecondColumnWidth)) {
                 largestSecondColumnWidth = nextScoreWidth;
             }
-            vectorIndex++;
+            vectorIndex += (vectorIndex != 2147483647 ? 1 : -4294967295);
         }
         vectorIndex = 0;
         while (((vectorIndex < size) && (::jint(charHeight * index) < ::jint(height - (::jint(charHeight * 2)))))) {
             highScore = list.objectArray[vectorIndex];
             graphics.drawString_4(::jcall(highScore, "getName_0"), 10, ::jint(charHeight * index), this.anchor);
             graphics.drawString_4(highScore.getScoreString_0(), ::jint(::jint(width - 10) - largestSecondColumnWidth), ::jint(charHeight * index), this.anchor);
-            index++;
-            vectorIndex++;
+            index += (index != 2147483647 ? 1 : -4294967295);
+            vectorIndex += (vectorIndex != 2147483647 ? 1 : -4294967295);
         }
     }
     

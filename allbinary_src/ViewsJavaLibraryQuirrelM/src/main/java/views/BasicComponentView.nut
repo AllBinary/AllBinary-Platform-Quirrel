@@ -30,8 +30,8 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.abeClientInformation = ::ServiceClientInformationInterfaceFactory.getInstance_0();
-        this.transformDocumentInterface = null;
-        this.transformInfoInterface = null;
+        ;
+        ;
         this.NO_TYPE = 0;
     }
     

@@ -24,9 +24,9 @@
     currentHomeLocation = null;
 
     function initFields_StoreFrontHelper() {
-        this.storeFrontInterface = null;
-        this.currentLocation = null;
-        this.currentHomeLocation = null;
+        ;
+        ;
+        ;
     }
     
 

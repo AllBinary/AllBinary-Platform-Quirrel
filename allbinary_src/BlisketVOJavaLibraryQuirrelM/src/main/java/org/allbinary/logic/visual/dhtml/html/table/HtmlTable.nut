@@ -66,11 +66,11 @@
         this.BORDERCOLLAPSE = "border-collapse: collapse";
         this.numberOfColumns = 0;
         ;
-        this.border = null;
         ;
         ;
-        this.style = null;
-        this.name = null;
+        ;
+        ;
+        ;
         ;
         ;
     }

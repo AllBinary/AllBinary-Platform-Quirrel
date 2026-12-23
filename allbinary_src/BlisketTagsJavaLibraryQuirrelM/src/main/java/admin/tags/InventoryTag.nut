@@ -22,7 +22,7 @@
     storeName = null;
 
     function initFields_InventoryTag() {
-        this.storeName = null;
+        ;
     }
     
 

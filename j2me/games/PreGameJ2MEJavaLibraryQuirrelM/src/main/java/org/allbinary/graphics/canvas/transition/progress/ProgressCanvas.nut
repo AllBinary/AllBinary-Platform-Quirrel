@@ -42,7 +42,7 @@
     ADD_EARLY_PORTION = null;
 
     function initFields_ProgressCanvas() {
-        this.hasPainted = false;
+        ;
         ;
         this.GAUGE_PAINTABLE = ::ProgressPaintable().jinit_ProgressPaintable_1(this);
         this.maxValue = ::jtofloat(100.0);
@@ -51,23 +51,12 @@
         this.updateMyFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         this.myFontProcessor = this.updateMyFontProcessor;
         this.allbinaryMidlet = ::AllBinaryMidlet.getNullInstance_0();
-        this.value = 0.0;
+        ;
         this.text = this.TEXT;
         this.background = true;
         this.paintable = this.GAUGE_PAINTABLE;
         this.inProgress = false;
-        this.IN_GAME_PROCESSOR = (class(::Processor) {
-        pathFindingThreadPool = null;
-        
-
-        function process_0() {
-            this.pathFindingThreadPool.runAPriorityTask_0();
-        }
-    function janoninit() {
-            this.pathFindingThreadPool = ::PathFindingThreadPool.getInstance_0();
-        return this;
-    }
-    })().jinit_Processor_0().janoninit();
+        this.IN_GAME_PROCESSOR = ::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1().jinit_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1_0();
         this.inGameProcessor = ::Processor.getInstance_0();
         this.progressEndListener = ::ProgressEndListener.staticGet_instance();
         this.backgroundLabel = "Background AI Game Loading...";
@@ -178,14 +167,14 @@
 
     function addEarlyPortion_3(value, text, index) {
         this.setText_1(::jcall(::StringMaker().jinit_StringMaker_0().append_1(text).append_1(::jcall(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(index), "toString_0")), "toString_0"));
-        this.gauge.setValue_1((this.gauge.getValue_0() + ::jtofloat(this.getMaxValue_0() / ::jtofloat(value))));
+        this.gauge.setValue_1((this.gauge.getValue_0() + ::jtofloat(::jfdiv(this.getMaxValue_0(), (::jtofloat(value)).tofloat()))));
     }
     
 
     function addPortion_3(value, text, index) {
         this.setText_1(::jcall(::StringMaker().jinit_StringMaker_0().append_1(text).append_1(::jcall(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(index), "toString_0")), "toString_0"));
         ::PreLogUtil.put_3(this.text, this, this.ADD_PORTION);
-        this.gauge.setValue_1((this.gauge.getValue_0() + ::jtofloat(this.getMaxValue_0() / ::jtofloat(value))));
+        this.gauge.setValue_1((this.gauge.getValue_0() + ::jtofloat(::jfdiv(this.getMaxValue_0(), (::jtofloat(value)).tofloat()))));
     }
     
 
@@ -194,7 +183,7 @@
             ::PreLogUtil.put_3(text, this, this.ADD_PORTION);
         }
         this.setText_1(text);
-        this.gauge.setValue_1((this.gauge.getValue_0() + ::jtofloat(this.getMaxValue_0() / ::jtofloat(value))));
+        this.gauge.setValue_1((this.gauge.getValue_0() + ::jtofloat(::jfdiv(this.getMaxValue_0(), (::jtofloat(value)).tofloat()))));
     }
     
 
@@ -245,6 +234,30 @@
     function isBackground_0() {
         return this.background;
     }
+}
+
+::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 <- class(::Processor) {
+    static jclassname = "ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1";
+    static jpackage = "org.allbinary.graphics.canvas.transition.progress";
+    static jinterfaces = " ";
+    pathFindingThreadPool = null;
+
+    function initFields_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1() {
+            ;
+    }
+        
+
+        function jinit_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1_0() {
+            ::Processor.jinit_Processor_0.call(this);
+            this.initFields_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1();
+            this.pathFindingThreadPool = ::PathFindingThreadPool.getInstance_0();
+            return this;
+        }
+        
+
+        function process_0() {
+            this.pathFindingThreadPool.runAPriorityTask_0();
+        }
 }
 
 

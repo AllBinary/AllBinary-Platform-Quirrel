@@ -131,7 +131,7 @@
 
     function fire_1(evt) {
         local listeners = ::MyCanvasEventService.staticGet_listenerList().getListenerList_0();
-        for (local i = 0; (i < listeners.len()); i = ::jint(i + 2)) {
+        for (local i = 0; (i < listeners.len()); i += (i <= 2147483645 ? 2 : 2 - 4294967296)) {
             if ((listeners[i] == ::jgetclass(listeners[::jint(i + 1)]))) {
                 if ((::jcall(evt.getCommand_0(), "compareTo_1", ::MyCanvasEventService.staticGet_DELETE()) == 0)) {
                     (listeners[::jint(i + 1)]).delete_1(evt);

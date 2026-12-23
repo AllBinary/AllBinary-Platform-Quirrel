@@ -821,12 +821,12 @@
                     throw ::Exception().jinit_Exception_1(("Unable to create store view directory: " + ::jcall(toDirectoryAbPath, "toString_0")));
                 }
             }
-            local viewTotal = ::jint((::jint(total * 85)) / 100);
-            local installTotal = ::jint((::jint(total * 93)) / 100);
+            local viewTotal = ((::jint(total * 85)) / 100);
+            local installTotal = ((::jint(total * 93)) / 100);
             if ((current < viewTotal)) {
                 local file = ::AbFile.createAbFileFromAbPath_1(fromSpecialDirectoryAbPath);
                 if (file.isDirectory_0()) {
-                    local halfViewTotal = ::jint(viewTotal / 2);
+                    local halfViewTotal = (viewTotal / 2);
                     if ((current < halfViewTotal)) {
                         this.installViews_4(fromSpecialDirectoryAbPath, toDirectoryAbPath, current, halfViewTotal);
                     } else if ((current < viewTotal)) {

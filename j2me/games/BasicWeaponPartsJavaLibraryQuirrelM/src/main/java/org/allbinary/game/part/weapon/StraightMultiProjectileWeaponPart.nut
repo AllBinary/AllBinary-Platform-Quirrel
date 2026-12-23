@@ -46,7 +46,7 @@
 
     function processScore_5(allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface) {
         local sourceLayerInterface = this.getOwnerLayerInterface_0();
-        local reducedWidth = (::jint(::jint(sourceLayerInterface.getWidth_0() * 8) / 10));
+        local reducedWidth = ((::jint(sourceLayerInterface.getWidth_0() * 8) / 10));
         local halfWidth = ((reducedWidth >> (1 & 31)));
         local x = this.relativeRelationship.getX_0();
         local y = this.relativeRelationship.getY_0();
@@ -59,9 +59,9 @@
         local next = ::jint(-halfWidth);
         for (local index = 0; (index < this.total); index++) {
             sine = ((next * this.noDecimalTrigTable.sin_1(::jint(angle))));
-            beamX = ::jint(((sine / this.noDecimalTrigTable.SCALE)));
+            beamX = ::jint((::jldiv(sine, this.noDecimalTrigTable.SCALE)));
             cosine = ((next * this.noDecimalTrigTable.cos_1(::jint(angle))));
-            beamY = ::jint(-::jint(((cosine / this.noDecimalTrigTable.SCALE))));
+            beamY = ::jint(-::jint((::jldiv(cosine, this.noDecimalTrigTable.SCALE))));
             weaponLayer = this.weaponLayerCircularStaticPool.getInstanceWeaponLayer_8(sourceLayerInterface, ::jint(x + beamX), ::jint(y + beamY), 0, ::jint(angle), ::jint(otherAngle), weaponProperties, scoreableInterface);
             allbinaryLayerManager.append_1(weaponLayer);
             next = ::jint(next + increment);

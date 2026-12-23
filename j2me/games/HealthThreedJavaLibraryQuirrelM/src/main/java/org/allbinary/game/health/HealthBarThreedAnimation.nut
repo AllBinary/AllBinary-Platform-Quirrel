@@ -46,7 +46,7 @@
     function updateColor_0() {
         local colorBufferList = this.rectangle.getVertices_0().getColor4BufferList_0();
         local size = colorBufferList.size_0();
-        for (local index = size; (--index >= 0); ) {
+        for (local index = size; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             colorBufferList.set_2(index, this.basicColor);
         }
     }
@@ -62,12 +62,12 @@
         local col = 0;
         local w = ::jtofloat(::jint(width / segsW));
         local h = ::jtofloat(::jint(height / segsH));
-        local width5 = ::jtofloat(::jtofloat(width) / ::jtofloat(2.0));
-        local height5 = ::jtofloat(::jtofloat(height) / ::jtofloat(2.0));
+        local width5 = ::jtofloat(::jfdiv((::jtofloat(width)).tofloat(), ::jtofloat(2.0)));
+        local height5 = ::jtofloat(::jfdiv((::jtofloat(height)).tofloat(), ::jtofloat(2.0)));
         local index = 0;
-        for (row = 0; (row <= segsH); row++) {
-            for (col = 0; (col <= segsW); col++) {
-                number3dBufferList.set_4(index++, ::jtofloat(::jtofloat(::jtofloat(col) * w) - width5), ::jtofloat(::jtofloat(::jtofloat(row) * h) - height5), ::jtofloat(0.0));
+        for (row = 0; (row <= segsH); row += (row != 2147483647 ? 1 : -4294967295)) {
+            for (col = 0; (col <= segsW); col += (col != 2147483647 ? 1 : -4294967295)) {
+                number3dBufferList.set_4((index++ == 2147483647 ? (index -= 4294967296) + 4294967295 : index - 1), ::jtofloat(::jtofloat(::jtofloat(col) * w) - width5), ::jtofloat(::jtofloat(::jtofloat(row) * h) - height5), ::jtofloat(0.0));
             }
         }
     }

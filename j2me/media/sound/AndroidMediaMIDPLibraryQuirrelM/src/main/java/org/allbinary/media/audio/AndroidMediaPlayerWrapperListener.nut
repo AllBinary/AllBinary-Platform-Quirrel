@@ -17,10 +17,10 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.androidMediaPlayerWrapper = ::AndroidMediaPlayerWrapper.staticGet_NULL_ANDROID_MEDIA_PLAYER_WRAPPER();
-        this.mOnBufferingUpdateListener = ::AndroidMediaPlayerOnBufferingUpdateListener().jinit_AndroidMediaPlayerOnBufferingUpdateListener_1(this);
-        this.mOnPreparedListener = ::AndroidMediaPlayerOnPreparedListener().jinit_AndroidMediaPlayerOnPreparedListener_1(this);
-        this.mOnErrorListener = ::AndroidMediaPlayerOnErrorListener().jinit_AndroidMediaPlayerOnErrorListener_1(this);
-        this.mOnCompletionListener = ::AndroidMediaPlayerOnCompletionListener().jinit_AndroidMediaPlayerOnCompletionListener_1(this);
+        this.mOnBufferingUpdateListener = ::AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener().jinit_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener_2(this, this);
+        this.mOnPreparedListener = ::AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener().jinit_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener_2(this, this);
+        this.mOnErrorListener = ::AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener().jinit_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener_2(this, this);
+        this.mOnCompletionListener = ::AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener().jinit_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener_2(this, this);
     }
     
 
@@ -48,99 +48,118 @@
     }
 }
 
-::MediaPlayerOnBufferingUpdateListener <- class(::JObject) {
-    static jclassname = "MediaPlayerOnBufferingUpdateListener";
+::AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener <- class(::JObject) {
+    static jclassname = "AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener";
     static jpackage = "org.allbinary.media.audio";
-    static jinterfaces = " OnBufferingUpdateListener ";
+    static jinterfaces = " MediaPlayer_OnBufferingUpdateListener ";
+    jouter = null;
 
-    function initFields_MediaPlayerOnBufferingUpdateListener() {
-    }
-
-    function jinit_MediaPlayerOnBufferingUpdateListener_0() {
-        ::JObject.jinit_JObject_0.call(this);
-        this.initFields_MediaPlayerOnBufferingUpdateListener();
-        return this;
+    function initFields_AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener() {
+            ;
     }
         
 
         function onBufferingUpdate_2(mediaPlayer, i) {
         }
+        
+
+        function jinit_AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener();
+            this.jouter = jouter;
+            return this;
+        }
 }
 
-::MediaPlayerOnPreparedListener <- class(::JObject) {
-    static jclassname = "MediaPlayerOnPreparedListener";
+::AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener <- class(::JObject) {
+    static jclassname = "AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener";
     static jpackage = "org.allbinary.media.audio";
-    static jinterfaces = " OnPreparedListener ";
+    static jinterfaces = " MediaPlayer_OnPreparedListener ";
+    jouter = null;
 
-    function initFields_MediaPlayerOnPreparedListener() {
-    }
-
-    function jinit_MediaPlayerOnPreparedListener_0() {
-        ::JObject.jinit_JObject_0.call(this);
-        this.initFields_MediaPlayerOnPreparedListener();
-        return this;
+    function initFields_AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener() {
+            ;
     }
         
 
         function onPrepared_1(mp) {
         }
+        
+
+        function jinit_AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener();
+            this.jouter = jouter;
+            return this;
+        }
 }
 
-::MediaPlayerOnErrorListener <- class(::JObject) {
-    static jclassname = "MediaPlayerOnErrorListener";
+::AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener <- class(::JObject) {
+    static jclassname = "AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener";
     static jpackage = "org.allbinary.media.audio";
-    static jinterfaces = " OnErrorListener ";
+    static jinterfaces = " MediaPlayer_OnErrorListener ";
+    jouter = null;
 
-    function initFields_MediaPlayerOnErrorListener() {
-    }
-
-    function jinit_MediaPlayerOnErrorListener_0() {
-        ::JObject.jinit_JObject_0.call(this);
-        this.initFields_MediaPlayerOnErrorListener();
-        return this;
+    function initFields_AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener() {
+            ;
     }
         
 
         function onError_3(mp, what, extra) {
             return false;
         }
+        
+
+        function jinit_AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener();
+            this.jouter = jouter;
+            return this;
+        }
 }
 
-::MediaPlayerOnCompletionListener <- class(::JObject) {
-    static jclassname = "MediaPlayerOnCompletionListener";
+::AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener <- class(::JObject) {
+    static jclassname = "AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener";
     static jpackage = "org.allbinary.media.audio";
-    static jinterfaces = " OnCompletionListener ";
+    static jinterfaces = " MediaPlayer_OnCompletionListener ";
+    jouter = null;
 
-    function initFields_MediaPlayerOnCompletionListener() {
-    }
-
-    function jinit_MediaPlayerOnCompletionListener_0() {
-        ::JObject.jinit_JObject_0.call(this);
-        this.initFields_MediaPlayerOnCompletionListener();
-        return this;
+    function initFields_AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener() {
+            ;
     }
         
 
         function onCompletion_1(mp) {
         }
+        
+
+        function jinit_AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener();
+            this.jouter = jouter;
+            return this;
+        }
 }
 
-::AndroidMediaPlayerOnBufferingUpdateListener <- class(::MediaPlayerOnBufferingUpdateListener) {
-    static jclassname = "AndroidMediaPlayerOnBufferingUpdateListener";
+::AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener <- class(::AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener) {
+    static jclassname = "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    jouter = null;
     ON_BUFFERING_UPDATE = null;
     androidMediaPlayerWrapperListener = null;
 
-    function initFields_AndroidMediaPlayerOnBufferingUpdateListener() {
+    function initFields_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener() {
+            ;
             this.ON_BUFFERING_UPDATE = "onBufferingUpdate()";
             ;
     }
         
 
-        function jinit_AndroidMediaPlayerOnBufferingUpdateListener_1(androidMediaPlayerWrapperListener) {
-            ::MediaPlayerOnBufferingUpdateListener.jinit_MediaPlayerOnBufferingUpdateListener_0.call(this);
-            this.initFields_AndroidMediaPlayerOnBufferingUpdateListener();
+        function jinit_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener_2(jouter, androidMediaPlayerWrapperListener) {
+            ::AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener.jinit_AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener_1.call(this, jouter);
+            this.initFields_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener();
+            this.jouter = jouter;
             this.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener;
             return this;
         }
@@ -153,22 +172,25 @@
         }
 }
 
-::AndroidMediaPlayerOnPreparedListener <- class(::MediaPlayerOnPreparedListener) {
-    static jclassname = "AndroidMediaPlayerOnPreparedListener";
+::AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener <- class(::AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener) {
+    static jclassname = "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    jouter = null;
     ON_PREPARE = null;
     androidMediaPlayerWrapperListener = null;
 
-    function initFields_AndroidMediaPlayerOnPreparedListener() {
+    function initFields_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener() {
+            ;
             this.ON_PREPARE = "onPrepare()";
             ;
     }
         
 
-        function jinit_AndroidMediaPlayerOnPreparedListener_1(androidMediaPlayerWrapperListener) {
-            ::MediaPlayerOnPreparedListener.jinit_MediaPlayerOnPreparedListener_0.call(this);
-            this.initFields_AndroidMediaPlayerOnPreparedListener();
+        function jinit_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener_2(jouter, androidMediaPlayerWrapperListener) {
+            ::AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener.jinit_AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener_1.call(this, jouter);
+            this.initFields_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener();
+            this.jouter = jouter;
             this.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener;
             return this;
         }
@@ -182,22 +204,25 @@
         }
 }
 
-::AndroidMediaPlayerOnErrorListener <- class(::MediaPlayerOnErrorListener) {
-    static jclassname = "AndroidMediaPlayerOnErrorListener";
+::AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener <- class(::AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener) {
+    static jclassname = "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    jouter = null;
     ON_ERROR = null;
     androidMediaPlayerWrapperListener = null;
 
-    function initFields_AndroidMediaPlayerOnErrorListener() {
+    function initFields_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener() {
+            ;
             this.ON_ERROR = "onError()";
             ;
     }
         
 
-        function jinit_AndroidMediaPlayerOnErrorListener_1(androidMediaPlayerWrapperListener) {
-            ::MediaPlayerOnErrorListener.jinit_MediaPlayerOnErrorListener_0.call(this);
-            this.initFields_AndroidMediaPlayerOnErrorListener();
+        function jinit_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener_2(jouter, androidMediaPlayerWrapperListener) {
+            ::AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener.jinit_AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener_1.call(this, jouter);
+            this.initFields_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener();
+            this.jouter = jouter;
             this.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener;
             return this;
         }
@@ -211,22 +236,25 @@
         }
 }
 
-::AndroidMediaPlayerOnCompletionListener <- class(::MediaPlayerOnCompletionListener) {
-    static jclassname = "AndroidMediaPlayerOnCompletionListener";
+::AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener <- class(::AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener) {
+    static jclassname = "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    jouter = null;
     ON_COMPLETE = null;
     androidMediaPlayerWrapperListener = null;
 
-    function initFields_AndroidMediaPlayerOnCompletionListener() {
+    function initFields_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener() {
+            ;
             this.ON_COMPLETE = "onComplete()";
             ;
     }
         
 
-        function jinit_AndroidMediaPlayerOnCompletionListener_1(androidMediaPlayerWrapperListener) {
-            ::MediaPlayerOnCompletionListener.jinit_MediaPlayerOnCompletionListener_0.call(this);
-            this.initFields_AndroidMediaPlayerOnCompletionListener();
+        function jinit_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener_2(jouter, androidMediaPlayerWrapperListener) {
+            ::AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener.jinit_AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener_1.call(this, jouter);
+            this.initFields_AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener();
+            this.jouter = jouter;
             this.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener;
             return this;
         }

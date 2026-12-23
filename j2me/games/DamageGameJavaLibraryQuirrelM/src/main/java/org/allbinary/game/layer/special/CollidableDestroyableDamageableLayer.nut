@@ -35,12 +35,12 @@
 
     function initFields_CollidableDestroyableDamageableLayer() {
         ;
-        this.readyForExplosion = false;
         ;
         ;
-        this.initX = 0;
-        this.initY = 0;
-        this.initZ = 0;
+        ;
+        ;
+        ;
+        ;
         this.partInterfaceArrayP = ::PartInterfaceUtil.getZeroArray_0();
         ;
         this.allBinaryGameLayerManagerP = ::AllBinaryGameLayerManager.getNullInstance_0();

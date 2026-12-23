@@ -93,7 +93,7 @@
         local resourceId = resourceUtil.getResourceId_1(key);
         local image = this.getImage_1(resourceId);
         if ((image == ::NullImage.staticGet_NULL_IMAGE())) {
-            local inputStream = resourceUtil.getResourceAsStream_1(key);
+            local inputStream = ::jcall(resourceUtil, "getResourceAsStream_1", key);
             try {
                 this.logUtil.putF_3(::Memory.getInfo_0(), this, this.commonStrings.GET);
                 image = this.createImageFromInputStream_2(key, inputStream);

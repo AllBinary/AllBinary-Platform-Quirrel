@@ -82,8 +82,8 @@
         for (local index = 0; (index < size); index++) {
             bufferedImage = bufferedImageArray[index];
             imageData = bufferedImage.getImageData_0();
-            local newWidth = (::jint(::jint(imageData.width * percent) / 100));
-            local newHeight = (::jint(::jint(imageData.height * percent) / 100));
+            local newWidth = ((::jint(imageData.width * percent) / 100));
+            local newHeight = ((::jint(imageData.height * percent) / 100));
             scaledBufferedImageArray[index] = this.createBufferedImage5_4(bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
@@ -132,8 +132,8 @@
         local height = ::jtofloat(imageData.height);
         local d_newWidth = ::jtofloat(newWidth);
         local d_newHeight = ::jtofloat(newHeight);
-        local widthRatio = ::jtofloat(d_newWidth / width);
-        local heightRatio = ::jtofloat(d_newHeight / height);
+        local widthRatio = ::jtofloat((width != 0 ? d_newWidth / width : ::jfdiv(d_newWidth, width)));
+        local heightRatio = ::jtofloat((height != 0 ? d_newHeight / height : ::jfdiv(d_newHeight, height)));
         local ratioX = ::jtofloat(1.0);
         local ratioY = ::jtofloat(1.0);
         if (scale) {
@@ -144,8 +144,8 @@
         local dx = 0.0;
         local dy = 0.0;
         if ((!scale && allowTranslate)) {
-            dx = ::jtofloat((::jtofloat(::jtofloat(newWidth) - width)) / 2.0);
-            dy = ::jtofloat((::jtofloat(::jtofloat(newHeight) - height)) / 2.0);
+            dx = ::jtofloat(((::jtofloat(::jtofloat(newWidth) - width)) / (2.0).tofloat()));
+            dy = ::jtofloat(((::jtofloat(::jtofloat(newHeight) - height)) / (2.0).tofloat()));
             this.logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1("Translate dx: ").appendfloat_1(dx).append_1(" dy: ").appendfloat_1(dy), "toString_0"), this, this.CREATE_BUFFERED_IMAGE);
         }
         local newBufferedImage = ::EclipseImage().jinit_EclipseImage_3(::BareMain.staticGet_shell().getDisplay_0(), newWidth, newHeight);
@@ -164,18 +164,7 @@
 
     function drawTransformedImage_6(image, parent, dx, dy, width, height) {
         local imageCanvas = ::EclipseCanvas().jinit_EclipseCanvas_2(parent, ::SWT.staticGet_NONE());
-        imageCanvas.addPaintListener_1((class(::PaintListener) {
-            
-
-            function paintControl_1(event) {
-                local gc = event.gc;
-                local affineTransform = ::Transform().jinit_Transform_1(gc.getDevice_0());
-                affineTransform.translate_2(dx, dy);
-                gc.setAntialias_1(::SWT.staticGet_ON());
-                gc.setInterpolation_1(::SWT.staticGet_HIGH());
-                gc.drawImage_9(image, 0, 0, image.getBounds_0().width, image.getBounds_0().height, 0, 0, width, height);
-            }
-        })().jinit_PaintListener_0());
+        imageCanvas.addPaintListener_1(::ImageUtil_ImageUtil_Anon_drawTransformedImage_1().jinit_ImageUtil_ImageUtil_Anon_drawTransformedImage_1_5(dx, dy, image, width, height));
         return imageCanvas;
     }
     
@@ -193,6 +182,48 @@
         stringBuffer.appendint_1(imageData.type_);
         return ::jcall(stringBuffer, "toString_0");
     }
+}
+
+::ImageUtil_ImageUtil_Anon_drawTransformedImage_1 <- class(::PaintListener) {
+    static jclassname = "ImageUtil_ImageUtil_Anon_drawTransformedImage_1";
+    static jpackage = "org.allbinary.media.image";
+    static jinterfaces = " ";
+    dx = 0;
+    dy = 0;
+    image = null;
+    width = 0;
+    height = 0;
+
+    function initFields_ImageUtil_ImageUtil_Anon_drawTransformedImage_1() {
+            ;
+            ;
+            ;
+            ;
+            ;
+    }
+        
+
+        function jinit_ImageUtil_ImageUtil_Anon_drawTransformedImage_1_5(dx, dy, image, width, height) {
+            ::PaintListener.jinit_PaintListener_0.call(this);
+            this.initFields_ImageUtil_ImageUtil_Anon_drawTransformedImage_1();
+            this.dx = dx;
+            this.dy = dy;
+            this.image = image;
+            this.width = width;
+            this.height = height;
+            return this;
+        }
+        
+
+        function paintControl_1(event) {
+        if (event != null && !::jinstanceof(event, "EclipsePaintEvent")) return ::PaintListener.paintControl_1.call(this, event);
+            local gc = event.gc;
+            local affineTransform = ::Transform().jinit_Transform_1(gc.getDevice_0());
+            affineTransform.translate_2(this.dx, this.dy);
+            gc.setAntialias_1(::SWT.staticGet_ON());
+            gc.setInterpolation_1(::SWT.staticGet_HIGH());
+            gc.drawImage_9(this.image, 0, 0, this.image.getBounds_0().width, this.image.getBounds_0().height, 0, 0, this.width, this.height);
+        }
 }
 
 

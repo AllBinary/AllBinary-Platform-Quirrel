@@ -23,7 +23,7 @@
     frame = null;
 
     function initFields_MotionRectanglesResultsFrameCacheable() {
-        this.motionRectangles = null;
+        ;
         ;
     }
     

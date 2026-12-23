@@ -24,7 +24,7 @@
 
     function initFields_MotionRectanglesResultsEvent() {
         ;
-        this.motionRectangles = null;
+        ;
     }
     
 

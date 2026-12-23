@@ -39,15 +39,15 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.abeClientInformation = ::ServiceClientInformationInterfaceFactory.getInstance_0();
         this.isChild = false;
-        this.name = null;
-        this.storeName = null;
-        this.objectFileName = null;
-        this.anyType = null;
-        this.objectConfigFileName = null;
-        this.objectConfigInterface = null;
-        this.template = null;
-        this.templateFileName = null;
-        this.dataFileName = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.data = ::StringUtil.getInstance_0().EMPTY_STRING;
     }
     

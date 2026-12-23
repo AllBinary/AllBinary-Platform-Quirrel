@@ -27,10 +27,10 @@
     portion = 0;
 
     function initFields_AndroidTitleProgressBar() {
-        this.showTitleProgressBarRunnable = ::ShowTitleProgressBarRunnable().jinit_ShowTitleProgressBarRunnable_1(this);
-        this.dismissTitleProgressBarRunnable = ::DismissTitleProgressBarRunnable().jinit_DismissTitleProgressBarRunnable_1(this);
-        this.progressDialogPortionSetProgressRunnable = ::TitleProgressBarPortionSetProgressRunnable().jinit_TitleProgressBarPortionSetProgressRunnable_1(this);
-        this.progressDialogSetProgressRunnable = ::TitleProgressBarSetProgressRunnable().jinit_TitleProgressBarSetProgressRunnable_1(this);
+        this.showTitleProgressBarRunnable = ::AndroidTitleProgressBar_ShowTitleProgressBarRunnable().jinit_AndroidTitleProgressBar_ShowTitleProgressBarRunnable_2(this, this);
+        this.dismissTitleProgressBarRunnable = ::AndroidTitleProgressBar_DismissTitleProgressBarRunnable().jinit_AndroidTitleProgressBar_DismissTitleProgressBarRunnable_2(this, this);
+        this.progressDialogPortionSetProgressRunnable = ::AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable().jinit_AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable_2(this, this);
+        this.progressDialogSetProgressRunnable = ::AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable().jinit_AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable_2(this, this);
         this.progressActivity = ::NullProgressActivity.staticGet_NULL_PROGRESS_ACTIVITY();
         this.portion = 0;
     }
@@ -44,6 +44,7 @@
     
 
     function init_1(activity) {
+        if (activity != null && !::jinstanceof(activity, "ProgressActivityInterface")) return ::ProgressCanvas.init_1.call(this, activity);
         this.progressActivity = activity;
     }
     
@@ -149,20 +150,23 @@
     }
 }
 
-::TitleProgressBarSetProgressRunnable <- class(::JObject) {
-    static jclassname = "TitleProgressBarSetProgressRunnable";
+::AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable <- class(::JObject) {
+    static jclassname = "AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable";
     static jpackage = "org.allbinary.graphics.canvas.transition.progress";
     static jinterfaces = " Runnable ";
+    jouter = null;
     androidTitleProgressBar = null;
 
-    function initFields_TitleProgressBarSetProgressRunnable() {
+    function initFields_AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable() {
+            ;
             ;
     }
         
 
-        function jinit_TitleProgressBarSetProgressRunnable_1(androidTitleProgressBar) {
+        function jinit_AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable_2(jouter, androidTitleProgressBar) {
             ::JObject.jinit_JObject_0.call(this);
-            this.initFields_TitleProgressBarSetProgressRunnable();
+            this.initFields_AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable();
+            this.jouter = jouter;
             this.androidTitleProgressBar = androidTitleProgressBar;
             return this;
         }
@@ -186,20 +190,23 @@
         }
 }
 
-::TitleProgressBarPortionSetProgressRunnable <- class(::JObject) {
-    static jclassname = "TitleProgressBarPortionSetProgressRunnable";
+::AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable <- class(::JObject) {
+    static jclassname = "AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable";
     static jpackage = "org.allbinary.graphics.canvas.transition.progress";
     static jinterfaces = " Runnable ";
+    jouter = null;
     androidTitleProgressBar = null;
 
-    function initFields_TitleProgressBarPortionSetProgressRunnable() {
+    function initFields_AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable() {
+            ;
             ;
     }
         
 
-        function jinit_TitleProgressBarPortionSetProgressRunnable_1(androidTitleProgressBar) {
+        function jinit_AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable_2(jouter, androidTitleProgressBar) {
             ::JObject.jinit_JObject_0.call(this);
-            this.initFields_TitleProgressBarPortionSetProgressRunnable();
+            this.initFields_AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable();
+            this.jouter = jouter;
             this.androidTitleProgressBar = androidTitleProgressBar;
             return this;
         }
@@ -209,7 +216,7 @@
             local logUtil = ::LogUtil.getInstance_0();
             local commonStrings = ::CommonStrings.getInstance_0();
             try {
-                local value = ::jint(((this.androidTitleProgressBar.getValue_0() + (this.androidTitleProgressBar.getMaxValue_0() / this.androidTitleProgressBar.portion))));
+                local value = ::jint(((this.androidTitleProgressBar.getValue_0() + (this.androidTitleProgressBar.portion != 0 ? this.androidTitleProgressBar.getMaxValue_0() / this.androidTitleProgressBar.portion : ::jfdiv(this.androidTitleProgressBar.getMaxValue_0(), this.androidTitleProgressBar.portion)))));
                 this.androidTitleProgressBar.progressActivity.onTitleProgressBarSetProgress_1(value);
             } catch (jcaught1v) {
                 local jcaught1 = ::jcatch(jcaught1v);
@@ -223,20 +230,23 @@
         }
 }
 
-::ShowTitleProgressBarRunnable <- class(::JObject) {
-    static jclassname = "ShowTitleProgressBarRunnable";
+::AndroidTitleProgressBar_ShowTitleProgressBarRunnable <- class(::JObject) {
+    static jclassname = "AndroidTitleProgressBar_ShowTitleProgressBarRunnable";
     static jpackage = "org.allbinary.graphics.canvas.transition.progress";
     static jinterfaces = " Runnable ";
+    jouter = null;
     androidTitleProgressBar = null;
 
-    function initFields_ShowTitleProgressBarRunnable() {
+    function initFields_AndroidTitleProgressBar_ShowTitleProgressBarRunnable() {
+            ;
             ;
     }
         
 
-        function jinit_ShowTitleProgressBarRunnable_1(androidTitleProgressBar) {
+        function jinit_AndroidTitleProgressBar_ShowTitleProgressBarRunnable_2(jouter, androidTitleProgressBar) {
             ::JObject.jinit_JObject_0.call(this);
-            this.initFields_ShowTitleProgressBarRunnable();
+            this.initFields_AndroidTitleProgressBar_ShowTitleProgressBarRunnable();
+            this.jouter = jouter;
             this.androidTitleProgressBar = androidTitleProgressBar;
             return this;
         }
@@ -260,20 +270,23 @@
         }
 }
 
-::DismissTitleProgressBarRunnable <- class(::JObject) {
-    static jclassname = "DismissTitleProgressBarRunnable";
+::AndroidTitleProgressBar_DismissTitleProgressBarRunnable <- class(::JObject) {
+    static jclassname = "AndroidTitleProgressBar_DismissTitleProgressBarRunnable";
     static jpackage = "org.allbinary.graphics.canvas.transition.progress";
     static jinterfaces = " Runnable ";
+    jouter = null;
     androidTitleProgressBar = null;
 
-    function initFields_DismissTitleProgressBarRunnable() {
+    function initFields_AndroidTitleProgressBar_DismissTitleProgressBarRunnable() {
+            ;
             ;
     }
         
 
-        function jinit_DismissTitleProgressBarRunnable_1(androidTitleProgressBar) {
+        function jinit_AndroidTitleProgressBar_DismissTitleProgressBarRunnable_2(jouter, androidTitleProgressBar) {
             ::JObject.jinit_JObject_0.call(this);
-            this.initFields_DismissTitleProgressBarRunnable();
+            this.initFields_AndroidTitleProgressBar_DismissTitleProgressBarRunnable();
+            this.jouter = jouter;
             this.androidTitleProgressBar = androidTitleProgressBar;
             return this;
         }

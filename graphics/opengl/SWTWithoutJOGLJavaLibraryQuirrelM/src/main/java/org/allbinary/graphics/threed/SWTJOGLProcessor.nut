@@ -23,12 +23,7 @@
     glHolder = null;
 
     function initFields_SWTJOGLProcessor() {
-        this.glHolder = (class(::GLHolder) {
-        
-
-        function run_1(renderer) {
-        }
-    })().jinit_GLHolder_0();
+        this.glHolder = ::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1().jinit_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1_0();
     }
 
     function jinit_SWTJOGLProcessor_0() {
@@ -134,6 +129,26 @@
     function substringWidth_4(font, str, offset, len) {
         throw ::RuntimeException().jinit_RuntimeException_0();
     }
+}
+
+::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 <- class(::GLHolder) {
+    static jclassname = "SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1";
+    static jpackage = "org.allbinary.graphics.threed";
+    static jinterfaces = " ";
+
+    function initFields_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1() {
+    }
+        
+
+        function jinit_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1_0() {
+            ::GLHolder.jinit_GLHolder_0.call(this);
+            this.initFields_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1();
+            return this;
+        }
+        
+
+        function run_1(renderer) {
+        }
 }
 
 

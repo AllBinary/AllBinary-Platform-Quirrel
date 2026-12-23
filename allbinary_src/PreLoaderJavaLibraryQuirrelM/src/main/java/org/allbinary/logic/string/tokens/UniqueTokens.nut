@@ -84,7 +84,7 @@
                         }
                     }
                 }
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
             }
             return hashSet;
         } catch (jcaught0v) {

@@ -57,7 +57,7 @@
         this.waypointPathsListP = ::BasicArrayListUtil.getInstance_0().getImmutableInstance_0();
         this.currentTargetDistance = ::Integer.staticGet_MAX_VALUE();
         this.currentTargetLayerInterfaceP = ::CollidableDestroyableDamageableLayer.getNullInstance_0();
-        this.trackingWaypoint = false;
+        ;
         this.repeatedToLong = ::TimeDelayHelper().jinit_TimeDelayHelper_1(22000);
     }
     
@@ -77,7 +77,7 @@
     
 
     function initRange_1(weaponRange) {
-        this.longWeaponRange = ::jint(weaponRange / 2);
+        this.longWeaponRange = (weaponRange / 2);
     }
     
 
@@ -196,7 +196,7 @@
 
     function needToMove_0() {
         this.associatedAdvancedRTSGameLayer.waypointLogHelperP.needToMove_2(this.associatedAdvancedRTSGameLayer, this);
-        if (((this.isTrackingWaypoint_0() || (this.sensorAction == ::SensorActionFactory.getInstance_0().EVADE)) || (((this.currentTargetLayerInterfaceP != ::CollidableDestroyableDamageableLayer.getNullInstance_0()) && (this.getCurrentTargetDistance_0() >= (this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight_0())))))) {
+        if (((this.isTrackingWaypoint_0() || (this.sensorAction == ::SensorActionFactory.getInstance_0().EVADE)) || (((this.currentTargetLayerInterfaceP != ::CollidableDestroyableDamageableLayer.getNullInstance_0()) && (this.getCurrentTargetDistance_0() >= ::jint(this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight_0())))))) {
             this.repeatedToLong.setStartTimeTNT_0();
             return true;
         }
@@ -220,7 +220,7 @@
             stringBuffer.append_1(" Target Range: ");
             stringBuffer.appendint_1(this.getCurrentTargetDistance_0());
             stringBuffer.append_1(" >= ");
-            stringBuffer.appendint_1(::jint((this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight_0())));
+            stringBuffer.appendint_1(::jint(this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight_0()));
         }
         return ::jcall(stringBuffer, "toString_0");
     }

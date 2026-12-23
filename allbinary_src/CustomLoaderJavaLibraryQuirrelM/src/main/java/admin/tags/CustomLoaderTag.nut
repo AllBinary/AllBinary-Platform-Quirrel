@@ -26,9 +26,9 @@
 
     function initFields_CustomLoaderTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.command = null;
-        this.webappPath = null;
-        this.propertiesHashMap = null;
+        ;
+        ;
+        ;
     }
     
 

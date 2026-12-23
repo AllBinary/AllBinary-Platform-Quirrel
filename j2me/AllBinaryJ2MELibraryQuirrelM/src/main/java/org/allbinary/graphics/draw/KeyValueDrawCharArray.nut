@@ -30,9 +30,9 @@
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         ;
         ;
-        this.valueX = 0;
+        ;
         this.value = ::CharArrayFactory.getInstance_0().getZeroCharArray_0();
-        this.len = 0;
+        ;
     }
     
 
@@ -46,7 +46,7 @@
     
 
     function updateMeasurement_1(graphics) {
-        local labelWidth = (graphics.getFont_0().stringWidth_1(this.LABEL) - ::jcall(this.LABEL, "length_0"));
+        local labelWidth = ::jint(graphics.getFont_0().stringWidth_1(this.LABEL) - ::jcall(this.LABEL, "length_0"));
         this.valueX = ::jint(labelWidth + this.labelX);
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }

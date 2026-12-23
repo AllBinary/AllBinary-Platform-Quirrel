@@ -16,6 +16,7 @@
 // package org.eclipse.swt.widgets
 
 ::EclipseDisplay <- class(::JObject) {
+    static joriginalname_EclipseDisplay = "org.eclipse.swt.widgets.Display";
     static jclassname = "EclipseDisplay";
     static jpackage = "org.eclipse.swt.widgets";
     static jinterfaces = " ";

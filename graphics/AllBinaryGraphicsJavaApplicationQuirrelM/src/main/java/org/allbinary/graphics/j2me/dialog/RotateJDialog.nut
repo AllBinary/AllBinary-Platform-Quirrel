@@ -31,12 +31,12 @@
     function initFields_RotateJDialog() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.hashMap = ::StdUtil.getInstance_0().createHashMap_0();
-        this.angleIncrementJTextField = null;
-        this.jButton1 = null;
-        this.jLabel1 = null;
-        this.jLabel2 = null;
-        this.jPanel1 = null;
-        this.totalRotationJTextField = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 
@@ -61,13 +61,7 @@
         this.totalRotationJTextField.setText_1("360");
         this.jLabel2.setText_1("Total Angular Rotation:");
         this.jButton1.setText_1("OK");
-        this.jButton1.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.jButton1ActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.jButton1.addActionListener_1(::RotateJDialog_RotateJDialog_Anon_initComponents_1().jinit_RotateJDialog_RotateJDialog_Anon_initComponents_1_1(this));
         local jPanel1Layout = ::GroupLayout().jinit_GroupLayout_1(this.jPanel1);
         this.jPanel1.setLayout_1(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup_1(jPanel1Layout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGroup_1(jPanel1Layout.createSequentialGroup_0().addGap_3(62, 62, 62).addComponent_1(this.jButton1).addContainerGap_2(62, ::Short.staticGet_MAX_VALUE())));
@@ -100,22 +94,76 @@
     
 
     function main_1(args) {
-        ::EventQueue.invokeLater_1((class(::ARunnable) {
+        ::EventQueue.invokeLater_1(::RotateJDialog_RotateJDialog_Anon_main_1().jinit_RotateJDialog_RotateJDialog_Anon_main_1_0());
+    }
+}
+
+::RotateJDialog_RotateJDialog_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "RotateJDialog_RotateJDialog_Anon_initComponents_1";
+    static jpackage = "org.allbinary.graphics.j2me.dialog";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_RotateJDialog_RotateJDialog_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_RotateJDialog_RotateJDialog_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_RotateJDialog_RotateJDialog_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.jButton1ActionPerformed_1(evt);
+        }
+}
+
+::RotateJDialog_RotateJDialog_Anon_main_1 <- class(::ARunnable) {
+    static jclassname = "RotateJDialog_RotateJDialog_Anon_main_1";
+    static jpackage = "org.allbinary.graphics.j2me.dialog";
+    static jinterfaces = " ";
+
+    function initFields_RotateJDialog_RotateJDialog_Anon_main_1() {
+    }
+        
+
+        function jinit_RotateJDialog_RotateJDialog_Anon_main_1_0() {
+            ::ARunnable.jinit_ARunnable_0.call(this);
+            this.initFields_RotateJDialog_RotateJDialog_Anon_main_1();
+            return this;
+        }
+        
+
+        function run_0() {
+            local dialog = ::RotateJDialog().jinit_RotateJDialog_2(::JFrame().jinit_JFrame_0(), true);
+            dialog.addWindowListener_1(::RotateJDialog_RotateJDialog_Anon_main_1_RotateJDialog_Anon_main_1_Anon_run_1().jinit_RotateJDialog_RotateJDialog_Anon_main_1_RotateJDialog_Anon_main_1_Anon_run_1_0());
+            dialog.setVisible_1(true);
+        }
+}
+
+::RotateJDialog_RotateJDialog_Anon_main_1_RotateJDialog_Anon_main_1_Anon_run_1 <- class(::WindowAdapter) {
+    static jclassname = "RotateJDialog_RotateJDialog_Anon_main_1_RotateJDialog_Anon_main_1_Anon_run_1";
+    static jpackage = "org.allbinary.graphics.j2me.dialog";
+    static jinterfaces = " ";
+
+    function initFields_RotateJDialog_RotateJDialog_Anon_main_1_RotateJDialog_Anon_main_1_Anon_run_1() {
+    }
             
 
-            function run_0() {
-                local dialog = ::RotateJDialog().jinit_RotateJDialog_2(::JFrame().jinit_JFrame_0(), true);
-                dialog.addWindowListener_1((class(::WindowAdapter) {
-                    
-
-                    function windowClosing_1(e) {
-                        ::System.exit_1(0);
-                    }
-                })().jinit_WindowAdapter_0());
-                dialog.setVisible_1(true);
+            function jinit_RotateJDialog_RotateJDialog_Anon_main_1_RotateJDialog_Anon_main_1_Anon_run_1_0() {
+                ::WindowAdapter.jinit_WindowAdapter_0.call(this);
+                this.initFields_RotateJDialog_RotateJDialog_Anon_main_1_RotateJDialog_Anon_main_1_Anon_run_1();
+                return this;
             }
-        })().jinit_ARunnable_0());
-    }
+            
+
+            function windowClosing_1(e) {
+                ::System.exit_1(0);
+            }
 }
 
 

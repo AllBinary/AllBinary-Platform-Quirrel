@@ -1164,7 +1164,7 @@
         local ratio = ((MAX_VALUE - 1));
         if ((dy != 0)) {
             local dxl = (dx);
-            ratio = ((this.SCALE * dxl) / dy);
+            ratio = ::jldiv((this.SCALE * dxl), dy);
             if (((dx <= 0) && (dy < 0))) {
                 ratio = this.mathUtil.abslong_1(ratio);
             }

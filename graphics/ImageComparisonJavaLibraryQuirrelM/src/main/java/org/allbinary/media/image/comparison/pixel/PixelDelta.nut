@@ -24,8 +24,8 @@
     key = null;
 
     function initFields_PixelDelta() {
-        this.point = null;
-        this.colorDelta = null;
+        ;
+        ;
         ;
     }
     

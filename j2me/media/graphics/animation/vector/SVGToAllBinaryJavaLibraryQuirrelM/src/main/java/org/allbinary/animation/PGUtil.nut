@@ -35,7 +35,7 @@
     function flattenCubicBezier_12(x0, y0, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints) {
         local fixedPoint = ::FixedPoint.getInstance_0();
         local steps = 10;
-        for (local i = 1; (i <= steps); i++) {
+        for (local i = 1; (i <= steps); i += (i != 2147483647 ? 1 : -4294967295)) {
             local t = fixedPoint.div_2(fixedPoint.toFixed_1((i).tofloat()), fixedPoint.toFixed_1(steps));
             local mt = ::jint(fixedPoint.ONE - t);
             local mt3 = fixedPoint.mul_2(fixedPoint.mul_2(mt, mt), mt);
@@ -47,7 +47,7 @@
             if ((count[0] < maxPoints)) {
                 outX[count[0]] = x;
                 outY[count[0]] = y;
-                count[0]++;
+                count[0] += (count[0] != 2147483647 ? 1 : -4294967295);
             }
         }
     }

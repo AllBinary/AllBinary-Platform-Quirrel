@@ -23,8 +23,8 @@
     height = null;
 
     function initFields_ImageUnifierCell() {
-        this.width = null;
-        this.height = null;
+        ;
+        ;
     }
     
 

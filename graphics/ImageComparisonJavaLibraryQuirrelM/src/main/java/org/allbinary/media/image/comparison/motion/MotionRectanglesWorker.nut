@@ -31,8 +31,8 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.imageComparisonInfoVector = ::BasicArrayListD().jinit_BasicArrayListD_0();
         ;
-        this.index = 0;
-        this.running = false;
+        ;
+        ;
     }
     
 

@@ -26,8 +26,8 @@
 
     function initFields_MotionRectangles() {
         ;
-        this.rectangleVector = null;
-        this.imageComparisonResult = null;
+        ;
+        ;
         this.MAX_PIXEL_DISTANCE_THRESHOLD = 2;
     }
     

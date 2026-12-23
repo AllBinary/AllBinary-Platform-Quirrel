@@ -44,13 +44,13 @@
         this.originalImageArray = ::jnewarray(1, null);
         this.twoImages = ::jnewarray(2, null);
         ;
-        this.bufferedImageIndex = 0;
+        ;
         this.lastScaleX = ::jtofloat(1.0);
         this.lastScaleY = ::jtofloat(1.0);
         this.scaleX = ::jtofloat(1.0);
         this.scaleY = ::jtofloat(1.0);
-        this.maxScaleX = 0.0;
-        this.maxScaleY = 0.0;
+        ;
+        ;
         this.alphaProcessor = ::ModifierBaseProcessor.getInstance_0();
         this.setColorProcessor = ::ModifierBaseProcessor.getInstance_0();
         this.changeColorProcessor = ::ModifierBaseProcessor.getInstance_0();

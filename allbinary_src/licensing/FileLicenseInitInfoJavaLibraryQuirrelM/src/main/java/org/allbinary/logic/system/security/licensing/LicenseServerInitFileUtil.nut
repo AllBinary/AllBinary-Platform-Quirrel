@@ -64,7 +64,7 @@
             try {
             local resourceUtil = ::ResourceUtil.getInstance_0();
             local filePath = ::LicenseInitInfoUtil.getInstance_0().INITFILENAME;
-            local inputStream = resourceUtil.getResourceAsStream_1(filePath);
+            local inputStream = ::jcall(resourceUtil, "getResourceAsStream_1", filePath);
             this.logUtil.putF_3("Writing Default License File", this, this.commonStrings.INIT);
             local fileStreamFactory = ::FileStreamFactory.getInstance_0();
             fileOutputStream = fileStreamFactory.getFileOutputStreamInstance_2(::StringUtil.getInstance_0().EMPTY_STRING, filePath);
@@ -76,7 +76,7 @@
                     break;
                 }
                 fileOutputStream.write_1(b);
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
             }
             this.logUtil.putF_3(("Wrote Bytes: " + ::jstr(index)), this, this.commonStrings.INIT);
             fileOutputStream.flush_0();

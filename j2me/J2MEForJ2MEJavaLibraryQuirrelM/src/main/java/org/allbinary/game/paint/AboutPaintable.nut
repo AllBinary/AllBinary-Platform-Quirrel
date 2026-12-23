@@ -39,8 +39,8 @@
         ;
         this.paintableArray = [this];
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
-        this.charHeight = 0;
-        this.aboutBeginWidth = 0;
+        ;
+        ;
         ;
         ;
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
@@ -66,14 +66,14 @@
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
         this.charHeight = font.getHeight_0();
-        this.aboutBeginWidth = ((font.stringWidth_1(this.ABOUT) >> 1));
+        this.aboutBeginWidth = ((font.stringWidth_1(this.ABOUT) >> (1 & 31)));
         local infoSize = this.info.len();
         for (local index = 0; (index < infoSize); index++) {
-            this.infoBeginWidth[index] = ((font.stringWidth_1(this.info[index]) >> 1));
+            this.infoBeginWidth[index] = ((font.stringWidth_1(this.info[index]) >> (1 & 31)));
         }
         local size = this.developers.len();
         for (local index = 0; (index < size); index++) {
-            this.developersBeginWidth[index] = ((font.stringWidth_1(this.developers[index]) >> 1));
+            this.developersBeginWidth[index] = ((font.stringWidth_1(this.developers[index]) >> (1 & 31)));
         }
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }

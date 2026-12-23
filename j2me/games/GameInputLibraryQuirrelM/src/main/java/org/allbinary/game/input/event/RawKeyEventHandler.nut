@@ -130,7 +130,7 @@
                     throw jcaught0;
                 }
             }
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
     }
     
@@ -166,7 +166,7 @@
                     throw jcaught1;
                 }
             }
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return ::jcall(stringBuffer, "toString_0");
     }

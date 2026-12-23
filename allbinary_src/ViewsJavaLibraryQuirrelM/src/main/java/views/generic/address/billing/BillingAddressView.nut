@@ -26,7 +26,7 @@
     function initFields_BillingAddressView() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.streetAddress = null;
+        ;
     }
     
 

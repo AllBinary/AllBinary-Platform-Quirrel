@@ -51,7 +51,9 @@
     
 
     function jstaticinit() {
+        {
         ::LogConfigTypes.init_0();
+        }
     }
     
 

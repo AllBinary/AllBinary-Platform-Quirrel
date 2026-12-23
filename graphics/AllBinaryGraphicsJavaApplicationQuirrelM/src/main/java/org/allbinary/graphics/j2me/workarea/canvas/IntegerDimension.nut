@@ -23,8 +23,8 @@
     height = 0;
 
     function initFields_IntegerDimension() {
-        this.width = 0;
-        this.height = 0;
+        ;
+        ;
     }
     
 

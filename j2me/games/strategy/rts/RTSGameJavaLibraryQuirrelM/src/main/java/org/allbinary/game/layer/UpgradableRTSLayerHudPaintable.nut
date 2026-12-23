@@ -35,16 +35,16 @@
     function initFields_UpgradableRTSLayerHudPaintable() {
         this.PERCENT = "%";
         this.rtsLayer = ::CollidableDestroyableDamageableLayer.getNullInstance_0();
-        this.costY = 0;
-        this.costY1 = 0;
-        this.percentCompleteX2 = 0;
-        this.rtsLayerCompositePaintableLateInit = null;
-        this.charHeight = 0;
-        this.charWidth = 0;
-        this.percentComplete = 0;
-        this.percentCompleteX = 0;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.percentCompleteArray = ::CharArrayFactory.getInstance_0().getZeroCharArray_0();
-        this.currentTotalDigits = 0;
+        ;
     }
     function staticGet_instance() {
         if (!("UpgradableRTSLayerHudPaintable.instance" in ::jstatic)) {

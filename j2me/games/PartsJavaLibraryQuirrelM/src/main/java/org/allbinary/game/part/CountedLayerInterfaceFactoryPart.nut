@@ -32,9 +32,9 @@
         this.updateMyFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         this.myFontProcessor = this.updateMyFontProcessor;
         this.animationInterface = ::NullAnimationFactory.getFactoryInstance_0().getInstance_1(0);
-        this.total = 0;
+        ;
         this.totalString = ::NullUtil.getInstance_0().NULL_CHAR_ARRAY;
-        this.xOffset = 0;
+        ;
         this.countedPickedUpLayerInterfaceFactory = ::CountedPickedUpLayerInterfaceFactory.staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY();
         ;
     }
@@ -62,7 +62,7 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.setXOffset_1((font.charsWidth_3(this.totalString, 0, this.primitiveLongUtil.getCurrentTotalDigits_0()) + ((font.getSize_0() >> 1))));
+        this.setXOffset_1(::jint(font.charsWidth_3(this.totalString, 0, this.primitiveLongUtil.getCurrentTotalDigits_0()) + ((font.getSize_0() >> (1 & 31)))));
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }
     

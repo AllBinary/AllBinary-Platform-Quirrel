@@ -28,7 +28,7 @@
     function initFields_QuoteRequestHelper() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.storeFrontInterface = null;
+        ;
         ;
     }
     

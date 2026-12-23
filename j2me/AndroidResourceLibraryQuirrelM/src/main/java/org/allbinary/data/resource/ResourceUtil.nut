@@ -98,7 +98,7 @@
 
     function containsDuplicate_2(resource, value) {
         local objectArray = ::HashtableUtil.getInstance_0().getKeysAsArray_1(this.hashMap);
-        for (local index = objectArray.len(); (--index >= 0); ) {
+        for (local index = objectArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             local integer = this.hashMap.get_1(objectArray[index]);
             if ((resource != objectArray[index])) {
                 if ((value != integer)) {

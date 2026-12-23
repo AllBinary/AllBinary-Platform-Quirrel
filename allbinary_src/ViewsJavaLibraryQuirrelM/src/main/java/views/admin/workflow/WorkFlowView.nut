@@ -24,7 +24,7 @@
 
     function initFields_WorkFlowView() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.workFlowInterface = null;
+        ;
     }
     
 

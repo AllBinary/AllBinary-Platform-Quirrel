@@ -55,7 +55,7 @@
             className = actualClassName;
         }
         local message = ::LogFormatUtil.getInstance_0().get_4(className, functionName, specialMessage, exception);
-        ::android.staticGet_util().Log.i_2(::PreLogUtil.staticGet_LABEL(), message);
+        ::Log.i_2(::PreLogUtil.staticGet_LABEL(), message);
     }
     
 
@@ -66,7 +66,7 @@
 
     function putSE_4(specialMessage, className, functionName, exception) {
         local message = ::LogFormatUtil.getInstance_0().get_4(className, functionName, specialMessage, exception);
-        ::android.staticGet_util().Log.i_2(className, message);
+        ::Log.i_2(className, message);
     }
 }
 

@@ -66,7 +66,7 @@
 
     function paint_1(graphics) {
         this.myFontProcessor.process_1(graphics);
-        for (local index = ::jint(this.getLifeInterface_0().get_0()); (--index >= 0); ) {
+        for (local index = ::jint(this.getLifeInterface_0().get_0()); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterface.paintXY_3(graphics, this.xArray[index], this.getY_0());
         }
     }

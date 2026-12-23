@@ -30,11 +30,11 @@
     function initFields_LineReader() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.fileName = null;
-        this.string = null;
+        ;
+        ;
         this.index = 0;
-        this.idFile = null;
-        this.idData = null;
+        ;
+        ;
     }
     
 

@@ -48,7 +48,7 @@
         this.tsUtil = ::TsUtil.getInstance_0();
         this.thread = ::NullThread.staticGet_NULL_THREAD();
         this.currentThread = ::NullThread.staticGet_NULL_THREAD();
-        this.running = false;
+        ;
         this.loopTimeHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(::NullWaitGameRunnable.getInstance_0().WAIT);
         this.runnableCanvasRefreshHelper = ::Processor.getInstance_0();
         this.commonLabels = ::CommonLabels.getInstance_0();

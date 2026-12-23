@@ -61,7 +61,7 @@
     
 
     function createGameState_1(name) {
-        return ::GameState().jinit_GameState_2(name, this.index++);
+        return ::GameState().jinit_GameState_2(name, (this.index++ == 2147483647 ? (this.index -= 4294967296) + 4294967295 : this.index - 1));
     }
 }
 

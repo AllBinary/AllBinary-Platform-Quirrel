@@ -23,8 +23,8 @@
     enable = null;
 
     function initFields_UserTag() {
-        this.role = null;
-        this.enable = null;
+        ;
+        ;
     }
     
 

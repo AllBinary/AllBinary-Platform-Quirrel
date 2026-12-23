@@ -36,7 +36,7 @@
         this.inputTimeHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(650);
         ;
         ;
-        this.abRunnable = ::MapSelectionRunnable().jinit_MapSelectionRunnable_1(this);
+        this.abRunnable = ::MapSelectionGameInputProcessor_MapSelectionRunnable().jinit_MapSelectionGameInputProcessor_MapSelectionRunnable_2(this, this);
     }
     
 
@@ -103,20 +103,23 @@
     }
 }
 
-::MapSelectionRunnable <- class(::ABRunnable) {
-    static jclassname = "MapSelectionRunnable";
+::MapSelectionGameInputProcessor_MapSelectionRunnable <- class(::ABRunnable) {
+    static jclassname = "MapSelectionGameInputProcessor_MapSelectionRunnable";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    jouter = null;
     inputProcessor = null;
 
-    function initFields_MapSelectionRunnable() {
+    function initFields_MapSelectionGameInputProcessor_MapSelectionRunnable() {
+            ;
             ;
     }
         
 
-        function jinit_MapSelectionRunnable_1(inputProcessor) {
+        function jinit_MapSelectionGameInputProcessor_MapSelectionRunnable_2(jouter, inputProcessor) {
             ::ABRunnable.jinit_ABRunnable_0.call(this);
-            this.initFields_MapSelectionRunnable();
+            this.initFields_MapSelectionGameInputProcessor_MapSelectionRunnable();
+            this.jouter = jouter;
             this.inputProcessor = inputProcessor;
             return this;
         }
@@ -126,7 +129,7 @@
             try {
                 this.setRunning_1(true);
                 ::SecondaryPlayerQueueFactory.getInstance_0().add_1(::SelectSound.getInstance_0());
-                local track = (this.inputProcessor.preGameSelectorPaintable.getPreGameSelectionForm_0().getSelectedIndex_0() + 1);
+                local track = ::jint(this.inputProcessor.preGameSelectorPaintable.getPreGameSelectionForm_0().getSelectedIndex_0() + 1);
                 local wave = this.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface.getFirstWaveWithTrack_1(track);
                 this.inputProcessor.gameCanvas.getLayerManager_0().getGameInfo_0().setCurrentLevel_1(wave);
                 this.inputProcessor.gameCanvas.buildGameInit_1(false);

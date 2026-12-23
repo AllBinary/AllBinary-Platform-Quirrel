@@ -103,17 +103,17 @@
     
 
     function initInputProcessors_0() {
-        this.inputProcessorArray[::Canvas.staticGet_LEFT()] = ::RTSPlayerLeftGameInputProcessor().jinit_RTSPlayerLeftGameInputProcessor_1(this);
-        this.inputProcessorArray[::Canvas.staticGet_KEY_NUM0()] = this.inputProcessorArray[::Canvas.staticGet_LEFT()];
-        this.inputProcessorArray[::Canvas.staticGet_RIGHT()] = ::RTSPlayerRightGameInputProcessor().jinit_RTSPlayerRightGameInputProcessor_1(this);
-        this.inputProcessorArray[::Canvas.staticGet_KEY_POUND()] = this.inputProcessorArray[::Canvas.staticGet_RIGHT()];
-        this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()] = ::RTSPlayerFireGameInputProcessor().jinit_RTSPlayerFireGameInputProcessor_1(this);
-        this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM3()] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()];
-        this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM3()] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()];
-        this.removeInputProcessorArray[::Canvas.staticGet_LEFT()] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()];
-        this.removeInputProcessorArray[::Canvas.staticGet_RIGHT()] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()];
-        this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM0()] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()];
-        this.removeInputProcessorArray[::Canvas.staticGet_KEY_POUND()] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()];
+        { let jix1 = ::Canvas.staticGet_LEFT(); this.inputProcessorArray[jix1] = ::RTSPlayerLeftGameInputProcessor().jinit_RTSPlayerLeftGameInputProcessor_1(this) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM0(); this.inputProcessorArray[jix1] = this.inputProcessorArray[::Canvas.staticGet_LEFT()] };
+        { let jix1 = ::Canvas.staticGet_RIGHT(); this.inputProcessorArray[jix1] = ::RTSPlayerRightGameInputProcessor().jinit_RTSPlayerRightGameInputProcessor_1(this) };
+        { let jix1 = ::Canvas.staticGet_KEY_POUND(); this.inputProcessorArray[jix1] = this.inputProcessorArray[::Canvas.staticGet_RIGHT()] };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM1(); this.removeInputProcessorArray[jix1] = ::RTSPlayerFireGameInputProcessor().jinit_RTSPlayerFireGameInputProcessor_1(this) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM3(); this.removeInputProcessorArray[jix1] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()] };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM3(); this.removeInputProcessorArray[jix1] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()] };
+        { let jix1 = ::Canvas.staticGet_LEFT(); this.removeInputProcessorArray[jix1] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()] };
+        { let jix1 = ::Canvas.staticGet_RIGHT(); this.removeInputProcessorArray[jix1] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()] };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM0(); this.removeInputProcessorArray[jix1] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()] };
+        { let jix1 = ::Canvas.staticGet_KEY_POUND(); this.removeInputProcessorArray[jix1] = this.removeInputProcessorArray[::Canvas.staticGet_KEY_NUM1()] };
         ::GameInputProcessorUtil.init_1(this.inputProcessorArray);
         ::GameInputProcessorUtil.init_1(this.removeInputProcessorArray);
     }
@@ -158,8 +158,8 @@
         local geographicMapCompositeInterface = this.gameCanvas.getLayerManager_0();
         local geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0];
         local allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0();
-        local x = (point.getX_0() + allBinaryTiledLayer.getXP_0());
-        local y = (point.getY_0() + allBinaryTiledLayer.getYP_0());
+        local x = ::jint(point.getX_0() + allBinaryTiledLayer.getXP_0());
+        local y = ::jint(point.getY_0() + allBinaryTiledLayer.getYP_0());
         local geographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(x, y);
         if ((geographicMapCellPosition != ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             ::SecondaryPlayerQueueFactory.getInstance_0().add_1(::SelectSound.getInstance_0());
@@ -197,13 +197,13 @@
                 local rtsLayer = list.get_1(index);
                 width = rtsLayer.getWidth_0();
                 height = rtsLayer.getHeight_0();
-                graphics.drawRect_4((rtsLayer.getXP_0() - allBinaryTiledLayer.getXP_0()), (rtsLayer.getYP_0() - allBinaryTiledLayer.getYP_0()), width, height);
+                graphics.drawRect_4(::jint(rtsLayer.getXP_0() - allBinaryTiledLayer.getXP_0()), ::jint(rtsLayer.getYP_0() - allBinaryTiledLayer.getYP_0()), width, height);
             }
         } else if ((geographicMapCellPosition != ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             local point = geographicMapCellPosition.getPoint_0();
             width = allBinaryTiledLayer.getCellWidth_0();
             height = allBinaryTiledLayer.getCellHeight_0();
-            graphics.drawRect_4((point.getX_0() - allBinaryTiledLayer.getXP_0()), (point.getY_0() - allBinaryTiledLayer.getYP_0()), width, height);
+            graphics.drawRect_4(::jint(point.getX_0() - allBinaryTiledLayer.getXP_0()), ::jint(point.getY_0() - allBinaryTiledLayer.getYP_0()), width, height);
         }
     }
     

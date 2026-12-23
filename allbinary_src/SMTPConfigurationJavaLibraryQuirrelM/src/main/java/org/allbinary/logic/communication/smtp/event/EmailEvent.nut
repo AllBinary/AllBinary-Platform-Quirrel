@@ -26,7 +26,7 @@
     function initFields_EmailEvent() {
         ;
         ;
-        this.attempts = 0;
+        ;
     }
     
 

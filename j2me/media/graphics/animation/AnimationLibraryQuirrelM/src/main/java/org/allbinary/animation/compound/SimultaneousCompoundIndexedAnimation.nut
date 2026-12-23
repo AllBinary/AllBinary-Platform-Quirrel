@@ -36,7 +36,7 @@
 
     function setFrame_1(frameIndex) {
         local indexedAnimation = null;
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             indexedAnimation = this.animationInterfaceArray[index];
             indexedAnimation.setFrame_1(frameIndex);
         }
@@ -57,7 +57,7 @@
 
     function previousFrame_0() {
         local indexedAnimation = null;
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             indexedAnimation = this.animationInterfaceArray[index];
             indexedAnimation.previousFrame_0();
         }
@@ -74,7 +74,7 @@
     
 
     function nextFrame_0() {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].nextFrame_0();
         }
     }

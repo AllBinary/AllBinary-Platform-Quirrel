@@ -66,13 +66,13 @@
         local columnIndex = 0;
         local rowIndex = 0;
         for (local index = 0; (index < bufferedImageArray.len()); index++) {
-            local x = ::jint(::jcall(imageUnifierProperties.getImageUnifierCell_0().getWidth_0(), "intValue_0") * columnIndex++);
+            local x = ::jint(::jcall(imageUnifierProperties.getImageUnifierCell_0().getWidth_0(), "intValue_0") * (columnIndex++ == 2147483647 ? (columnIndex -= 4294967296) + 4294967295 : columnIndex - 1));
             local y = ::jint(::jcall(imageUnifierProperties.getImageUnifierCell_0().getHeight_0(), "intValue_0") * rowIndex);
             this.logUtil.putF_3(((((("Adding Image: " + ::jstr(index)) + " x: ") + ::jstr(x)) + " y: ") + ::jstr(y)), this, "getImage");
             g.drawImage_6(bufferedImageArray[index], x, y, ::jcall(imageUnifierProperties.getImageUnifierCell_0().getWidth_0(), "intValue_0"), ::jcall(imageUnifierProperties.getImageUnifierCell_0().getHeight_0(), "intValue_0"), null);
             local totalColumnsMinusOne = (::jint(::jcall(imageUnifierProperties.getColumns_0(), "intValue_0") - 1));
             if ((columnIndex > totalColumnsMinusOne)) {
-                rowIndex++;
+                rowIndex += (rowIndex != 2147483647 ? 1 : -4294967295);
                 columnIndex = 0;
             }
         }

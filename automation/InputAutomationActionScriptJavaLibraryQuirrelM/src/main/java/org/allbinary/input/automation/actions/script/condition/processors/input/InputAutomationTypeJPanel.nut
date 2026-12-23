@@ -23,8 +23,8 @@
     jLabel1 = null;
 
     function initFields_InputAutomationTypeJPanel() {
-        this.inputAutomationTypeJComboBox = null;
-        this.jLabel1 = null;
+        ;
+        ;
     }
     
 

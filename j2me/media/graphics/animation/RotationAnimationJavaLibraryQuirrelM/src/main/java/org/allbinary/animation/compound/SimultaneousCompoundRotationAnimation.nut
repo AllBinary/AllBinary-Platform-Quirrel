@@ -35,7 +35,7 @@
     
 
     function setFrame_1(frameIndex) {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].setFrame_1(frameIndex);
         }
     }
@@ -57,28 +57,28 @@
     
 
     function previousFrame_0() {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].previousFrame_0();
         }
     }
     
 
     function nextFrame_0() {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].nextFrame_0();
         }
     }
     
 
     function previousRotation_0() {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].previousRotation_0();
         }
     }
     
 
     function nextRotation_0() {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].nextRotation_0();
         }
     }
@@ -94,28 +94,28 @@
     
 
     function paintXY_3(graphics, x, y) {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].paintXY_3(graphics, x, y);
         }
     }
     
 
     function paintThreedXYZ_4(graphics, x, y, z) {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].paintThreedXYZ_4(graphics, x, y, z);
         }
     }
     
 
     function setFrameByDirection_1(direction) {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].setFrameByDirection_1(direction);
         }
     }
     
 
     function setFrameToAngle_1(angle) {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].setFrameToAngle_1(angle);
         }
     }
@@ -127,7 +127,7 @@
     
 
     function adjustFrame_1(angle) {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].adjustFrame_1(angle);
         }
     }
@@ -149,7 +149,7 @@
     
 
     function set_1(gl) {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].set_1(gl);
         }
     }

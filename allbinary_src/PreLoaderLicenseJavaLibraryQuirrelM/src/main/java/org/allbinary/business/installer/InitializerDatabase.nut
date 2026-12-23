@@ -30,13 +30,13 @@
 
     function initFields_InitializerDatabase() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.adminDbUserName = null;
-        this.adminDbPassword = null;
-        this.adminJdbcDriver = null;
-        this.adminSchema = null;
-        this.adminServer = null;
-        this.adminPort = null;
-        this.initDb = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_MAXDB() {
         if (!("InitializerDatabase.MAXDB" in ::jstatic)) {
@@ -157,7 +157,7 @@
 
     function isJdbcDriverValid_1(jdbcDriverClassPathString) {
         try {
-            ::Class.forName_1(jdbcDriverClassPathString).newInstance_0();
+            ::jcall(::Class.forName_1(jdbcDriverClassPathString), "newInstance_0");
             return true;
         } catch (jcaught1v) {
             local jcaught1 = ::jcatch(jcaught1v);

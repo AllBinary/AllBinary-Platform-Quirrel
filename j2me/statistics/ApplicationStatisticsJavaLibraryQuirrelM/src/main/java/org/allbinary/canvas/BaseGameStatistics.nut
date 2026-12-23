@@ -37,8 +37,8 @@
     function initFields_BaseGameStatistics() {
         this.timeDelayHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(::Integer.staticGet_MAX_VALUE());
         this.updateDelayHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(2000);
-        this.totalRefreshes = 0;
-        this.totalFrames = 0;
+        ;
+        ;
         this.gameTickTimeDelayHelper = ::GameTickTimeDelayHelperFactory.getInstance_0();
         this.DEFAULT_SCALE_FACTOR = ::ScaleFactorFactory.getInstance_0().DEFAULT_SCALE_FACTOR;
         this.NOT = "Not enough Time to Calculate";
@@ -87,7 +87,7 @@
     function getRefreshRate_0() {
         local elapsed = this.timeDelayHelper.getElapsed_1(this.gameTickTimeDelayHelper.startTime);
         if ((elapsed > 1)) {
-            local time = ::jshort(((this.totalRefreshes / ((elapsed >> (this.DEFAULT_SCALE_FACTOR & 63))))));
+            local time = ::jshort((::jldiv(this.totalRefreshes, ((elapsed >> (this.DEFAULT_SCALE_FACTOR & 63))))));
             return time;
         } else {
             return 0;
@@ -104,12 +104,12 @@
         local totalTime = this.timeDelayHelper.getElapsed_1(this.gameTickTimeDelayHelper.startTime);
         totalTime = ((totalTime >> (this.DEFAULT_SCALE_FACTOR & 63)));
         if (((totalTime > 0) && this.updateDelayHelper.isTime_1(this.gameTickTimeDelayHelper.startTime))) {
-            local framesPerSec = ::jint(((this.totalFrames / totalTime)));
+            local framesPerSec = ::jint((::jldiv(this.totalFrames, totalTime)));
             if ((framesPerSec < 10)) {
                 this.CHAR_ARRAY[1][0] = this.SPACE_CHAR;
                 this.CHAR_ARRAY[1][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[framesPerSec];
             } else if ((framesPerSec < 100)) {
-                local tens = ::jint(framesPerSec / 10);
+                local tens = (framesPerSec / 10);
                 local removeTens = ::jint(tens * 10);
                 this.CHAR_ARRAY[1][0] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[tens];
                 this.CHAR_ARRAY[1][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[::jint(framesPerSec - removeTens)];
@@ -117,14 +117,14 @@
                 this.CHAR_ARRAY[1][0] = this.PLUS_CHAR;
                 this.CHAR_ARRAY[1][1] = this.PLUS_CHAR;
             }
-            local refreshesPerSec = ::jint(((this.totalRefreshes / totalTime)));
+            local refreshesPerSec = ::jint((::jldiv(this.totalRefreshes, totalTime)));
             if ((refreshesPerSec < 10)) {
                 this.CHAR_ARRAY[3][0] = this.X_CHAR;
                 this.CHAR_ARRAY[3][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec];
             } else if ((refreshesPerSec < 100)) {
-                local tens = ::jint(refreshesPerSec / 10);
+                local tens = (refreshesPerSec / 10);
                 local removeTens = ::jint(tens * 10);
-                this.CHAR_ARRAY[3][0] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[::jint(refreshesPerSec / 10)];
+                this.CHAR_ARRAY[3][0] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[(refreshesPerSec / 10)];
                 this.CHAR_ARRAY[3][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[::jint(refreshesPerSec - removeTens)];
             } else {
                 this.CHAR_ARRAY[3][0] = this.PLUS_CHAR;
@@ -141,9 +141,9 @@
         if ((totalTime > 0)) {
             this.STRING_ARRAY[1] = ::Long.toString_1(totalTime);
             this.STRING_ARRAY[3] = ::Long.toString_1(this.totalFrames);
-            this.STRING_ARRAY[5] = ::Long.toString_1((this.totalFrames / totalTime));
+            this.STRING_ARRAY[5] = ::Long.toString_1(::jldiv(this.totalFrames, totalTime));
             this.STRING_ARRAY[7] = ::Long.toString_1(this.totalRefreshes);
-            this.STRING_ARRAY[9] = ::Long.toString_1((this.totalRefreshes / totalTime));
+            this.STRING_ARRAY[9] = ::Long.toString_1(::jldiv(this.totalRefreshes, totalTime));
         } else {
             local string = this.EMPTY_STRING;
             this.STRING_ARRAY[1] = string;
@@ -163,12 +163,12 @@
         stringBuffer.append_1(this.STRING_ARRAY[2]);
         stringBuffer.appendlong_1(this.totalFrames);
         stringBuffer.append_1(this.STRING_ARRAY[4]);
-        stringBuffer.appendlong_1((this.totalFrames / totalTime));
+        stringBuffer.appendlong_1(::jldiv(this.totalFrames, totalTime));
         if ((this.totalRefreshes > 0)) {
             stringBuffer.append_1(this.STRING_ARRAY[6]);
             stringBuffer.appendlong_1(this.totalRefreshes);
             stringBuffer.append_1(this.STRING_ARRAY[8]);
-            stringBuffer.appendlong_1((this.totalRefreshes / totalTime));
+            stringBuffer.appendlong_1(::jldiv(this.totalRefreshes, totalTime));
             stringBuffer.append_1(::CommonSeps.getInstance_0().NEW_LINE);
         }
         return ::jcall(stringBuffer, "toString_0");

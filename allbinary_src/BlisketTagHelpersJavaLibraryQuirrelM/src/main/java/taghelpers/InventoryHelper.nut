@@ -31,12 +31,12 @@
     function initFields_InventoryHelper() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.basicItemData = ::BasicItemData.getInstance_0();
-        this.weblisketSession = null;
         ;
         ;
-        this.streetAddress = null;
-        this.id = null;
-        this.searchRequest = null;
+        ;
+        ;
+        ;
+        ;
     }
     
 

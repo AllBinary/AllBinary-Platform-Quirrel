@@ -105,8 +105,8 @@
     function reverse_1(intArray) {
         local length = ::jint(intArray.len() - 1);
         local temp = 0;
-        local size = ::jint(length / 2);
-        for (local index = 0; (index <= size); index++) {
+        local size = (length / 2);
+        for (local index = 0; (index <= size); index += (index != 2147483647 ? 1 : -4294967295)) {
             temp = intArray[index];
             intArray[index] = intArray[::jint(length - index)];
             intArray[::jint(length - index)] = temp;
@@ -119,7 +119,7 @@
         local temp = 0;
         local index = 0;
         local rowIndex = 0;
-        for (local y = 0; (y <= ::jint(length / 2)); y++) {
+        for (local y = 0; (y <= (length / 2)); y += (y != 2147483647 ? 1 : -4294967295)) {
             for (local x = 0; (x < width); x++) {
                 rowIndex = (::jint((::jint(length - y)) * width));
                 index = ::jint(x + (::jint(y * width)));

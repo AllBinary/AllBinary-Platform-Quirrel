@@ -23,8 +23,8 @@
     maxReverseVelocity = 0;
 
     function initFields_VelocityProperties() {
-        this.maxForwardVelocity = 0;
-        this.maxReverseVelocity = 0;
+        ;
+        ;
     }
     function staticGet_NULL_VELOCITY_PROPERTIES() {
         if (!("VelocityProperties.NULL_VELOCITY_PROPERTIES" in ::jstatic)) {

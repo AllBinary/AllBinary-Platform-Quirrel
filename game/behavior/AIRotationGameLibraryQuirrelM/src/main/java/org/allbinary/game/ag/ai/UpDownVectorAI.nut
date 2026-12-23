@@ -44,12 +44,12 @@
             local basicDecimal = this.velocityInterface.getVelocityYBasicDecimalP_0();
             basicDecimal.setint_1(0);
             basicDecimal.addint_1(y);
-            this.index++;
+            this.index += (this.index != 2147483647 ? 1 : -4294967295);
         } else if ((this.index < 10)) {
             local basicDecimal = this.velocityInterface.getVelocityYBasicDecimalP_0();
             basicDecimal.setint_1(0);
             basicDecimal.subtractint_1(y);
-            this.index++;
+            this.index += (this.index != 2147483647 ? 1 : -4294967295);
         } else {
             this.index = 0;
             this.processAI_1(allBinaryLayerManager);

@@ -32,7 +32,7 @@
     
 
     function getName_1(anyType) {
-        local classLoader = ::jgetclass(anyType).getClassLoader_0();
+        local classLoader = ::jcall(::jgetclass(anyType), "getClassLoader_0");
         if ((classLoader != null)) {
             return ("ClassLoader: " + ::jcall(::jgetclass(classLoader), "getName_0"));
         }

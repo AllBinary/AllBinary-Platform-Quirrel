@@ -25,8 +25,8 @@
 
     function initFields_UserEmailEventConfiguration() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.name = null;
-        this.eventListenerClassPath = null;
+        ;
+        ;
     }
     
 

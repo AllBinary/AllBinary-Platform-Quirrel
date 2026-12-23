@@ -22,7 +22,7 @@
     name = null;
 
     function initFields_GenericProfileDataWorkerType() {
-        this.name = null;
+        ;
     }
     function staticGet_hashMap() {
         if (!("GenericProfileDataWorkerType.hashMap" in ::jstatic)) {

@@ -35,7 +35,7 @@
     
 
     function newInstance_1(anyType) {
-        return ::Proxy.newProxyInstance_3(::jgetclass(anyType).getClassLoader_0(), ::jgetclass(anyType).getInterfaces_0(), ::InterfaceCastProxy().jinit_InterfaceCastProxy_1(anyType));
+        return ::Proxy.newProxyInstance_3(::jcall(::jgetclass(anyType), "getClassLoader_0"), ::jgetclass(anyType).getInterfaces_0(), ::InterfaceCastProxy().jinit_InterfaceCastProxy_1(anyType));
     }
     
 

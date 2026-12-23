@@ -27,8 +27,8 @@
     function initFields_GenericProfileAction() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.genericProfileActionScript = null;
-        this.genericProfileActionJPanel = null;
+        ;
+        ;
     }
     
 

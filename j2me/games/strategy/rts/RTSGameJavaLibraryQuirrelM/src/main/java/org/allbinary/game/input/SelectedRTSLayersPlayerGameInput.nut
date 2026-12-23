@@ -112,7 +112,7 @@
 
     function downgrade_0() {
         local anyChanged = false;
-        for (local index = this.selectedRTSLayersList.size_0(); (--index >= 0); ) {
+        for (local index = this.selectedRTSLayersList.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             local rtsLayer = this.selectedRTSLayersList.get_1(index);
             if (rtsLayer.isDowngradeable_0()) {
                 anyChanged = true;
@@ -134,8 +134,8 @@
     
 
     function initInputProcessors_0() {
-        this.inputProcessorArray[::Canvas.staticGet_KEY_NUM1()] = ::SelectedRTSLayersPlayerUpgradeGameInputProcessor().jinit_SelectedRTSLayersPlayerUpgradeGameInputProcessor_1(this);
-        this.inputProcessorArray[::Canvas.staticGet_KEY_NUM3()] = ::SelectedRTSLayersPlayerDowngradeGameInputProcessor().jinit_SelectedRTSLayersPlayerDowngradeGameInputProcessor_1(this);
+        { let jix1 = ::Canvas.staticGet_KEY_NUM1(); this.inputProcessorArray[jix1] = ::SelectedRTSLayersPlayerUpgradeGameInputProcessor().jinit_SelectedRTSLayersPlayerUpgradeGameInputProcessor_1(this) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM3(); this.inputProcessorArray[jix1] = ::SelectedRTSLayersPlayerDowngradeGameInputProcessor().jinit_SelectedRTSLayersPlayerDowngradeGameInputProcessor_1(this) };
         ::GameInputProcessorUtil.init_1(this.inputProcessorArray);
     }
     

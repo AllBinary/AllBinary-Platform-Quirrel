@@ -24,9 +24,9 @@
     constraint = null;
 
     function initFields_AdvertisementThumbnail() {
-        this.imageFileName = null;
-        this.imageUrl = null;
-        this.constraint = null;
+        ;
+        ;
+        ;
     }
     
 

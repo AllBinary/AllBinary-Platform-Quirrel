@@ -25,8 +25,8 @@
 
     function initFields_BasicTextEmailTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.subject = null;
-        this.body = null;
+        ;
+        ;
     }
     
 

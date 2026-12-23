@@ -46,7 +46,7 @@
         while (((((highScores.getTotal_0() < 1) || (this.lastIndex == this.circularIndexUtil.getIndex_0()))) && (index < this.highScoresArrayP.len()))) {
             this.circularIndexUtil.next_0();
             highScores = this.highScoresArrayP[this.circularIndexUtil.getIndex_0()];
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         this.lastIndex = this.circularIndexUtil.getIndex_0();
         return highScores;

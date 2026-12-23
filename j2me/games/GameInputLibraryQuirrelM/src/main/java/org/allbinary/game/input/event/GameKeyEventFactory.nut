@@ -63,8 +63,8 @@
     function init_0() {
         local nullUtil = ::NullUtil.getInstance_0();
         local size = ::InputFactory.getInstance_0().MAX;
-        for (local index = this.MAX_SOURCES; (--index >= 0); ) {
-            for (local index2 = size; (--index2 >= 0); ) {
+        for (local index = this.MAX_SOURCES; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
+            for (local index2 = size; ((--index2 == -2147483649 ? (index2 += 4294967296) : index2) >= 0); ) {
                 this.ARRAY[index][index2] = ::GameKeyEvent.createEvent_3(nullUtil.NULL_OBJECT, index, index2);
             }
         }

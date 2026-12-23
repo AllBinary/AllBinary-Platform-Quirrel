@@ -24,7 +24,7 @@
 
     function initFields_CommandTag() {
         this.tagStrings = ::TagStrings.getInstance_0();
-        this.command = null;
+        ;
     }
     
 

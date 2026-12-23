@@ -26,9 +26,9 @@
 
     function initFields_ProfilingRefreshHelper() {
         this.firstTime = true;
-        this.bestFrameProcessingTime = 0;
-        this.worstFrameProcessingTime = 0;
-        this.frameProcessingTimeElapsed = 0;
+        ;
+        ;
+        ;
     }
     function staticGet_instance() {
         if (!("ProfilingRefreshHelper.instance" in ::jstatic)) {

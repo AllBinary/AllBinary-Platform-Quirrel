@@ -44,7 +44,7 @@
 
     function paintXY_3(graphics, x, y) {
         ::ABCustomImageItem.paintXY_3.call(this, graphics, x, y);
-        for (local index = this.animationArray.len(); (--index >= 0); ) {
+        for (local index = this.animationArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationArray[index].paintXY_3(graphics, x, y);
         }
     }

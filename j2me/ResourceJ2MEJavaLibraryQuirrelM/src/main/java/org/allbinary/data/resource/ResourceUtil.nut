@@ -56,7 +56,7 @@
     
 
     function getResourceAsStream_1(resource) {
-        local inputStream = ::jgetclass(resource).getResourceAsStream_1(resource);
+        local inputStream = ::ClassLoader.getClassResourceAsStream_2(::jgetclass(resource), resource);
         if ((inputStream == null)) {
             inputStream = this.getResourceAsStreamAtStart_2(resource, 2);
             if ((inputStream == null)) {
@@ -65,36 +65,36 @@
                     local stringMaker = ::StringMaker().jinit_StringMaker_0();
                     local index = ::jcall(resource, "lastIndexOf_1", '/');
                     local resourcePath = ::jcall(resource, "substring_1", ::jint(index + 1));
-                    inputStream = ::jgetclass(resource).getResourceAsStream_1(resourcePath);
+                    inputStream = ::ClassLoader.getClassResourceAsStream_2(::jgetclass(resource), resourcePath);
                     if ((inputStream == null)) {
                         resourcePath = ::jcall(resource, "substring_1", index);
-                        inputStream = ::jgetclass(resource).getResourceAsStream_1(resourcePath);
+                        inputStream = ::ClassLoader.getClassResourceAsStream_2(::jgetclass(resource), resourcePath);
                         if ((inputStream == null)) {
                             local RES = "res";
                             resourcePath = ::jcall(stringMaker.append_1(RES).append_1(::jcall(resource, "substring_1", index)), "toString_0");
-                            inputStream = ::jgetclass(resource).getResourceAsStream_1(resourcePath);
+                            inputStream = ::ClassLoader.getClassResourceAsStream_2(::jgetclass(resource), resourcePath);
                             if ((inputStream == null)) {
                                 stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
                                 resourcePath = ::jcall(stringMaker.append_1("/").append_1(RES).append_1(::jcall(resource, "substring_1", index)), "toString_0");
-                                inputStream = ::jgetclass(resource).getResourceAsStream_1(resourcePath);
+                                inputStream = ::ClassLoader.getClassResourceAsStream_2(::jgetclass(resource), resourcePath);
                                 local COLON = ::CommonSeps.getInstance_0().COLON;
                                 if ((inputStream == null)) {
                                     stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
                                     resourcePath = ::jcall(stringMaker.append_1(RES).append_1(COLON).append_1(::jcall(resource, "substring_1", index)), "toString_0");
-                                    inputStream = ::jgetclass(resource).getResourceAsStream_1(resourcePath);
+                                    inputStream = ::ClassLoader.getClassResourceAsStream_2(::jgetclass(resource), resourcePath);
                                     if ((inputStream == null)) {
                                         stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
                                         resourcePath = ::jcall(stringMaker.append_1(RES).append_1(COLON).append_1(::jcall(resource, "substring_1", ::jint(index + 1))), "toString_0");
-                                        inputStream = ::jgetclass(resource).getResourceAsStream_1(resourcePath);
+                                        inputStream = ::ClassLoader.getClassResourceAsStream_2(::jgetclass(resource), resourcePath);
                                         if ((inputStream == null)) {
                                             local RESOURCE_STRING = "resource";
                                             stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
                                             resourcePath = ::jcall(stringMaker.append_1(RESOURCE_STRING).append_1(COLON).append_1(::jcall(resource, "substring_1", index)), "toString_0");
-                                            inputStream = ::jgetclass(resource).getResourceAsStream_1(resourcePath);
+                                            inputStream = ::ClassLoader.getClassResourceAsStream_2(::jgetclass(resource), resourcePath);
                                             if ((inputStream == null)) {
                                                 stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
                                                 resourcePath = ::jcall(stringMaker.append_1(RESOURCE_STRING).append_1(COLON).append_1(::jcall(resource, "substring_1", ::jint(index + 1))), "toString_0");
-                                                inputStream = ::jgetclass(resource).getResourceAsStream_1(resourcePath);
+                                                inputStream = ::ClassLoader.getClassResourceAsStream_2(::jgetclass(resource), resourcePath);
                                                 if ((inputStream == null)) {
                                                     stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
                                                     throw ::Exception().jinit_Exception_1(::jcall(stringMaker.append_1("Unable to obtain: ").append_1(resource), "toString_0"));
@@ -117,7 +117,7 @@
         local stringMaker = ::StringMaker().jinit_StringMaker_0();
         local index = ::jcall(resource, "indexOf_1", ::CommonSeps.getInstance_0().COLON);
         local resourcePath = ::jcall(resource, "substring_1", ::jint(index + startIndex));
-        local inputStream = ::jgetclass(resource).getResourceAsStream_1(resourcePath);
+        local inputStream = ::ClassLoader.getClassResourceAsStream_2(::jgetclass(resource), resourcePath);
         if ((inputStream != null)) {
             return inputStream;
         }

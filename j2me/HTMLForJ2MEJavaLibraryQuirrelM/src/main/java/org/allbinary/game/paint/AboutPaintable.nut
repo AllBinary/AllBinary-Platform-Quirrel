@@ -39,8 +39,8 @@
         ;
         this.paintableArray = [this];
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
-        this.charHeight = 0;
-        this.aboutBeginWidth = 0;
+        ;
+        ;
         ;
         ;
         this.anchor = ::Anchor.staticGet_TOP_LEFT();

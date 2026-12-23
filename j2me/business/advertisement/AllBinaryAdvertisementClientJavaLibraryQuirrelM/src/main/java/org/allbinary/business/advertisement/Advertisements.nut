@@ -66,7 +66,7 @@
     
 
     function stopAllPage_0() {
-        for (local index = this.pageList.size_0(); (--index >= 0); ) {
+        for (local index = this.pageList.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             local advertisementProcessorInterface = this.pageList.objectArray[index];
             advertisementProcessorInterface.stop_0();
         }
@@ -81,7 +81,7 @@
     
 
     function startAll_0() {
-        for (local index = this.bannerList.size_0(); (--index >= 0); ) {
+        for (local index = this.bannerList.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             local advertisementProcessorInterface = this.bannerList.objectArray[index];
             advertisementProcessorInterface.start_0();
         }
@@ -89,7 +89,7 @@
     
 
     function stopAllBanner_0() {
-        for (local index = this.bannerList.size_0(); (--index >= 0); ) {
+        for (local index = this.bannerList.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             local advertisementProcessorInterface = this.bannerList.objectArray[index];
             advertisementProcessorInterface.stop_0();
         }

@@ -29,10 +29,10 @@
     function initFields_Animation() {
         this.basicSetColorUtil = ::BasicColorSetUtil.getInstance_0();
         this.basicColor = ::BasicColorFactory.getInstance_0().WHITE;
-        this.colorP = 0;
+        ;
         this.changeBasicColorP = ::BasicColorFactory.getInstance_0().NULL_COLOR;
-        this.changeColorP = 0;
-        this.alphaP = 0;
+        ;
+        ;
     }
     
 

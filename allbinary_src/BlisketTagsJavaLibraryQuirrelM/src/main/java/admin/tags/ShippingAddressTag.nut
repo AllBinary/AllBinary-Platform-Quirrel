@@ -24,7 +24,7 @@
 
     function initFields_ShippingAddressTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.value = null;
+        ;
     }
     
 

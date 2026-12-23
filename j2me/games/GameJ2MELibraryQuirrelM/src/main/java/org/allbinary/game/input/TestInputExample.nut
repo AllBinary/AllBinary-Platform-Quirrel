@@ -22,7 +22,7 @@
     testValue = 0;
 
     function initFields_TestInputExample() {
-        this.testValue = 0;
+        ;
     }
 
     function jinit_TestInputExample_0() {
@@ -41,12 +41,12 @@
     
 
     function left_0() {
-        this.testValue++;
+        this.testValue += (this.testValue != 2147483647 ? 1 : -4294967295);
     }
     
 
     function right_0() {
-        this.testValue--;
+        this.testValue -= (this.testValue != -2147483648 ? 1 : -4294967295);
     }
     
 

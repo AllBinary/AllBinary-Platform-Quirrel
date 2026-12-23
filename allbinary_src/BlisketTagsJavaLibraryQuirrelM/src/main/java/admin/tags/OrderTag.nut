@@ -26,9 +26,9 @@
 
     function initFields_OrderTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.command = null;
-        this.storeName = null;
-        this.propertiesHashMap = null;
+        ;
+        ;
+        ;
     }
     
 

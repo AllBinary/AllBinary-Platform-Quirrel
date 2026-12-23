@@ -52,6 +52,7 @@
     
 
     function jstaticinit() {
+        {
         local logUtil = ::LogUtil.getInstance_0();
         local commonStrings = ::CommonStrings.getInstance_0();
         local STATIC_BLOCK = "Static Block";
@@ -68,6 +69,7 @@
             } else {
                 throw jcaught0;
             }
+        }
         }
     }
 }

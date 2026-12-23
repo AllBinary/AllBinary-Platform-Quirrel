@@ -32,13 +32,13 @@
     function initFields_BaseGameInitialization() {
         ;
         ;
-        this.initialized = false;
+        ;
         this.EARLY_RESOURCES = 0;
         this.GAME_RESOURCES = 1;
         this.EARLY_CHANGABLE_RESOURCES = 2;
         this.GAME_CHANGABLE_RESOURCES = 3;
-        this.gameInitialized = false;
-        this.allLoaded = false;
+        ;
+        ;
     }
     function staticGet_NULL_BASE_GAME_INITIALIZATION() {
         if (!("BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION" in ::jstatic)) {

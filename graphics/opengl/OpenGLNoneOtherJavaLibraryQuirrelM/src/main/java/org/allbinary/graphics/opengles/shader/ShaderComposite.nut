@@ -66,7 +66,7 @@
         this.uniformLightColorOpenGLProcessor = ::NullOpenGLTextureProcessor.getInstance_0();
         this.uniformCameraPositionOpenGLProcessor = ::NullOpenGLTextureProcessor.getInstance_0();
         this.uniformTextureUnitOpenGLProcessor = ::NullOpenGLTextureProcessor.getInstance_0();
-        this.programHandle = 0;
+        ;
     }
     
 

@@ -104,7 +104,7 @@
             local helpBroker = helpSet.createHelpBroker_0();
             helpBroker.setLocation_1(this.point);
             helpBroker.setSize_1(this.dimension);
-            ::DisplayHelpFromSource().jinit_DisplayHelpFromSource_1(helpBroker).actionPerformed_1(this.contextSensitiveHelpActionEvent);
+            ::CSH_DisplayHelpFromSource().jinit_CSH_DisplayHelpFromSource_1(helpBroker).actionPerformed_1(this.contextSensitiveHelpActionEvent);
             this.logUtil.putF_3("CSH Action", ::JavaHelpUtil.getInstance_0(), "show");
         } catch (jcaught2v) {
             local jcaught2 = ::jcatch(jcaught2v);

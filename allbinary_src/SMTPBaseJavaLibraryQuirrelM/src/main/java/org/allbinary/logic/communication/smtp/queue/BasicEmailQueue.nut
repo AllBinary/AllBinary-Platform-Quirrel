@@ -64,6 +64,7 @@
     
 
     function offer_1(emailInterface) {
+        if (emailInterface != null && !::jinstanceof(emailInterface, "EmailInterface")) return ::BasicQueue.offer_1.call(this, emailInterface);
         this.offer_1(emailInterface);
         this.post_1(emailInterface);
         return true;
@@ -71,6 +72,7 @@
     
 
     function remove_1(emailInterface) {
+        if (emailInterface != null && !::jinstanceof(emailInterface, "EmailInterface")) return ::BasicQueue.remove_1.call(this, emailInterface);
         this.remove_1(emailInterface);
     }
     

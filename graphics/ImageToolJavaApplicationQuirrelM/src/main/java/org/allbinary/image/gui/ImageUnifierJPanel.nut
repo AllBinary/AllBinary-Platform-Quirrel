@@ -56,33 +56,33 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.imageStrings = ::ImageStrings.getInstance_0();
         this.imagesRatioUtil = ::ImagesRatioUtil.getInstance_0();
-        this.imageProcessorInput = null;
-        this.icon = null;
-        this.imageUnifierProperties = null;
-        this.result = null;
+        ;
+        ;
+        ;
+        ;
         this.isImageFillIn = true;
-        this.avgRatioJTextField = null;
-        this.cellHeightJTextField = null;
-        this.cellRatioJTextField = null;
-        this.cellWidthJTextField = null;
-        this.columnsJTextField = null;
-        this.downJButton = null;
-        this.fudgeItJButton = null;
-        this.imageJList = null;
-        this.jButton1 = null;
-        this.jButton2 = null;
-        this.jButtonOrder = null;
-        this.jLabel1 = null;
-        this.jLabel2 = null;
-        this.jLabel3 = null;
-        this.jLabel4 = null;
-        this.jLabel5 = null;
-        this.jLabel6 = null;
-        this.jPanel1 = null;
-        this.jScrollPane1 = null;
-        this.jScrollPane2 = null;
-        this.rowsJTextField = null;
-        this.upJButton = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 
@@ -105,8 +105,8 @@
                 local width = bufferedImageArray[index].getWidth_0();
                 local height = bufferedImageArray[index].getHeight_0();
                 local newWidth = 52;
-                local oldRatio = (width / height);
-                local newHeight = ::jd2i(((((newWidth).tofloat()).tofloat() / oldRatio)));
+                local oldRatio = (height != 0 ? width / height : ::jfdiv(width, height));
+                local newHeight = ::jd2i(((oldRatio != 0 ? ((newWidth).tofloat()).tofloat() / oldRatio : ::jfdiv(((newWidth).tofloat()).tofloat(), oldRatio))));
                 local iconBufferedImage = ::ImageUtil.getInstance_0().createBufferedImage_4(bufferedImageArray[index], newWidth, newHeight, true);
                 this.icon[index] = ::ImageIconUnique().jinit_ImageIconUnique_2(iconBufferedImage, index);
                 defaultListModel.addElement_1(this.icon[index]);
@@ -201,7 +201,7 @@
             this.imageUnifierProperties.setColumns_1(this.columnsJTextField.getText_0());
             local imageUnifierCell = ::ImageUnifierCell().jinit_ImageUnifierCell_2(this.cellWidthJTextField.getText_0(), this.cellHeightJTextField.getText_0());
             this.imageUnifierProperties.setImageUnifierCell_1(imageUnifierCell);
-            local cellRatio = (((imageUnifierCell.getWidth_0()).tofloat() / imageUnifierCell.getHeight_0()));
+            local cellRatio = (::jfdiv((imageUnifierCell.getWidth_0()).tofloat(), imageUnifierCell.getHeight_0()));
             local cellRatioString = ::jcall(cellRatio, "toString_0");
             if ((::jcall(cellRatioString, "length_0") > 4)) {
                 cellRatioString = ::jcall(cellRatioString, "substring_2", 0, 4);
@@ -241,112 +241,35 @@
         this.imageJList.setMinimumSize_1(::Dimension().jinit_Dimension_2(50, 0));
         this.jScrollPane1.setViewportView_1(this.imageJList);
         this.jButton1.setText_1("Save");
-        this.jButton1.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.jButton1ActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.jButton1.addActionListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_1().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_1_1(this));
         this.upJButton.setText_1("Up");
-        this.upJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.upJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.upJButton.addActionListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_2().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_2_1(this));
         this.downJButton.setText_1("Down");
-        this.downJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.downJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.downJButton.addActionListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_3().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_3_1(this));
         this.fudgeItJButton.setText_1("Fudge It!");
-        this.fudgeItJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.fudgeItJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.fudgeItJButton.addActionListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_4().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_4_1(this));
         this.jLabel2.setText_1("Columns:");
         this.columnsJTextField.setText_1(commonPhoneStrings.TWO);
-        this.columnsJTextField.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.columnsJTextFieldActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
-        this.columnsJTextField.addPropertyChangeListener_1((class(::PropertyChangeListener) {
-            
-
-            function propertyChange_1(evt) {
-                this.columnsJTextFieldPropertyChange_1(evt);
-            }
-        })().jinit_PropertyChangeListener_0());
-        this.columnsJTextField.addKeyListener_1((class(::KeyAdapter) {
-            
-
-            function keyPressed_1(evt) {
-                this.columnsJTextFieldKeyPressed_1(evt);
-            }
-            
-
-            function keyTyped_1(evt) {
-                this.columnsJTextFieldKeyTyped_1(evt);
-            }
-        })().jinit_KeyAdapter_0());
+        this.columnsJTextField.addActionListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_5().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_5_1(this));
+        this.columnsJTextField.addPropertyChangeListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_6().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_6_1(this));
+        this.columnsJTextField.addKeyListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_7().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_7_1(this));
         this.jLabel1.setText_1("Rows:");
         this.rowsJTextField.setText_1(commonPhoneStrings.TWO);
-        this.rowsJTextField.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.rowsJTextFieldActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.rowsJTextField.addActionListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_8().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_8_1(this));
         this.jLabel3.setText_1("Cell Width:");
         this.cellWidthJTextField.setText_1("200");
-        this.cellWidthJTextField.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.cellWidthJTextFieldActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.cellWidthJTextField.addActionListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_9().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_9_1(this));
         this.jLabel4.setText_1("Cell Height:");
         this.cellHeightJTextField.setText_1("150");
-        this.cellHeightJTextField.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.cellHeightJTextFieldActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.cellHeightJTextField.addActionListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_10().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_10_1(this));
         this.jLabel5.setText_1("Cell Ratio:");
         this.cellRatioJTextField.setEditable_1(false);
         this.jLabel6.setText_1("Avg Image Ratio:");
         this.avgRatioJTextField.setEditable_1(false);
         this.jButton2.setText_1(this.commonStrings.UPDATE);
-        this.jButton2.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.jButton2ActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.jButton2.addActionListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_11().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_11_1(this));
         this.jButtonOrder.setText_1("Order");
-        this.jButtonOrder.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.jButtonOrderActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.jButtonOrder.addActionListener_1(::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_12().jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_12_1(this));
         local jPanel1Layout = ::GroupLayout().jinit_GroupLayout_1(this.jPanel1);
         this.jPanel1.setLayout_1(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup_1(jPanel1Layout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGroup_2(::GroupLayout.staticGet_Alignment().TRAILING, jPanel1Layout.createSequentialGroup_0().addContainerGap_0().addGroup_1(jPanel1Layout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().TRAILING).addComponent_4(this.jButton1, ::GroupLayout.staticGet_DEFAULT_SIZE(), 151, ::Short.staticGet_MAX_VALUE()).addGroup_1(jPanel1Layout.createSequentialGroup_0().addComponent_4(this.upJButton, ::GroupLayout.staticGet_PREFERRED_SIZE(), 71, ::GroupLayout.staticGet_PREFERRED_SIZE()).addPreferredGap_3(::LayoutStyle.staticGet_ComponentPlacement().RELATED, 10, ::Short.staticGet_MAX_VALUE()).addComponent_4(this.downJButton, ::GroupLayout.staticGet_PREFERRED_SIZE(), 70, ::GroupLayout.staticGet_PREFERRED_SIZE())).addComponent_5(this.fudgeItJButton, ::GroupLayout.staticGet_Alignment().LEADING, ::GroupLayout.staticGet_DEFAULT_SIZE(), 151, ::Short.staticGet_MAX_VALUE()).addGroup_2(::GroupLayout.staticGet_Alignment().LEADING, jPanel1Layout.createSequentialGroup_0().addComponent_1(this.jLabel3).addPreferredGap_3(::LayoutStyle.staticGet_ComponentPlacement().RELATED, 99, ::GroupLayout.staticGet_PREFERRED_SIZE())).addGroup_2(::GroupLayout.staticGet_Alignment().LEADING, jPanel1Layout.createSequentialGroup_0().addComponent_1(this.jLabel4).addPreferredGap_3(::LayoutStyle.staticGet_ComponentPlacement().RELATED, 96, ::GroupLayout.staticGet_PREFERRED_SIZE())).addComponent_5(this.avgRatioJTextField, ::GroupLayout.staticGet_Alignment().LEADING, ::GroupLayout.staticGet_DEFAULT_SIZE(), 151, ::Short.staticGet_MAX_VALUE()).addComponent_5(this.jLabel6, ::GroupLayout.staticGet_Alignment().LEADING, ::GroupLayout.staticGet_DEFAULT_SIZE(), 151, ::Short.staticGet_MAX_VALUE()).addComponent_5(this.cellRatioJTextField, ::GroupLayout.staticGet_Alignment().LEADING, ::GroupLayout.staticGet_DEFAULT_SIZE(), 151, ::Short.staticGet_MAX_VALUE()).addComponent_5(this.jLabel5, ::GroupLayout.staticGet_Alignment().LEADING, ::GroupLayout.staticGet_DEFAULT_SIZE(), 151, ::Short.staticGet_MAX_VALUE()).addComponent_5(this.cellHeightJTextField, ::GroupLayout.staticGet_Alignment().LEADING, ::GroupLayout.staticGet_DEFAULT_SIZE(), 151, ::Short.staticGet_MAX_VALUE()).addComponent_5(this.cellWidthJTextField, ::GroupLayout.staticGet_Alignment().LEADING, ::GroupLayout.staticGet_DEFAULT_SIZE(), 151, ::Short.staticGet_MAX_VALUE()).addComponent_5(this.jButton2, ::GroupLayout.staticGet_Alignment().LEADING, ::GroupLayout.staticGet_DEFAULT_SIZE(), 151, ::Short.staticGet_MAX_VALUE()).addGroup_2(::GroupLayout.staticGet_Alignment().LEADING, jPanel1Layout.createSequentialGroup_0().addGroup_1(jPanel1Layout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addComponent_1(this.jLabel2).addComponent_1(this.jLabel1)).addPreferredGap_1(::LayoutStyle.staticGet_ComponentPlacement().RELATED).addGroup_1(jPanel1Layout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addComponent_4(this.rowsJTextField, ::GroupLayout.staticGet_DEFAULT_SIZE(), 103, ::Short.staticGet_MAX_VALUE()).addGroup_1(jPanel1Layout.createSequentialGroup_0().addComponent_4(this.columnsJTextField, ::GroupLayout.staticGet_DEFAULT_SIZE(), 102, ::Short.staticGet_MAX_VALUE()).addGap_3(1, 1, 1)))).addComponent_4(this.jButtonOrder, ::GroupLayout.staticGet_DEFAULT_SIZE(), 151, ::Short.staticGet_MAX_VALUE())).addContainerGap_0()));
@@ -470,6 +393,299 @@
         this.imageProcessorInput = imageProcessorInput;
         this.init_0();
     }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.jButton1ActionPerformed_1(evt);
+        }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_2 <- class(::JObject) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_2";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_2_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.upJButtonActionPerformed_1(evt);
+        }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_3 <- class(::JObject) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_3";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_3() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_3_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_3();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.downJButtonActionPerformed_1(evt);
+        }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_4 <- class(::JObject) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_4";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_4() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_4_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_4();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.fudgeItJButtonActionPerformed_1(evt);
+        }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_5 <- class(::JObject) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_5";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_5() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_5_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_5();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.columnsJTextFieldActionPerformed_1(evt);
+        }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_6 <- class(::JObject) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_6";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " PropertyChangeListener ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_6() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_6_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_6();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function propertyChange_1(evt) {
+            this.jouter.columnsJTextFieldPropertyChange_1(evt);
+        }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_7 <- class(::KeyAdapter) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_7";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_7() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_7_1(jouter) {
+            ::KeyAdapter.jinit_KeyAdapter_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_7();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function keyPressed_1(evt) {
+            this.jouter.columnsJTextFieldKeyPressed_1(evt);
+        }
+        
+
+        function keyTyped_1(evt) {
+            this.jouter.columnsJTextFieldKeyTyped_1(evt);
+        }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_8 <- class(::JObject) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_8";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_8() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_8_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_8();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.rowsJTextFieldActionPerformed_1(evt);
+        }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_9 <- class(::JObject) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_9";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_9() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_9_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_9();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.cellWidthJTextFieldActionPerformed_1(evt);
+        }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_10 <- class(::JObject) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_10";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_10() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_10_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_10();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.cellHeightJTextFieldActionPerformed_1(evt);
+        }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_11 <- class(::JObject) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_11";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_11() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_11_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_11();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.jButton2ActionPerformed_1(evt);
+        }
+}
+
+::ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_12 <- class(::JObject) {
+    static jclassname = "ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_12";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_12() {
+            ;
+    }
+        
+
+        function jinit_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_12_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageUnifierJPanel_ImageUnifierJPanel_Anon_initComponents_12();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.jButtonOrderActionPerformed_1(evt);
+        }
 }
 
 

@@ -30,13 +30,13 @@
 
     function initFields_CategoryRequestHelper() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.pageContext = null;
-        this.hashMap = null;
-        this.request = null;
-        this.categoryLoaderInterface = null;
-        this.categoryInterface = null;
-        this.childCategoryInterface = null;
-        this.transformInfoInterface = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_categoryRequest() {
         if (!("CategoryRequestHelper.categoryRequest" in ::jstatic)) {

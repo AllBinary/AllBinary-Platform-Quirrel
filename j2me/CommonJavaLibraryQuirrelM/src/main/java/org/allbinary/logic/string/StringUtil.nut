@@ -74,7 +74,7 @@
         local size = ::jcall(string, "length_0");
         for (local index = 0; (index < size); index++) {
             if ((::jcall(string, "charAt_1", index) == aChar)) {
-                count++;
+                count += (count != 2147483647 ? 1 : -4294967295);
             }
         }
         return count;

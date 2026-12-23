@@ -22,7 +22,7 @@
     imageComparisonResult = null;
 
     function initFields_ImageComparisonResultsEvent() {
-        this.imageComparisonResult = null;
+        ;
     }
     
 

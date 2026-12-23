@@ -25,8 +25,8 @@
 
     function initFields_BasicProfileActionScriptInput() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.inputRobotInterface = null;
-        this.time = 0;
+        ;
+        ;
     }
     
 

@@ -39,7 +39,7 @@
         ;
         ;
         ;
-        this.body = null;
+        ;
         ;
     }
     

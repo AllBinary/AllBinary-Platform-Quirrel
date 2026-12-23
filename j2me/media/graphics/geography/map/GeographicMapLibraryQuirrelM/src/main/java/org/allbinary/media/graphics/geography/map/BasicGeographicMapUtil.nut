@@ -57,9 +57,9 @@
         case 1:
                 return oldGeographicMapCellPosition.getRow_0();
         case 2:
-                return (oldGeographicMapCellPosition.getRow_0() + LOCATION_CHANGE);
+                return ::jint(oldGeographicMapCellPosition.getRow_0() + LOCATION_CHANGE);
         case 3:
-                return (oldGeographicMapCellPosition.getRow_0() - LOCATION_CHANGE);
+                return ::jint(oldGeographicMapCellPosition.getRow_0() - LOCATION_CHANGE);
         default:
                 throw ::Exception().jinit_Exception_1("Only Four Directions");
         }
@@ -70,9 +70,9 @@
         local LOCATION_CHANGE = 1;
         switch (direction) {
         case 0:
-                return (oldGeographicMapCellPosition.getColumn_0() - LOCATION_CHANGE);
+                return ::jint(oldGeographicMapCellPosition.getColumn_0() - LOCATION_CHANGE);
         case 1:
-                return (oldGeographicMapCellPosition.getColumn_0() + LOCATION_CHANGE);
+                return ::jint(oldGeographicMapCellPosition.getColumn_0() + LOCATION_CHANGE);
         case 2:
                 return oldGeographicMapCellPosition.getColumn_0();
         case 3:
@@ -106,9 +106,9 @@
         local geographicMapInterface = null;
         local size = geographicMapInterfaceArray.len();
         local count = 0;
-        for (local index = ::jint(size + startIndex); (--index >= startIndex); ) {
+        for (local index = ::jint(size + startIndex); ((--index == -2147483649 ? (index += 4294967296) : index) >= startIndex); ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
-            tiledLayerArray[count++] = geographicMapInterface.getAllBinaryTiledLayer_0();
+            { let jix1 = count++; tiledLayerArray[jix1] = geographicMapInterface.getAllBinaryTiledLayer_0() };
         }
         return tiledLayerArray;
     }
@@ -117,7 +117,7 @@
     function move_3(geographicMapInterfaceArray, dx, dy) {
         local geographicMapInterface = null;
         local size = geographicMapInterfaceArray.len();
-        for (local index = size; (--index >= 0); ) {
+        for (local index = size; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
             geographicMapInterface.getAllBinaryTiledLayer_0().moveDXY_2(dx, dy);
         }
@@ -127,7 +127,7 @@
     function setPosition_3(geographicMapInterfaceArray, x, y) {
         local geographicMapInterface = null;
         local size = geographicMapInterfaceArray.len();
-        for (local index = size; (--index >= 0); ) {
+        for (local index = size; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
             geographicMapInterface.getAllBinaryTiledLayer_0().setPosition_3(x, y, geographicMapInterface.getAllBinaryTiledLayer_0().getZP_0());
         }

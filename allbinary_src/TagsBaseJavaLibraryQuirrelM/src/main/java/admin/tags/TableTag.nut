@@ -29,12 +29,12 @@
 
     function initFields_TableTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.enabled = null;
-        this.tagHelperFactoryInterface = null;
-        this.tagRequestHelperFactoryInterface = null;
-        this.requestObject = null;
-        this.current = null;
-        this.total = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

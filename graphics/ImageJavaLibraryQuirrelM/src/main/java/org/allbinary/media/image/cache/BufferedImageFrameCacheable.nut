@@ -24,7 +24,7 @@
 
     function initFields_BufferedImageFrameCacheable() {
         ;
-        this.bufferedImage = null;
+        ;
     }
     
 

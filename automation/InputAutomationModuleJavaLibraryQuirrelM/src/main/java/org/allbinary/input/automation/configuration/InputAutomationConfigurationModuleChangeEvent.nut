@@ -22,7 +22,7 @@
     inputAutomationModuleConfiguration = null;
 
     function initFields_InputAutomationConfigurationModuleChangeEvent() {
-        this.inputAutomationModuleConfiguration = null;
+        ;
     }
     
 

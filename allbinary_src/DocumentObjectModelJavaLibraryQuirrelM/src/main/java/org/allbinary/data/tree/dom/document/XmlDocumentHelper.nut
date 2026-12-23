@@ -27,8 +27,8 @@
     function initFields_XmlDocumentHelper() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.INDENT_NUMBER = "indent-number";
-        this.indent = 0;
-        this.ignoreDeclaration = false;
+        ;
+        ;
     }
     function staticGet_instance() {
         if (!("XmlDocumentHelper.instance" in ::jstatic)) {
@@ -64,8 +64,17 @@
 
     function createTransformer_2(indent, ignoreDeclaration) {
         local booleanFactory = ::BooleanFactory.getInstance_0();
-        local transformerFactory = ::TransformerFactory.newInstance_0();
-        transformerFactory.setAttribute_2(this.INDENT_NUMBER, indent);
+        local transformerFactory = ::XslHelper.getInstance_0().newTransformerFactory_0();
+        try {
+            transformerFactory.setAttribute_2(this.INDENT_NUMBER, indent);
+        } catch (jcaught0v) {
+            local jcaught0 = ::jcatch(jcaught0v);
+            if (::jinstanceof(jcaught0, "IllegalArgumentException")) {
+                local e = jcaught0;
+            } else {
+                throw jcaught0;
+            }
+        }
         local transformer = transformerFactory.newTransformer_0();
         transformer.setOutputProperty_2(::OutputKeys.staticGet_ENCODING(), ::CharacterSetData.getInstance_0().UTF_8);
         transformer.setOutputProperty_2(::OutputKeys.staticGet_OMIT_XML_DECLARATION(), (ignoreDeclaration ? booleanFactory.YES : booleanFactory.NO));
@@ -104,17 +113,17 @@
             local domSource = ::DOMSource().jinit_DOMSource_1(document);
             local byteArrayOutputStream = ::ByteArrayOutputStream().jinit_ByteArrayOutputStream_0();
             local streamResult = ::StreamResult().jinit_StreamResult_1(byteArrayOutputStream);
-            local copyTransformerFactory = ::TransformerFactory.newInstance_0();
+            local copyTransformerFactory = ::XslHelper.getInstance_0().newTransformerFactory_0();
             local copyTransformer = copyTransformerFactory.newTransformer_0();
             copyTransformer.transform_2(domSource, streamResult);
             return ::jcall(byteArrayOutputStream, "toString_0");
-        } catch (jcaught0v) {
-            local jcaught0 = ::jcatch(jcaught0v);
-            if (::jinstanceof(jcaught0, "Exception")) {
-                local e = jcaught0;
+        } catch (jcaught1v) {
+            local jcaught1 = ::jcatch(jcaught1v);
+            if (::jinstanceof(jcaught1, "Exception")) {
+                local e = jcaught1;
             throw e;
             } else {
-                throw jcaught0;
+                throw jcaught1;
             }
         }
     }

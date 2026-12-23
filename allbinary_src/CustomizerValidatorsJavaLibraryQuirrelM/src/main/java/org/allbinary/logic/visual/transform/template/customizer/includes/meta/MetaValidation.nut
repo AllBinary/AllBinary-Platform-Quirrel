@@ -28,8 +28,8 @@
     function initFields_MetaValidation() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.name = null;
-        this.httpEquiv = null;
+        ;
+        ;
         ;
     }
     

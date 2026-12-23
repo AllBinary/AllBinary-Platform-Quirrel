@@ -27,8 +27,8 @@
     function initFields_UploadFileServlet() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.requestHashMap = null;
-        this.fileName = null;
+        ;
+        ;
     }
 
     function jinit_UploadFileServlet_0() {
@@ -41,7 +41,7 @@
     function processRequest_2(request, response) {
         local isError = false;
         local inputStream = null;
-        local jthrown0 = null;
+        local jthrown0 = null; local jfin0 = null; local jret0 = null;
         try {
             try {
             ::BlisketServletUtil.getInstance_0().init_1(request);
@@ -50,7 +50,7 @@
             if ((filePath == null)) {
                 isError = true;
                 response.sendError_1(::HttpServletResponse.staticGet_SC_NOT_FOUND());
-                return;
+                { jret0 = null; jfin0 = "r:"; throw ::jfinallyjump; }
             }
             local hashMap = ::StdUtil.getInstance_0().createHashMap_0();
             local authenticationHelper = ::AuthenticationHelperFactory().jinit_AuthenticationHelperFactory_0().getInstance_2(hashMap, request);
@@ -81,7 +81,7 @@
             }
         }
         } catch (jfinally0) {
-            jthrown0 = jfinally0;
+            if (jfinally0 != ::jfinallyjump) jthrown0 = jfinally0;
         }
             if (!isError) {
                 ::StreamUtil.getInstance_0().close_1(response.getOutputStream_0());
@@ -89,6 +89,9 @@
             if (!::StreamUtil.getInstance_0().close_1(inputStream)) {
             }
         if (jthrown0 != null) throw jthrown0;
+        if (jfin0 != null) {
+            if (jfin0 == "r:") return jret0;
+        }
     }
     
 

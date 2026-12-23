@@ -51,12 +51,12 @@
         this.stdUtil = ::StdUtil.getInstance_0();
         this.INSERT = "insert";
         this.UPDATE = "update";
-        this.databaseConnectionInfoInterface = null;
-        this.userid = null;
-        this.password = null;
-        this.tableName = null;
-        this.conn = null;
-        this.useridAndPassword = false;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.SUCCESS_SQL_STATEMENT = "Success\nSQL Statement: ";
         this.FAILED_SQL_STATEMENT = "Failed\nSQL Statement: ";
         this.INIT_SQL = "InitSql";
@@ -161,7 +161,7 @@
             while (rset.next_0()) {
                 result = this.stdUtil.createHashMap_0();
                 local columnCount = resultSetMetaData.getColumnCount_0();
-                for (local index = 1; (index <= columnCount); index++) {
+                for (local index = 1; (index <= columnCount); index += (index != 2147483647 ? 1 : -4294967295)) {
                     local columnName = resultSetMetaData.getColumnName_1(index);
                     local field = rset.getString_1(columnName);
                     result.put_2(columnName, field);
@@ -337,7 +337,7 @@
             try {
                 local jdbcDriver = this.databaseConnectionInfoInterface.getJdbcDriver_0();
                 ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1("Loading DbConnnectionInfo: ").append_1(::jcall(::jgetclass(this.databaseConnectionInfoInterface), "getName_0")).append_1(" Driver: ").append_1(jdbcDriver), "toString_0"), this.INIT_SQL, "initialize()");
-                ::Class.forName_1(jdbcDriver).newInstance_0();
+                ::jcall(::Class.forName_1(jdbcDriver), "newInstance_0");
             } catch (jcaught8v) {
                 local jcaught8 = ::jcatch(jcaught8v);
                 if (::jinstanceof(jcaught8, "Exception")) {

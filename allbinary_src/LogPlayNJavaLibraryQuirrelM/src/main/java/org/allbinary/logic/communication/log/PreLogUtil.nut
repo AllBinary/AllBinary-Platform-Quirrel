@@ -78,7 +78,7 @@
     
 
     function getClassName_1(anyType) {
-        throw ::jabstract("getClassName");
+        throw ::UnsupportedOperationException().jinit_UnsupportedOperationException_1("native method getClassName");
     }
 }
 

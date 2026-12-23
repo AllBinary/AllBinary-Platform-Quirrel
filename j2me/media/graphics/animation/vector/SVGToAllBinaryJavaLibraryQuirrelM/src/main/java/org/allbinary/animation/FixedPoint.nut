@@ -58,7 +58,7 @@
     
 
     function div_2(a, b) {
-        return ::jint((((((a) << (16 & 63))) / b)));
+        return ::jint((::jldiv((((a) << (16 & 63))), b)));
     }
     
 

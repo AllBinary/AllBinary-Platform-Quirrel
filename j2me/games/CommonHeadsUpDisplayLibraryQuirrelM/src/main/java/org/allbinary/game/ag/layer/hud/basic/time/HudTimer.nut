@@ -31,9 +31,9 @@
 
     function initFields_HudTimer() {
         this.startTime = ::jint(-1);
-        this.hundredthTime = 0;
         ;
-        this.modifier = 0;
+        ;
+        ;
         this.hundrethsString = ::PrimitiveLongSingleton.getInstance_0().ZERO;
         this.totalDigits = 1;
         ;

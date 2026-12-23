@@ -40,7 +40,7 @@
         ;
         this.twoImages = ::jnewarray(2, null);
         ;
-        this.bufferedImageIndex = 0;
+        ;
     }
     
 

@@ -36,15 +36,15 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         ;
-        this.capturedImageActionJButton = null;
-        this.capturedImageActionJDialog = null;
-        this.displayJCheckBox = null;
-        this.itemTypesJList = null;
-        this.jLabel1 = null;
-        this.jScrollPane1 = null;
-        this.okJButton = null;
-        this.saveJCheckBox = null;
-        this.titleJLabel = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 
@@ -67,7 +67,7 @@
         local size = vector.size_0();
         for (local index = 0; (index < size); index++) {
             local imageType = vector.get_1(index);
-            selectedArray[index++] = imageType.getIndex_0();
+            { let jix1 = index++; selectedArray[jix1] = imageType.getIndex_0() };
         }
         this.itemTypesJList.setSelectedIndices_1(selectedArray);
         if (this.capturedImageActionScriptOutputInterface.isSaved_0()) {
@@ -133,39 +133,15 @@
         this.capturedImageActionJDialog.setMinimumSize_1(::Dimension().jinit_Dimension_2(250, 250));
         this.titleJLabel.setText_1("Image Output Options");
         this.okJButton.setText_1("OK");
-        this.okJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.okJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.okJButton.addActionListener_1(::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1().jinit_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1_1(this));
         this.saveJCheckBox.setText_1("Save To File");
         this.saveJCheckBox.setBorder_1(::BorderFactory.createEmptyBorder_4(0, 0, 0, 0));
         this.saveJCheckBox.setMargin_1(::Insets().jinit_Insets_4(0, 0, 0, 0));
         this.displayJCheckBox.setText_1("Display");
         this.displayJCheckBox.setBorder_1(::BorderFactory.createEmptyBorder_4(0, 0, 0, 0));
         this.displayJCheckBox.setMargin_1(::Insets().jinit_Insets_4(0, 0, 0, 0));
-        this.displayJCheckBox.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.displayJCheckBoxActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
-        this.itemTypesJList.setModel_1((class(::AbstractListModel) {
-            strings = null;
-            
-
-            function getSize_0() {
-                return strings.len();
-            }
-            
-
-            function getElementAt_1(i) {
-                return strings[i];
-            }
-        })().jinit_AbstractListModel_0());
+        this.displayJCheckBox.addActionListener_1(::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2().jinit_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2_1(this));
+        this.itemTypesJList.setModel_1(::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3().jinit_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3_0());
         this.jScrollPane1.setViewportView_1(this.itemTypesJList);
         local capturedImageActionJDialogLayout = ::GroupLayout().jinit_GroupLayout_1(this.capturedImageActionJDialog.getContentPane_0());
         this.capturedImageActionJDialog.getContentPane_0().setLayout_1(capturedImageActionJDialogLayout);
@@ -173,13 +149,7 @@
         capturedImageActionJDialogLayout.setVerticalGroup_1(capturedImageActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGroup_1(capturedImageActionJDialogLayout.createSequentialGroup_0().addComponent_1(this.titleJLabel).addGap_3(5, 5, 5).addComponent_4(this.jScrollPane1, ::GroupLayout.staticGet_DEFAULT_SIZE(), 105, ::Short.staticGet_MAX_VALUE()).addPreferredGap_1(::LayoutStyle.staticGet_ComponentPlacement().RELATED).addComponent_1(this.saveJCheckBox).addPreferredGap_1(::LayoutStyle.staticGet_ComponentPlacement().RELATED).addComponent_1(this.displayJCheckBox).addGap_3(9, 9, 9).addComponent_1(this.okJButton).addContainerGap_0()));
         this.setMinimumSize_1(::Dimension().jinit_Dimension_2(100, 0));
         this.capturedImageActionJButton.setText_1("Edit");
-        this.capturedImageActionJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.capturedImageActionJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.capturedImageActionJButton.addActionListener_1(::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4().jinit_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4_1(this));
         this.jLabel1.setText_1("Capture Image:");
         local layout = ::GroupLayout().jinit_GroupLayout_1(this);
         this.setLayout_1(layout);
@@ -201,6 +171,107 @@
     function capturedImageActionJButtonActionPerformed_1(evt) {
         this.getCapturedImageActionJDialog_0().setVisible_1(true);
     }
+}
+
+::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.input.automation.module.actions.script.condition.processors.output";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.okJButtonActionPerformed_1(evt);
+        }
+}
+
+::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2 <- class(::JObject) {
+    static jclassname = "ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2";
+    static jpackage = "org.allbinary.input.automation.module.actions.script.condition.processors.output";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.displayJCheckBoxActionPerformed_1(evt);
+        }
+}
+
+::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3 <- class(::AbstractListModel) {
+    static jclassname = "ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3";
+    static jpackage = "org.allbinary.input.automation.module.actions.script.condition.processors.output";
+    static jinterfaces = " ";
+    strings = null;
+
+    function initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3() {
+            ;
+    }
+        
+
+        function jinit_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3_0() {
+            ::AbstractListModel.jinit_AbstractListModel_0.call(this);
+            this.initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_3();
+            this.strings = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"];
+            return this;
+        }
+        
+
+        function getSize_0() {
+            return this.strings.len();
+        }
+        
+
+        function getElementAt_1(i) {
+            return this.strings[i];
+        }
+}
+
+::ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4 <- class(::JObject) {
+    static jclassname = "ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4";
+    static jpackage = "org.allbinary.input.automation.module.actions.script.condition.processors.output";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4() {
+            ;
+    }
+        
+
+        function jinit_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageActionScriptOutputJPanel_ImageActionScriptOutputJPanel_Anon_initComponents_4();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.capturedImageActionJButtonActionPerformed_1(evt);
+        }
 }
 
 

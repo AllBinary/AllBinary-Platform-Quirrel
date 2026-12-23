@@ -80,14 +80,14 @@
 
     function readAsString_2(fileName, bytes) {
         local closeable = ::NullUtil.getInstance_0().NULL_OBJECT;
-        local jthrown0 = null;
+        local jthrown0 = null; local jfin0 = null; local jret0 = null;
         try {
             try {
             local idFile = ::FileInputStream().jinit_FileInputStream_1(fileName);
             closeable = idFile;
             local size = idFile.read_1(bytes);
             if ((size > 0)) {
-                return ::jnewstring(bytes, 0, size);
+                { jret0 = ::jnewstring(bytes, 0, size); jfin0 = "r:"; throw ::jfinallyjump; }
             }
         } catch (jcaught0v) {
             local jcaught0 = ::jcatch(jcaught0v);
@@ -99,10 +99,13 @@
             }
         }
         } catch (jfinally0) {
-            jthrown0 = jfinally0;
+            if (jfinally0 != ::jfinallyjump) jthrown0 = jfinally0;
         }
             this.close_1(closeable);
         if (jthrown0 != null) throw jthrown0;
+        if (jfin0 != null) {
+            if (jfin0 == "r:") return jret0;
+        }
         return ::StringUtil.getInstance_0().EMPTY_STRING;
     }
     

@@ -87,7 +87,7 @@
                 local e = jcaught1;
             local resource = ::StringUtil.getInstance_0().EMPTY_STRING;
             if ((sound != null)) {
-                resource = sound.getResource_0();
+                resource = ::jcall(sound, "getResource_0");
             }
             ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.commonStrings.EXCEPTION_LABEL).append_1(resource), "toString_0"), this, this.commonStrings.PROCESS);
             return false;

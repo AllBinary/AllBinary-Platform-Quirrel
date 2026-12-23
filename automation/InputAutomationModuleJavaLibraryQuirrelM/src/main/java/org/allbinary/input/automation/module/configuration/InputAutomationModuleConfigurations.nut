@@ -24,7 +24,7 @@
 
     function initFields_InputAutomationModuleConfigurations() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.hashMap = null;
+        ;
     }
     
 

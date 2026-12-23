@@ -23,7 +23,7 @@
     direction = null;
 
     function initFields_SpinnerAI() {
-        this.isEven = false;
+        ;
         ;
     }
     

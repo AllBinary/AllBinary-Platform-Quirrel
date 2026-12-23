@@ -32,7 +32,7 @@
         this.VIBRATING = "Vibrating";
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
-        this.width = 0;
+        ;
     }
 
     function jinit_AllBinaryVisualDebugVibration_0() {

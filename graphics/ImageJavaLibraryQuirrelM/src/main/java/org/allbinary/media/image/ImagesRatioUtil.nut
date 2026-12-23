@@ -56,9 +56,9 @@
         if ((bufferedImageArray.len() < totalImages)) {
             end = bufferedImageArray.len();
         }
-        local ratio = (((bufferedImageArray[0].getWidth_0()).tofloat() / ((bufferedImageArray[0].getHeight_0()).tofloat()).tofloat()));
+        local ratio = (::jfdiv((bufferedImageArray[0].getWidth_0()).tofloat(), ((bufferedImageArray[0].getHeight_0()).tofloat()).tofloat()));
         for (local index = 1; (index < end); index++) {
-            if ((ratio != (((bufferedImageArray[index].getWidth_0()).tofloat() / ((bufferedImageArray[index].getHeight_0()).tofloat()).tofloat())))) {
+            if ((ratio != (::jfdiv((bufferedImageArray[index].getWidth_0()).tofloat(), ((bufferedImageArray[index].getHeight_0()).tofloat()).tofloat())))) {
                 return false;
             }
         }
@@ -73,26 +73,26 @@
             end = bufferedImageArray.len();
         }
         for (local index = 0; (index < end); index++) {
-            ratio = (ratio + (((bufferedImageArray[index].getWidth_0()).tofloat() / ((bufferedImageArray[index].getHeight_0()).tofloat()).tofloat())));
+            ratio = (ratio + (::jfdiv((bufferedImageArray[index].getWidth_0()).tofloat(), ((bufferedImageArray[index].getHeight_0()).tofloat()).tofloat())));
         }
-        return ((ratio / ((end).tofloat()).tofloat()));
+        return (::jfdiv(ratio, ((end).tofloat()).tofloat()));
     }
     
 
     function fudge_2(bufferedImage, ratio) {
-        local imageRatio = (((bufferedImage.getWidth_0()).tofloat() / ((bufferedImage.getHeight_0()).tofloat()).tofloat()));
+        local imageRatio = (::jfdiv((bufferedImage.getWidth_0()).tofloat(), ((bufferedImage.getHeight_0()).tofloat()).tofloat()));
         local point = ::Point().jinit_Point_0();
         local newHeight = bufferedImage.getHeight_0();
         local newWidth = bufferedImage.getWidth_0();
         if ((ratio > imageRatio)) {
             newWidth = ::jd2i((((bufferedImage.getHeight_0()).tofloat() * ratio)));
-            point.x = ::jint((::jint(newWidth - bufferedImage.getWidth_0())) / 2);
+            point.x = ((::jint(newWidth - bufferedImage.getWidth_0())) / 2);
         } else {
-            newHeight = ::jd2i((((bufferedImage.getWidth_0()).tofloat() / ratio)));
-            point.y = ::jint((::jint(newHeight - bufferedImage.getHeight_0())) / 2);
+            newHeight = ::jd2i(((ratio != 0 ? (bufferedImage.getWidth_0()).tofloat() / ratio : ::jfdiv((bufferedImage.getWidth_0()).tofloat(), ratio))));
+            point.y = ((::jint(newHeight - bufferedImage.getHeight_0())) / 2);
         }
         local commonLabels = ::CommonLabels.getInstance_0();
-        this.logUtil.putF_3((((((((((commonLabels.WIDTH_LABEL + ::jstr(bufferedImage.getWidth_0())) + " newWidth: ") + ::jstr(newWidth)) + commonLabels.HEIGHT_LABEL) + ::jstr(bufferedImage.getHeight_0())) + " newHeight: ") + ::jstr(newHeight)) + " needed ratio: ") + ::jfloatstr((((newWidth).tofloat() / ((newHeight).tofloat()).tofloat())))), this, "fudge");
+        this.logUtil.putF_3((((((((((commonLabels.WIDTH_LABEL + ::jstr(bufferedImage.getWidth_0())) + " newWidth: ") + ::jstr(newWidth)) + commonLabels.HEIGHT_LABEL) + ::jstr(bufferedImage.getHeight_0())) + " newHeight: ") + ::jstr(newHeight)) + " needed ratio: ") + ::jfloatstr((::jfdiv((newWidth).tofloat(), ((newHeight).tofloat()).tofloat())))), this, "fudge");
         local newBufferedImage = this.imageUtil.create_2(newWidth, newHeight);
         local g = newBufferedImage.createGraphics_0();
         if ((point.x > 0)) {

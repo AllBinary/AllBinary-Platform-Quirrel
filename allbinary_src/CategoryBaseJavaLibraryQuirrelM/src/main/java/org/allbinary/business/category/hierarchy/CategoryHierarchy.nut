@@ -24,8 +24,8 @@
     level = 0;
 
     function initFields_CategoryHierarchy() {
-        this.rootCategoryInterface = null;
-        this.parentCategoryInterface = null;
+        ;
+        ;
         ;
     }
     

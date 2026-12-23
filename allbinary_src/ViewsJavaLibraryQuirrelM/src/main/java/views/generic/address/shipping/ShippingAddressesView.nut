@@ -26,7 +26,7 @@
     function initFields_ShippingAddressesView() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.streetAddressList = null;
+        ;
     }
     
 

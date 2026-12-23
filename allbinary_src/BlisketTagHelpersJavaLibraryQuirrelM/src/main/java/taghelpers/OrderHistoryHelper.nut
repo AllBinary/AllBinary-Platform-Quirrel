@@ -33,15 +33,15 @@
 
     function initFields_OrderHistoryHelper() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.weblisketSession = null;
-        this.storeFrontInterface = null;
         ;
         ;
         ;
-        this.streetAddress = null;
-        this.id = null;
-        this.groupId = null;
-        this.status = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         ;
     }
     

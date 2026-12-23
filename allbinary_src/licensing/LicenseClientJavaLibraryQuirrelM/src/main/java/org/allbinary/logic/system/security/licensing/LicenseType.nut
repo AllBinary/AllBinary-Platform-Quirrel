@@ -22,7 +22,7 @@
     name = null;
 
     function initFields_LicenseType() {
-        this.name = null;
+        ;
     }
     
 

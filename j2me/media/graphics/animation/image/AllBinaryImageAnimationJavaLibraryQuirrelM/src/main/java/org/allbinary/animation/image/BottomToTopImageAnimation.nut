@@ -24,8 +24,8 @@
     anchor = 0;
 
     function initFields_BottomToTopImageAnimation() {
-        this.startHeight = 0;
-        this.currentHeight = 0;
+        ;
+        ;
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
     }
     

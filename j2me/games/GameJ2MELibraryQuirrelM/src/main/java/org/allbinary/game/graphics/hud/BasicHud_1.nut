@@ -46,17 +46,17 @@
         this.displayInfo = ::DisplayInfoSingleton.getInstance_0();
         this.updateMyFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         this.myFontProcessor = this.updateMyFontProcessor;
-        this.location = 0;
-        this.direction = 0;
-        this.bufferZone = 0;
+        ;
+        ;
+        ;
         this.hudGraphicsPosition = ::HudGraphicsPosition.staticGet_NULL_HUD_GRAPHICS_POSITION();
-        this.x = 0;
-        this.y = 0;
+        ;
+        ;
         this.basicColor = ::BasicColorFactory.getInstance_0().BLACK;
         ;
-        this.updateMaxWidth = 0;
-        this.updateMaxHeight = 0;
-        this.offsetY = 0;
+        ;
+        ;
+        ;
     }
     
 
@@ -124,11 +124,11 @@
             y = ::jint(this.bufferZone + 5);
             anchor = (::Graphics.staticGet_TOP() & ::Graphics.staticGet_RIGHT());
         } else if ((basicHudFactory.TOPCENTER == this.getLocation_0())) {
-            x = (::jint((::jint(width - maxWidth)) / 2));
+            x = (((::jint(width - maxWidth)) / 2));
             y = ::jint(this.bufferZone + 5);
             anchor = (::Graphics.staticGet_TOP() & ::Graphics.staticGet_HCENTER());
         } else if ((basicHudFactory.BOTTOMCENTER == this.getLocation_0())) {
-            x = (::jint((::jint(width - maxWidth)) / 2));
+            x = (((::jint(width - maxWidth)) / 2));
             y = ::jint(::jint(height - maxHeight) - this.bufferZone);
             anchor = (::Graphics.staticGet_BOTTOM() & ::Graphics.staticGet_HCENTER());
         } else if ((basicHudFactory.ABSOLUTE == this.getLocation_0())) {

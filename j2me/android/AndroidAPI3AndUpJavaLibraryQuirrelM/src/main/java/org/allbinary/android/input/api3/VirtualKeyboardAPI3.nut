@@ -25,7 +25,7 @@
     hideVirtualKeyboardRunnable = null;
 
     function initFields_VirtualKeyboardAPI3() {
-        this.virtualKeyboard = false;
+        ;
         ;
         ;
         ;

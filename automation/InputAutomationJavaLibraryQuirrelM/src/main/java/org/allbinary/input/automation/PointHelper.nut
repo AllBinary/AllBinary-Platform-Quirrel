@@ -43,8 +43,8 @@
     
 
     function getCenterPoint_1(rectangle) {
-        local x = ((rectangle.getX_0()).tofloat() + (((rectangle.getWidth_0()).tofloat()).tofloat() / ::PointHelper.staticGet_two()));
-        local y = ((rectangle.getY_0()).tofloat() + (((rectangle.getHeight_0()).tofloat()).tofloat() / ::PointHelper.staticGet_two()));
+        local x = ((rectangle.getX_0()).tofloat() + ::jfdiv(((rectangle.getWidth_0()).tofloat()).tofloat(), ::PointHelper.staticGet_two()));
+        local y = ((rectangle.getY_0()).tofloat() + ::jfdiv(((rectangle.getHeight_0()).tofloat()).tofloat(), ::PointHelper.staticGet_two()));
         return ::PointFactory.getInstance_2(::jd2i(x), ::jd2i(y));
     }
 }

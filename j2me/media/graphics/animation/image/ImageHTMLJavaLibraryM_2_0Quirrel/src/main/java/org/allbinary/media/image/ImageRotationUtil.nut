@@ -56,7 +56,7 @@
             local canvas = this.playnUtil.getCanvas_1(canvasImage);
             canvas.save_0();
             canvas.clear_0();
-            canvas.translate_2(::jint(originalImage.getWidth_0() / 2), ::jint(originalImage.getHeight_0() / 2));
+            canvas.translate_2((originalImage.getWidth_0() / 2), (originalImage.getHeight_0() / 2));
             local image2 = this.rotateImageCanvasSurface_4(originalImage, image, canvas, totalAngle);
             this.drawImage_3(originalImage, image, canvas);
             canvas.restore_0();
@@ -69,9 +69,9 @@
 
     function rotateImageCanvasSurfaceClear_4(originalImage, image, canvasSurface, totalAngle) {
         if (image.isMutable_0()) {
-            canvasSurface.translate_2(::jint(::jint(-originalImage.getWidth_0()) / 2), ::jint(::jint(-originalImage.getHeight_0()) / 2));
+            canvasSurface.translate_2((::jint(-originalImage.getWidth_0()) / 2), (::jint(-originalImage.getHeight_0()) / 2));
             canvasSurface.clear_0();
-            canvasSurface.translate_2(::jint(originalImage.getWidth_0() / 2), ::jint(originalImage.getHeight_0() / 2));
+            canvasSurface.translate_2((originalImage.getWidth_0() / 2), (originalImage.getHeight_0() / 2));
             return this.rotateImageCanvasSurface_4(originalImage, image, canvasSurface, totalAngle);
         } else {
             return null;
@@ -98,7 +98,7 @@
             local originalHTMLImage = originalImage;
             originalPlayNImage = originalHTMLImage.getImage_0();
         }
-        canvasSurface.draw_3(originalPlayNImage, ::jint(::jint(-originalImage.getWidth_0()) / 2), ::jint(::jint(-originalImage.getHeight_0()) / 2));
+        canvasSurface.draw_3(originalPlayNImage, (::jint(-originalImage.getWidth_0()) / 2), (::jint(-originalImage.getHeight_0()) / 2));
     }
     
 

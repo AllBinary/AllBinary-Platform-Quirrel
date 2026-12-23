@@ -56,7 +56,7 @@
         this.totalLoaded = 0;
         this.progressEnded = false;
         this.hasAnyLazyAnimationFactories = false;
-        this.processor = ::FirstProcessor().jinit_FirstProcessor_0();
+        this.processor = ::ImageCache_FirstProcessor().jinit_ImageCache_FirstProcessor_1(this);
         this.endProcessor = ::Processor.getInstance_0();
         this.LOAD_IMAGE_FOR_ANIMATION = "Load Image Animation";
     }
@@ -85,10 +85,10 @@
         local isHTML = ::J2MEUtil.isHTML_0();
         if (isHTML) {
             this.processor = ::Processor.getInstance_0();
-            this.endProcessor = ::HTMLEndProcessor().jinit_HTMLEndProcessor_0();
+            this.endProcessor = ::ImageCache_HTMLEndProcessor().jinit_ImageCache_HTMLEndProcessor_1(this);
         } else {
-            this.processor = ::NotHTMLProcessor().jinit_NotHTMLProcessor_0();
-            this.endProcessor = ::NotHTMLEndProcessor().jinit_NotHTMLEndProcessor_0();
+            this.processor = ::ImageCache_NotHTMLProcessor().jinit_ImageCache_NotHTMLProcessor_1(this);
+            this.endProcessor = ::ImageCache_NotHTMLEndProcessor().jinit_ImageCache_NotHTMLEndProcessor_1(this);
             try {
                 this.runTask_0();
             } catch (jcaught0v) {
@@ -237,7 +237,7 @@
             if ((image.getImage_0() != null)) {
                 if (image.setReady_0()) {
                     if (image.isReady_0()) {
-                        this.totalLoaded++;
+                        this.totalLoaded += (this.totalLoaded != 2147483647 ? 1 : -4294967295);
                         return true;
                     }
                 }
@@ -262,7 +262,7 @@
     
 
     function creatImage_1(key) {
-        local inputStream = this.resourceUtil.getResourceAsStream_1(key);
+        local inputStream = ::jcall(this.resourceUtil, "getResourceAsStream_1", key);
         local image = ::ImageFactory.getInstance_0().createImageFromInputStream_1(inputStream);
         image.setName_1(key);
         return image;
@@ -421,38 +421,38 @@
     }
 }
 
-::NotHTMLProcessor <- class(::Processor) {
-    static jclassname = "NotHTMLProcessor";
+::ImageCache_NotHTMLProcessor <- class(::Processor) {
+    static jclassname = "ImageCache_NotHTMLProcessor";
     static jpackage = "org.allbinary.image";
     static jinterfaces = " ";
+    jouter = null;
 
-    function initFields_NotHTMLProcessor() {
-    }
-
-    function jinit_NotHTMLProcessor_0() {
-        ::Processor.jinit_Processor_0.call(this);
-        this.initFields_NotHTMLProcessor();
-        return this;
+    function initFields_ImageCache_NotHTMLProcessor() {
+            ;
     }
         
 
         function process_0() {
-            this.concurrentImageLoadingProcessor.runTask_0();
+            this.jouter.concurrentImageLoadingProcessor.runTask_0();
+        }
+        
+
+        function jinit_ImageCache_NotHTMLProcessor_1(jouter) {
+            ::Processor.jinit_Processor_0.call(this);
+            this.initFields_ImageCache_NotHTMLProcessor();
+            this.jouter = jouter;
+            return this;
         }
 }
 
-::NotHTMLEndProcessor <- class(::Processor) {
-    static jclassname = "NotHTMLEndProcessor";
+::ImageCache_NotHTMLEndProcessor <- class(::Processor) {
+    static jclassname = "ImageCache_NotHTMLEndProcessor";
     static jpackage = "org.allbinary.image";
     static jinterfaces = " ";
+    jouter = null;
 
-    function initFields_NotHTMLEndProcessor() {
-    }
-
-    function jinit_NotHTMLEndProcessor_0() {
-        ::Processor.jinit_Processor_0.call(this);
-        this.initFields_NotHTMLEndProcessor();
-        return this;
+    function initFields_ImageCache_NotHTMLEndProcessor() {
+            ;
     }
         
 
@@ -460,53 +460,69 @@
             local progressCanvas = ::ProgressCanvasFactory.getInstance_0();
             progressCanvas.endIfPaintedSinceStart_0();
         }
-}
-
-::HTMLEndProcessor <- class(::Processor) {
-    static jclassname = "HTMLEndProcessor";
-    static jpackage = "org.allbinary.image";
-    static jinterfaces = " ";
-
-    function initFields_HTMLEndProcessor() {
-    }
-
-    function jinit_HTMLEndProcessor_0() {
-        ::Processor.jinit_Processor_0.call(this);
-        this.initFields_HTMLEndProcessor();
-        return this;
-    }
         
 
-        function process_0() {
-            local size = this.gdResources.currentLayoutRequiredTotal;
-            if ((size == 0)) {
-                local progressCanvas = ::ProgressCanvasFactory.getInstance_0();
-                progressCanvas.endIfPaintedSinceStart_0();
-            } else if ((this.totalLoaded > ::jint(size / 12))) {
-                local progressCanvas = ::ProgressCanvasFactory.getInstance_0();
-                progressCanvas.endIfPaintedSinceStart_0();
-                this.endProcessor = ::NotHTMLEndProcessor().jinit_NotHTMLEndProcessor_0();
-            }
+        function jinit_ImageCache_NotHTMLEndProcessor_1(jouter) {
+            ::Processor.jinit_Processor_0.call(this);
+            this.initFields_ImageCache_NotHTMLEndProcessor();
+            this.jouter = jouter;
+            return this;
         }
 }
 
-::FirstProcessor <- class(::Processor) {
-    static jclassname = "FirstProcessor";
+::ImageCache_HTMLEndProcessor <- class(::Processor) {
+    static jclassname = "ImageCache_HTMLEndProcessor";
     static jpackage = "org.allbinary.image";
     static jinterfaces = " ";
+    jouter = null;
 
-    function initFields_FirstProcessor() {
-    }
-
-    function jinit_FirstProcessor_0() {
-        ::Processor.jinit_Processor_0.call(this);
-        this.initFields_FirstProcessor();
-        return this;
+    function initFields_ImageCache_HTMLEndProcessor() {
+            ;
     }
         
 
         function process_0() {
-            this.firstProcess_0();
+            local size = this.jouter.gdResources.currentLayoutRequiredTotal;
+            if ((size == 0)) {
+                local progressCanvas = ::ProgressCanvasFactory.getInstance_0();
+                progressCanvas.endIfPaintedSinceStart_0();
+            } else if ((this.jouter.totalLoaded > (size / 12))) {
+                local progressCanvas = ::ProgressCanvasFactory.getInstance_0();
+                progressCanvas.endIfPaintedSinceStart_0();
+                this.jouter.endProcessor = ::ImageCache_NotHTMLEndProcessor().jinit_ImageCache_NotHTMLEndProcessor_1(this.jouter);
+            }
+        }
+        
+
+        function jinit_ImageCache_HTMLEndProcessor_1(jouter) {
+            ::Processor.jinit_Processor_0.call(this);
+            this.initFields_ImageCache_HTMLEndProcessor();
+            this.jouter = jouter;
+            return this;
+        }
+}
+
+::ImageCache_FirstProcessor <- class(::Processor) {
+    static jclassname = "ImageCache_FirstProcessor";
+    static jpackage = "org.allbinary.image";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_ImageCache_FirstProcessor() {
+            ;
+    }
+        
+
+        function process_0() {
+            this.jouter.firstProcess_0();
+        }
+        
+
+        function jinit_ImageCache_FirstProcessor_1(jouter) {
+            ::Processor.jinit_Processor_0.call(this);
+            this.initFields_ImageCache_FirstProcessor();
+            this.jouter = jouter;
+            return this;
         }
 }
 

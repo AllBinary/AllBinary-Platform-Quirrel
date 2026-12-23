@@ -81,23 +81,23 @@
         }
         local whiteNode = ::ModDomHelper.createNameValueNodes_3(document, ::ColorData.getInstance_0().NAME, "FFFFFF");
         node.appendChild_1(whiteNode);
-        for (local blueIndex = ::jint(this.MAX / 2); (blueIndex < this.MAX); blueIndex = ::jint(blueIndex + this.delta)) {
-            for (local greenIndex = 0; (greenIndex < ::jint(this.MAX / 2)); greenIndex = ::jint(greenIndex + this.delta)) {
-                for (local redIndex = 0; (redIndex < ::jint(this.MAX / 2)); redIndex = ::jint(redIndex + this.delta)) {
+        for (local blueIndex = (this.MAX / 2); (blueIndex < this.MAX); blueIndex = ::jint(blueIndex + this.delta)) {
+            for (local greenIndex = 0; (greenIndex < (this.MAX / 2)); greenIndex = ::jint(greenIndex + this.delta)) {
+                for (local redIndex = 0; (redIndex < (this.MAX / 2)); redIndex = ::jint(redIndex + this.delta)) {
                     node.appendChild_1(this.getColorNode_4(document, redIndex, greenIndex, blueIndex));
                 }
             }
         }
-        for (local redIndex = ::jint(this.MAX / 2); (redIndex < this.MAX); redIndex = ::jint(redIndex + this.delta)) {
-            for (local greenIndex = 0; (greenIndex < ::jint(this.MAX / 2)); greenIndex = ::jint(greenIndex + this.delta)) {
-                for (local blueIndex = 0; (blueIndex < ::jint(this.MAX / 2)); blueIndex = ::jint(blueIndex + this.delta)) {
+        for (local redIndex = (this.MAX / 2); (redIndex < this.MAX); redIndex = ::jint(redIndex + this.delta)) {
+            for (local greenIndex = 0; (greenIndex < (this.MAX / 2)); greenIndex = ::jint(greenIndex + this.delta)) {
+                for (local blueIndex = 0; (blueIndex < (this.MAX / 2)); blueIndex = ::jint(blueIndex + this.delta)) {
                     node.appendChild_1(this.getColorNode_4(document, redIndex, greenIndex, blueIndex));
                 }
             }
         }
-        for (local greenIndex = ::jint(this.MAX / 2); (greenIndex < this.MAX); greenIndex = ::jint(greenIndex + this.delta)) {
-            for (local redIndex = 0; (redIndex < ::jint(this.MAX / 2)); redIndex = ::jint(redIndex + this.delta)) {
-                for (local blueIndex = 0; (blueIndex < ::jint(this.MAX / 2)); blueIndex = ::jint(blueIndex + this.delta)) {
+        for (local greenIndex = (this.MAX / 2); (greenIndex < this.MAX); greenIndex = ::jint(greenIndex + this.delta)) {
+            for (local redIndex = 0; (redIndex < (this.MAX / 2)); redIndex = ::jint(redIndex + this.delta)) {
+                for (local blueIndex = 0; (blueIndex < (this.MAX / 2)); blueIndex = ::jint(blueIndex + this.delta)) {
                     node.appendChild_1(this.getColorNode_4(document, redIndex, greenIndex, blueIndex));
                 }
             }

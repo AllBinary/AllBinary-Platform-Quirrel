@@ -74,8 +74,8 @@
         this.allbinaryGameCanvasRunnableInterface = ::NullGameCanvasRunnable.staticGet_NULL_GAME_CANVAS_RUNNABLE();
         this.thread = ::NullThread.staticGet_NULL_THREAD();
         ;
-        this.isFullScreen = false;
-        this.resized = false;
+        ;
+        ;
         this.startedBefore = false;
     }
     
@@ -511,7 +511,7 @@
     function startGameCanvasRunnableInterface_0() {
         local threadFactoryUtil = ::ThreadFactoryUtil.getInstance_0();
         this.thread = threadFactoryUtil.getInstanceGameCanvasRunnable_1(this.allbinaryGameCanvasRunnableInterface);
-        this.logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1("Thread Priority: ").appendint_1(::jint(this.thread.getPriority_0())), "toString_0"), this, "startGameCanvasRunnableInterface");
+        this.logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1("Thread Priority: ").appendint_1(this.thread.getPriority_0()), "toString_0"), this, "startGameCanvasRunnableInterface");
         this.allbinaryGameCanvasRunnableInterface.setThread_1(this.thread);
         threadFactoryUtil.start_1(this.thread);
     }

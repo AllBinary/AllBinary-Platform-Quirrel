@@ -49,7 +49,7 @@
         ;
         ;
         ;
-        this.selected = null;
+        ;
         ;
         this.multiple = "multiple";
         this.isMultipleSelect = false;

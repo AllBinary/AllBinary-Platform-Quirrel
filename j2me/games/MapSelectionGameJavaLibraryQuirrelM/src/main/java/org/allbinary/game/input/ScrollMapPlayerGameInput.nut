@@ -34,8 +34,8 @@
         ;
         this.isSingleKeyProcessing = (::Features.getInstance_0().isFeature_1(::InputFeatureFactory.getInstance_0().SINGLE_KEY_REPEAT_PRESS) || ::Features.getInstance_0().isFeature_1(::InputFeatureFactory.getInstance_0().SINGLE_KEY_PRESS));
         ;
-        this.maxBottom = 0;
-        this.maxRight = 0;
+        ;
+        ;
         this.scrollMapEvent = ::ScrollMapEvent().jinit_ScrollMapEvent_1(this);
     }
     
@@ -68,12 +68,12 @@
     function scrollMiddleX_0() {
         local terrainTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer_0();
         local displayInfo = ::DisplayInfoSingleton.getInstance_0();
-        this.move_2(-terrainTiledLayer.getXP_0(), 0);
+        this.move_2(::jint(-terrainTiledLayer.getXP_0()), 0);
         if ((terrainTiledLayer.getWidth_0() < displayInfo.getLastWidth_0())) {
-            local diffX = ((((displayInfo.getLastWidth_0() - terrainTiledLayer.getWidth_0())) >> 1));
+            local diffX = (((::jint(displayInfo.getLastWidth_0() - terrainTiledLayer.getWidth_0())) >> (1 & 31)));
             this.move_2(::jint(-diffX), 0);
         } else {
-            local diffX = ((((terrainTiledLayer.getWidth_0() - displayInfo.getLastWidth_0())) >> 1));
+            local diffX = (((::jint(terrainTiledLayer.getWidth_0() - displayInfo.getLastWidth_0())) >> (1 & 31)));
             this.move_2(diffX, 0);
         }
     }
@@ -86,11 +86,11 @@
             this.logUtil.putF_3("Top", this, "scrollY");
         } else if ((anchor == ::Graphics.staticGet_BOTTOM())) {
             this.logUtil.putF_3("Bottom", this, "scrollY");
-            local diffY = ((terrainTiledLayer.getHeight_0() - displayInfo.getLastHeight_0()));
+            local diffY = (::jint(terrainTiledLayer.getHeight_0() - displayInfo.getLastHeight_0()));
             this.move_2(0, diffY);
         } else if ((anchor == ::Graphics.staticGet_VCENTER())) {
             this.logUtil.putF_3("Center", this, "scrollY");
-            local diffY = (((terrainTiledLayer.getHeight_0() - displayInfo.getLastHeight_0())) / 2);
+            local diffY = ((::jint(terrainTiledLayer.getHeight_0() - displayInfo.getLastHeight_0())) / 2);
             this.move_2(0, diffY);
         } else {
             throw ::Exception().jinit_Exception_1("No Such Anchor Supported");
@@ -99,7 +99,7 @@
     
 
     function up_0() {
-        local y = (this.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0() - 10);
+        local y = ::jint(this.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0() - 10);
         if (this.keepOnMapMinY_1(y)) {
             this.move_2(0, ::jint(-10));
         }
@@ -107,7 +107,7 @@
     
 
     function down_0() {
-        local y = (-this.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0() + 10);
+        local y = ::jint(::jint(-this.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0()) + 10);
         if (this.keepOnMapMaxY_1(y)) {
             this.move_2(0, 10);
         }
@@ -115,7 +115,7 @@
     
 
     function right_0() {
-        local x = (this.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0() + 10);
+        local x = ::jint(this.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0() + 10);
         if (this.keepOnMapMinX_1(x)) {
             this.move_2(10, 0);
         }
@@ -123,7 +123,7 @@
     
 
     function left_0() {
-        local x = (-this.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0() - 10);
+        local x = ::jint(::jint(-this.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0()) - 10);
         if (this.keepOnMapMaxX_1(x)) {
             this.move_2(::jint(-10), 0);
         }
@@ -131,10 +131,10 @@
     
 
     function initInputProcessors_0() {
-        this.inputProcessorArray[::Canvas.staticGet_UP()] = ::ScrollMapUpGameInputProcessor().jinit_ScrollMapUpGameInputProcessor_1(this);
-        this.inputProcessorArray[::Canvas.staticGet_DOWN()] = ::ScrollMapDownGameInputProcessor().jinit_ScrollMapDownGameInputProcessor_1(this);
-        this.inputProcessorArray[::Canvas.staticGet_KEY_NUM9()] = ::ScrollMapRightGameInputProcessor().jinit_ScrollMapRightGameInputProcessor_1(this);
-        this.inputProcessorArray[::Canvas.staticGet_KEY_NUM7()] = ::ScrollMapLeftGameInputProcessor().jinit_ScrollMapLeftGameInputProcessor_1(this);
+        { let jix1 = ::Canvas.staticGet_UP(); this.inputProcessorArray[jix1] = ::ScrollMapUpGameInputProcessor().jinit_ScrollMapUpGameInputProcessor_1(this) };
+        { let jix1 = ::Canvas.staticGet_DOWN(); this.inputProcessorArray[jix1] = ::ScrollMapDownGameInputProcessor().jinit_ScrollMapDownGameInputProcessor_1(this) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM9(); this.inputProcessorArray[jix1] = ::ScrollMapRightGameInputProcessor().jinit_ScrollMapRightGameInputProcessor_1(this) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM7(); this.inputProcessorArray[jix1] = ::ScrollMapLeftGameInputProcessor().jinit_ScrollMapLeftGameInputProcessor_1(this) };
         ::GameInputProcessorUtil.init_1(this.inputProcessorArray);
     }
     
@@ -174,9 +174,9 @@
         local terrainTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer_0();
         local displayInfo = ::DisplayInfoSingleton.getInstance_0();
         if ((terrainTiledLayer.getHeight_0() > displayInfo.getLastHeight_0())) {
-            return (terrainTiledLayer.getHeight_0() - displayInfo.getLastHeight_0());
+            return ::jint(terrainTiledLayer.getHeight_0() - displayInfo.getLastHeight_0());
         } else {
-            return ((displayInfo.getLastHeight_0() - terrainTiledLayer.getHeight_0()) + terrainTiledLayer.getCellHeight_0());
+            return ::jint(::jint(displayInfo.getLastHeight_0() - terrainTiledLayer.getHeight_0()) + terrainTiledLayer.getCellHeight_0());
         }
     }
     
@@ -185,9 +185,9 @@
         local terrainTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer_0();
         local displayInfo = ::DisplayInfoSingleton.getInstance_0();
         if ((terrainTiledLayer.getWidth_0() > displayInfo.getLastWidth_0())) {
-            return (terrainTiledLayer.getWidth_0() - displayInfo.getLastWidth_0());
+            return ::jint(terrainTiledLayer.getWidth_0() - displayInfo.getLastWidth_0());
         } else {
-            return ((displayInfo.getLastWidth_0() - terrainTiledLayer.getWidth_0()) + terrainTiledLayer.getCellWidth_0());
+            return ::jint(::jint(displayInfo.getLastWidth_0() - terrainTiledLayer.getWidth_0()) + terrainTiledLayer.getCellWidth_0());
         }
     }
     

@@ -82,8 +82,8 @@
     
 
     function registerAsService_0() {
-        ::OSGIActivatorUtil.registerAsService_3(this.getBundleContext_0(), ::InputAutomationServiceFactory.getInstance_0(), ::jcall("InputAutomationConfigurationModuleChangeListener", "getName_0"));
-        ::OSGIActivatorUtil.registerAsService_3(this.getBundleContext_0(), ::InputAutomationServiceFactory.getInstance_0(), ::jcall("InputAutomationRobotChangeListener", "getName_0"));
+        ::OSGIActivatorUtil.registerAsService_3(this.getBundleContext_0(), ::InputAutomationServiceFactory.getInstance_0(), ::jcall("bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener", "getName_0"));
+        ::OSGIActivatorUtil.registerAsService_3(this.getBundleContext_0(), ::InputAutomationServiceFactory.getInstance_0(), ::jcall("bundle.input.automation.robot.InputAutomationRobotChangeListener", "getName_0"));
     }
     
 

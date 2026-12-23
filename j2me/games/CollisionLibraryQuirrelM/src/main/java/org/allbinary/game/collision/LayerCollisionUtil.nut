@@ -22,7 +22,7 @@
     collisionProcessor = null;
 
     function initFields_LayerCollisionUtil() {
-        this.collisionProcessor = null;
+        ;
     }
     function staticGet_instance() {
         if (!("LayerCollisionUtil.instance" in ::jstatic)) {

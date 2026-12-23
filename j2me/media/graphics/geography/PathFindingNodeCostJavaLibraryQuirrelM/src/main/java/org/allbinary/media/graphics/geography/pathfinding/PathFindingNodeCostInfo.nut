@@ -28,7 +28,7 @@
         this.pathFindingNodeCostInfoData = ::PathFindingNodeCostInfoData.getInstance_0();
         ;
         ;
-        this.totalCostP = 0;
+        ;
     }
     
 

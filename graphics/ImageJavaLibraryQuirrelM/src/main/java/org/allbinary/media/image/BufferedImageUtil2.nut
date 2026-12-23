@@ -43,7 +43,7 @@
         }
         rows = (::jint(bufferedImageArray.len() / columns));
         if (((bufferedImageArray.len() % columns) != 0)) {
-            rows++;
+            rows += (rows != 2147483647 ? 1 : -4294967295);
         }
         local bufferedImage = this.imageUtil.create_2((bufferedImageArray[0].getWidth_1(null) * columns), (bufferedImageArray[0].getHeight_1(null) * rows));
         local g = bufferedImage.createGraphics_0();
@@ -51,11 +51,11 @@
         local rowIndex = 0;
         for (local index = 0; (index < bufferedImageArray.len()); index++) {
             if (((::jint(index / max) != 0) && ((index % max) == 0))) {
-                rowIndex++;
+                rowIndex += (rowIndex != 2147483647 ? 1 : -4294967295);
                 columnIndex = 0;
             }
             g.drawImage_6(bufferedImageArray[index], (bufferedImageArray[index].getWidth_1(null) * columnIndex), (bufferedImageArray[index].getHeight_1(null) * rowIndex), bufferedImageArray[index].getWidth_1(null), bufferedImageArray[index].getHeight_1(null), null);
-            columnIndex++;
+            columnIndex += (columnIndex != 2147483647 ? 1 : -4294967295);
         }
         g.dispose_0();
         return bufferedImage;

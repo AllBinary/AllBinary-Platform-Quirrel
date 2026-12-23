@@ -59,7 +59,7 @@
             if (this.timeDelayHelper.isTime_1(::GameTickTimeDelayHelperFactory.getInstance_0().startTime)) {
                 this.previousFrame_0();
                 if ((this.getFrame_0() == 0)) {
-                    this.loopCount++;
+                    this.loopCount += (this.loopCount != 2147483647 ? 1 : -4294967295);
                 }
             }
         }

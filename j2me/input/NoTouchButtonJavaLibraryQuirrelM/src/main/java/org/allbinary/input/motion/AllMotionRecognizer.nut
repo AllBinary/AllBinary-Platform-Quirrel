@@ -40,7 +40,7 @@
     function jinit_AllMotionRecognizer_0() {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AllMotionRecognizer();
-        this.id = (::AllMotionRecognizer.staticSet_index(::jint(::AllMotionRecognizer.staticGet_index() + 1)) - 1);
+        this.id = ::jint(::AllMotionRecognizer.staticSet_index(::jint(::AllMotionRecognizer.staticGet_index() + 1)) - 1);
         return this;
     }
     

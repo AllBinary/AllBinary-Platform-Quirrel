@@ -32,9 +32,9 @@
         ;
         ;
         ;
-        this.shippedDate = null;
         ;
-        this.special = null;
+        ;
+        ;
     }
     
 

@@ -27,7 +27,7 @@
 
     function initFields_LogoValidation() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.logoFileItem = null;
+        ;
         ;
         ;
         ;

@@ -87,8 +87,8 @@
         local customMapGenerator = raceTrackGeographicMap.getCustomMapGenerator_0();
         customMapGenerator.copyMapIntoCustomMap_0();
         local customMapArray = customMapGenerator.getCustomMapArray_0();
-        customMapArray[startGeographicMapCellPosition.getRow_0()][startGeographicMapCellPosition.getColumn_0()] = raceTrackGeographicMapCellTypeFactory.getStartType_0();
-        customMapArray[endGeographicMapCellPosition.getRow_0()][endGeographicMapCellPosition.getColumn_0()] = raceTrackGeographicMapCellTypeFactory.getEndType_0();
+        { let jan1 = customMapArray[startGeographicMapCellPosition.getRow_0()]; let jix1 = startGeographicMapCellPosition.getColumn_0(); jan1[jix1] = raceTrackGeographicMapCellTypeFactory.getStartType_0() };
+        { let jan1 = customMapArray[endGeographicMapCellPosition.getRow_0()]; let jix1 = endGeographicMapCellPosition.getColumn_0(); jan1[jix1] = raceTrackGeographicMapCellTypeFactory.getEndType_0() };
         local pathFindingInfo = ::PathFindingInfoFactory.getInstance_0().getInstancePathFindingInfo_2(raceTrackGeographicMap, customMapArray);
         local list = ::PathGenerator.getInstance_0().getInstanceNoCache_3(geographicMapInterface, pathFindingInfo, 2);
         if ((list.size_0() < 1)) {

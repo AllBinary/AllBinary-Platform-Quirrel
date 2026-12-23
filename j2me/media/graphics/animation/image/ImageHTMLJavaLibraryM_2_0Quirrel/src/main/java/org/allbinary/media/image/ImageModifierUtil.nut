@@ -30,7 +30,7 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.resourceCallbackStrings = ::ResourceCallbackStrings.getInstance_0();
         this.playnUtil = ::HTMLPlaynUtil.getInstance_0();
-        this.alphaArray = null;
+        ;
     }
 
     function jinit_ImageModifierUtil_0() {
@@ -55,7 +55,7 @@
 
     function setAlpha_4(originalImage, image, imageIndex, alpha) {
         local alphaF = ::jtofloat(alpha);
-        local alphaFloat = ::jtofloat(alphaF / 255.0);
+        local alphaFloat = ::jtofloat((alphaF / (255.0).tofloat()));
         this.setAlphaF_4(originalImage, image, imageIndex, alphaFloat);
     }
     
@@ -81,7 +81,7 @@
 
     function setAlpha3_2(image, alpha) {
         local alphaF = alpha;
-        local alphaFloat = ::jtofloat(alphaF / 255.0);
+        local alphaFloat = ::jtofloat((alphaF / (255.0).tofloat()));
         local htmlImage = image;
         local canvasImage = htmlImage.getImage_0();
         local canvas = this.playnUtil.getCanvas_1(canvasImage);
@@ -107,7 +107,7 @@
             if (((image3.isReady_0() || ((image3.width_0() + image3.height_0()) <= 0)) || (::jcall(image, "getName_0") == this.resourceCallbackStrings.FROM_DATA))) {
                 this.copy_4(imageArray, index, image, image3);
             } else {
-                local callback = ::ImageCopyCallback().jinit_ImageCopyCallback_5(this, imageArray, index, image, image3);
+                local callback = ::ImageModifierUtil_ImageCopyCallback().jinit_ImageModifierUtil_ImageCopyCallback_6(this, this, imageArray, index, image, image3);
                 image3.addCallback_1(callback);
             }
         } else {
@@ -142,17 +142,19 @@
     }
 }
 
-::ImageCopyCallback <- class(::JObject) {
-    static jclassname = "ImageCopyCallback";
+::ImageModifierUtil_ImageCopyCallback <- class(::JObject) {
+    static jclassname = "ImageModifierUtil_ImageCopyCallback";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " Callback ";
+    jouter = null;
     imageModifierUtil = null;
     imageArray = null;
     index = 0;
     image = null;
     image3 = null;
 
-    function initFields_ImageCopyCallback() {
+    function initFields_ImageModifierUtil_ImageCopyCallback() {
+            ;
             ;
             ;
             ;
@@ -161,9 +163,10 @@
     }
         
 
-        function jinit_ImageCopyCallback_5(imageModifierUtil, imageArray, index, image, image3) {
+        function jinit_ImageModifierUtil_ImageCopyCallback_6(jouter, imageModifierUtil, imageArray, index, image, image3) {
             ::JObject.jinit_JObject_0.call(this);
-            this.initFields_ImageCopyCallback();
+            this.initFields_ImageModifierUtil_ImageCopyCallback();
+            this.jouter = jouter;
             this.imageModifierUtil = imageModifierUtil;
             this.imageArray = imageArray;
             this.index = index;

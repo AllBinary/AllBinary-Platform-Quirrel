@@ -88,7 +88,7 @@
         this.maxLevel = 1;
         this.hackVerticleBuild = this.BUILD_VALUE;
         this.slightAngle = 0;
-        this.percentCompleteP = 0;
+        ;
         this.destroyed = false;
         this.selected = false;
         this.rtsLayerUtil = ::RTSLayerUtil.getInstance_0();
@@ -306,7 +306,7 @@
         if (this.buildFrameTimeHelper.isTimeTNT_0()) {
             this.animationInterface = this.buildAnimationInterface;
             this.verticleBuildAnimationInterface.nextFrame_0();
-            this.hackVerticleBuild++;
+            this.hackVerticleBuild += (this.hackVerticleBuild != 2147483647 ? 1 : -4294967295);
         }
         this.percentCompleteP = ::jint(::jint(100 * this.hackVerticleBuild) / this.BUILD_VALUE);
         this.getHudPaintable_0().updateInfo_0();

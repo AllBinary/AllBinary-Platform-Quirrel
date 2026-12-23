@@ -33,15 +33,15 @@
     PASSWORD_KEY = null;
 
     function initFields_DbConnectionInfo() {
-        this.jdbcDriver = null;
-        this.name = null;
-        this.userName = null;
-        this.password = null;
-        this.schema = null;
-        this.server = null;
-        this.port = null;
-        this.url = null;
-        this.host = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.SCHEMA_SEP = "://";
         this.USER_NAME_KEY = "?user=";
         this.PASSWORD_KEY = "&password=";

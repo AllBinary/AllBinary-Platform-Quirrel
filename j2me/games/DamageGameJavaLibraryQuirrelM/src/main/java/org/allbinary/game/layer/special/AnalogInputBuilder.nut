@@ -47,22 +47,22 @@
     
 
     function disable_2(inputProcessorArray, collidableDestroyableDamageableLayer) {
-        inputProcessorArray[::Canvas.staticGet_UP()] = ::SpecialUpGameInputProcessor().jinit_SpecialUpGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[::Canvas.staticGet_DOWN()] = ::SpecialDownGameInputProcessor().jinit_SpecialDownGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[::Canvas.staticGet_RIGHT()] = ::SpecialRightGameInputProcessor().jinit_SpecialRightGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[::Canvas.staticGet_LEFT()] = ::SpecialLeftGameInputProcessor().jinit_SpecialLeftGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[::Canvas.staticGet_KEY_NUM0()] = ::Special1GameInputProcessor().jinit_Special1GameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[::Canvas.staticGet_KEY_NUM5()] = ::Special3GameInputProcessor().jinit_Special3GameInputProcessor_1(collidableDestroyableDamageableLayer);
+        { let jix1 = ::Canvas.staticGet_UP(); inputProcessorArray[jix1] = ::SpecialUpGameInputProcessor().jinit_SpecialUpGameInputProcessor_1(collidableDestroyableDamageableLayer) };
+        { let jix1 = ::Canvas.staticGet_DOWN(); inputProcessorArray[jix1] = ::SpecialDownGameInputProcessor().jinit_SpecialDownGameInputProcessor_1(collidableDestroyableDamageableLayer) };
+        { let jix1 = ::Canvas.staticGet_RIGHT(); inputProcessorArray[jix1] = ::SpecialRightGameInputProcessor().jinit_SpecialRightGameInputProcessor_1(collidableDestroyableDamageableLayer) };
+        { let jix1 = ::Canvas.staticGet_LEFT(); inputProcessorArray[jix1] = ::SpecialLeftGameInputProcessor().jinit_SpecialLeftGameInputProcessor_1(collidableDestroyableDamageableLayer) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM0(); inputProcessorArray[jix1] = ::Special1GameInputProcessor().jinit_Special1GameInputProcessor_1(collidableDestroyableDamageableLayer) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM5(); inputProcessorArray[jix1] = ::Special3GameInputProcessor().jinit_Special3GameInputProcessor_1(collidableDestroyableDamageableLayer) };
     }
     
 
     function enable_2(inputProcessorArray, collidableDestroyableDamageableLayer) {
-        inputProcessorArray[::Canvas.staticGet_UP()] = ::SpecialAnalogUpGameInputProcessor().jinit_SpecialAnalogUpGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[::Canvas.staticGet_DOWN()] = ::SpecialAnalogDownGameInputProcessor().jinit_SpecialAnalogDownGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[::Canvas.staticGet_RIGHT()] = ::SpecialAnalogRightGameInputProcessor().jinit_SpecialAnalogRightGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[::Canvas.staticGet_LEFT()] = ::SpecialAnalogLeftGameInputProcessor().jinit_SpecialAnalogLeftGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[::Canvas.staticGet_KEY_NUM0()] = ::SpecialAnalogLeftTriggerGameInputProcessor().jinit_SpecialAnalogLeftTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer);
-        inputProcessorArray[::Canvas.staticGet_KEY_NUM5()] = ::SpecialAnalogRightTriggerGameInputProcessor().jinit_SpecialAnalogRightTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer);
+        { let jix1 = ::Canvas.staticGet_UP(); inputProcessorArray[jix1] = ::SpecialAnalogUpGameInputProcessor().jinit_SpecialAnalogUpGameInputProcessor_1(collidableDestroyableDamageableLayer) };
+        { let jix1 = ::Canvas.staticGet_DOWN(); inputProcessorArray[jix1] = ::SpecialAnalogDownGameInputProcessor().jinit_SpecialAnalogDownGameInputProcessor_1(collidableDestroyableDamageableLayer) };
+        { let jix1 = ::Canvas.staticGet_RIGHT(); inputProcessorArray[jix1] = ::SpecialAnalogRightGameInputProcessor().jinit_SpecialAnalogRightGameInputProcessor_1(collidableDestroyableDamageableLayer) };
+        { let jix1 = ::Canvas.staticGet_LEFT(); inputProcessorArray[jix1] = ::SpecialAnalogLeftGameInputProcessor().jinit_SpecialAnalogLeftGameInputProcessor_1(collidableDestroyableDamageableLayer) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM0(); inputProcessorArray[jix1] = ::SpecialAnalogLeftTriggerGameInputProcessor().jinit_SpecialAnalogLeftTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM5(); inputProcessorArray[jix1] = ::SpecialAnalogRightTriggerGameInputProcessor().jinit_SpecialAnalogRightTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer) };
     }
 }
 

@@ -23,8 +23,8 @@
     yAdjustment = 0;
 
     function initFields_AdjustedCircleAnimation() {
-        this.xAdjustment = 0;
-        this.yAdjustment = 0;
+        ;
+        ;
     }
     
 
@@ -57,7 +57,7 @@
 
     function init_1(innerWidth) {
         if (::AndroidUtil.isAndroid_0()) {
-            local widthPortion = (::jint((::jint((::jint(innerWidth / 3)) * 10)) / 7));
+            local widthPortion = (((::jint(((innerWidth / 3)) * 10)) / 7));
             this.xAdjustment = -((((this.width >> 1)) - widthPortion));
             this.yAdjustment = this.xAdjustment;
         } else {

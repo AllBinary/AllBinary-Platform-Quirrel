@@ -91,6 +91,7 @@
     // Quirrel: Java overloads of getExtension_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
     function getExtension_1(jarg0) {
         if (::jquirreloverload([jarg0], "AbFilePath")) return this.getExtension_1_jo1(jarg0);
+        if (::jquirreloverload([jarg0], "AbPath")) return this.getExtension_1_jo1(jarg0);
         return this.getExtension_1_jo2(jarg0);
     }
     
@@ -121,6 +122,7 @@
     // Quirrel: Java overloads of getWithoutExtension_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)
     function getWithoutExtension_1(jarg0) {
         if (::jquirreloverload([jarg0], "AbFilePath")) return this.getWithoutExtension_1_jo1(jarg0);
+        if (::jquirreloverload([jarg0], "AbPath")) return this.getWithoutExtension_1_jo1(jarg0);
         return this.getWithoutExtension_1_jo2(jarg0);
     }
     

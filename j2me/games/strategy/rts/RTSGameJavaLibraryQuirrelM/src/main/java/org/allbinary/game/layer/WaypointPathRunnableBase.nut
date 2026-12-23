@@ -30,7 +30,7 @@
         this.pathFindingLayer = ::NullPathFindingLayer.staticGet_NULL_PATH_FINDING_LAYER();
         this.targetPathFindingLayer = ::NullPathFindingLayer.staticGet_NULL_PATH_FINDING_LAYER();
         this.priorityP = ::Integer.staticGet_MAX_VALUE();
-        this.runningP = false;
+        ;
     }
 
     function jinit_WaypointPathRunnableBase_0() {
@@ -65,7 +65,7 @@
         local targetLayer = this.targetPathFindingLayer;
         if ((targetLayer != null)) {
             local distance = this.layerDistanceUtil.getDistance_2(targetLayer, pathFindingLayer);
-            local distanceCategory = ::jint(distance / 70);
+            local distanceCategory = (distance / 70);
             this.priorityP = distanceCategory;
         }
     }

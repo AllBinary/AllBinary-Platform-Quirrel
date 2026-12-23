@@ -28,11 +28,11 @@
 
     function initFields_SearchParams() {
         ;
-        this.order = null;
-        this.sortBy = null;
-        this.listLength = null;
-        this.startPage = null;
-        this.endPage = null;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 
@@ -51,7 +51,7 @@
         local columnValue = request.getParameter_1((::SearchData.staticGet_COLUMNVALUE() + "[0]"));
         while ((columnName != null)) {
             this.add_2(columnName, columnValue);
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
             columnName = request.getParameter_1((((::SearchData.staticGet_COLUMNNAME() + "[") + ::jstr(index)) + "]"));
             columnValue = request.getParameter_1((((::SearchData.staticGet_COLUMNVALUE() + "[") + ::jstr(index)) + "]"));
         }

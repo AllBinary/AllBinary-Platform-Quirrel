@@ -35,14 +35,14 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         ;
-        this.workAreaJTree = null;
         ;
-        this.copyJMenuItem = null;
-        this.deleteJMenuItem = null;
-        this.itemJPopupMenu = null;
-        this.itemJScrollPane1 = null;
-        this.rotateJMenuItem = null;
-        this.workAreaPropertiesJPanel = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 
@@ -65,13 +65,7 @@
 
     function updateTree_0() {
         this.workAreaJTree = ::JTree().jinit_JTree_1(this.rootTreeNode);
-        this.workAreaJTree.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.workAreaJTreeMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.workAreaJTree.addMouseListener_1(::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1().jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1_1(this));
         this.workAreaPropertiesJPanel.removeAll_0();
         this.workAreaPropertiesJPanel.add_1(this.workAreaJTree);
     }
@@ -205,57 +199,18 @@
         this.rotateJMenuItem = ::JMenuItem().jinit_JMenuItem_0();
         this.itemJScrollPane1 = ::JScrollPane().jinit_JScrollPane_0();
         this.workAreaPropertiesJPanel = ::JPanel().jinit_JPanel_0();
-        this.itemJPopupMenu.addPopupMenuListener_1((class(::PopupMenuListener) {
-            
-
-            function popupMenuCanceled_1(evt) {
-            }
-            
-
-            function popupMenuWillBecomeInvisible_1(evt) {
-                this.itemJPopupMenuPopupMenuWillBecomeInvisible_1(evt);
-            }
-            
-
-            function popupMenuWillBecomeVisible_1(evt) {
-                this.itemJPopupMenuPopupMenuWillBecomeVisible_1(evt);
-            }
-        })().jinit_PopupMenuListener_0());
+        this.itemJPopupMenu.addPopupMenuListener_1(::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1().jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1_1(this));
         this.deleteJMenuItem.setText_1("Delete");
-        this.deleteJMenuItem.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.deleteJMenuItemMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.deleteJMenuItem.addMouseListener_1(::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2().jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2_1(this));
         this.itemJPopupMenu.add_1(this.deleteJMenuItem);
         this.copyJMenuItem.setText_1("Copy");
-        this.copyJMenuItem.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.copyJMenuItemMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.copyJMenuItem.addMouseListener_1(::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3().jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3_1(this));
         this.itemJPopupMenu.add_1(this.copyJMenuItem);
         this.rotateJMenuItem.setText_1("Rotate 45*");
-        this.rotateJMenuItem.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.rotateJMenuItemMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.rotateJMenuItem.addMouseListener_1(::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4().jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4_1(this));
         this.itemJPopupMenu.add_1(this.rotateJMenuItem);
         this.setLayout_1(::GridLayout().jinit_GridLayout_2(1, 1));
-        this.workAreaPropertiesJPanel.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.workAreaPropertiesJPanelMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.workAreaPropertiesJPanel.addMouseListener_1(::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5().jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5_1(this));
         this.workAreaPropertiesJPanel.setLayout_1(::GridLayout().jinit_GridLayout_2(1, 0));
         this.itemJScrollPane1.setViewportView_1(this.workAreaPropertiesJPanel);
         this.add_1(this.itemJScrollPane1);
@@ -367,6 +322,159 @@
 
     function workAreaPropertiesJPanelMousePressed_1(evt) {
     }
+}
+
+::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1 <- class(::MouseAdapter) {
+    static jclassname = "WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1";
+    static jpackage = "org.allbinary.graphics.j2me.workarea";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1() {
+            ;
+    }
+        
+
+        function jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_updateTree_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.workAreaJTreeMousePressed_1(evt);
+        }
+}
+
+::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.graphics.j2me.workarea";
+    static jinterfaces = " PopupMenuListener ";
+    jouter = null;
+
+    function initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function popupMenuCanceled_1(evt) {
+        }
+        
+
+        function popupMenuWillBecomeInvisible_1(evt) {
+            this.jouter.itemJPopupMenuPopupMenuWillBecomeInvisible_1(evt);
+        }
+        
+
+        function popupMenuWillBecomeVisible_1(evt) {
+            this.jouter.itemJPopupMenuPopupMenuWillBecomeVisible_1(evt);
+        }
+}
+
+::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2 <- class(::MouseAdapter) {
+    static jclassname = "WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2";
+    static jpackage = "org.allbinary.graphics.j2me.workarea";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.deleteJMenuItemMousePressed_1(evt);
+        }
+}
+
+::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3 <- class(::MouseAdapter) {
+    static jclassname = "WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3";
+    static jpackage = "org.allbinary.graphics.j2me.workarea";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3() {
+            ;
+    }
+        
+
+        function jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_3();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.copyJMenuItemMousePressed_1(evt);
+        }
+}
+
+::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4 <- class(::MouseAdapter) {
+    static jclassname = "WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4";
+    static jpackage = "org.allbinary.graphics.j2me.workarea";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4() {
+            ;
+    }
+        
+
+        function jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_4();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.rotateJMenuItemMousePressed_1(evt);
+        }
+}
+
+::WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5 <- class(::MouseAdapter) {
+    static jclassname = "WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5";
+    static jpackage = "org.allbinary.graphics.j2me.workarea";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5() {
+            ;
+    }
+        
+
+        function jinit_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_WorkAreaJTreeJPanel_WorkAreaJTreeJPanel_Anon_initComponents_5();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.workAreaPropertiesJPanelMousePressed_1(evt);
+        }
 }
 
 

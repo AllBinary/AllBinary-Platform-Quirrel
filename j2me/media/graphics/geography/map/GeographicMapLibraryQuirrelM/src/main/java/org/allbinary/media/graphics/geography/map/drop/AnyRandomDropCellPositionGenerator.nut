@@ -43,7 +43,7 @@
         local randomColumn = 0;
         local randomRow = 0;
         local geographicMapCellPosition = null;
-        for (local index = total; (--index >= 0); ) {
+        for (local index = total; ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             randomColumn = randomFactory.getAbsoluteNextInt_1(tiledLayer.getColumns_0());
             randomRow = randomFactory.getAbsoluteNextInt_1(tiledLayer.getRows_0());
             geographicMapCellPosition = basicGeographicMapCellPositionFactory.getAt_2(randomColumn, randomRow);

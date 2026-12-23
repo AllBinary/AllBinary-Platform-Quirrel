@@ -42,9 +42,9 @@
         ;
         this.isAlive = false;
         this.taskQueue = ::BasicArrayListUtil.getInstance_0().getImmutableInstance_0();
-        this.threadID = 0;
         ;
-        this.runningTask = false;
+        ;
+        ;
     }
     function staticGet_ROOT_NAME() {
         if (!("ThreadPool.ROOT_NAME" in ::jstatic)) {
@@ -217,7 +217,7 @@
     
 
     function createName_0() {
-        return ::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.poolName).append_1(::ThreadPool.staticGet_ROOT_NAME()).appendint_1(this.threadID++), "toString_0");
+        return ::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.poolName).append_1(::ThreadPool.staticGet_ROOT_NAME()).appendint_1((this.threadID++ == 2147483647 ? (this.threadID -= 4294967296) + 4294967295 : this.threadID - 1)), "toString_0");
     }
 }
 

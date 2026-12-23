@@ -26,7 +26,7 @@
     function initFields_ContextConfiguration() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.emailServerConfigurationInterface = null;
+        ;
     }
     
 

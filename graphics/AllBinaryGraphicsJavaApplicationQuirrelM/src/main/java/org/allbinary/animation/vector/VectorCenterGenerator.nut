@@ -39,8 +39,8 @@
         this.maxY = ::Integer.staticGet_MIN_VALUE();
         this.dx = 0;
         this.dy = 0;
-        this.width = 0;
-        this.height = 0;
+        ;
+        ;
     }
     
 
@@ -67,12 +67,12 @@
         if ((this.getHeight_0() > max)) {
             max = this.getHeight_0();
         }
-        local middle = ::jint(max / 2);
+        local middle = (max / 2);
         local commonLabels = ::CommonLabels.getInstance_0();
         local s = ::jcall(::StringMaker().jinit_StringMaker_0().append_1(commonLabels.WIDTH_LABEL).appendint_1(this.getWidth_0()).append_1(commonLabels.HEIGHT_LABEL).appendint_1(this.getHeight_0()).append_1(" max: ").appendint_1(max).append_1(" middle: ").appendint_1(middle), "toString_0");
         this.logUtil.putF_3(s, this, this.commonStrings.GET_INSTANCE);
-        local currentMiddleX = ::jint(this.minX + ::jint(this.getWidth_0() / 2));
-        local currentMiddleY = ::jint(this.minY + ::jint(this.getHeight_0() / 2));
+        local currentMiddleX = ::jint(this.minX + (this.getWidth_0() / 2));
+        local currentMiddleY = ::jint(this.minY + (this.getHeight_0() / 2));
         this.dx = ::jint(middle - currentMiddleX);
         this.dy = ::jint(middle - currentMiddleY);
     }

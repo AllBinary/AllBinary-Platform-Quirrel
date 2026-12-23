@@ -22,7 +22,7 @@
     propertiesHashMap = null;
 
     function initFields_BasicOptionItemsTag() {
-        this.propertiesHashMap = null;
+        ;
     }
     
 

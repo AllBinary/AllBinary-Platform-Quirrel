@@ -25,7 +25,7 @@
 
     function initFields_PickupLayer() {
         this.pickedUpLayerInterfaceFactoryInterface = ::CountedPickedUpLayerInterfaceFactory.staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY();
-        this.destroyed = false;
+        ;
         this.animationInterface = ::NullAnimationFactory.getFactoryInstance_0().getInstance_1(0);
     }
     

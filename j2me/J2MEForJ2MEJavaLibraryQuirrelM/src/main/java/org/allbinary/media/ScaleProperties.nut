@@ -28,9 +28,9 @@
     function initFields_ScaleProperties() {
         this.scaleX = ::jtofloat(1.0);
         this.scaleY = ::jtofloat(1.0);
-        this.scaleWidth = 0;
-        this.scaleHeight = 0;
-        this.shouldScale = false;
+        ;
+        ;
+        ;
     }
 
     function jinit_ScaleProperties_0() {

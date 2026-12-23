@@ -22,7 +22,7 @@
     bundle = null;
 
     function initFields_DesktopBundle() {
-        this.bundle = null;
+        ;
     }
     function staticGet_DESKTOP_SYMBOLIC_NAME() {
         if (!("DesktopBundle.DESKTOP_SYMBOLIC_NAME" in ::jstatic)) {

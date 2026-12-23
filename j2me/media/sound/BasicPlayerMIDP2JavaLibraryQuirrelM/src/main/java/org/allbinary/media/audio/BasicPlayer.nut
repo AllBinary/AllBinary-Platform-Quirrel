@@ -27,9 +27,9 @@
 
     function initFields_BasicPlayer() {
         this.listenersList = ::BasicArrayListD().jinit_BasicArrayListD_0();
-        this.timeBase = null;
-        this.stateP = 0;
-        this.loopCountP = 0;
+        ;
+        ;
+        ;
     }
     function staticGet_CONTROL_TYPE() {
         if (!("BasicPlayer.CONTROL_TYPE" in ::jstatic)) {

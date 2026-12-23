@@ -36,7 +36,7 @@
 
     function process_0() {
         this.scrollCurrentSelectionForm.processVerticalForm_0();
-        this.scrollCurrentSelectionForm.processor = ::Processor.getInstance_0();
+        { let jso1 = this.scrollCurrentSelectionForm; jso1.processor = ::Processor.getInstance_0() };
     }
 }
 

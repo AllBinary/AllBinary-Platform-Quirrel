@@ -27,8 +27,8 @@
     function initFields_IndexedAnimationBehavior() {
         ;
         ;
-        this.elapsedTime = 0;
-        this.loopIndex = 0;
+        ;
+        ;
     }
     
 

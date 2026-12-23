@@ -23,7 +23,7 @@
     name = null;
 
     function initFields_Input() {
-        this.id = 0;
+        ;
         this.name = ::StringUtil.getInstance_0().EMPTY_STRING;
     }
     

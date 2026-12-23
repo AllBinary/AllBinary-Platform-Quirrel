@@ -58,7 +58,7 @@
         local streamUtil = ::StreamUtil.getInstance_0();
         local inputStream = null;
         local outputStream = null;
-        local jthrown0 = null;
+        local jthrown0 = null; local jfin0 = null; local jret0 = null;
         try {
             try {
             inputStream = fileItem.openStream_0();
@@ -74,16 +74,19 @@
                 this.logUtil.putF_3(::jcall(stringBuffer, "toString_0"), this, "write()");
             }
             outputStream = streamUtil.get_3(inputStream, outputStream, ::jnewarray(16384, 0));
-            return outputStream.toByteArray_0();
+            { jret0 = outputStream.toByteArray_0(); jfin0 = "r:"; throw ::jfinallyjump; }
         } catch (jcaught0) {
             throw jcaught0;
         }
         } catch (jfinally0) {
-            jthrown0 = jfinally0;
+            if (jfinally0 != ::jfinallyjump) jthrown0 = jfinally0;
         }
             streamUtil.close_1(outputStream);
             streamUtil.close_1(inputStream);
         if (jthrown0 != null) throw jthrown0;
+        if (jfin0 != null) {
+            if (jfin0 == "r:") return jret0;
+        }
     }
     
 

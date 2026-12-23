@@ -38,19 +38,19 @@
     function initFields_GenericProfileActionsJPanel() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.genericProfileActions = null;
-        this.genericProfileActionJPanel = null;
-        this.blankGenericProfileActionJPanel = null;
-        this.deleteActionJButton = null;
-        this.genericProfileActionsJList = null;
-        this.genericProfileActionsJPanel = null;
-        this.genericProfileActionsJScrollPane = null;
-        this.newActionJButton = null;
-        this.newProfileActionJDialog = null;
-        this.newProfileActionJLabel = null;
-        this.newProfileActionJTextField = null;
-        this.okNewProfileActionJButton = null;
-        this.saveJButton = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 
@@ -78,50 +78,20 @@
         this.newProfileActionJDialog.setResizable_1(false);
         this.newProfileActionJLabel.setText_1("New Action Name");
         this.okNewProfileActionJButton.setText_1("Ok");
-        this.okNewProfileActionJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.okNewProfileActionJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.okNewProfileActionJButton.addActionListener_1(::GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_1().jinit_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_1_1(this));
         local newProfileActionJDialogLayout = ::GroupLayout().jinit_GroupLayout_1(this.newProfileActionJDialog.getContentPane_0());
         this.newProfileActionJDialog.getContentPane_0().setLayout_1(newProfileActionJDialogLayout);
         newProfileActionJDialogLayout.setHorizontalGroup_1(newProfileActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGroup_1(newProfileActionJDialogLayout.createSequentialGroup_0().addGroup_1(newProfileActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGroup_1(newProfileActionJDialogLayout.createSequentialGroup_0().addGap_3(93, 93, 93).addComponent_1(this.okNewProfileActionJButton)).addGroup_1(newProfileActionJDialogLayout.createSequentialGroup_0().addGap_3(75, 75, 75).addComponent_1(this.newProfileActionJLabel)).addGroup_1(newProfileActionJDialogLayout.createSequentialGroup_0().addGap_3(29, 29, 29).addComponent_4(this.newProfileActionJTextField, ::GroupLayout.staticGet_PREFERRED_SIZE(), 178, ::GroupLayout.staticGet_PREFERRED_SIZE()))).addContainerGap_2(34, ::Short.staticGet_MAX_VALUE())));
         newProfileActionJDialogLayout.setVerticalGroup_1(newProfileActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGroup_2(::GroupLayout.staticGet_Alignment().TRAILING, newProfileActionJDialogLayout.createSequentialGroup_0().addContainerGap_0().addComponent_1(this.newProfileActionJLabel).addGap_3(21, 21, 21).addComponent_4(this.newProfileActionJTextField, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE()).addPreferredGap_3(::LayoutStyle.staticGet_ComponentPlacement().RELATED, 20, ::Short.staticGet_MAX_VALUE()).addComponent_1(this.okNewProfileActionJButton).addContainerGap_0()));
         this.genericProfileActionsJPanel.setPreferredSize_1(::Dimension().jinit_Dimension_2(10000, 10000));
-        this.genericProfileActionsJList.addListSelectionListener_1((class(::ListSelectionListener) {
-            
-
-            function valueChanged_1(evt) {
-                this.genericProfileActionsJListValueChanged_1(evt);
-            }
-        })().jinit_ListSelectionListener_0());
+        this.genericProfileActionsJList.addListSelectionListener_1(::GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_2().jinit_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_2_1(this));
         this.genericProfileActionsJScrollPane.setViewportView_1(this.genericProfileActionsJList);
         this.newActionJButton.setText_1("New");
-        this.newActionJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.newActionJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.newActionJButton.addActionListener_1(::GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_3().jinit_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_3_1(this));
         this.deleteActionJButton.setText_1("Delete");
-        this.deleteActionJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.deleteActionJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.deleteActionJButton.addActionListener_1(::GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_4().jinit_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_4_1(this));
         this.saveJButton.setText_1("Save");
-        this.saveJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.saveJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.saveJButton.addActionListener_1(::GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_5().jinit_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_5_1(this));
         this.blankGenericProfileActionJPanel.setMinimumSize_1(::Dimension().jinit_Dimension_2(500, 300));
         local blankGenericProfileActionJPanelLayout = ::GroupLayout().jinit_GroupLayout_1(this.blankGenericProfileActionJPanel);
         this.blankGenericProfileActionJPanel.setLayout_1(blankGenericProfileActionJPanelLayout);
@@ -267,6 +237,126 @@
     function newActionJButtonActionPerformed_1(evt) {
         this.newProfileActionJDialog.setVisible_1(true);
     }
+}
+
+::GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile.actions";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.okNewProfileActionJButtonActionPerformed_1(evt);
+        }
+}
+
+::GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_2 <- class(::JObject) {
+    static jclassname = "GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_2";
+    static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile.actions";
+    static jinterfaces = " ListSelectionListener ";
+    jouter = null;
+
+    function initFields_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_2_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function valueChanged_1(evt) {
+            this.jouter.genericProfileActionsJListValueChanged_1(evt);
+        }
+}
+
+::GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_3 <- class(::JObject) {
+    static jclassname = "GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_3";
+    static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile.actions";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_3() {
+            ;
+    }
+        
+
+        function jinit_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_3_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_3();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.newActionJButtonActionPerformed_1(evt);
+        }
+}
+
+::GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_4 <- class(::JObject) {
+    static jclassname = "GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_4";
+    static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile.actions";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_4() {
+            ;
+    }
+        
+
+        function jinit_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_4_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_4();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.deleteActionJButtonActionPerformed_1(evt);
+        }
+}
+
+::GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_5 <- class(::JObject) {
+    static jclassname = "GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_5";
+    static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile.actions";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_5() {
+            ;
+    }
+        
+
+        function jinit_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_5_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_GenericProfileActionsJPanel_GenericProfileActionsJPanel_Anon_initComponents_5();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.saveJButtonActionPerformed_1(evt);
+        }
 }
 
 

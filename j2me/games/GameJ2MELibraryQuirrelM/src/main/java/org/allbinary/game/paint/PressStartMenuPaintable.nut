@@ -39,10 +39,10 @@
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         this.startString = ::StringUtil.getInstance_0().EMPTY_STRING;
         this.timeDelayHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(1100);
-        this.flash = false;
+        ;
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
-        this.beginWidth = 0;
-        this.line = 0;
+        ;
+        ;
     }
     
 
@@ -62,8 +62,8 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.beginWidth = ((graphics.getFont_0().stringWidth_1(this.startString) >> 1));
-        this.line = ((::jint(4 * ::MyFontProcessor.defaultCharWidth_1(font))) + ((font.getHeight_0() >> 1)));
+        this.beginWidth = ((graphics.getFont_0().stringWidth_1(this.startString) >> (1 & 31)));
+        this.line = ::jint((::jint(4 * ::MyFontProcessor.defaultCharWidth_1(font))) + ((font.getHeight_0() >> (1 & 31))));
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }
     

@@ -24,7 +24,7 @@
     intermissionEnableListener = null;
 
     function initFields_Intermission() {
-        this.enabled = false;
+        ;
         this.timeElapsedHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(0);
         this.intermissionEnableListener = ::NullIntermissionEnableListener.getInstance_0();
     }

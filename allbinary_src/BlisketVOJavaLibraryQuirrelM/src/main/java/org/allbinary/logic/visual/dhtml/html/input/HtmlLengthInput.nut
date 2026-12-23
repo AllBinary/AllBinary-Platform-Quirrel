@@ -27,8 +27,8 @@
     function initFields_HtmlLengthInput() {
         this.MAXLENGTH = "MAXLENGTH";
         this.SIZE = "SIZE";
-        this.length = null;
-        this.size = null;
+        ;
+        ;
     }
     
 
@@ -41,7 +41,7 @@
 
     function setMaxLength_1(length) {
         this.length = ::jnewstring(::jcall(length, "toString_0"));
-        this.addAttribute_2(this.MAXLENGTH, this.len());
+        this.addAttribute_2(this.MAXLENGTH, this.length);
     }
     
 

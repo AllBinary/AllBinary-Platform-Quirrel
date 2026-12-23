@@ -26,8 +26,8 @@
 
     function initFields_ImageComparatorConstraints() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.avoidVector = null;
-        this.maxNonMatchingPixelDeltas = 0;
+        ;
+        ;
         ;
     }
     

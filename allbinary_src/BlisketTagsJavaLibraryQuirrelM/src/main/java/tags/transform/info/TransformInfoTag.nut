@@ -34,17 +34,17 @@
 
     function initFields_TransformInfoTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.name = null;
-        this.storeName = null;
-        this.objectFile = null;
-        this.anyType = null;
-        this.objectConfigFile = null;
-        this.objectConfig = null;
-        this.templateFile = null;
-        this.template = null;
-        this.dataFile = null;
-        this.data = null;
-        this.type_ = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

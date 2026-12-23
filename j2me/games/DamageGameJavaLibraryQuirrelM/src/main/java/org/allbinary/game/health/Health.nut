@@ -24,8 +24,8 @@
     healthListenerInterface = null;
 
     function initFields_Health() {
-        this.health = 0;
-        this.maxHealth = 0;
+        ;
+        ;
         this.healthListenerInterface = ::NullHealthListener.staticGet_NULL_HEALTH_LISTENER();
     }
     function staticGet_NULL_HEALTH() {

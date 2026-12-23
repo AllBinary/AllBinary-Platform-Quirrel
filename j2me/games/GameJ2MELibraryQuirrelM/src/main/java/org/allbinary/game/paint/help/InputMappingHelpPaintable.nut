@@ -45,7 +45,7 @@
         this.keyMappingArray = ::jnewarray(0, null);
         this.actionBasicColor = ::BasicColorUtil.getInstance_0().ZERO_ARRAY;
         this.inputBasicColorArray = ::jnewarray2(0, 0, null);
-        this.selectedBasicColor = null;
+        ;
         this.updateMyFontProperties = ::UpdateMyFontProperties().jinit_UpdateMyFontProperties_0();
     }
     function staticGet_AND() {
@@ -122,7 +122,7 @@
             actionString = ::jcall(stringMaker.append_1(inputInfo[index]).append_1(this.commonSeps.COLON).append_1(this.commonSeps.SPACE).append_1(this.commonSeps.SPACE), "toString_0");
             updateMyFontProperties.actionStringArray[index] = actionString;
             stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
-            updateMyFontProperties.keymappingBeginWidthArray[index] = ((font.stringWidth_1(::jcall(stringMaker.append_1(updateMyFontProperties.actionStringArray[index]).append_1(keyMappings), "toString_0")) >> 1));
+            updateMyFontProperties.keymappingBeginWidthArray[index] = ((font.stringWidth_1(::jcall(stringMaker.append_1(updateMyFontProperties.actionStringArray[index]).append_1(keyMappings), "toString_0")) >> (1 & 31)));
             updateMyFontProperties.actionStringDeltaXArray[index] = font.stringWidth_1(actionString);
             size2 = list.size_0();
             updateMyFontProperties.inputDeltaXArray[index] = ::jnewarray(size2, 0);

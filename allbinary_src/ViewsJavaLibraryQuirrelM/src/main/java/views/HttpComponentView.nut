@@ -29,7 +29,7 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.abeClientInformation = ::ServiceClientInformationInterfaceFactory.getInstance_0();
         ;
-        this.transformDocumentInterface = null;
+        ;
         this.NO_TYPE = 0;
     }
     

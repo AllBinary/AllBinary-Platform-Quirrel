@@ -26,9 +26,9 @@
 
     function initFields_EmailInfo() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.basicEmailInfo = null;
-        this.htmlAttachment = null;
-        this.contentBase = null;
+        ;
+        ;
+        ;
     }
     
 

@@ -26,11 +26,11 @@
     shouldScale = false;
 
     function initFields_ScaleProperties() {
-        this.scaleX = 0.0;
-        this.scaleY = 0.0;
-        this.scaleWidth = 0;
-        this.scaleHeight = 0;
-        this.shouldScale = false;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
 
     function jinit_ScaleProperties_0() {

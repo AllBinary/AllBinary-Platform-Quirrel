@@ -27,8 +27,8 @@
 
     function initFields_AllBinaryLayer() {
         this.viewPositionEvent = ::ViewPositionEvent().jinit_ViewPositionEvent_1(this);
-        this.halfWidth = 0;
-        this.halfHeight = 0;
+        ;
+        ;
         ;
         this.viewPosition = ::ViewPositionBase.staticGet_NULL_VIEW_POSITION();
     }
@@ -130,6 +130,10 @@
     }
     
 
+    function release_0() {
+    }
+    
+
     function getX2_0() {
         return ::jint(this.getXP_0() + this.getWidth_0());
     }
@@ -171,7 +175,7 @@
     
 
     function getHalfDepth_0() {
-        return ::jint(::jint(this.getDepth_0()) / 2);
+        return (::jint(this.getDepth_0()) / 2);
     }
     
 

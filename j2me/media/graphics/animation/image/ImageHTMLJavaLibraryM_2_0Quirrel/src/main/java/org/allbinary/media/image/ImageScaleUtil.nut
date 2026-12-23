@@ -55,8 +55,8 @@
     
 
     function createImage3_8(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable) {
-        local scaleX = ::jtofloat(scaleNominatorX / scaleDenominatorX);
-        local scaleY = ::jtofloat(scaleNominatorY / scaleDenominatorY);
+        local scaleX = ::jtofloat((scaleDenominatorX != 0 ? scaleNominatorX / scaleDenominatorX : ::jfdiv(scaleNominatorX, scaleDenominatorX)));
+        local scaleY = ::jtofloat((scaleDenominatorY != 0 ? scaleNominatorY / scaleDenominatorY : ::jfdiv(scaleNominatorY, scaleDenominatorY)));
         return this.createImage_5(imageCache, originalImage, scaleX, scaleY, cached);
     }
     

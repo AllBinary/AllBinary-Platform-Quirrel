@@ -24,9 +24,9 @@
     iteration2 = 0;
 
     function initFields_MultipassState() {
-        this.step = 0;
-        this.iteration = 0;
-        this.iteration2 = 0;
+        ;
+        ;
+        ;
     }
 
     function jinit_MultipassState_0() {

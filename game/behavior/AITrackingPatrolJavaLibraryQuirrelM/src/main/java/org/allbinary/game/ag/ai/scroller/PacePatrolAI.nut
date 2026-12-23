@@ -25,7 +25,7 @@
 
     function initFields_PacePatrolAI() {
         ;
-        this.firingDistance = 0;
+        ;
         this.isFollowLimitedByTerrain = false;
     }
     
@@ -83,7 +83,7 @@
             local absXDistance = ::Math.abs_1(xDistance);
             local absYDistance = ::Math.abs_1(yDistance);
             if ((absYDistance <= 100)) {
-                if ((absXDistance < ::jint(this.getFiringDistance_0() / 2))) {
+                if ((absXDistance < (this.getFiringDistance_0() / 2))) {
                     directionCompositeInterface = this.getOwnerLayerInterface_0();
                     if (((xDistance < 0) && (directionCompositeInterface.getDirection_0() == directionFactory.RIGHT))) {
                         direction = directionFactory.RIGHT;

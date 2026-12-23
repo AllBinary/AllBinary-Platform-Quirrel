@@ -36,18 +36,18 @@
     componentFactory = null;
 
     function initFields_WindowsHardware() {
-        this.componentInterfaceVector = null;
-        this.videoInterfaceVector = null;
-        this.hardDriveControllerInterfaceVector = null;
-        this.cpuInterfaceVector = null;
-        this.usbInterfaceVector = null;
-        this.ethernetInterfaceVector = null;
-        this.multimediaInterfaceVector = null;
-        this.fireWireInterfaceVector = null;
-        this.bridgeInterfaceVector = null;
-        this.hardDriveInterfaceVector = null;
-        this.macInterfaceVector = null;
-        this.monitorInterfaceVector = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.NAME = "Windows Hardware Profile";
         this.MINHARDWARE = 0;
         this.componentFactory = ::ComponentFactory.getInstance_0();

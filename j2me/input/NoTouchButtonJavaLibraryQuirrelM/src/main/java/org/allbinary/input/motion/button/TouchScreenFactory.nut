@@ -24,8 +24,8 @@
     touchScreenType = null;
 
     function initFields_TouchScreenFactory() {
-        this.multiTouch = false;
-        this.touch = false;
+        ;
+        ;
         this.touchScreenType = ::TouchScreenTypesFactory.getInstance_0().NOTOUCH;
     }
     function staticGet_SINGLETON() {

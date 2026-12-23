@@ -23,719 +23,719 @@
     }
 }
 
-::attr <- class(::JObject) {
-    static jclassname = "attr";
+::R_attr <- class(::JObject) {
+    static jclassname = "R_attr";
     static jpackage = "org.allbinary.game.testgamedemo";
     static jinterfaces = " ";
 
-    function initFields_attr() {
+    function initFields_R_attr() {
     }
 
-    function jinit_attr_0() {
+    function jinit_R_attr_0() {
         ::JObject.jinit_JObject_0.call(this);
-        this.initFields_attr();
+        this.initFields_R_attr();
         return this;
     }
 }
 
-::drawable <- class(::JObject) {
-    static jclassname = "drawable";
+::R_drawable <- class(::JObject) {
+    static jclassname = "R_drawable";
     static jpackage = "org.allbinary.game.testgamedemo";
     static jinterfaces = " ";
 
-    function initFields_drawable() {
+    function initFields_R_drawable() {
     }
 
-    function jinit_drawable_0() {
+    function jinit_R_drawable_0() {
         ::JObject.jinit_JObject_0.call(this);
-        this.initFields_drawable();
+        this.initFields_R_drawable();
         return this;
     }
         function staticGet_testgamedemo_icon() {
-        if (!("drawable.testgamedemo_icon" in ::jstatic)) {
-            ::jstatic["drawable.testgamedemo_icon"] <- 0;
-            ::jstatic["drawable.testgamedemo_icon"] <- 0x7f020000;
+        if (!("R_drawable.testgamedemo_icon" in ::jstatic)) {
+            ::jstatic["R_drawable.testgamedemo_icon"] <- 0;
+            ::jstatic["R_drawable.testgamedemo_icon"] <- 0x7f020000;
         }
-        return ::jstatic["drawable.testgamedemo_icon"];
+        return ::jstatic["R_drawable.testgamedemo_icon"];
     }
     function staticSet_testgamedemo_icon(value) {
-        ::jstatic["drawable.testgamedemo_icon"] <- value;
+        ::jstatic["R_drawable.testgamedemo_icon"] <- value;
         return value;
     };
         function staticGet_testgamedemo_wait_256_by_256() {
-        if (!("drawable.testgamedemo_wait_256_by_256" in ::jstatic)) {
-            ::jstatic["drawable.testgamedemo_wait_256_by_256"] <- 0;
-            ::jstatic["drawable.testgamedemo_wait_256_by_256"] <- 0x7f020001;
+        if (!("R_drawable.testgamedemo_wait_256_by_256" in ::jstatic)) {
+            ::jstatic["R_drawable.testgamedemo_wait_256_by_256"] <- 0;
+            ::jstatic["R_drawable.testgamedemo_wait_256_by_256"] <- 0x7f020001;
         }
-        return ::jstatic["drawable.testgamedemo_wait_256_by_256"];
+        return ::jstatic["R_drawable.testgamedemo_wait_256_by_256"];
     }
     function staticSet_testgamedemo_wait_256_by_256(value) {
-        ::jstatic["drawable.testgamedemo_wait_256_by_256"] <- value;
+        ::jstatic["R_drawable.testgamedemo_wait_256_by_256"] <- value;
         return value;
     };
 }
 
-::id <- class(::JObject) {
-    static jclassname = "id";
+::R_id <- class(::JObject) {
+    static jclassname = "R_id";
     static jpackage = "org.allbinary.game.testgamedemo";
     static jinterfaces = " ";
 
-    function initFields_id() {
+    function initFields_R_id() {
     }
 
-    function jinit_id_0() {
+    function jinit_R_id_0() {
         ::JObject.jinit_JObject_0.call(this);
-        this.initFields_id();
+        this.initFields_R_id();
         return this;
     }
         function staticGet_ad_area_bottom() {
-        if (!("id.ad_area_bottom" in ::jstatic)) {
-            ::jstatic["id.ad_area_bottom"] <- 0;
-            ::jstatic["id.ad_area_bottom"] <- 0x7f060002;
+        if (!("R_id.ad_area_bottom" in ::jstatic)) {
+            ::jstatic["R_id.ad_area_bottom"] <- 0;
+            ::jstatic["R_id.ad_area_bottom"] <- 0x7f060002;
         }
-        return ::jstatic["id.ad_area_bottom"];
+        return ::jstatic["R_id.ad_area_bottom"];
     }
     function staticSet_ad_area_bottom(value) {
-        ::jstatic["id.ad_area_bottom"] <- value;
+        ::jstatic["R_id.ad_area_bottom"] <- value;
         return value;
     };
         function staticGet_ad_area_left() {
-        if (!("id.ad_area_left" in ::jstatic)) {
-            ::jstatic["id.ad_area_left"] <- 0;
-            ::jstatic["id.ad_area_left"] <- 0x7f060003;
+        if (!("R_id.ad_area_left" in ::jstatic)) {
+            ::jstatic["R_id.ad_area_left"] <- 0;
+            ::jstatic["R_id.ad_area_left"] <- 0x7f060003;
         }
-        return ::jstatic["id.ad_area_left"];
+        return ::jstatic["R_id.ad_area_left"];
     }
     function staticSet_ad_area_left(value) {
-        ::jstatic["id.ad_area_left"] <- value;
+        ::jstatic["R_id.ad_area_left"] <- value;
         return value;
     };
         function staticGet_ad_area_right() {
-        if (!("id.ad_area_right" in ::jstatic)) {
-            ::jstatic["id.ad_area_right"] <- 0;
-            ::jstatic["id.ad_area_right"] <- 0x7f060004;
+        if (!("R_id.ad_area_right" in ::jstatic)) {
+            ::jstatic["R_id.ad_area_right"] <- 0;
+            ::jstatic["R_id.ad_area_right"] <- 0x7f060004;
         }
-        return ::jstatic["id.ad_area_right"];
+        return ::jstatic["R_id.ad_area_right"];
     }
     function staticSet_ad_area_right(value) {
-        ::jstatic["id.ad_area_right"] <- value;
+        ::jstatic["R_id.ad_area_right"] <- value;
         return value;
     };
         function staticGet_ad_area_top() {
-        if (!("id.ad_area_top" in ::jstatic)) {
-            ::jstatic["id.ad_area_top"] <- 0;
-            ::jstatic["id.ad_area_top"] <- 0x7f060001;
+        if (!("R_id.ad_area_top" in ::jstatic)) {
+            ::jstatic["R_id.ad_area_top"] <- 0;
+            ::jstatic["R_id.ad_area_top"] <- 0x7f060001;
         }
-        return ::jstatic["id.ad_area_top"];
+        return ::jstatic["R_id.ad_area_top"];
     }
     function staticSet_ad_area_top(value) {
-        ::jstatic["id.ad_area_top"] <- value;
+        ::jstatic["R_id.ad_area_top"] <- value;
         return value;
     };
         function staticGet_testgamedemo() {
-        if (!("id.testgamedemo" in ::jstatic)) {
-            ::jstatic["id.testgamedemo"] <- 0;
-            ::jstatic["id.testgamedemo"] <- 0x7f060000;
+        if (!("R_id.testgamedemo" in ::jstatic)) {
+            ::jstatic["R_id.testgamedemo"] <- 0;
+            ::jstatic["R_id.testgamedemo"] <- 0x7f060000;
         }
-        return ::jstatic["id.testgamedemo"];
+        return ::jstatic["R_id.testgamedemo"];
     }
     function staticSet_testgamedemo(value) {
-        ::jstatic["id.testgamedemo"] <- value;
+        ::jstatic["R_id.testgamedemo"] <- value;
         return value;
     };
         function staticGet_testgamedemo_gl() {
-        if (!("id.testgamedemo_gl" in ::jstatic)) {
-            ::jstatic["id.testgamedemo_gl"] <- 0;
-            ::jstatic["id.testgamedemo_gl"] <- 0x7f060005;
+        if (!("R_id.testgamedemo_gl" in ::jstatic)) {
+            ::jstatic["R_id.testgamedemo_gl"] <- 0;
+            ::jstatic["R_id.testgamedemo_gl"] <- 0x7f060005;
         }
-        return ::jstatic["id.testgamedemo_gl"];
+        return ::jstatic["R_id.testgamedemo_gl"];
     }
     function staticSet_testgamedemo_gl(value) {
-        ::jstatic["id.testgamedemo_gl"] <- value;
+        ::jstatic["R_id.testgamedemo_gl"] <- value;
         return value;
     };
 }
 
-::layout <- class(::JObject) {
-    static jclassname = "layout";
+::R_layout <- class(::JObject) {
+    static jclassname = "R_layout";
     static jpackage = "org.allbinary.game.testgamedemo";
     static jinterfaces = " ";
 
-    function initFields_layout() {
+    function initFields_R_layout() {
     }
 
-    function jinit_layout_0() {
+    function jinit_R_layout_0() {
         ::JObject.jinit_JObject_0.call(this);
-        this.initFields_layout();
+        this.initFields_R_layout();
         return this;
     }
         function staticGet_testgamedemo_ad_overlay_layout() {
-        if (!("layout.testgamedemo_ad_overlay_layout" in ::jstatic)) {
-            ::jstatic["layout.testgamedemo_ad_overlay_layout"] <- 0;
-            ::jstatic["layout.testgamedemo_ad_overlay_layout"] <- 0x7f030000;
+        if (!("R_layout.testgamedemo_ad_overlay_layout" in ::jstatic)) {
+            ::jstatic["R_layout.testgamedemo_ad_overlay_layout"] <- 0;
+            ::jstatic["R_layout.testgamedemo_ad_overlay_layout"] <- 0x7f030000;
         }
-        return ::jstatic["layout.testgamedemo_ad_overlay_layout"];
+        return ::jstatic["R_layout.testgamedemo_ad_overlay_layout"];
     }
     function staticSet_testgamedemo_ad_overlay_layout(value) {
-        ::jstatic["layout.testgamedemo_ad_overlay_layout"] <- value;
+        ::jstatic["R_layout.testgamedemo_ad_overlay_layout"] <- value;
         return value;
     };
         function staticGet_testgamedemo_gl_layout() {
-        if (!("layout.testgamedemo_gl_layout" in ::jstatic)) {
-            ::jstatic["layout.testgamedemo_gl_layout"] <- 0;
-            ::jstatic["layout.testgamedemo_gl_layout"] <- 0x7f030001;
+        if (!("R_layout.testgamedemo_gl_layout" in ::jstatic)) {
+            ::jstatic["R_layout.testgamedemo_gl_layout"] <- 0;
+            ::jstatic["R_layout.testgamedemo_gl_layout"] <- 0x7f030001;
         }
-        return ::jstatic["layout.testgamedemo_gl_layout"];
+        return ::jstatic["R_layout.testgamedemo_gl_layout"];
     }
     function staticSet_testgamedemo_gl_layout(value) {
-        ::jstatic["layout.testgamedemo_gl_layout"] <- value;
+        ::jstatic["R_layout.testgamedemo_gl_layout"] <- value;
         return value;
     };
         function staticGet_testgamedemo_layout() {
-        if (!("layout.testgamedemo_layout" in ::jstatic)) {
-            ::jstatic["layout.testgamedemo_layout"] <- 0;
-            ::jstatic["layout.testgamedemo_layout"] <- 0x7f030002;
+        if (!("R_layout.testgamedemo_layout" in ::jstatic)) {
+            ::jstatic["R_layout.testgamedemo_layout"] <- 0;
+            ::jstatic["R_layout.testgamedemo_layout"] <- 0x7f030002;
         }
-        return ::jstatic["layout.testgamedemo_layout"];
+        return ::jstatic["R_layout.testgamedemo_layout"];
     }
     function staticSet_testgamedemo_layout(value) {
-        ::jstatic["layout.testgamedemo_layout"] <- value;
+        ::jstatic["R_layout.testgamedemo_layout"] <- value;
         return value;
     };
 }
 
-::raw <- class(::JObject) {
-    static jclassname = "raw";
+::R_raw <- class(::JObject) {
+    static jclassname = "R_raw";
     static jpackage = "org.allbinary.game.testgamedemo";
     static jinterfaces = " ";
 
-    function initFields_raw() {
+    function initFields_R_raw() {
     }
 
-    function jinit_raw_0() {
+    function jinit_R_raw_0() {
         ::JObject.jinit_JObject_0.call(this);
-        this.initFields_raw();
+        this.initFields_R_raw();
         return this;
     }
         function staticGet_error() {
-        if (!("raw.error" in ::jstatic)) {
-            ::jstatic["raw.error"] <- 0;
-            ::jstatic["raw.error"] <- 0x7f040000;
+        if (!("R_raw.error" in ::jstatic)) {
+            ::jstatic["R_raw.error"] <- 0;
+            ::jstatic["R_raw.error"] <- 0x7f040000;
         }
-        return ::jstatic["raw.error"];
+        return ::jstatic["R_raw.error"];
     }
     function staticSet_error(value) {
-        ::jstatic["raw.error"] <- value;
+        ::jstatic["R_raw.error"] <- value;
         return value;
     };
         function staticGet_licenseinitdata() {
-        if (!("raw.licenseinitdata" in ::jstatic)) {
-            ::jstatic["raw.licenseinitdata"] <- 0;
-            ::jstatic["raw.licenseinitdata"] <- 0x7f040001;
+        if (!("R_raw.licenseinitdata" in ::jstatic)) {
+            ::jstatic["R_raw.licenseinitdata"] <- 0;
+            ::jstatic["R_raw.licenseinitdata"] <- 0x7f040001;
         }
-        return ::jstatic["raw.licenseinitdata"];
+        return ::jstatic["R_raw.licenseinitdata"];
     }
     function staticSet_licenseinitdata(value) {
-        ::jstatic["raw.licenseinitdata"] <- value;
+        ::jstatic["R_raw.licenseinitdata"] <- value;
         return value;
     };
         function staticGet_partner() {
-        if (!("raw.partner" in ::jstatic)) {
-            ::jstatic["raw.partner"] <- 0;
-            ::jstatic["raw.partner"] <- 0x7f040002;
+        if (!("R_raw.partner" in ::jstatic)) {
+            ::jstatic["R_raw.partner"] <- 0;
+            ::jstatic["R_raw.partner"] <- 0x7f040002;
         }
-        return ::jstatic["raw.partner"];
+        return ::jstatic["R_raw.partner"];
     }
     function staticSet_partner(value) {
-        ::jstatic["raw.partner"] <- value;
+        ::jstatic["R_raw.partner"] <- value;
         return value;
     };
         function staticGet_select() {
-        if (!("raw.select" in ::jstatic)) {
-            ::jstatic["raw.select"] <- 0;
-            ::jstatic["raw.select"] <- 0x7f040003;
+        if (!("R_raw.select" in ::jstatic)) {
+            ::jstatic["R_raw.select"] <- 0;
+            ::jstatic["R_raw.select"] <- 0x7f040003;
         }
-        return ::jstatic["raw.select"];
+        return ::jstatic["R_raw.select"];
     }
     function staticSet_select(value) {
-        ::jstatic["raw.select"] <- value;
+        ::jstatic["R_raw.select"] <- value;
         return value;
     };
         function staticGet_test() {
-        if (!("raw.test" in ::jstatic)) {
-            ::jstatic["raw.test"] <- 0;
-            ::jstatic["raw.test"] <- 0x7f040004;
+        if (!("R_raw.test" in ::jstatic)) {
+            ::jstatic["R_raw.test"] <- 0;
+            ::jstatic["R_raw.test"] <- 0x7f040004;
         }
-        return ::jstatic["raw.test"];
+        return ::jstatic["R_raw.test"];
     }
     function staticSet_test(value) {
-        ::jstatic["raw.test"] <- value;
+        ::jstatic["R_raw.test"] <- value;
         return value;
     };
         function staticGet_testgamedemo_wait_256_by_256() {
-        if (!("raw.testgamedemo_wait_256_by_256" in ::jstatic)) {
-            ::jstatic["raw.testgamedemo_wait_256_by_256"] <- 0;
-            ::jstatic["raw.testgamedemo_wait_256_by_256"] <- 0x7f040005;
+        if (!("R_raw.testgamedemo_wait_256_by_256" in ::jstatic)) {
+            ::jstatic["R_raw.testgamedemo_wait_256_by_256"] <- 0;
+            ::jstatic["R_raw.testgamedemo_wait_256_by_256"] <- 0x7f040005;
         }
-        return ::jstatic["raw.testgamedemo_wait_256_by_256"];
+        return ::jstatic["R_raw.testgamedemo_wait_256_by_256"];
     }
     function staticSet_testgamedemo_wait_256_by_256(value) {
-        ::jstatic["raw.testgamedemo_wait_256_by_256"] <- value;
+        ::jstatic["R_raw.testgamedemo_wait_256_by_256"] <- value;
         return value;
     };
         function staticGet_ouya_a() {
-        if (!("raw.ouya_a" in ::jstatic)) {
-            ::jstatic["raw.ouya_a"] <- 0;
-            ::jstatic["raw.ouya_a"] <- 0x7f040012;
+        if (!("R_raw.ouya_a" in ::jstatic)) {
+            ::jstatic["R_raw.ouya_a"] <- 0;
+            ::jstatic["R_raw.ouya_a"] <- 0x7f040012;
         }
-        return ::jstatic["raw.ouya_a"];
+        return ::jstatic["R_raw.ouya_a"];
     }
     function staticSet_ouya_a(value) {
-        ::jstatic["raw.ouya_a"] <- value;
+        ::jstatic["R_raw.ouya_a"] <- value;
         return value;
     };
         function staticGet_ouya_key() {
-        if (!("raw.ouya_key" in ::jstatic)) {
-            ::jstatic["raw.ouya_key"] <- 0;
-            ::jstatic["raw.ouya_key"] <- 0x7f040013;
+        if (!("R_raw.ouya_key" in ::jstatic)) {
+            ::jstatic["R_raw.ouya_key"] <- 0;
+            ::jstatic["R_raw.ouya_key"] <- 0x7f040013;
         }
-        return ::jstatic["raw.ouya_key"];
+        return ::jstatic["R_raw.ouya_key"];
     }
     function staticSet_ouya_key(value) {
-        ::jstatic["raw.ouya_key"] <- value;
+        ::jstatic["R_raw.ouya_key"] <- value;
         return value;
     };
         function staticGet_ouya_o() {
-        if (!("raw.ouya_o" in ::jstatic)) {
-            ::jstatic["raw.ouya_o"] <- 0;
-            ::jstatic["raw.ouya_o"] <- 0x7f040014;
+        if (!("R_raw.ouya_o" in ::jstatic)) {
+            ::jstatic["R_raw.ouya_o"] <- 0;
+            ::jstatic["R_raw.ouya_o"] <- 0x7f040014;
         }
-        return ::jstatic["raw.ouya_o"];
+        return ::jstatic["R_raw.ouya_o"];
     }
     function staticSet_ouya_o(value) {
-        ::jstatic["raw.ouya_o"] <- value;
+        ::jstatic["R_raw.ouya_o"] <- value;
         return value;
     };
         function staticGet_ouya_u() {
-        if (!("raw.ouya_u" in ::jstatic)) {
-            ::jstatic["raw.ouya_u"] <- 0;
-            ::jstatic["raw.ouya_u"] <- 0x7f040015;
+        if (!("R_raw.ouya_u" in ::jstatic)) {
+            ::jstatic["R_raw.ouya_u"] <- 0;
+            ::jstatic["R_raw.ouya_u"] <- 0x7f040015;
         }
-        return ::jstatic["raw.ouya_u"];
+        return ::jstatic["R_raw.ouya_u"];
     }
     function staticSet_ouya_u(value) {
-        ::jstatic["raw.ouya_u"] <- value;
+        ::jstatic["R_raw.ouya_u"] <- value;
         return value;
     };
         function staticGet_ouya_y() {
-        if (!("raw.ouya_y" in ::jstatic)) {
-            ::jstatic["raw.ouya_y"] <- 0;
-            ::jstatic["raw.ouya_y"] <- 0x7f040016;
+        if (!("R_raw.ouya_y" in ::jstatic)) {
+            ::jstatic["R_raw.ouya_y"] <- 0;
+            ::jstatic["R_raw.ouya_y"] <- 0x7f040016;
         }
-        return ::jstatic["raw.ouya_y"];
+        return ::jstatic["R_raw.ouya_y"];
     }
     function staticSet_ouya_y(value) {
-        ::jstatic["raw.ouya_y"] <- value;
+        ::jstatic["R_raw.ouya_y"] <- value;
         return value;
     };
         function staticGet_touch_button_128_by_128() {
-        if (!("raw.touch_button_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_128_by_128"] <- 0x7f040026;
+        if (!("R_raw.touch_button_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_128_by_128"] <- 0x7f040026;
         }
-        return ::jstatic["raw.touch_button_128_by_128"];
+        return ::jstatic["R_raw.touch_button_128_by_128"];
     }
     function staticSet_touch_button_128_by_128(value) {
-        ::jstatic["raw.touch_button_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_64_by_64() {
-        if (!("raw.touch_button_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_64_by_64"] <- 0x7f040027;
+        if (!("R_raw.touch_button_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_64_by_64"] <- 0x7f040027;
         }
-        return ::jstatic["raw.touch_button_64_by_64"];
+        return ::jstatic["R_raw.touch_button_64_by_64"];
     }
     function staticSet_touch_button_64_by_64(value) {
-        ::jstatic["raw.touch_button_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_create_128_by_128() {
-        if (!("raw.touch_button_create_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_create_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_create_128_by_128"] <- 0x7f040028;
+        if (!("R_raw.touch_button_create_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_create_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_create_128_by_128"] <- 0x7f040028;
         }
-        return ::jstatic["raw.touch_button_create_128_by_128"];
+        return ::jstatic["R_raw.touch_button_create_128_by_128"];
     }
     function staticSet_touch_button_create_128_by_128(value) {
-        ::jstatic["raw.touch_button_create_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_create_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_create_64_by_64() {
-        if (!("raw.touch_button_create_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_create_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_create_64_by_64"] <- 0x7f040029;
+        if (!("R_raw.touch_button_create_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_create_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_create_64_by_64"] <- 0x7f040029;
         }
-        return ::jstatic["raw.touch_button_create_64_by_64"];
+        return ::jstatic["R_raw.touch_button_create_64_by_64"];
     }
     function staticSet_touch_button_create_64_by_64(value) {
-        ::jstatic["raw.touch_button_create_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_create_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_down_arrow_128_by_128() {
-        if (!("raw.touch_button_down_arrow_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_down_arrow_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_down_arrow_128_by_128"] <- 0x7f04002a;
+        if (!("R_raw.touch_button_down_arrow_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_down_arrow_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_down_arrow_128_by_128"] <- 0x7f04002a;
         }
-        return ::jstatic["raw.touch_button_down_arrow_128_by_128"];
+        return ::jstatic["R_raw.touch_button_down_arrow_128_by_128"];
     }
     function staticSet_touch_button_down_arrow_128_by_128(value) {
-        ::jstatic["raw.touch_button_down_arrow_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_down_arrow_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_down_arrow_64_by_64() {
-        if (!("raw.touch_button_down_arrow_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_down_arrow_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_down_arrow_64_by_64"] <- 0x7f04002b;
+        if (!("R_raw.touch_button_down_arrow_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_down_arrow_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_down_arrow_64_by_64"] <- 0x7f04002b;
         }
-        return ::jstatic["raw.touch_button_down_arrow_64_by_64"];
+        return ::jstatic["R_raw.touch_button_down_arrow_64_by_64"];
     }
     function staticSet_touch_button_down_arrow_64_by_64(value) {
-        ::jstatic["raw.touch_button_down_arrow_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_down_arrow_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_generic_action_128_by_128() {
-        if (!("raw.touch_button_generic_action_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_generic_action_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_generic_action_128_by_128"] <- 0x7f04002c;
+        if (!("R_raw.touch_button_generic_action_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_generic_action_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_generic_action_128_by_128"] <- 0x7f04002c;
         }
-        return ::jstatic["raw.touch_button_generic_action_128_by_128"];
+        return ::jstatic["R_raw.touch_button_generic_action_128_by_128"];
     }
     function staticSet_touch_button_generic_action_128_by_128(value) {
-        ::jstatic["raw.touch_button_generic_action_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_generic_action_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_generic_action_64_by_64() {
-        if (!("raw.touch_button_generic_action_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_generic_action_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_generic_action_64_by_64"] <- 0x7f04002d;
+        if (!("R_raw.touch_button_generic_action_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_generic_action_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_generic_action_64_by_64"] <- 0x7f04002d;
         }
-        return ::jstatic["raw.touch_button_generic_action_64_by_64"];
+        return ::jstatic["R_raw.touch_button_generic_action_64_by_64"];
     }
     function staticSet_touch_button_generic_action_64_by_64(value) {
-        ::jstatic["raw.touch_button_generic_action_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_generic_action_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_join_128_by_128() {
-        if (!("raw.touch_button_join_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_join_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_join_128_by_128"] <- 0x7f04002e;
+        if (!("R_raw.touch_button_join_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_join_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_join_128_by_128"] <- 0x7f04002e;
         }
-        return ::jstatic["raw.touch_button_join_128_by_128"];
+        return ::jstatic["R_raw.touch_button_join_128_by_128"];
     }
     function staticSet_touch_button_join_128_by_128(value) {
-        ::jstatic["raw.touch_button_join_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_join_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_join_64_by_64() {
-        if (!("raw.touch_button_join_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_join_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_join_64_by_64"] <- 0x7f04002f;
+        if (!("R_raw.touch_button_join_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_join_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_join_64_by_64"] <- 0x7f04002f;
         }
-        return ::jstatic["raw.touch_button_join_64_by_64"];
+        return ::jstatic["R_raw.touch_button_join_64_by_64"];
     }
     function staticSet_touch_button_join_64_by_64(value) {
-        ::jstatic["raw.touch_button_join_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_join_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_leave_128_by_128() {
-        if (!("raw.touch_button_leave_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_leave_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_leave_128_by_128"] <- 0x7f040030;
+        if (!("R_raw.touch_button_leave_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_leave_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_leave_128_by_128"] <- 0x7f040030;
         }
-        return ::jstatic["raw.touch_button_leave_128_by_128"];
+        return ::jstatic["R_raw.touch_button_leave_128_by_128"];
     }
     function staticSet_touch_button_leave_128_by_128(value) {
-        ::jstatic["raw.touch_button_leave_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_leave_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_leave_64_by_64() {
-        if (!("raw.touch_button_leave_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_leave_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_leave_64_by_64"] <- 0x7f040031;
+        if (!("R_raw.touch_button_leave_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_leave_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_leave_64_by_64"] <- 0x7f040031;
         }
-        return ::jstatic["raw.touch_button_leave_64_by_64"];
+        return ::jstatic["R_raw.touch_button_leave_64_by_64"];
     }
     function staticSet_touch_button_leave_64_by_64(value) {
-        ::jstatic["raw.touch_button_leave_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_leave_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_login_128_by_128() {
-        if (!("raw.touch_button_login_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_login_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_login_128_by_128"] <- 0x7f040032;
+        if (!("R_raw.touch_button_login_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_login_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_login_128_by_128"] <- 0x7f040032;
         }
-        return ::jstatic["raw.touch_button_login_128_by_128"];
+        return ::jstatic["R_raw.touch_button_login_128_by_128"];
     }
     function staticSet_touch_button_login_128_by_128(value) {
-        ::jstatic["raw.touch_button_login_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_login_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_login_64_by_64() {
-        if (!("raw.touch_button_login_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_login_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_login_64_by_64"] <- 0x7f040033;
+        if (!("R_raw.touch_button_login_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_login_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_login_64_by_64"] <- 0x7f040033;
         }
-        return ::jstatic["raw.touch_button_login_64_by_64"];
+        return ::jstatic["R_raw.touch_button_login_64_by_64"];
     }
     function staticSet_touch_button_login_64_by_64(value) {
-        ::jstatic["raw.touch_button_login_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_login_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_next_128_by_128() {
-        if (!("raw.touch_button_next_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_next_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_next_128_by_128"] <- 0x7f040034;
+        if (!("R_raw.touch_button_next_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_next_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_next_128_by_128"] <- 0x7f040034;
         }
-        return ::jstatic["raw.touch_button_next_128_by_128"];
+        return ::jstatic["R_raw.touch_button_next_128_by_128"];
     }
     function staticSet_touch_button_next_128_by_128(value) {
-        ::jstatic["raw.touch_button_next_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_next_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_next_64_by_64() {
-        if (!("raw.touch_button_next_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_next_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_next_64_by_64"] <- 0x7f040035;
+        if (!("R_raw.touch_button_next_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_next_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_next_64_by_64"] <- 0x7f040035;
         }
-        return ::jstatic["raw.touch_button_next_64_by_64"];
+        return ::jstatic["R_raw.touch_button_next_64_by_64"];
     }
     function staticSet_touch_button_next_64_by_64(value) {
-        ::jstatic["raw.touch_button_next_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_next_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_refresh_128_by_128() {
-        if (!("raw.touch_button_refresh_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_refresh_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_refresh_128_by_128"] <- 0x7f040036;
+        if (!("R_raw.touch_button_refresh_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_refresh_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_refresh_128_by_128"] <- 0x7f040036;
         }
-        return ::jstatic["raw.touch_button_refresh_128_by_128"];
+        return ::jstatic["R_raw.touch_button_refresh_128_by_128"];
     }
     function staticSet_touch_button_refresh_128_by_128(value) {
-        ::jstatic["raw.touch_button_refresh_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_refresh_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_refresh_64_by_64() {
-        if (!("raw.touch_button_refresh_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_refresh_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_refresh_64_by_64"] <- 0x7f040037;
+        if (!("R_raw.touch_button_refresh_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_refresh_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_refresh_64_by_64"] <- 0x7f040037;
         }
-        return ::jstatic["raw.touch_button_refresh_64_by_64"];
+        return ::jstatic["R_raw.touch_button_refresh_64_by_64"];
     }
     function staticSet_touch_button_refresh_64_by_64(value) {
-        ::jstatic["raw.touch_button_refresh_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_refresh_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_start_128_by_128() {
-        if (!("raw.touch_button_start_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_start_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_start_128_by_128"] <- 0x7f040038;
+        if (!("R_raw.touch_button_start_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_start_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_start_128_by_128"] <- 0x7f040038;
         }
-        return ::jstatic["raw.touch_button_start_128_by_128"];
+        return ::jstatic["R_raw.touch_button_start_128_by_128"];
     }
     function staticSet_touch_button_start_128_by_128(value) {
-        ::jstatic["raw.touch_button_start_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_start_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_start_64_by_64() {
-        if (!("raw.touch_button_start_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_start_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_start_64_by_64"] <- 0x7f040039;
+        if (!("R_raw.touch_button_start_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_start_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_start_64_by_64"] <- 0x7f040039;
         }
-        return ::jstatic["raw.touch_button_start_64_by_64"];
+        return ::jstatic["R_raw.touch_button_start_64_by_64"];
     }
     function staticSet_touch_button_start_64_by_64(value) {
-        ::jstatic["raw.touch_button_start_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_start_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_add_local_player_128_by_128() {
-        if (!("raw.touch_button_add_local_player_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_add_local_player_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_add_local_player_128_by_128"] <- 0x7f040038;
+        if (!("R_raw.touch_button_add_local_player_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_add_local_player_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_add_local_player_128_by_128"] <- 0x7f040038;
         }
-        return ::jstatic["raw.touch_button_add_local_player_128_by_128"];
+        return ::jstatic["R_raw.touch_button_add_local_player_128_by_128"];
     }
     function staticSet_touch_button_add_local_player_128_by_128(value) {
-        ::jstatic["raw.touch_button_add_local_player_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_add_local_player_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_add_local_player_64_by_64() {
-        if (!("raw.touch_button_add_local_player_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_add_local_player_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_add_local_player_64_by_64"] <- 0x7f040039;
+        if (!("R_raw.touch_button_add_local_player_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_add_local_player_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_add_local_player_64_by_64"] <- 0x7f040039;
         }
-        return ::jstatic["raw.touch_button_add_local_player_64_by_64"];
+        return ::jstatic["R_raw.touch_button_add_local_player_64_by_64"];
     }
     function staticSet_touch_button_add_local_player_64_by_64(value) {
-        ::jstatic["raw.touch_button_add_local_player_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_add_local_player_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_strafe_left_arrow_128_by_128() {
-        if (!("raw.touch_button_strafe_left_arrow_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_strafe_left_arrow_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_strafe_left_arrow_128_by_128"] <- 0x7f04003a;
+        if (!("R_raw.touch_button_strafe_left_arrow_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_strafe_left_arrow_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_strafe_left_arrow_128_by_128"] <- 0x7f04003a;
         }
-        return ::jstatic["raw.touch_button_strafe_left_arrow_128_by_128"];
+        return ::jstatic["R_raw.touch_button_strafe_left_arrow_128_by_128"];
     }
     function staticSet_touch_button_strafe_left_arrow_128_by_128(value) {
-        ::jstatic["raw.touch_button_strafe_left_arrow_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_strafe_left_arrow_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_strafe_left_arrow_64_by_64() {
-        if (!("raw.touch_button_strafe_left_arrow_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_strafe_left_arrow_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_strafe_left_arrow_64_by_64"] <- 0x7f04003b;
+        if (!("R_raw.touch_button_strafe_left_arrow_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_strafe_left_arrow_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_strafe_left_arrow_64_by_64"] <- 0x7f04003b;
         }
-        return ::jstatic["raw.touch_button_strafe_left_arrow_64_by_64"];
+        return ::jstatic["R_raw.touch_button_strafe_left_arrow_64_by_64"];
     }
     function staticSet_touch_button_strafe_left_arrow_64_by_64(value) {
-        ::jstatic["raw.touch_button_strafe_left_arrow_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_strafe_left_arrow_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_strafe_right_arrow_128_by_128() {
-        if (!("raw.touch_button_strafe_right_arrow_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_strafe_right_arrow_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_strafe_right_arrow_128_by_128"] <- 0x7f04003c;
+        if (!("R_raw.touch_button_strafe_right_arrow_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_strafe_right_arrow_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_strafe_right_arrow_128_by_128"] <- 0x7f04003c;
         }
-        return ::jstatic["raw.touch_button_strafe_right_arrow_128_by_128"];
+        return ::jstatic["R_raw.touch_button_strafe_right_arrow_128_by_128"];
     }
     function staticSet_touch_button_strafe_right_arrow_128_by_128(value) {
-        ::jstatic["raw.touch_button_strafe_right_arrow_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_strafe_right_arrow_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_strafe_right_arrow_64_by_64() {
-        if (!("raw.touch_button_strafe_right_arrow_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_strafe_right_arrow_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_strafe_right_arrow_64_by_64"] <- 0x7f04003d;
+        if (!("R_raw.touch_button_strafe_right_arrow_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_strafe_right_arrow_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_strafe_right_arrow_64_by_64"] <- 0x7f04003d;
         }
-        return ::jstatic["raw.touch_button_strafe_right_arrow_64_by_64"];
+        return ::jstatic["R_raw.touch_button_strafe_right_arrow_64_by_64"];
     }
     function staticSet_touch_button_strafe_right_arrow_64_by_64(value) {
-        ::jstatic["raw.touch_button_strafe_right_arrow_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_strafe_right_arrow_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_turn_left_arrow_128_by_128() {
-        if (!("raw.touch_button_turn_left_arrow_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_turn_left_arrow_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_turn_left_arrow_128_by_128"] <- 0x7f04003e;
+        if (!("R_raw.touch_button_turn_left_arrow_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_turn_left_arrow_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_turn_left_arrow_128_by_128"] <- 0x7f04003e;
         }
-        return ::jstatic["raw.touch_button_turn_left_arrow_128_by_128"];
+        return ::jstatic["R_raw.touch_button_turn_left_arrow_128_by_128"];
     }
     function staticSet_touch_button_turn_left_arrow_128_by_128(value) {
-        ::jstatic["raw.touch_button_turn_left_arrow_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_turn_left_arrow_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_turn_left_arrow_64_by_64() {
-        if (!("raw.touch_button_turn_left_arrow_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_turn_left_arrow_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_turn_left_arrow_64_by_64"] <- 0x7f04003f;
+        if (!("R_raw.touch_button_turn_left_arrow_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_turn_left_arrow_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_turn_left_arrow_64_by_64"] <- 0x7f04003f;
         }
-        return ::jstatic["raw.touch_button_turn_left_arrow_64_by_64"];
+        return ::jstatic["R_raw.touch_button_turn_left_arrow_64_by_64"];
     }
     function staticSet_touch_button_turn_left_arrow_64_by_64(value) {
-        ::jstatic["raw.touch_button_turn_left_arrow_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_turn_left_arrow_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_turn_right_arrow_128_by_128() {
-        if (!("raw.touch_button_turn_right_arrow_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_turn_right_arrow_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_turn_right_arrow_128_by_128"] <- 0x7f040040;
+        if (!("R_raw.touch_button_turn_right_arrow_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_turn_right_arrow_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_turn_right_arrow_128_by_128"] <- 0x7f040040;
         }
-        return ::jstatic["raw.touch_button_turn_right_arrow_128_by_128"];
+        return ::jstatic["R_raw.touch_button_turn_right_arrow_128_by_128"];
     }
     function staticSet_touch_button_turn_right_arrow_128_by_128(value) {
-        ::jstatic["raw.touch_button_turn_right_arrow_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_turn_right_arrow_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_turn_right_arrow_64_by_64() {
-        if (!("raw.touch_button_turn_right_arrow_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_turn_right_arrow_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_turn_right_arrow_64_by_64"] <- 0x7f040041;
+        if (!("R_raw.touch_button_turn_right_arrow_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_turn_right_arrow_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_turn_right_arrow_64_by_64"] <- 0x7f040041;
         }
-        return ::jstatic["raw.touch_button_turn_right_arrow_64_by_64"];
+        return ::jstatic["R_raw.touch_button_turn_right_arrow_64_by_64"];
     }
     function staticSet_touch_button_turn_right_arrow_64_by_64(value) {
-        ::jstatic["raw.touch_button_turn_right_arrow_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_turn_right_arrow_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_up_arrow_128_by_128() {
-        if (!("raw.touch_button_up_arrow_128_by_128" in ::jstatic)) {
-            ::jstatic["raw.touch_button_up_arrow_128_by_128"] <- 0;
-            ::jstatic["raw.touch_button_up_arrow_128_by_128"] <- 0x7f040042;
+        if (!("R_raw.touch_button_up_arrow_128_by_128" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_up_arrow_128_by_128"] <- 0;
+            ::jstatic["R_raw.touch_button_up_arrow_128_by_128"] <- 0x7f040042;
         }
-        return ::jstatic["raw.touch_button_up_arrow_128_by_128"];
+        return ::jstatic["R_raw.touch_button_up_arrow_128_by_128"];
     }
     function staticSet_touch_button_up_arrow_128_by_128(value) {
-        ::jstatic["raw.touch_button_up_arrow_128_by_128"] <- value;
+        ::jstatic["R_raw.touch_button_up_arrow_128_by_128"] <- value;
         return value;
     };
         function staticGet_touch_button_up_arrow_64_by_64() {
-        if (!("raw.touch_button_up_arrow_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_up_arrow_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_up_arrow_64_by_64"] <- 0x7f040043;
+        if (!("R_raw.touch_button_up_arrow_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_up_arrow_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_up_arrow_64_by_64"] <- 0x7f040043;
         }
-        return ::jstatic["raw.touch_button_up_arrow_64_by_64"];
+        return ::jstatic["R_raw.touch_button_up_arrow_64_by_64"];
     }
     function staticSet_touch_button_up_arrow_64_by_64(value) {
-        ::jstatic["raw.touch_button_up_arrow_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_up_arrow_64_by_64"] <- value;
         return value;
     };
         function staticGet_touch_button_generic_action_arrow_64_by_64() {
-        if (!("raw.touch_button_generic_action_arrow_64_by_64" in ::jstatic)) {
-            ::jstatic["raw.touch_button_generic_action_arrow_64_by_64"] <- 0;
-            ::jstatic["raw.touch_button_generic_action_arrow_64_by_64"] <- 0x7f040009;
+        if (!("R_raw.touch_button_generic_action_arrow_64_by_64" in ::jstatic)) {
+            ::jstatic["R_raw.touch_button_generic_action_arrow_64_by_64"] <- 0;
+            ::jstatic["R_raw.touch_button_generic_action_arrow_64_by_64"] <- 0x7f040009;
         }
-        return ::jstatic["raw.touch_button_generic_action_arrow_64_by_64"];
+        return ::jstatic["R_raw.touch_button_generic_action_arrow_64_by_64"];
     }
     function staticSet_touch_button_generic_action_arrow_64_by_64(value) {
-        ::jstatic["raw.touch_button_generic_action_arrow_64_by_64"] <- value;
+        ::jstatic["R_raw.touch_button_generic_action_arrow_64_by_64"] <- value;
         return value;
     };
 }
 
-::string <- class(::JObject) {
-    static jclassname = "string";
+::R_string <- class(::JObject) {
+    static jclassname = "R_string";
     static jpackage = "org.allbinary.game.testgamedemo";
     static jinterfaces = " ";
 
-    function initFields_string() {
+    function initFields_R_string() {
     }
 
-    function jinit_string_0() {
+    function jinit_R_string_0() {
         ::JObject.jinit_JObject_0.call(this);
-        this.initFields_string();
+        this.initFields_R_string();
         return this;
     }
         function staticGet_progressbar_in_title_string() {
-        if (!("string.progressbar_in_title_string" in ::jstatic)) {
-            ::jstatic["string.progressbar_in_title_string"] <- 0;
-            ::jstatic["string.progressbar_in_title_string"] <- 0x7f050001;
+        if (!("R_string.progressbar_in_title_string" in ::jstatic)) {
+            ::jstatic["R_string.progressbar_in_title_string"] <- 0;
+            ::jstatic["R_string.progressbar_in_title_string"] <- 0x7f050001;
         }
-        return ::jstatic["string.progressbar_in_title_string"];
+        return ::jstatic["R_string.progressbar_in_title_string"];
     }
     function staticSet_progressbar_in_title_string(value) {
-        ::jstatic["string.progressbar_in_title_string"] <- value;
+        ::jstatic["R_string.progressbar_in_title_string"] <- value;
         return value;
     };
         function staticGet_testgamedemo_app_name() {
-        if (!("string.testgamedemo_app_name" in ::jstatic)) {
-            ::jstatic["string.testgamedemo_app_name"] <- 0;
-            ::jstatic["string.testgamedemo_app_name"] <- 0x7f050000;
+        if (!("R_string.testgamedemo_app_name" in ::jstatic)) {
+            ::jstatic["R_string.testgamedemo_app_name"] <- 0;
+            ::jstatic["R_string.testgamedemo_app_name"] <- 0x7f050000;
         }
-        return ::jstatic["string.testgamedemo_app_name"];
+        return ::jstatic["R_string.testgamedemo_app_name"];
     }
     function staticSet_testgamedemo_app_name(value) {
-        ::jstatic["string.testgamedemo_app_name"] <- value;
+        ::jstatic["R_string.testgamedemo_app_name"] <- value;
         return value;
     };
 }

@@ -32,8 +32,8 @@
         this.stringUtil = ::StringUtil.getInstance_0();
         ;
         ;
-        this.userName = null;
-        this.streetAddress = null;
+        ;
+        ;
         ;
     }
     

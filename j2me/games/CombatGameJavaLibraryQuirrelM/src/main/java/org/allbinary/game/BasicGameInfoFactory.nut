@@ -10,9 +10,9 @@
     total = 0;
 
     function initFields_BasicGameInfoFactory() {
-        this.currentReleaseIndex = 0;
-        this.currentDestroyIndex = 0;
-        this.total = 0;
+        ;
+        ;
+        ;
     }
     function staticGet_SINGLETON() {
         if (!("BasicGameInfoFactory.SINGLETON" in ::jstatic)) {

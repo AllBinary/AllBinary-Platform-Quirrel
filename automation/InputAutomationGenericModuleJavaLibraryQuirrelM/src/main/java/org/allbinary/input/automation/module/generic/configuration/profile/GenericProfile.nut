@@ -26,9 +26,9 @@
 
     function initFields_GenericProfile() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.name = null;
         ;
-        this.genericProfileActions = null;
+        ;
+        ;
     }
     
 

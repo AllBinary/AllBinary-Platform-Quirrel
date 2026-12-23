@@ -22,7 +22,7 @@
     userEmailEventConfigurationInterface = null;
 
     function initFields_UserEmailEventConfigurationView() {
-        this.userEmailEventConfigurationInterface = null;
+        ;
     }
     
 

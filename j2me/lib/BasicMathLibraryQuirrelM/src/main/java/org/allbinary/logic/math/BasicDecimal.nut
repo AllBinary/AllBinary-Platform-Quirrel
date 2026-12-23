@@ -26,7 +26,7 @@
 
     function initFields_BasicDecimal() {
         ;
-        this.scaled = 0;
+        ;
         this.factor = ::ScaleFactorFactory.getInstance_0().DEFAULT_SCALE_FACTOR;
         this.factorValue = ::ScaleFactorFactory.getInstance_0().DEFAULT_SCALE_VALUE;
     }
@@ -130,19 +130,19 @@
     
 
     function divideint_1(value) {
-        this.units = (this.units / value);
+        this.units = ::jldiv(this.units, value);
         this.updateScaled_0();
     }
     
 
     function dividelong_1(value) {
-        this.units = (this.units / value);
+        this.units = ::jldiv(this.units, value);
         this.updateScaled_0();
     }
     
 
     function divide_1(bigDecimal) {
-        this.units = (this.units / bigDecimal.getUnscaled_0());
+        this.units = ::jldiv(this.units, bigDecimal.getUnscaled_0());
         this.updateScaled_0();
     }
     
@@ -153,7 +153,7 @@
     
 
     function updateScaled_0() {
-        this.scaled = ::jint(((this.units / this.factorValue)));
+        this.scaled = ::jint((::jldiv(this.units, this.factorValue)));
     }
     
 

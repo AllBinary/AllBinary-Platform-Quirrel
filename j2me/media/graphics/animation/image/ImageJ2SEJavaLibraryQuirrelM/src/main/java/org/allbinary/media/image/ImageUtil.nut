@@ -74,8 +74,8 @@
         local bufferedImage = null;
         for (local index = 0; (index < size); index++) {
             bufferedImage = bufferedImageArray[index];
-            local newWidth = (::jint(::jint(bufferedImage.getWidth_0() * percent) / 100));
-            local newHeight = (::jint(::jint(bufferedImage.getHeight_0() * percent) / 100));
+            local newWidth = ((::jint(bufferedImage.getWidth_0() * percent) / 100));
+            local newHeight = ((::jint(bufferedImage.getHeight_0() * percent) / 100));
             scaledBufferedImageArray[index] = this.createBufferedImage_4(bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
@@ -121,8 +121,8 @@
         local height = (bufferedImage.getHeight_0()).tofloat();
         local d_newWidth = (newWidth).tofloat();
         local d_newHeight = (newHeight).tofloat();
-        local widthRatio = (d_newWidth / width);
-        local heightRatio = (d_newHeight / height);
+        local widthRatio = (width != 0 ? d_newWidth / width : ::jfdiv(d_newWidth, width));
+        local heightRatio = (height != 0 ? d_newHeight / height : ::jfdiv(d_newHeight, height));
         local ratioX = 1.0;
         local ratioY = 1.0;
         if (scale) {
@@ -147,14 +147,14 @@
         local height = (bufferedImage.getHeight_0()).tofloat();
         local d_newWidth = (newWidth).tofloat();
         local d_newHeight = (newHeight).tofloat();
-        local widthRatio = (d_newWidth / width);
-        local heightRatio = (d_newHeight / height);
+        local widthRatio = (width != 0 ? d_newWidth / width : ::jfdiv(d_newWidth, width));
+        local heightRatio = (height != 0 ? d_newHeight / height : ::jfdiv(d_newHeight, height));
         local dx2 = ::jd2i((((newWidth).tofloat() - width)));
         local dy2 = ::jd2i((((newHeight).tofloat() - height)));
-        local dx = ::jint(dx2 / 2);
-        local dy = ::jint(dy2 / 2);
-        local dx4 = ::jint(dx2 / 4);
-        local dy4 = ::jint(dy2 / 4);
+        local dx = (dx2 / 2);
+        local dy = (dy2 / 2);
+        local dx4 = (dx2 / 4);
+        local dy4 = (dy2 / 4);
         local newBufferedImage = ::BufferedImage().jinit_BufferedImage_3(newWidth, newHeight, ::BufferedImage.staticGet_TYPE_INT_ARGB_PRE());
         local graphics = newBufferedImage.createGraphics_0();
         graphics.drawImage_4(bufferedImage, dx4, dy4, null);

@@ -29,8 +29,8 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.NONE = ::CellPosition().jinit_CellPosition_4(::jint(-1), ::jint(-1), ::jint(-1), ::jint(-1));
         this.cellPositionArray = ::jnewarray2(0, 0, null);
-        this.columns = 0;
-        this.rows = 0;
+        ;
+        ;
     }
     function staticGet_SINGLETON() {
         if (!("CellPositionFactory.SINGLETON" in ::jstatic)) {

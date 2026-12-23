@@ -34,8 +34,8 @@
         ;
         ;
         ;
-        this.storeName = null;
-        this.modifyingStoreFrontInterface = null;
+        ;
+        ;
         ;
     }
     

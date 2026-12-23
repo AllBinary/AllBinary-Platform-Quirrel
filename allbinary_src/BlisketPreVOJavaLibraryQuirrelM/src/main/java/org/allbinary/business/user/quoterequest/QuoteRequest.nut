@@ -33,12 +33,12 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         ;
-        this.userName = null;
-        this.projectInfo = null;
-        this.userComments = null;
-        this.budget = null;
-        this.timeFrame = null;
-        this.comments = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

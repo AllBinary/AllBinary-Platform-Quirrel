@@ -51,7 +51,7 @@
 
     function getInstance_0() {
         local inputFactory = ::InputFactory.getInstance_0();
-        local input = inputFactory.getInstanceById_1((::MotionEventFactory.staticSet_index(::jint(::MotionEventFactory.staticGet_index() + 1)) - 1));
+        local input = inputFactory.getInstanceById_1(::jint(::MotionEventFactory.staticSet_index(::jint(::MotionEventFactory.staticGet_index() + 1)) - 1));
         if ((input == inputFactory.NO_INPUT)) {
             return ::MotionGestureEvent().jinit_MotionGestureEvent_3(this.source, this.id, ::TouchMotionGestureFactory.getInstance_0().NO_MOTION);
         } else {

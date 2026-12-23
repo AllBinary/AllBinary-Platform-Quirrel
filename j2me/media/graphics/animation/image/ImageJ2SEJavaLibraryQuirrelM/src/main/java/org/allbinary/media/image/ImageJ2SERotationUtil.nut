@@ -91,7 +91,7 @@
         local arc = (((this.TWO_PIE) * (totalAngle).tofloat()) / (360.0).tofloat());
         local size = bufferedImageArray.len();
         for (local index = 0; (index < size); index++) {
-            local radians = (((arc / ((size).tofloat()).tofloat())) * (index).tofloat());
+            local radians = ((::jfdiv(arc, ((size).tofloat()).tofloat())) * (index).tofloat());
             bufferedImageArray[index] = this.getRotatedImageRadians_2(bufferedImage, radians);
         }
         return bufferedImageArray;
@@ -107,7 +107,7 @@
         }
         rows = (::jint(size / columns));
         if (((size % columns) != 0)) {
-            rows++;
+            rows += (rows != 2147483647 ? 1 : -4294967295);
         }
         local firstBufferedImage = bufferedImageArray[0];
         local bufferedImage = this.imageUtil.create_2((firstBufferedImage.getWidth_1(null) * columns), (firstBufferedImage.getHeight_1(null) * rows));
@@ -116,13 +116,13 @@
         local rowIndex = 0;
         local nextBufferedImage = null;
         for (local index = 0; (index < size); index++) {
-            if (((::jint(index / 9) != 0) && ((index % 9) == 0))) {
-                rowIndex++;
+            if ((((index / 9) != 0) && ((index % 9) == 0))) {
+                rowIndex += (rowIndex != 2147483647 ? 1 : -4294967295);
                 columnIndex = 0;
             }
             nextBufferedImage = bufferedImageArray[index];
             g.drawImage_6(nextBufferedImage, (nextBufferedImage.getWidth_1(null) * columnIndex), (nextBufferedImage.getHeight_1(null) * rowIndex), nextBufferedImage.getWidth_1(null), nextBufferedImage.getHeight_1(null), null);
-            columnIndex++;
+            columnIndex += (columnIndex != 2147483647 ? 1 : -4294967295);
         }
         g.dispose_0();
         return bufferedImage;

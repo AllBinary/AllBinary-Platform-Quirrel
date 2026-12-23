@@ -27,8 +27,8 @@
     function initFields_OscillateVelocityMovement() {
         ;
         ;
-        this.oscillate = 0;
-        this.oscillatePositive = false;
+        ;
+        ;
     }
     
 
@@ -49,10 +49,10 @@
             this.oscillatePositive = false;
         }
         if (this.oscillatePositive) {
-            this.oscillate++;
+            this.oscillate += (this.oscillate != 2147483647 ? 1 : -4294967295);
             this.getVelocityProperties_0().getVelocityXBasicDecimalP_0().addint_1(2000);
         } else {
-            this.oscillate--;
+            this.oscillate -= (this.oscillate != -2147483648 ? 1 : -4294967295);
             this.getVelocityProperties_0().getVelocityXBasicDecimalP_0().subtractint_1(2000);
         }
     }

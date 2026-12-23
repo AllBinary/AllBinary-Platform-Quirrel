@@ -34,13 +34,13 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         ;
-        this.jLabel1 = null;
-        this.jLabel2 = null;
-        this.okJButton = null;
-        this.timeIntervalActionJButton = null;
-        this.timeIntervalActionJDialog = null;
-        this.timeIntervalJTextField = null;
-        this.titleJLabel = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 
@@ -62,7 +62,7 @@
     
 
     function update_0() {
-        this.timeIntervalActionScriptConditionInterface.getTimeDelayHelper_0().delay = ::Integer.valueOf_1(this.getTimeIntervalJTextField_0().getText_0());
+        { let jso1 = this.timeIntervalActionScriptConditionInterface.getTimeDelayHelper_0(); jso1.delay = ::Integer.valueOf_1(this.getTimeIntervalJTextField_0().getText_0()) };
         this.timeIntervalActionScriptConditionInterface.log_0();
     }
     
@@ -98,13 +98,7 @@
         this.timeIntervalActionJDialog.setMinimumSize_1(::Dimension().jinit_Dimension_2(250, 150));
         this.titleJLabel.setText_1("Time Interval Condition Options");
         this.okJButton.setText_1("OK");
-        this.okJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.okJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.okJButton.addActionListener_1(::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1().jinit_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1_1(this));
         this.jLabel2.setText_1("Time (ms):");
         local timeIntervalActionJDialogLayout = ::GroupLayout().jinit_GroupLayout_1(this.timeIntervalActionJDialog.getContentPane_0());
         this.timeIntervalActionJDialog.getContentPane_0().setLayout_1(timeIntervalActionJDialogLayout);
@@ -112,13 +106,7 @@
         timeIntervalActionJDialogLayout.setVerticalGroup_1(timeIntervalActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGroup_1(timeIntervalActionJDialogLayout.createSequentialGroup_0().addContainerGap_0().addComponent_1(this.titleJLabel).addGap_3(20, 20, 20).addGroup_1(timeIntervalActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().BASELINE).addComponent_1(this.jLabel2).addComponent_4(this.timeIntervalJTextField, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE())).addGap_3(15, 15, 15).addComponent_1(this.okJButton).addContainerGap_0()));
         this.setMinimumSize_1(::Dimension().jinit_Dimension_2(100, 0));
         this.timeIntervalActionJButton.setText_1("Edit");
-        this.timeIntervalActionJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.timeIntervalActionJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.timeIntervalActionJButton.addActionListener_1(::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2().jinit_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2_1(this));
         this.jLabel1.setText_1("Time Interval:");
         local layout = ::GroupLayout().jinit_GroupLayout_1(this);
         this.setLayout_1(layout);
@@ -136,6 +124,54 @@
     function timeIntervalActionJButtonActionPerformed_1(evt) {
         this.getTimeIntervalActionJDialog_0().setVisible_1(true);
     }
+}
+
+::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.input.automation.actions.script.condition";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.okJButtonActionPerformed_1(evt);
+        }
+}
+
+::TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2 <- class(::JObject) {
+    static jclassname = "TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2";
+    static jpackage = "org.allbinary.input.automation.actions.script.condition";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_TimeIntervalActionScriptConditionJPanel_TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.timeIntervalActionJButtonActionPerformed_1(evt);
+        }
 }
 
 

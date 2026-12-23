@@ -25,7 +25,7 @@
     
 
     function jinit_InputAutomationRobotServiceConsumer_1(bundleContext) {
-        ::InputAutomationServiceConsumer.jinit_InputAutomationServiceConsumer_3.call(this, ::jcall("InputAutomationRobotServiceInterface", "getName_0"), bundleContext, ::InputAutomationRobotOSGIServiceVisitor().jinit_InputAutomationRobotOSGIServiceVisitor_0());
+        ::InputAutomationServiceConsumer.jinit_InputAutomationServiceConsumer_3.call(this, ::jcall("bundle.input.automation.robot.InputAutomationRobotServiceInterface", "getName_0"), bundleContext, ::InputAutomationRobotOSGIServiceVisitor().jinit_InputAutomationRobotOSGIServiceVisitor_0());
         this.initFields_InputAutomationRobotServiceConsumer();
         return this;
     }

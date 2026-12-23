@@ -22,7 +22,7 @@
     inputSensor = null;
 
     function initFields_SensorGameUpdateProcessor() {
-        this.inputSensor = null;
+        ;
     }
 
     function jinit_SensorGameUpdateProcessor_0() {

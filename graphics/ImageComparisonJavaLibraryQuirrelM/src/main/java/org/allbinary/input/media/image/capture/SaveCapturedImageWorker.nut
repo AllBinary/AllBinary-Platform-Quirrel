@@ -27,7 +27,7 @@
     function initFields_SaveCapturedImageWorker() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.running = false;
+        ;
         this.capturedImageWorkerResultsEventVector = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     

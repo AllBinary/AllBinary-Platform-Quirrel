@@ -21,7 +21,7 @@
     value = 0;
 
     function initFields_CapitalEvent() {
-        this.value = 0;
+        ;
     }
     
 

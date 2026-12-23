@@ -24,7 +24,7 @@
 
     function initFields_CssCustomizerView() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.styleValidationInterface = null;
+        ;
     }
     
 

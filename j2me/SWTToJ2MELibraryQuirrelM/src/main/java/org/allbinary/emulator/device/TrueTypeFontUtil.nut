@@ -27,7 +27,7 @@
 
     function initFields_TrueTypeFontUtil() {
         this.preResourceImageUtil = ::PreResourceImageUtil.getInstance_0();
-        this.widthFloatArray = null;
+        ;
         this.fontImage = ::OpenGLESImage.staticGet_NULL_OPENGL_IMAGE();
         ;
     }
@@ -69,17 +69,17 @@
                 local openGLCapabilities = ::OpenGLCapabilities.getInstance_0();
                 if ((openGLCapabilities.isTextureSizeValid_1(1024) && (this.scale == 2))) {
                     local FONT_ATLAS_1024 = "/font_1024.png";
-                    local image = ::Image.createImageFromInputStream_1(::ResourceUtil.getInstance_0().getResourceAsStream_1(FONT_ATLAS_1024));
+                    local image = ::Image.createImageFromInputStream_1(::jcall(::ResourceUtil.getInstance_0(), "getResourceAsStream_1", FONT_ATLAS_1024));
                     image.setName_1(canvasStrings.FONT_ATLAS);
                     this.fontImage = this.preResourceImageUtil.encapsulate_1(image);
                 } else if (openGLCapabilities.isTextureSizeValid_1(512)) {
                     local FONT_ATLAS_512 = "/font_512.png";
-                    local image = ::Image.createImageFromInputStream_1(::ResourceUtil.getInstance_0().getResourceAsStream_1(FONT_ATLAS_512));
+                    local image = ::Image.createImageFromInputStream_1(::jcall(::ResourceUtil.getInstance_0(), "getResourceAsStream_1", FONT_ATLAS_512));
                     image.setName_1(canvasStrings.FONT_ATLAS);
                     this.fontImage = this.preResourceImageUtil.encapsulate_1(image);
                 } else {
                     local FONT_ATLAS_512 = "/font_512.png";
-                    local image = ::Image.createImageFromInputStream_1(::ResourceUtil.getInstance_0().getResourceAsStream_1(FONT_ATLAS_512));
+                    local image = ::Image.createImageFromInputStream_1(::jcall(::ResourceUtil.getInstance_0(), "getResourceAsStream_1", FONT_ATLAS_512));
                     image.setName_1(canvasStrings.FONT_ATLAS);
                     this.fontImage = this.preResourceImageUtil.encapsulate_1(image);
                 }
@@ -138,8 +138,8 @@
         for (local index = 0; (index < this.size); index++) {
             this.characterArray[0] = ::jcall(this.pattern, "charAt_1", index);
             this._characterWidth[index] = bounds.getMaxX_0();
-            if (((bounds.getMaxY_0() - bounds.getPoint_0().getX_0()) > biggestHeight)) {
-                biggestHeight = (bounds.getMaxY_0() - bounds.getPoint_0().getX_0());
+            if ((::jint(bounds.getMaxY_0() - bounds.getPoint_0().getX_0()) > biggestHeight)) {
+                biggestHeight = ::jint(bounds.getMaxY_0() - bounds.getPoint_0().getX_0());
             }
             x = (((index % this.CELLS_PER_ROW)) * cellSize);
             x = ::jint(x + ((cellSize >> (1 & 31))));
@@ -179,10 +179,10 @@
         for (local index = 0; (index < this.size); index++) {
             this.characterArray[0] = ::jcall(this.pattern, "charAt_1", index);
             if ((this.characterArray[0] == ' ')) {
-                this._characterWidth[index] = (::jint(fontSize / 4));
+                this._characterWidth[index] = ((fontSize / 4));
             } else {
                 local shortPatternIndex = ::jcall(this.shortPattern, "indexOf_1", this.characterArray[0]);
-                local w = ::jint(::jd2i((::jtofloat(this.widthFloatArray[shortPatternIndex] / 75.0))) + 19);
+                local w = ::jint(::jd2i((::jtofloat((this.widthFloatArray[shortPatternIndex] / (75.0).tofloat())))) + 19);
                 this._characterWidth[index] = w;
                 if (((this.characterArray[0] == '.') || (this.characterArray[0] == '1'))) {
                     this._characterWidth[index] = (this._characterWidth[index] + 4);

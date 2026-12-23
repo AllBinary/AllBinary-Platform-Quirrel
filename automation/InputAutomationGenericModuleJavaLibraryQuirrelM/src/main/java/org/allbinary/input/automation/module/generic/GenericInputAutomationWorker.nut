@@ -29,8 +29,8 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.PROCESS_DATA_WORKER_RESULTS = "processDataWorkerResults";
         this.lastFrame = ::jint(-1);
-        this.frame = null;
-        this.genericProfile = null;
+        ;
+        ;
     }
     
 

@@ -22,7 +22,7 @@
     inputAutomationModuleInterfaceArray = null;
 
     function initFields_InputAutomationModuleService() {
-        this.inputAutomationModuleInterfaceArray = null;
+        ;
     }
     
 

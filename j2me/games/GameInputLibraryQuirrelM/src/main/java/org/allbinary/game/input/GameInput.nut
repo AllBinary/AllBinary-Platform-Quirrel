@@ -74,7 +74,7 @@
     function removeNonAIInputGameKeyEvents_0() {
         local list = this.gameKeyEventList;
         local gameKeyEvent = null;
-        for (local index = list.size_0(); (--index >= 0); ) {
+        for (local index = list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             gameKeyEvent = list.objectArray[index];
             if ((gameKeyEvent.getSourceId_0() != 1)) {
                 list.removeAt_1(index);
@@ -89,7 +89,7 @@
         local size = removeList.size_0();
         for (local index = 0; (index < size); index++) {
             local anyType = removeList.objectArray[index];
-            for (local index2 = list.size_0(); (--index2 >= 0); ) {
+            for (local index2 = list.size_0(); ((--index2 == -2147483649 ? (index2 += 4294967296) : index2) >= 0); ) {
                 if ((list.objectArray[index2] == anyType)) {
                     list.removeAt_1(index2);
                 }

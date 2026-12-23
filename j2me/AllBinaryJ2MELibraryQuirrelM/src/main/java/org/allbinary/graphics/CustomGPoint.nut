@@ -24,9 +24,9 @@
     cz = 0;
 
     function initFields_CustomGPoint() {
-        this.cx = 0;
-        this.cy = 0;
-        this.cz = 0;
+        ;
+        ;
+        ;
     }
     function staticGet_NULL_CUSTOM_POINT() {
         if (!("CustomGPoint.NULL_CUSTOM_POINT" in ::jstatic)) {

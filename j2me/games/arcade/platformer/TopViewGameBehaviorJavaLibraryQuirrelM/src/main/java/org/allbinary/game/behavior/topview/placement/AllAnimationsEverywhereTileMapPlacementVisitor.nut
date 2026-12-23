@@ -34,7 +34,7 @@
         local size = mapData.len();
         local size2 = ::jint(mapData[0].len() - 7);
         for (local index = 0; (index < size); index++) {
-            for (local index2 = 0; (index2 < size2); index2 = ::jint(index2 + 7)) {
+            for (local index2 = 0; (index2 < size2); index2 += (index2 <= 2147483640 ? 7 : 7 - 4294967296)) {
                 mapData[index][index2] = 1;
                 mapData[index][::jint(index2 + 1)] = 17;
                 mapData[index][::jint(index2 + 2)] = 33;

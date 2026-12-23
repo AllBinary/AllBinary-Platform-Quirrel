@@ -51,7 +51,7 @@
         if ((largestSize < height)) {
             largestSize = height;
         }
-        local scale = ::jtofloat((largestSize) / ::jtofloat(aWidth));
+        local scale = ::jtofloat(::jfdiv((largestSize), (::jtofloat(aWidth)).tofloat()));
         return scale;
     }
     

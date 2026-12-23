@@ -59,7 +59,7 @@
         local rtsLayer = this.rtsLayerP;
         local list = rtsLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList_0();
         local total = 0;
-        for (local index = list.size_0(); (--index >= 0); ) {
+        for (local index = list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             local geographicMapCellPosition = list.get_1(index);
             total = ::jint(total + geographicMapCellPosition.getGeologicalResource_0().getTotal_0());
         }

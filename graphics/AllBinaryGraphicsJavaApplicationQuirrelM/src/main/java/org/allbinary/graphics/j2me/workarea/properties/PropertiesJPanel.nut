@@ -34,19 +34,19 @@
     copyHorizontalJButton = null;
 
     function initFields_PropertiesJPanel() {
-        this.rotateJButton = null;
-        this.copyVerticalJButton = null;
-        this.leftJButton = null;
-        this.rotateJPanel = null;
-        this.angleJTextField = null;
-        this.workAreaPropertiesJPanel = null;
-        this.modifierJPanel = null;
-        this.upJButton = null;
-        this.jPanel8 = null;
-        this.downJButton = null;
-        this.jPanel7 = null;
-        this.rightJButton = null;
-        this.copyHorizontalJButton = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

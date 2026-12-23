@@ -26,11 +26,11 @@
     speed = 0;
 
     function initFields_UnitTechnologySingletonFactory() {
-        this.damage = 0;
-        this.health = 0;
-        this.reload = 0;
-        this.repair = 0;
-        this.speed = 0;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_instance() {
         if (!("UnitTechnologySingletonFactory.instance" in ::jstatic)) {

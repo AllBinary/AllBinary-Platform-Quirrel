@@ -36,9 +36,9 @@
 
     function initFields_TitleAnimation() {
         this.systemWrapper = ::ABSystemWrapper.getInstance_0();
-        this.deltaX = 0.0;
-        this.deltaY = 0.0;
-        this.deltaZ = 0.0;
+        ;
+        ;
+        ;
         ;
         ;
         ;
@@ -82,7 +82,7 @@
             this.lastFrameStartTime = currentTime;
         }
         if ((this.animationInterfaceArray[0].getFrame_0() == 0)) {
-            indexedAnimationBehavior.loopIndex++;
+            indexedAnimationBehavior.loopIndex += (indexedAnimationBehavior.loopIndex != 2147483647 ? 1 : -4294967295);
         }
     }
     
@@ -151,7 +151,7 @@
     function paintXY_3(graphics, ax, ay) {
         local x = 0;
         if ((this.widthP != ::Integer.staticGet_MIN_VALUE())) {
-            x = (::jint((::jint(this.displayInfoSingleton.getLastWidth_0() - this.widthP)) / 2));
+            x = (((::jint(this.displayInfoSingleton.getLastWidth_0() - this.widthP)) / 2));
         }
         local deltaX = 0;
         local deltaY = 0;

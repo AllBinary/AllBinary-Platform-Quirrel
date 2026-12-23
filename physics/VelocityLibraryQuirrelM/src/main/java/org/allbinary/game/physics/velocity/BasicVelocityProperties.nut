@@ -119,9 +119,9 @@
     
 
     function setVelocityi_3(magnitude, angle, otherAngle) {
-        local xVector = ((this.axisMathVectorUtil.calculateX_2(magnitude, angle) / this.velocityXBasicDecimal.getScaledFactorValue_0()));
-        local yVector = ((this.axisMathVectorUtil.calculateY_2(magnitude, angle) / this.velocityYBasicDecimal.getScaledFactorValue_0()));
-        local zVector = ((this.axisMathVectorUtil.calculateZ_2(magnitude, otherAngle) / this.velocityZBasicDecimal.getScaledFactorValue_0()));
+        local xVector = (::jldiv(this.axisMathVectorUtil.calculateX_2(magnitude, angle), this.velocityXBasicDecimal.getScaledFactorValue_0()));
+        local yVector = (::jldiv(this.axisMathVectorUtil.calculateY_2(magnitude, angle), this.velocityYBasicDecimal.getScaledFactorValue_0()));
+        local zVector = (::jldiv(this.axisMathVectorUtil.calculateZ_2(magnitude, otherAngle), this.velocityZBasicDecimal.getScaledFactorValue_0()));
         this.velocityXBasicDecimal.setlong_1(xVector);
         this.velocityYBasicDecimal.setlong_1(yVector);
         this.velocityZBasicDecimal.setlong_1(zVector);
@@ -129,9 +129,9 @@
     
 
     function addVelocityi_3(magnitude, angle, otherAngle) {
-        local xVector = ((this.axisMathVectorUtil.calculateX_2(magnitude, angle) / this.velocityXBasicDecimal.getScaledFactorValue_0()));
-        local yVector = ((this.axisMathVectorUtil.calculateY_2(magnitude, angle) / this.velocityYBasicDecimal.getScaledFactorValue_0()));
-        local zVector = ((this.axisMathVectorUtil.calculateZ_2(magnitude, otherAngle) / this.velocityZBasicDecimal.getScaledFactorValue_0()));
+        local xVector = (::jldiv(this.axisMathVectorUtil.calculateX_2(magnitude, angle), this.velocityXBasicDecimal.getScaledFactorValue_0()));
+        local yVector = (::jldiv(this.axisMathVectorUtil.calculateY_2(magnitude, angle), this.velocityYBasicDecimal.getScaledFactorValue_0()));
+        local zVector = (::jldiv(this.axisMathVectorUtil.calculateZ_2(magnitude, otherAngle), this.velocityZBasicDecimal.getScaledFactorValue_0()));
         this.velocityXBasicDecimal.addlong_1(xVector);
         this.velocityYBasicDecimal.addlong_1(yVector);
         this.velocityZBasicDecimal.addlong_1(zVector);

@@ -82,8 +82,8 @@
         }
         local image = this.imageCreationUtil.createImageWH_2(newWidth, newHeight);
         if (image.isMutable_0()) {
-            local halfWidthDelta = ::jint((::jint(newWidth - originalImage.getWidth_0())) / 2);
-            local halfHeightDelta = ::jint((::jint(newHeight - originalImage.getHeight_0())) / 2);
+            local halfWidthDelta = ((::jint(newWidth - originalImage.getWidth_0())) / 2);
+            local halfHeightDelta = ((::jint(newHeight - originalImage.getHeight_0())) / 2);
             local graphics = image.getGraphics_0();
             graphics.drawImage_4(originalImage, halfWidthDelta, halfHeightDelta, this.anchor);
             return image;

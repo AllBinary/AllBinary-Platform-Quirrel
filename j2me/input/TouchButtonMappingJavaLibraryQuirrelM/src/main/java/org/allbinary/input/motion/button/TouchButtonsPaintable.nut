@@ -45,11 +45,11 @@
         local list = this.touchButtonFactory.getList_0();
         this.basicSetColorUtil.setBasicColorP3_3(graphics, this.foregroundBasicColor, this.foregroundColor);
         local touchButton = null;
-        for (local index = list.size_0(); (--index >= 0); ) {
+        for (local index = list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             touchButton = list.objectArray[index];
             touchButton.paint_1(graphics);
         }
-        for (local index = list.size_0(); (--index >= 0); ) {
+        for (local index = list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             touchButton = list.objectArray[index];
             touchButton.paintHint_1(graphics);
         }

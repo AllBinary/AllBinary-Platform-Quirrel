@@ -47,7 +47,7 @@
         for (local index = 0; (index < size); index++) {
             local aStreetAddress = streetAddressList.get_1(index);
             if ((::jcall(::jcall(aStreetAddress, "getName_0"), "compareTo_1", ::ShippingAddressData.staticGet_TAX()) == 0)) {
-                count++;
+                count += (count != 2147483647 ? 1 : -4294967295);
             }
         }
         if ((count != 1)) {

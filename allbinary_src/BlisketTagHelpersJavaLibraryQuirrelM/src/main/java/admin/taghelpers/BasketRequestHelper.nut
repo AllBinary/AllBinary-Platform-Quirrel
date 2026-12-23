@@ -34,12 +34,12 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.basicItemData = ::BasicItemData.getInstance_0();
         ;
-        this.storeFrontInterface = null;
         ;
         ;
         ;
-        this.id = null;
-        this.num = null;
+        ;
+        ;
+        ;
         this.MAX = 200;
     }
     

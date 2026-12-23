@@ -68,7 +68,7 @@
             maxY = ::jint(height - 1);
         }
         local scanlineX = ::jnewarray(numPoints, 0);
-        for (local scanY = minY; (scanY <= maxY); scanY++) {
+        for (local scanY = minY; (scanY <= maxY); scanY += (scanY != 2147483647 ? 1 : -4294967295)) {
             local intersectCount = 0;
             for (local i = 0; (i < numPoints); i++) {
                 local next = ((::jint(i + 1)) % numPoints);
@@ -92,7 +92,7 @@
                     }
                 }
             }
-            for (local i = 0; (i < intersectCount); i = ::jint(i + 2)) {
+            for (local i = 0; (i < intersectCount); i += (i <= 2147483645 ? 2 : 2 - 4294967296)) {
                 if ((::jint(i + 1) >= intersectCount)) {
                     break;
                 }
@@ -105,7 +105,7 @@
                     endX = ::jint(width - 1);
                 }
                 local rowOffset = ::jint(scanY * width);
-                for (local pixelX = startX; (pixelX <= endX); pixelX++) {
+                for (local pixelX = startX; (pixelX <= endX); pixelX += (pixelX != 2147483647 ? 1 : -4294967295)) {
                     buffer[::jint(rowOffset + pixelX)] = colorRGB;
                 }
             }

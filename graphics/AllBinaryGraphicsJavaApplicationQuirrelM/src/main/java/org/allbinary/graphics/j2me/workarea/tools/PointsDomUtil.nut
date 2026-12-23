@@ -70,7 +70,7 @@
         if (((index < size) && (index < size2))) {
             rotatedFirstPoint = tempPointVector.get_1(index);
             firstPoint = pointVector.get_1(index);
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         while (((index < size) && (index < size2))) {
             local lineNode = document.createElement_1(this.LINE);
@@ -87,7 +87,7 @@
             firstPoint = secondPoint;
             rotatedFirstPoint = rotatedSecondPoint;
             linesNode.appendChild_1(lineNode);
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return linesNode;
     }

@@ -69,17 +69,17 @@
         this.last = ::jnewarray(4, 0);
         this.lastHalf = ::jnewarray(4, 0);
         this.full = ::jnewarray(4, 0);
-        this.top = 0;
-        this.left = 0;
-        this.xOffset = 0;
-        this.yOffset = 0;
-        this.scaleLargestTo = 0.0;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.WIDTH = 0;
         this.HEIGHT = 1;
         this.CUSTOM_WIDTH = 2;
         this.CUSTOM_HEIGHT = 3;
         this.scalableListener = ::BaseScalable().jinit_BaseScalable_0();
-        this.displayRatio = 0.0;
+        ;
         this.ratio = ::jtofloat(1.0);
         this.SET_LAST_SIZE_METHOD_NAME = "setLastSize";
         this.FULL_WIDTH = " FullWidth: ";
@@ -175,14 +175,14 @@
         this.logUtil.putF_3(::jcall(stringMaker.append_1(this.FULL_WIDTH).appendint_1(aFullWidth).append_1(this.FULL_HEIGHT).appendint_1(aFullHeight).append_1(this.toString_0()), "toString_0"), this, this.SET_LAST_SIZE_METHOD_NAME);
         local operatingSystemInterface = ::OperatingSystemFactory.getInstance_0().getOperatingSystemInstance_0();
         if (operatingSystemInterface.isOverScan_0()) {
-            aLastWidth = ::jint(::jint(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()) / 100);
-            aLastHeight = ::jint(::jint(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()) / 100);
+            aLastWidth = (::jint(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()) / 100);
+            aLastHeight = (::jint(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()) / 100);
         }
         if (operatingSystemInterface.isScalable_0()) {
             if (this.isPortraitWH_2(aLastWidth, aLastHeight)) {
                 if ((::jtofloat(aLastHeight) > this.scaleLargestTo)) {
-                    this.displayRatio = ::jtofloat(this.scaleLargestTo / ::jtofloat(aLastHeight));
-                    this.ratio = ::jtofloat(::jtofloat(aLastHeight) / this.scaleLargestTo);
+                    this.displayRatio = ::jtofloat(::jfdiv(this.scaleLargestTo, (::jtofloat(aLastHeight)).tofloat()));
+                    this.ratio = ::jtofloat((this.scaleLargestTo != 0 ? (::jtofloat(aLastHeight)).tofloat() / this.scaleLargestTo : ::jfdiv((::jtofloat(aLastHeight)).tofloat(), this.scaleLargestTo)));
                     stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
                     this.logUtil.putF_3(::jcall(stringMaker.append_1(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat_1(this.displayRatio), "toString_0"), this, this.SET_LAST_SIZE_METHOD_NAME);
                     aLastWidth = ::jd2i((::jtofloat(::jtofloat(aLastWidth) * this.displayRatio)));
@@ -194,8 +194,8 @@
                 }
             } else {
                 if ((::jtofloat(aLastWidth) > this.scaleLargestTo)) {
-                    this.displayRatio = ::jtofloat(this.scaleLargestTo / ::jtofloat(aLastWidth));
-                    this.ratio = ::jtofloat(::jtofloat(aLastWidth) / this.scaleLargestTo);
+                    this.displayRatio = ::jtofloat(::jfdiv(this.scaleLargestTo, (::jtofloat(aLastWidth)).tofloat()));
+                    this.ratio = ::jtofloat((this.scaleLargestTo != 0 ? (::jtofloat(aLastWidth)).tofloat() / this.scaleLargestTo : ::jfdiv((::jtofloat(aLastWidth)).tofloat(), this.scaleLargestTo)));
                     stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
                     this.logUtil.putF_3(::jcall(stringMaker.append_1(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat_1(this.displayRatio), "toString_0"), this, this.SET_LAST_SIZE_METHOD_NAME);
                     aLastWidth = ::jd2i((::jtofloat(::jtofloat(aLastWidth) * this.displayRatio)));
@@ -216,9 +216,9 @@
         this.full[this.WIDTH] = aFullWidth;
         this.full[this.HEIGHT] = aFullHeight;
         this.last[this.WIDTH] = aLastWidth;
-        this.lastHalf[this.WIDTH] = ((this.last[this.WIDTH] >> (1 & 31)));
+        { let jix1 = this.WIDTH; this.lastHalf[jix1] = ((this.last[this.WIDTH] >> (1 & 31))) };
         this.last[this.HEIGHT] = aLastHeight;
-        this.lastHalf[this.HEIGHT] = ((this.last[this.HEIGHT] >> (1 & 31)));
+        { let jix1 = this.HEIGHT; this.lastHalf[jix1] = ((this.last[this.HEIGHT] >> (1 & 31))) };
         ::SWTJOGLProcessor.getInstance_0().setCustom_3(aLastWidth, aLastHeight, this.ratio);
         this.add_1(this.SET_LAST_SIZE_METHOD_NAME);
     }
@@ -299,14 +299,14 @@
                 this.logUtil.putF_3(::jcall(stringMaker.append_1(this.UPDATE_FROM_ORIENTATION_CHANGE), "toString_0"), this, this.commonStrings.UPDATE);
                 local operatingSystemInterface = ::OperatingSystemFactory.getInstance_0().getOperatingSystemInstance_0();
                 if (operatingSystemInterface.isOverScan_0()) {
-                    aLastWidth = ::jint(::jint(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()) / 100);
-                    aLastHeight = ::jint(::jint(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()) / 100);
+                    aLastWidth = (::jint(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()) / 100);
+                    aLastHeight = (::jint(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()) / 100);
                 }
                 if (operatingSystemInterface.isScalable_0()) {
                     if (this.isPortraitWH_2(aLastWidth, aLastHeight)) {
                         if ((::jtofloat(aLastHeight) > this.scaleLargestTo)) {
-                            this.displayRatio = ::jtofloat(this.scaleLargestTo / ::jtofloat(aLastHeight));
-                            this.ratio = ::jtofloat(::jtofloat(aLastHeight) / this.scaleLargestTo);
+                            this.displayRatio = ::jtofloat(::jfdiv(this.scaleLargestTo, (::jtofloat(aLastHeight)).tofloat()));
+                            this.ratio = ::jtofloat((this.scaleLargestTo != 0 ? (::jtofloat(aLastHeight)).tofloat() / this.scaleLargestTo : ::jfdiv((::jtofloat(aLastHeight)).tofloat(), this.scaleLargestTo)));
                             stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
                             this.logUtil.putF_3(::jcall(stringMaker.append_1(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat_1(this.displayRatio), "toString_0"), this, this.commonStrings.UPDATE);
                             aLastWidth = ::jd2i((::jtofloat(::jtofloat(aLastWidth) * this.displayRatio)));
@@ -318,8 +318,8 @@
                         }
                     } else {
                         if ((::jtofloat(aLastWidth) > this.scaleLargestTo)) {
-                            this.displayRatio = ::jtofloat(this.scaleLargestTo / ::jtofloat(aLastWidth));
-                            this.ratio = ::jtofloat(::jtofloat(aLastWidth) / this.scaleLargestTo);
+                            this.displayRatio = ::jtofloat(::jfdiv(this.scaleLargestTo, (::jtofloat(aLastWidth)).tofloat()));
+                            this.ratio = ::jtofloat((this.scaleLargestTo != 0 ? (::jtofloat(aLastWidth)).tofloat() / this.scaleLargestTo : ::jfdiv((::jtofloat(aLastWidth)).tofloat(), this.scaleLargestTo)));
                             stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
                             this.logUtil.putF_3(::jcall(stringMaker.append_1(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat_1(this.displayRatio), "toString_0"), this, this.commonStrings.UPDATE);
                             aLastWidth = ::jd2i((::jtofloat(::jtofloat(aLastWidth) * this.displayRatio)));
@@ -340,9 +340,9 @@
                 this.full[this.WIDTH] = aFullWidth;
                 this.full[this.HEIGHT] = aFullHeight;
                 this.last[this.WIDTH] = aLastWidth;
-                this.lastHalf[this.WIDTH] = ((this.last[this.WIDTH] >> (1 & 31)));
+                { let jix1 = this.WIDTH; this.lastHalf[jix1] = ((this.last[this.WIDTH] >> (1 & 31))) };
                 this.last[this.HEIGHT] = aLastHeight;
-                this.lastHalf[this.HEIGHT] = ((this.last[this.HEIGHT] >> (1 & 31)));
+                { let jix1 = this.HEIGHT; this.lastHalf[jix1] = ((this.last[this.HEIGHT] >> (1 & 31))) };
                 ::SWTJOGLProcessor.getInstance_0().setCustom_3(aLastWidth, aLastHeight, this.ratio);
                 this.add_1(this.commonStrings.UPDATE);
             }
@@ -439,9 +439,9 @@
 
     function setCustom_2(width, height) {
         this.last[this.CUSTOM_WIDTH] = width;
-        this.lastHalf[this.CUSTOM_WIDTH] = ((this.last[this.CUSTOM_WIDTH] >> (1 & 31)));
+        { let jix1 = this.CUSTOM_WIDTH; this.lastHalf[jix1] = ((this.last[this.CUSTOM_WIDTH] >> (1 & 31))) };
         this.last[this.CUSTOM_HEIGHT] = height;
-        this.lastHalf[this.CUSTOM_HEIGHT] = ((this.last[this.CUSTOM_HEIGHT] >> (1 & 31)));
+        { let jix1 = this.CUSTOM_HEIGHT; this.lastHalf[jix1] = ((this.last[this.CUSTOM_HEIGHT] >> (1 & 31))) };
     }
     
 

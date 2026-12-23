@@ -28,8 +28,8 @@
     function initFields_TestInputForMotionRectanglesResultsWorker() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.index = 0;
-        this.running = false;
+        ;
+        ;
         ;
     }
     

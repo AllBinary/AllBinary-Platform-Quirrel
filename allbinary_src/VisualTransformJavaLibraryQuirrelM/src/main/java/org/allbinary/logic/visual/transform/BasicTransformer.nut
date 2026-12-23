@@ -121,7 +121,7 @@
     function setTemplateAsInputStream_0() {
         local inputStream = null;
         local outputStream = null;
-        local jthrown2 = null;
+        local jthrown2 = null; local jfin2 = null; local jret2 = null;
         try {
             try {
             if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().TAGHELPERFACTORY)) {
@@ -154,7 +154,7 @@
                     }
                     if (encFile.isFile_0()) {
                         this.setEncryptedTemplateFileAsInputStream_1(encFile);
-                        return;
+                        { jret2 = null; jfin2 = "r:"; throw ::jfinallyjump; }
                     } else {
                         local file = ::AbFile.createAbFileFromAbPath_1(this.getTransformInfoInterface_0().getTemplateFilePath_0());
                         if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().TAGHELPERFACTORY)) {
@@ -172,7 +172,7 @@
                             }
                             this.setInputStream_1(::ByteArrayInputStream().jinit_ByteArrayInputStream_1(outputStream.toByteArray_0()));
                             this.setURIResolver_1(::BasicUriResolver().jinit_BasicUriResolver_1(transformInfoTemplateData.UNCRYPTED_EXTENSION));
-                            return;
+                            { jret2 = null; jfin2 = "r:"; throw ::jfinallyjump; }
                         }
                     }
                 } else if ((::jcall(extension, "compareTo_1", transformInfoTemplateData.ENCRYPTED_EXTENSION) == 0)) {
@@ -203,11 +203,14 @@
             }
         }
         } catch (jfinally2) {
-            jthrown2 = jfinally2;
+            if (jfinally2 != ::jfinallyjump) jthrown2 = jfinally2;
         }
             this.streamUtil.close_1(outputStream);
             this.streamUtil.close_1(inputStream);
         if (jthrown2 != null) throw jthrown2;
+        if (jfin2 != null) {
+            if (jfin2 == "r:") return jret2;
+        }
         throw ::Exception().jinit_Exception_1("Error setTemplateAsInputStream()");
     }
 }

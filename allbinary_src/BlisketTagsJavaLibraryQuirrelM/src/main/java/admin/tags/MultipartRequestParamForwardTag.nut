@@ -24,9 +24,9 @@
     paramVector = null;
 
     function initFields_MultipartRequestParamForwardTag() {
-        this.page = null;
-        this.command = null;
-        this.paramVector = null;
+        ;
+        ;
+        ;
     }
 
     function jinit_MultipartRequestParamForwardTag_0() {

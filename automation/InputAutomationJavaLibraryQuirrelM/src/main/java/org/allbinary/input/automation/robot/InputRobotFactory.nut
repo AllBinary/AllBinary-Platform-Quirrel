@@ -28,7 +28,7 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.hashtable = ::StdUtil.getInstance_0().createHashtable_0();
-        this.helpSetListenerInterface = null;
+        ;
     }
     function staticGet_inputRobotFactory() {
         if (!("InputRobotFactory.inputRobotFactory" in ::jstatic)) {
@@ -122,7 +122,7 @@
 
     function loadLibrary_1(inputRobotInterface) {
         local logUtil = ::LogUtil.getInstance_0();
-        if (::InterfaceUtil.isImplemented_2("SecuredNativeLibraryInterface", inputRobotInterface)) {
+        if (::InterfaceUtil.isImplemented_2("org.allbinary.logic.system.loader.SecuredNativeLibraryInterface", inputRobotInterface)) {
             logUtil.putF_3(("Loading Library: " + ::jcall(inputRobotInterface, "getName_0")), "InputRobotFactory", "loadLibraries");
             local securedNativeLibraryInterface = inputRobotInterface;
             securedNativeLibraryInterface.load_0();
@@ -138,7 +138,7 @@
         local size = inputRobotArray.len();
         for (local index = 0; (index < size); index++) {
             inputRobotInterface = this.get_1(inputRobotArray[index]);
-            if (::InterfaceUtil.isImplemented_2("SecuredNativeLibraryInterface", inputRobotInterface)) {
+            if (::InterfaceUtil.isImplemented_2("org.allbinary.logic.system.loader.SecuredNativeLibraryInterface", inputRobotInterface)) {
                 this.logUtil.putF_3(("Unloading Library: " + ::jcall(inputRobotInterface, "getName_0")), this, "unloadLibraries");
                 local securedNativeLibraryInterface = inputRobotInterface;
                 securedNativeLibraryInterface.unload_0();

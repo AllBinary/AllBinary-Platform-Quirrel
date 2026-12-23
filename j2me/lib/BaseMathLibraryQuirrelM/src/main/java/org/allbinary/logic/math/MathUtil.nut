@@ -37,8 +37,8 @@
     function getTotalDigits_1(digits) {
         local total = 0;
         while ((digits > 0)) {
-            digits = ::jint(digits / 10);
-            total++;
+            digits = (digits / 10);
+            total += (total != 2147483647 ? 1 : -4294967295);
         }
         return total;
     }
@@ -67,7 +67,7 @@
         }
         local result = (x).tofloat();
         for (local index = 0; (index < this.ACCURACY); index++) {
-            result = (((result + ((((x).tofloat()).tofloat() / result)))) / (2.0).tofloat());
+            result = (((result + ((result != 0 ? ((x).tofloat()).tofloat() / result : ::jfdiv(((x).tofloat()).tofloat(), result))))) / (2.0).tofloat());
         }
         return result;
     }

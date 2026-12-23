@@ -31,7 +31,7 @@
     
 
     function getInstance_0() {
-        local likelyhoodIntegerArray = ::jnewarray2((::Canvas.staticGet_KEY_NUM9() + 1), 2, null);
+        local likelyhoodIntegerArray = ::jnewarray2(::jint(::Canvas.staticGet_KEY_NUM9() + 1), 2, null);
         local smallIntegerSingletonFactory = ::SmallIntegerSingletonFactory.getInstance_0();
         likelyhoodIntegerArray[::Canvas.staticGet_UP()][0] = smallIntegerSingletonFactory.getAt_1(0);
         likelyhoodIntegerArray[::Canvas.staticGet_UP()][1] = smallIntegerSingletonFactory.getAt_1(10);
@@ -47,14 +47,14 @@
         likelyhoodIntegerArray[::Canvas.staticGet_KEY_NUM9()][1] = smallIntegerSingletonFactory.getAt_1(30);
         likelyhoodIntegerArray[::Canvas.staticGet_KEY_NUM1()][0] = smallIntegerSingletonFactory.getAt_1(30);
         likelyhoodIntegerArray[::Canvas.staticGet_KEY_NUM1()][1] = smallIntegerSingletonFactory.getAt_1(40);
-        local repeatLikelyhoodIntegerArray = ::jnewarray((::Canvas.staticGet_KEY_NUM9() + 1), null);
-        repeatLikelyhoodIntegerArray[::Canvas.staticGet_UP()] = smallIntegerSingletonFactory.getAt_1(0);
-        repeatLikelyhoodIntegerArray[::Canvas.staticGet_DOWN()] = smallIntegerSingletonFactory.getAt_1(0);
-        repeatLikelyhoodIntegerArray[::Canvas.staticGet_LEFT()] = smallIntegerSingletonFactory.getAt_1(0);
-        repeatLikelyhoodIntegerArray[::Canvas.staticGet_RIGHT()] = smallIntegerSingletonFactory.getAt_1(0);
-        repeatLikelyhoodIntegerArray[::Canvas.staticGet_KEY_NUM7()] = smallIntegerSingletonFactory.getAt_1(0);
-        repeatLikelyhoodIntegerArray[::Canvas.staticGet_KEY_NUM9()] = smallIntegerSingletonFactory.getAt_1(0);
-        repeatLikelyhoodIntegerArray[::Canvas.staticGet_KEY_NUM1()] = smallIntegerSingletonFactory.getAt_1(10);
+        local repeatLikelyhoodIntegerArray = ::jnewarray(::jint(::Canvas.staticGet_KEY_NUM9() + 1), null);
+        { let jix1 = ::Canvas.staticGet_UP(); repeatLikelyhoodIntegerArray[jix1] = smallIntegerSingletonFactory.getAt_1(0) };
+        { let jix1 = ::Canvas.staticGet_DOWN(); repeatLikelyhoodIntegerArray[jix1] = smallIntegerSingletonFactory.getAt_1(0) };
+        { let jix1 = ::Canvas.staticGet_LEFT(); repeatLikelyhoodIntegerArray[jix1] = smallIntegerSingletonFactory.getAt_1(0) };
+        { let jix1 = ::Canvas.staticGet_RIGHT(); repeatLikelyhoodIntegerArray[jix1] = smallIntegerSingletonFactory.getAt_1(0) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM7(); repeatLikelyhoodIntegerArray[jix1] = smallIntegerSingletonFactory.getAt_1(0) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM9(); repeatLikelyhoodIntegerArray[jix1] = smallIntegerSingletonFactory.getAt_1(0) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM1(); repeatLikelyhoodIntegerArray[jix1] = smallIntegerSingletonFactory.getAt_1(10) };
         local inputProbability = ::InputProbability().jinit_InputProbability_4(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, 42, ::NoTimeDelayHelper.staticGet_SINGLETON());
         return inputProbability.toHashtable_0();
     }

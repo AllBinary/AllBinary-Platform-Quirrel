@@ -24,9 +24,9 @@
     range = 0;
 
     function initFields_SimpleWeaponProperties() {
-        this.damage = 0;
-        this.dissipation = 0;
-        this.range = 0;
+        ;
+        ;
+        ;
     }
 
     function jinit_SimpleWeaponProperties_0() {

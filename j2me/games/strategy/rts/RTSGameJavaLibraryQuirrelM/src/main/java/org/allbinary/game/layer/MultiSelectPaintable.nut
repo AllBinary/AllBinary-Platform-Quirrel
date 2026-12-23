@@ -33,8 +33,8 @@
         this.rootNamesString = ::StringUtil.getInstance_0().EMPTY_STRING;
         this.TOTAL = "Total Selected: ";
         this.backgroundColor = ::jcall(::BasicColorFactory.getInstance_0().GREY, "intValue_0");
-        this.totalWidth = 0;
-        this.textLine2Y = 0;
+        ;
+        ;
     }
     
 

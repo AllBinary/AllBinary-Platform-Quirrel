@@ -36,7 +36,7 @@
     function run_0() {
         try {
             local progressCanvas = this.progressCanvas;
-            this.midletActivity.onSetProgress_2(::jd2i((::jtofloat(this.progressCanvas.getValue_0() + ::jtofloat(this.progressCanvas.getMaxValue_0() / ::jtofloat(progressCanvas.getPortion_0()))))), this.progressCanvas.getText_0());
+            this.midletActivity.onSetProgress_2(::jd2i((::jtofloat(this.progressCanvas.getValue_0() + ::jtofloat(::jfdiv(this.progressCanvas.getMaxValue_0(), (::jtofloat(progressCanvas.getPortion_0())).tofloat()))))), this.progressCanvas.getText_0());
         } catch (jcaught0v) {
             local jcaught0 = ::jcatch(jcaught0v);
             if (::jinstanceof(jcaught0, "Exception")) {

@@ -57,8 +57,8 @@
 
     function add_1(basicDefaultColor) {
         this.BASIC_COLOR_ARRAY[this.colorIndex] = basicDefaultColor;
-        this.INDEX_TO_COLOR[this.colorIndex] = ::jcall(basicDefaultColor, "intValue_0");
-        this.colorIndex++;
+        { let jix1 = this.colorIndex; this.INDEX_TO_COLOR[jix1] = ::jcall(basicDefaultColor, "intValue_0") };
+        this.colorIndex += (this.colorIndex != 2147483647 ? 1 : -4294967295);
     }
     
 

@@ -38,8 +38,8 @@
         this.basicColor = ::BasicColorFactory.getInstance_0().WHITE;
         this.color = ::jcall(this.basicColor, "intValue_0");
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
-        this.COPYRIGHT_Y = 0;
-        this.beginWidth = 0;
+        ;
+        ;
     }
     
 
@@ -57,8 +57,8 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.COPYRIGHT_Y = (2 * font.getHeight_0());
-        this.beginWidth = ((font.stringWidth_1(this.COPYRIGHT) >> 1));
+        this.COPYRIGHT_Y = ::jint(2 * font.getHeight_0());
+        this.beginWidth = ((font.stringWidth_1(this.COPYRIGHT) >> (1 & 31)));
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }
     

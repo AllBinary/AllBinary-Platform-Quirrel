@@ -62,7 +62,9 @@
     
 
     function getStackTrace_1(e) {
-        e.printStackTrace_0();
+        if ((e != null)) {
+            e.printStackTrace_0();
+        }
         return this.NONE;
     }
 }

@@ -47,32 +47,32 @@
     totalPixelsJTextField = null;
 
     function initFields_ImageAnalysisResultsJPanel() {
-        this.avgBlueJTextField = null;
-        this.avgGreenJTextField = null;
-        this.avgRedJTextField = null;
-        this.jComboBox1 = null;
-        this.jLabel1 = null;
-        this.jLabel10 = null;
-        this.jLabel11 = null;
-        this.jLabel12 = null;
-        this.jLabel13 = null;
-        this.jLabel2 = null;
-        this.jLabel3 = null;
-        this.jLabel4 = null;
-        this.jLabel5 = null;
-        this.jLabel6 = null;
-        this.jLabel7 = null;
-        this.jLabel8 = null;
-        this.jLabel9 = null;
-        this.matchingPixelsJTextField = null;
-        this.maxBlueJTextField = null;
-        this.maxGreenJTextField = null;
-        this.maxRedJTextField = null;
-        this.minBlueJTextField = null;
-        this.minGreenJTextField = null;
-        this.minRedJTextField = null;
-        this.percentMatchingJTextField = null;
-        this.totalPixelsJTextField = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

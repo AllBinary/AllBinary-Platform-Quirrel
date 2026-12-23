@@ -28,9 +28,9 @@
     function initFields_InputAutomationModuleConfiguration() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.className = null;
-        this.name = null;
-        this.inputAutomationModuleInterface = null;
+        ;
+        ;
+        ;
     }
     
 

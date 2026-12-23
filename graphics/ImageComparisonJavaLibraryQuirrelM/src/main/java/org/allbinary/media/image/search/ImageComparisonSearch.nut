@@ -35,15 +35,15 @@
     function initFields_ImageComparisonSearch() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.isSameHeight = false;
-        this.isSameWidth = false;
-        this.pixelsThatMatch = 0;
-        this.pixelsIgnored = 0;
         ;
         ;
-        this.tolerance = 0;
         ;
-        this.bufferedImages = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.matchingPercent = ::jtofloat(::jint(-1));
     }
     
@@ -85,7 +85,7 @@
 
     function getMatchingPercent_0() {
         if ((this.matchingPercent == ::jtofloat(::jint(-1)))) {
-            this.matchingPercent = ::jtofloat(::jtofloat(this.pixelsThatMatch) / ::jtofloat((::jint(this.imageWidth * this.imageHeight))));
+            this.matchingPercent = ::jtofloat(::jfdiv(::jtofloat(this.pixelsThatMatch), (::jtofloat((::jint(this.imageWidth * this.imageHeight)))).tofloat()));
         }
         return this.matchingPercent;
     }

@@ -35,29 +35,29 @@
     
 
     function makeToast_4(view, context, message, time) {
-        view.post_1(::MakeToast().jinit_MakeToast_3(context, message, time));
+        view.post_1(::ToastUtil_MakeToast().jinit_ToastUtil_MakeToast_3(context, message, time));
     }
 }
 
 //A member class instead of a local class using the method parameters since most of the converted languages do not have local classes.
-::MakeToast <- class(::JObject) {
-    static jclassname = "MakeToast";
+::ToastUtil_MakeToast <- class(::JObject) {
+    static jclassname = "ToastUtil_MakeToast";
     static jpackage = "org.allbinary.android";
     static jinterfaces = " Runnable ";
     context = null;
     string = null;
     time = 0;
 
-    function initFields_MakeToast() {
+    function initFields_ToastUtil_MakeToast() {
             ;
             ;
             ;
     }
         
 
-        function jinit_MakeToast_3(context, string, time) {
+        function jinit_ToastUtil_MakeToast_3(context, string, time) {
             ::JObject.jinit_JObject_0.call(this);
-            this.initFields_MakeToast();
+            this.initFields_ToastUtil_MakeToast();
             this.context = context;
             this.string = string;
             this.time = time;

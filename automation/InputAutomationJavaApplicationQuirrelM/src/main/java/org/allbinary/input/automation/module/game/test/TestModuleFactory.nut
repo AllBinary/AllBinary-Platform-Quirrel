@@ -22,7 +22,7 @@
     blankModuleConfigurationJPanel = null;
 
     function initFields_TestModuleFactory() {
-        this.blankModuleConfigurationJPanel = null;
+        ;
     }
     function staticGet_NAME() {
         if (!("TestModuleFactory.NAME" in ::jstatic)) {

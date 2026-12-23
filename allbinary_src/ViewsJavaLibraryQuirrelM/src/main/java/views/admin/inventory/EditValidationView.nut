@@ -22,7 +22,7 @@
     id = null;
 
     function initFields_EditValidationView() {
-        this.id = null;
+        ;
     }
     
 

@@ -54,7 +54,7 @@
         if ((this.index >= this.lastIndex)) {
             this.index = 0;
         } else {
-            this.index++;
+            this.index += (this.index != 2147483647 ? 1 : -4294967295);
         }
         return this.index;
     }
@@ -64,7 +64,7 @@
         if ((this.index < 1)) {
             this.index = this.lastIndex;
         } else {
-            this.index--;
+            this.index -= (this.index != -2147483648 ? 1 : -4294967295);
         }
         return this.index;
     }

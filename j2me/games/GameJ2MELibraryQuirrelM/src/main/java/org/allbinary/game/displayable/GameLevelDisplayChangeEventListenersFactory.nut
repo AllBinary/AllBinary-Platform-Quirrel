@@ -57,7 +57,7 @@
     function clear_0() {
         local displayChangeEventHandler = ::DisplayChangeEventHandler.getInstance_0();
         local displayChangeEventListener = null;
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             displayChangeEventListener = this.list.objectArray[index];
             displayChangeEventHandler.removeListener_1(displayChangeEventListener);
         }

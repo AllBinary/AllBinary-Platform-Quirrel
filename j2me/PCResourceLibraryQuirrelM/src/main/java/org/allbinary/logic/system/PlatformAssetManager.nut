@@ -48,7 +48,7 @@
 
     function getResourceAsStream_1(resource) {
         local resourceUtil = ::ResourceUtil.getInstance_0();
-        local inputStream = resourceUtil.getResourceAsStream_1(resource);
+        local inputStream = ::jcall(resourceUtil, "getResourceAsStream_1", resource);
         return inputStream;
     }
 }

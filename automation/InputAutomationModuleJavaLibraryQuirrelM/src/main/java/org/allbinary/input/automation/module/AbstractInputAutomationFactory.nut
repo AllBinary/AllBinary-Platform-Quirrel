@@ -45,7 +45,7 @@
         this.initFields_AbstractInputAutomationFactory();
         this.name = name;
         this.jPanel = jPanel;
-        local url = ::jgetclass(this).getResource_1("/help/Help.hs");
+        local url = ::jcall(::jgetclass(this), "getResource_1", "/help/Help.hs");
         this.helpSet = ::JavaHelpUtil.getInstance_0().getHelpSet_1(url);
         return this;
     }

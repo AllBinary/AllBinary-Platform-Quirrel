@@ -23,8 +23,8 @@
     colorAverage = null;
 
     function initFields_ImageColorResults() {
-        this.colorRange = null;
-        this.colorAverage = null;
+        ;
+        ;
     }
     
 

@@ -33,7 +33,7 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
         ;
         this.active = true;
-        this.controlIdDown = false;
+        ;
         this.rectColor = ::Color().jinit_Color_1(::jcall(::BasicColorFactory.getInstance_0().RED, "intValue_0"));
         this.startPoint = ::PointFactory.getInstance_0().ZERO_ZERO;
         this.endPoint = this.startPoint;

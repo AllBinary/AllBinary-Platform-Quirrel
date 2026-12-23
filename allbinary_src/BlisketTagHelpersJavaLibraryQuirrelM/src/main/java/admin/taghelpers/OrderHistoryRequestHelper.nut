@@ -30,9 +30,9 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.abeClientInformation = ::ServiceClientInformationInterfaceFactory.getInstance_0();
         ;
-        this.id = null;
-        this.groupId = null;
-        this.status = null;
+        ;
+        ;
+        ;
     }
     
 

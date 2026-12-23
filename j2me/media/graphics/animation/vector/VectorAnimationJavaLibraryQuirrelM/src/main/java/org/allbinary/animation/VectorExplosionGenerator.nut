@@ -87,7 +87,7 @@
                 tempBasicArrayList = pointsBasicArrayList.objectArray[frameIndex];
                 pointBasicArrayList = this.createListFromPoints_4(tempBasicArrayList, points, howMuch, type_);
                 pointsBasicArrayList.add_1(pointBasicArrayList);
-                frameIndex++;
+                frameIndex += (frameIndex != 2147483647 ? 1 : -4294967295);
             }
             if (!startFrame) {
                 pointsBasicArrayList.removeAt_1(0);
@@ -113,7 +113,7 @@
             sectionBasicArrayList = ::BasicArrayListD().jinit_BasicArrayListD_0();
             while ((points[index][0] != 1000)) {
                 sectionBasicArrayList.add_1(tempBasicArrayList.objectArray[index]);
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
                 if ((index >= points.len())) {
                     break;
                 }
@@ -130,7 +130,7 @@
                 break;
             } else if ((points[index][0] == 1000)) {
                 pointBasicArrayList.add_1(tempBasicArrayList.objectArray[index]);
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
             }
         }
         return pointBasicArrayList;

@@ -93,7 +93,7 @@
         local image = this.getImage_1(key);
         if ((image == ::NullImage.staticGet_NULL_IMAGE())) {
             local resourceUtil = ::ResourceUtil.getInstance_0();
-            local resourceInputStream = resourceUtil.getResourceAsStream_1(key);
+            local resourceInputStream = ::jcall(resourceUtil, "getResourceAsStream_1", key);
             if ((resourceInputStream == null)) {
                 throw ::RuntimeException().jinit_RuntimeException_1(::jcall(::StringMaker().jinit_StringMaker_0().append_1("Image resource is not available for key: ").append_1(::jcall(::StringUtil.getInstance_0(), "toString_1", key)), "toString_0"));
             }

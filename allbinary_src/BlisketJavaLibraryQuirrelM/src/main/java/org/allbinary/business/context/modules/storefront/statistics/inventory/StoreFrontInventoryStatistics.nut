@@ -23,7 +23,7 @@
     totalInventorySaleValueMoney = null;
 
     function initFields_StoreFrontInventoryStatistics() {
-        this.totalNumberOfItems = 0;
+        ;
         ;
     }
     

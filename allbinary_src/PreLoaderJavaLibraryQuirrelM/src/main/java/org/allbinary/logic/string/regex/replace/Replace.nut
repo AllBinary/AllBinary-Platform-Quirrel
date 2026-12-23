@@ -119,7 +119,7 @@
                             replace = ::jcall(newStringBuffer, "toString_0");
                         }
                     }
-                    totalNumberOfReplaces++;
+                    totalNumberOfReplaces += (totalNumberOfReplaces != 2147483647 ? 1 : -4294967295);
                     if (((total != ::Integer.staticGet_MIN_VALUE()) && (totalNumberOfReplaces >= total))) {
                         break;
                     }
@@ -159,7 +159,7 @@
                         index = ::jcall(newStringBuffer, "length_0");
                         newStringBuffer.append_1(::jcall(replace, "substring_2", end, ::jcall(replace, "length_0")));
                         replace = ::jcall(newStringBuffer, "toString_0");
-                        totalNumberOfReplaces++;
+                        totalNumberOfReplaces += (totalNumberOfReplaces != 2147483647 ? 1 : -4294967295);
                     }
                 } else {
                     break;

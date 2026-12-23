@@ -92,7 +92,7 @@
         local countY = 0;
         local index3 = ::jint(index - 1);
         for (local index4 = ::jint(index2 - 1); (index4 > 0); index4--) {
-            index3--;
+            index3 -= (index3 != -2147483648 ? 1 : -4294967295);
             if (((index3 < 0) || (index4 < 0))) {
                 return;
             }
@@ -105,15 +105,15 @@
                             }
                         }
                     }
-                    local x = ::jint(index - (::jint(countX / 2)));
-                    local y = ::jint(index2 - (::jint(countY / 2)));
+                    local x = ::jint(index - ((countX / 2)));
+                    local y = ::jint(index2 - ((countY / 2)));
                     if (((((x >= 0) && (y >= 0)) && (x < mapData.len())) && (y < mapData[0].len()))) {
                     }
                 }
                 return;
             }
-            countY++;
-            countX++;
+            countY += (countY != 2147483647 ? 1 : -4294967295);
+            countX += (countX != 2147483647 ? 1 : -4294967295);
         }
     }
 }

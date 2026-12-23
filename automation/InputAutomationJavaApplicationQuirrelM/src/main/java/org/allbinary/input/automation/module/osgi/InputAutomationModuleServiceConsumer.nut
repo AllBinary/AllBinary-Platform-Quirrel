@@ -25,7 +25,7 @@
     
 
     function jinit_InputAutomationModuleServiceConsumer_1(bundleContext) {
-        ::InputAutomationServiceConsumer.jinit_InputAutomationServiceConsumer_3.call(this, ::jcall("InputAutomationModuleServiceInterface", "getName_0"), bundleContext, ::InputAutomationModuleOSGIServiceVisitor().jinit_InputAutomationModuleOSGIServiceVisitor_0());
+        ::InputAutomationServiceConsumer.jinit_InputAutomationServiceConsumer_3.call(this, ::jcall("bundle.input.automation.module.InputAutomationModuleServiceInterface", "getName_0"), bundleContext, ::InputAutomationModuleOSGIServiceVisitor().jinit_InputAutomationModuleOSGIServiceVisitor_0());
         this.initFields_InputAutomationModuleServiceConsumer();
         return this;
     }

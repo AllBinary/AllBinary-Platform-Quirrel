@@ -72,7 +72,7 @@
 
     function processPlayingGame_0() {
         ::AllBinaryGameCanvas.processPlayingGame_0.call(this);
-        for (local index = ::CombatGameCanvas.staticGet_basicLayerProcessor().len(); (--index >= 0); ) {
+        for (local index = ::CombatGameCanvas.staticGet_basicLayerProcessor().len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             ::CombatGameCanvas.staticGet_basicLayerProcessor()[index].process_1(this.gameLayerManager);
         }
     }
@@ -80,7 +80,7 @@
 
     function cleanupGame_0() {
         ::AllBinaryGameCanvas.cleanupGame_0.call(this);
-        for (local index = ::CombatGameCanvas.staticGet_basicLayerProcessor().len(); (--index >= 0); ) {
+        for (local index = ::CombatGameCanvas.staticGet_basicLayerProcessor().len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             ::CombatGameCanvas.staticGet_basicLayerProcessor()[index].getList_0().clear_0();
         }
         ::GroupLayerManagerListener.getInstance_0().clear_0();

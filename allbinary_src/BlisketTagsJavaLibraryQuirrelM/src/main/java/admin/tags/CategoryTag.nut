@@ -24,7 +24,7 @@
 
     function initFields_CategoryTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.xsl = null;
+        ;
     }
     
 

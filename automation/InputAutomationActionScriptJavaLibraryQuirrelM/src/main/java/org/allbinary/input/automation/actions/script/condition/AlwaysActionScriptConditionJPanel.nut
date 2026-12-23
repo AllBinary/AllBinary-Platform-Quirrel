@@ -34,13 +34,13 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         ;
-        this.alwaysActionJButton = null;
-        this.alwaysActionJDialog = null;
-        this.alwaysJComboBox = null;
-        this.jLabel1 = null;
-        this.jLabel2 = null;
-        this.okJButton = null;
-        this.titleJLabel = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 
@@ -96,13 +96,7 @@
         this.alwaysActionJDialog.setMinimumSize_1(::Dimension().jinit_Dimension_2(250, 150));
         this.titleJLabel.setText_1("Always Condition Options");
         this.okJButton.setText_1("OK");
-        this.okJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.okJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.okJButton.addActionListener_1(::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1().jinit_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1_1(this));
         this.jLabel2.setText_1("On:");
         this.alwaysJComboBox.setModel_1(::DefaultComboBoxModel().jinit_DefaultComboBoxModel_1(["true", "false"]));
         local alwaysActionJDialogLayout = ::GroupLayout().jinit_GroupLayout_1(this.alwaysActionJDialog.getContentPane_0());
@@ -111,13 +105,7 @@
         alwaysActionJDialogLayout.setVerticalGroup_1(alwaysActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGroup_1(alwaysActionJDialogLayout.createSequentialGroup_0().addContainerGap_0().addComponent_1(this.titleJLabel).addGap_3(20, 20, 20).addGroup_1(alwaysActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().BASELINE).addComponent_4(this.alwaysJComboBox, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE()).addComponent_1(this.jLabel2)).addGap_3(15, 15, 15).addComponent_1(this.okJButton).addContainerGap_0()));
         this.setMinimumSize_1(::Dimension().jinit_Dimension_2(100, 0));
         this.alwaysActionJButton.setText_1("Edit");
-        this.alwaysActionJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.alwaysActionJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.alwaysActionJButton.addActionListener_1(::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2().jinit_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2_1(this));
         this.jLabel1.setText_1("Always:");
         local layout = ::GroupLayout().jinit_GroupLayout_1(this);
         this.setLayout_1(layout);
@@ -135,6 +123,54 @@
     function alwaysActionJButtonActionPerformed_1(evt) {
         this.getAlwaysActionJDialog_0().setVisible_1(true);
     }
+}
+
+::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.input.automation.actions.script.condition";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.okJButtonActionPerformed_1(evt);
+        }
+}
+
+::AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2 <- class(::JObject) {
+    static jclassname = "AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2";
+    static jpackage = "org.allbinary.input.automation.actions.script.condition";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_AlwaysActionScriptConditionJPanel_AlwaysActionScriptConditionJPanel_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.alwaysActionJButtonActionPerformed_1(evt);
+        }
 }
 
 

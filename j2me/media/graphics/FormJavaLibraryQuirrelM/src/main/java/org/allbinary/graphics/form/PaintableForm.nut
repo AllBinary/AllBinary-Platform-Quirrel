@@ -14,8 +14,8 @@
     function initFields_PaintableForm() {
         this.canvasStrings = ::CanvasStrings.getInstance_0();
         this.rectangle = ::RectangleFactory.staticGet_SINGLETON();
-        this.x = 0;
-        this.y = 0;
+        ;
+        ;
         this.formType = ::FormTypeFactory.getInstance_0().NULL_FORM_TYPE;
     }
     function staticGet_NULL_PAINTABLE_FORM() {

@@ -25,8 +25,8 @@
 
     function initFields_CollidableVehicleBehavior() {
         this.totalImpactVelocity = 0;
-        this.halfImpactVelocityX = 0;
-        this.halfImpactVelocityY = 0;
+        ;
+        ;
     }
     
 

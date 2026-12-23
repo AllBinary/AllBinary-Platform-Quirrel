@@ -36,10 +36,10 @@
         this.NULL_RUNNABLE = ::NullRunnable.getInstance_0();
         this.threadPoolStrings = ::ThreadPoolStrings.getInstance_0();
         this.threadObjectUtil = ::ThreadObjectUtil.getInstance_0();
-        this.isAlive = false;
+        ;
         this.taskQueue = ::BasicArrayListD().jinit_BasicArrayListD_0();
-        this.numThreads = 0;
-        this.runningTask = false;
+        ;
+        ;
         this.currentPriorityRunnable = this.threadObjectUtil.NULL_PRIORITY_RUNNABLE;
     }
     function staticGet_NORMAL_PRIORITY() {

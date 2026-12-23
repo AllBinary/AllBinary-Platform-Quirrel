@@ -91,10 +91,10 @@
     
 
     function show_0() {
-        for (local index = this.songList.size_0(); (--index >= 0); ) {
+        for (local index = this.songList.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             local sound = this.songList.get_1(index);
             local duration = sound.getDuration_0();
-            ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.PLAY).append_1(sound.getResource_0()).append_1(this.FOR).appendlong_1(duration), "toString_0"), this, this.commonStrings.PROCESS);
+            ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.PLAY).append_1(::jcall(sound, "getResource_0")).append_1(this.FOR).appendlong_1(duration), "toString_0"), this, this.commonStrings.PROCESS);
         }
     }
     
@@ -109,9 +109,9 @@
                 this.nextSongSound = ::NoSound.getInstance_0();
             }
             local duration = this.currentSongSound.getDuration_0();
-            ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.PLAY).append_1(this.currentSongSound.getResource_0()).append_1(this.FOR).appendlong_1(duration), "toString_0"), this, this.commonStrings.PROCESS);
+            ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.PLAY).append_1(::jcall(this.currentSongSound, "getResource_0")).append_1(this.FOR).appendlong_1(duration), "toString_0"), this, this.commonStrings.PROCESS);
             this.timeDelayHelper.delay = ::jint(duration);
-            this.currentIntent.putExtra_2(this.musicStrings.SONG_EXTRA, ::jcall(this.resourceUtil.getResourceId_1(this.currentSongSound.getResource_0()), "intValue_0"));
+            this.currentIntent.putExtra_2(this.musicStrings.SONG_EXTRA, ::jcall(this.resourceUtil.getResourceId_1(::jcall(this.currentSongSound, "getResource_0")), "intValue_0"));
             this.currentIntent.putExtra_2(this.musicStrings.LEFT_VOLUME, this.leftVolume);
             this.currentIntent.putExtra_2(this.musicStrings.RIGHT_VOLUME, this.rightVolume);
             this.resourceUtil.getContext_0().startService_1(this.currentIntent);
@@ -121,7 +121,7 @@
                 local e = jcaught0;
             local resource = ::StringUtil.getInstance_0().EMPTY_STRING;
             if ((this.currentSongSound != null)) {
-                resource = this.currentSongSound.getResource_0();
+                resource = ::jcall(this.currentSongSound, "getResource_0");
             }
             ::PreLogUtil.putOE_4((this.commonStrings.EXCEPTION_LABEL + resource), this, this.commonStrings.PROCESS, e);
             } else {

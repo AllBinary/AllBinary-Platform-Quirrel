@@ -27,38 +27,56 @@
     
 
     function isNight_returnsTrue_for_hours_less_than_6_0() {
-        /* Otherwise - statement - ForEachStmt */
+        foreach (h in ::jforeach([0, 1, 2, 3, 4, 5])) {
+            local util = ::TimeTypeTest_TestableTimeTypeUtil().jinit_TimeTypeTest_TestableTimeTypeUtil_1(h);
+            ::Assertions.assertTrue_2(util.isNight_0(), ("Expected night for hour=" + ::jstr(h)));
+        }
     }
     
 
     function isNight_returnsTrue_for_hours_greater_than_18_0() {
-        /* Otherwise - statement - ForEachStmt */
+        foreach (h in ::jforeach([19, 20, 21, 22, 23])) {
+            local util = ::TimeTypeTest_TestableTimeTypeUtil().jinit_TimeTypeTest_TestableTimeTypeUtil_1(h);
+            ::Assertions.assertTrue_2(util.isNight_0(), ("Expected night for hour=" + ::jstr(h)));
+        }
     }
     
 
     function isNight_returnsFalse_for_boundary_hours_6_and_18_0() {
-        /* Otherwise - statement - ForEachStmt */
+        foreach (h in ::jforeach([6, 18])) {
+            local util = ::TimeTypeTest_TestableTimeTypeUtil().jinit_TimeTypeTest_TestableTimeTypeUtil_1(h);
+            ::Assertions.assertFalse_2(util.isNight_0(), ("Expected day for boundary hour=" + ::jstr(h)));
+        }
     }
     
 
     function getNightOrDay_returns_expected_label_0() {
-        local nightUtil = ::TestableTimeTypeUtil().jinit_TestableTimeTypeUtil_1(0);
+        local nightUtil = ::TimeTypeTest_TestableTimeTypeUtil().jinit_TimeTypeTest_TestableTimeTypeUtil_1(0);
         ::Assertions.assertEquals_2(nightUtil.NIGHT, nightUtil.getNightOrDay_0());
-        local dayUtil = ::TestableTimeTypeUtil().jinit_TestableTimeTypeUtil_1(12);
+        local dayUtil = ::TimeTypeTest_TestableTimeTypeUtil().jinit_TimeTypeTest_TestableTimeTypeUtil_1(12);
         ::Assertions.assertEquals_2(dayUtil.DAY, dayUtil.getNightOrDay_0());
     }
     
 
     function getHourOfDay_long_converts_epoch_to_local_hour_0() {
         local util = ::TimeTypeUtil().jinit_TimeTypeUtil_0();
-        /* Otherwise - statement - ForEachStmt */
+        foreach (h in ::jforeach([0, 6, 12, 18, 23])) {
+            local millis = ::TimeTypeTest.millisForHourLocal_1(h);
+            ::Assertions.assertEquals_3(h, util.getHourOfDay_1(millis), ("Hour mismatch for h=" + ::jstr(h)));
+        }
     }
     
 
     function isNight_long_expected_ranges_0() {
         local util = ::TimeTypeUtil().jinit_TimeTypeUtil_0();
-        /* Otherwise - statement - ForEachStmt */
-        /* Otherwise - statement - ForEachStmt */
+        foreach (h in ::jforeach([0, 1, 2, 3, 4, 5, 19, 20, 21, 22, 23])) {
+            local millis = ::TimeTypeTest.millisForHourLocal_1(h);
+            ::Assertions.assertTrue_2(util.isNight_1(millis), ("Expected night for hour=" + ::jstr(h)));
+        }
+        foreach (h in ::jforeach([6, 7, 12, 18])) {
+            local millis = ::TimeTypeTest.millisForHourLocal_1(h);
+            ::Assertions.assertFalse_2(util.isNight_1(millis), ("Expected day for hour=" + ::jstr(h)));
+        }
     }
     
 
@@ -73,7 +91,11 @@
 
     function boundaries_day_for_long_based_api_0() {
         local util = ::TimeTypeUtil().jinit_TimeTypeUtil_0();
-        /* Otherwise - statement - ForEachStmt */
+        foreach (h in ::jforeach([6, 18])) {
+            local millis = ::TimeTypeTest.millisForHourLocal_1(h);
+            ::Assertions.assertFalse_1(util.isNight_1(millis));
+            ::Assertions.assertEquals_2(util.DAY, util.getNightOrDay_1(millis));
+        }
     }
     
 
@@ -91,20 +113,20 @@
     }
 }
 
-::TestableTimeTypeUtil <- class(::TimeTypeUtil) {
-    static jclassname = "TestableTimeTypeUtil";
+::TimeTypeTest_TestableTimeTypeUtil <- class(::TimeTypeUtil) {
+    static jclassname = "TimeTypeTest_TestableTimeTypeUtil";
     static jpackage = "org.allbinary.time";
     static jinterfaces = " ";
     hour = 0;
 
-    function initFields_TestableTimeTypeUtil() {
+    function initFields_TimeTypeTest_TestableTimeTypeUtil() {
             ;
     }
         
 
-        function jinit_TestableTimeTypeUtil_1(hour) {
+        function jinit_TimeTypeTest_TestableTimeTypeUtil_1(hour) {
             ::TimeTypeUtil.jinit_TimeTypeUtil_0.call(this);
-            this.initFields_TestableTimeTypeUtil();
+            this.initFields_TimeTypeTest_TestableTimeTypeUtil();
             this.hour = hour;
             return this;
         }

@@ -23,7 +23,7 @@
     collisionHelper = null;
 
     function initFields_CollidableWeaponBehavior() {
-        this.collided = false;
+        ;
         ;
     }
     function staticGet_NULL_COLLIDABLE_WEAPON_BEHAVIOR() {

@@ -160,7 +160,7 @@
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CanvasDom();
         this.grid = ::Grid().jinit_Grid_0();
-        this.grid.grid = ::PointFactory.getInstance_0().createXY_2(0, 0);
+        { let jso1 = this.grid; jso1.grid = ::PointFactory.getInstance_0().createXY_2(0, 0) };
         this.dimension = ::IntegerDimension().jinit_IntegerDimension_2(0, 0);
         local name = canvasNode.getNodeName_0();
         if ((::jcall(name, "compareTo_1", ::CanvasDom.staticGet_FRAME()) == 0)) {
@@ -194,7 +194,7 @@
             this.grid.showGrid_1(::jcall(enableTextNode.getNodeValue_0(), "booleanValue_0"));
             local possibleNode = ::DomHelper.getInstance_0().searchNodeList_2(::CanvasDom.staticGet_POSSIBLE(), gridNode.getChildNodes_0());
             local possibleTextNode = possibleNode.getFirstChild_0();
-            this.grid.isGridPossible = ::jcall(possibleTextNode.getNodeValue_0(), "booleanValue_0");
+            { let jso1 = this.grid; jso1.isGridPossible = ::jcall(possibleTextNode.getNodeValue_0(), "booleanValue_0") };
             local graphicItemNodeList = ::DomHelper.getInstance_0().getChildrenWithoutTextNodes_2(::CanvasDom.staticGet_GRAPHICITEMS(), canvasNode.getChildNodes_0());
             if ((graphicItemNodeList != null)) {
                 this.graphicItemHashMap = ::GraphicItemFactory.getInstance_0().getInstance_1(graphicItemNodeList);
@@ -246,7 +246,7 @@
     
 
     function setGrid_2(gridX, gridY) {
-        this.grid.grid = ::PointFactory.getInstance_0().createXY_2(gridX, gridY);
+        { let jso1 = this.grid; jso1.grid = ::PointFactory.getInstance_0().createXY_2(gridX, gridY) };
     }
     
 

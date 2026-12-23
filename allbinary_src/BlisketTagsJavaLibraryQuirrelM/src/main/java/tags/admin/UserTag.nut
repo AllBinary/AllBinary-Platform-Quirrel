@@ -22,7 +22,7 @@
     role = null;
 
     function initFields_UserTag() {
-        this.role = null;
+        ;
     }
     
 

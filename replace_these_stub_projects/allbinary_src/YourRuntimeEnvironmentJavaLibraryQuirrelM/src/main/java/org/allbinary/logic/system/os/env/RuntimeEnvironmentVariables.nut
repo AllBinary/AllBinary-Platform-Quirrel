@@ -54,7 +54,9 @@
             local processInputStreamReader = ::InputStreamReader().jinit_InputStreamReader_1(process.getInputStream_0());
             local bufferedReader = ::BufferedReader().jinit_BufferedReader_1(processInputStreamReader);
             local keyValuePair = null;
-            while ((((keyValuePair = bufferedReader.readLine_0())) != null)) {
+            while (true) {
+                let jloopTestN71933 = (((function() { local jassign = bufferedReader.readLine_0(); keyValuePair = jassign; return jassign; }).call(this)) != null);
+                if (!jloopTestN71933) break;
                 local index = ::jcall(keyValuePair, "indexOf_1", '=');
                 local key = ::jcall(keyValuePair, "substring_2", 0, index);
                 local value = ::jcall(keyValuePair, "substring_1", ::jint(index + 1));

@@ -33,7 +33,7 @@
         ;
         ;
         ;
-        this.currentTotalDigits = 0;
+        ;
         this.primitiveLongSingleton = ::PrimitiveLongSingleton.getInstance_0();
     }
     
@@ -81,7 +81,7 @@
                 }
                 lastValue = ::jint(lastValue + ::jint(digit * div));
             }
-            div = ::jint(div / 10);
+            div = (div / 10);
         }
         this.setCurrentTotalDigits_1(index);
         return this.charArray;

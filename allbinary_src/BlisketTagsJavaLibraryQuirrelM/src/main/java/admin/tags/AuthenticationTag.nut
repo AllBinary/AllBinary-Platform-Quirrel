@@ -29,12 +29,12 @@
 
     function initFields_AuthenticationTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.command = null;
         ;
         ;
-        this.newPassword = null;
-        this.roles = null;
-        this.propertiesHashMap = null;
+        ;
+        ;
+        ;
+        ;
     }
     
 

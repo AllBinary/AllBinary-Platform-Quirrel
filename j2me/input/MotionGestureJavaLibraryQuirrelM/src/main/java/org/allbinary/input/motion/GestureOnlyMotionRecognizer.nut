@@ -53,7 +53,7 @@
     function jinit_GestureOnlyMotionRecognizer_0() {
         ::MotionRecognizer.jinit_MotionRecognizer_0.call(this);
         this.initFields_GestureOnlyMotionRecognizer();
-        this.id = (::GestureOnlyMotionRecognizer.staticSet_index(::jint(::GestureOnlyMotionRecognizer.staticGet_index() + 1)) - 1);
+        this.id = ::jint(::GestureOnlyMotionRecognizer.staticSet_index(::jint(::GestureOnlyMotionRecognizer.staticGet_index() + 1)) - 1);
         this.motionGestureRecognizer = ::MotionGestureRecognizer().jinit_MotionGestureRecognizer_1(this.id);
         return this;
     }

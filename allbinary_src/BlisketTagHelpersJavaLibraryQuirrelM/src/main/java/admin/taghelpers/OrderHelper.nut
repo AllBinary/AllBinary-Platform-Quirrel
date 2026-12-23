@@ -29,7 +29,7 @@
     function initFields_OrderHelper() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.storeFrontInterface = null;
+        ;
         ;
         ;
         ;

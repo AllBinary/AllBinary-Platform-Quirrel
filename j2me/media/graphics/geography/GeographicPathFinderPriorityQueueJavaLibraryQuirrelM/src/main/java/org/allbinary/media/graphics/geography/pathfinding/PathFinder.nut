@@ -82,7 +82,7 @@
 
     function searchTotalPathN_4(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState) {
         if ((multipassState.step == 0)) {
-            multipassState.step++;
+            multipassState.step += (multipassState.step != 2147483647 ? 1 : -4294967295);
         } else if ((multipassState.step == 1)) {
             this.searchStart_3(startPathFindingNodeList.get_1(0), endPathFindingNodeList.get_1(0), multipassState);
         } else if ((multipassState.step == 2)) {
@@ -151,8 +151,8 @@
             local neighbor = null;
             local neighborInfo = null;
             local calculatedCost = 0;
-            for (local column = (current.geographicMapCellPosition.getColumn_0() - 1); (column < (current.geographicMapCellPosition.getColumn_0() + 2)); column++) {
-                for (local row = (current.geographicMapCellPosition.getRow_0() - 1); (row < (current.geographicMapCellPosition.getRow_0() + 2)); row++) {
+            for (local column = ::jint(current.geographicMapCellPosition.getColumn_0() - 1); (column < ::jint(current.geographicMapCellPosition.getColumn_0() + 2)); column++) {
+                for (local row = ::jint(current.geographicMapCellPosition.getRow_0() - 1); (row < ::jint(current.geographicMapCellPosition.getRow_0() + 2)); row++) {
                     if ((((((column > 0) && (row > 0)) && (column < allBinaryTiledLayer.getColumns_0())) && (row < allBinaryTiledLayer.getRows_0())) && geographicMapInterface.isOnMap_1(basicGeographicMapCellPositionFactory.getAt_2(column, row)))) {
                         neighbor = this.costArray[column][row];
                         if (::jcall(this.closedSet, "contains_1", neighbor)) {
@@ -196,7 +196,7 @@
         }
         local startNode = this.costArray[start.getColumn_0()][start.getRow_0()];
         this.openPriorityQueue.add_1(startNode);
-        multipassState.step++;
+        multipassState.step += (multipassState.step != 2147483647 ? 1 : -4294967295);
     }
     
 
@@ -216,8 +216,8 @@
             local neighbor = null;
             local neighborInfo = null;
             local calculatedCost = 0;
-            for (local column = (current.geographicMapCellPosition.getColumn_0() - 1); (column < (current.geographicMapCellPosition.getColumn_0() + 2)); column++) {
-                for (local row = (current.geographicMapCellPosition.getRow_0() - 1); (row < (current.geographicMapCellPosition.getRow_0() + 2)); row++) {
+            for (local column = ::jint(current.geographicMapCellPosition.getColumn_0() - 1); (column < ::jint(current.geographicMapCellPosition.getColumn_0() + 2)); column++) {
+                for (local row = ::jint(current.geographicMapCellPosition.getRow_0() - 1); (row < ::jint(current.geographicMapCellPosition.getRow_0() + 2)); row++) {
                     if ((((((column > 0) && (row > 0)) && (column < allBinaryTiledLayer.getColumns_0())) && (row < allBinaryTiledLayer.getRows_0())) && geographicMapInterface.isOnMap_1(basicGeographicMapCellPositionFactory.getAt_2(column, row)))) {
                         neighbor = this.costArray[column][row];
                         if (::jcall(this.closedSet, "contains_1", neighbor)) {
@@ -237,7 +237,7 @@
                     }
                 }
             }
-            total++;
+            total += (total != 2147483647 ? 1 : -4294967295);
             if ((total > 10)) {
                 return this.basicArrayListUtil.getImmutableInstance_0();
             }

@@ -24,9 +24,9 @@
     imageUnifierCell = null;
 
     function initFields_ImageUnifierProperties() {
-        this.rows = null;
-        this.columns = null;
-        this.imageUnifierCell = null;
+        ;
+        ;
+        ;
     }
     
 

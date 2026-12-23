@@ -50,7 +50,7 @@
         this.lastString = ::StringUtil.getInstance_0().EMPTY_STRING;
         this.string = this.EMPTY_STRING;
         this.point = ::CustomGPoint.staticGet_NULL_CUSTOM_POINT();
-        this.width = 0;
+        ;
     }
     
 
@@ -130,6 +130,7 @@
     function setAndRemove_0() {
         this.string = this.gameNotification.stringList.removeAt_1(0);
         this.processor = this.setAndRemoveProcessor;
+        this.myFontProcessor = this.updateMyFontProcessor;
     }
     
 
@@ -151,6 +152,7 @@
         local index = this.circularIndexUtil.getIndex_0();
         this.string = this.permanentGameNotification.stringList.objectArray[index];
         this.processor = this.nextUnremoveableProcessor;
+        this.myFontProcessor = this.updateMyFontProcessor;
     }
     
 
@@ -160,7 +162,7 @@
         this.point.setX_1(this.getX_0());
         this.point.setY_1(this.getY_0());
         local time = this.permanentGameNotification.timeList.objectArray[index];
-        this.timeDelayHelper.delay = ::jint(::jcall(time, "intValue_0") * 1000);
+        { let jso1 = this.timeDelayHelper; jso1.delay = ::jint(::jcall(time, "intValue_0") * 1000) };
         this.setBasicColorP_1(this.permanentGameNotification.colorList.objectArray[index]);
         this.circularIndexUtil.next_0();
     }

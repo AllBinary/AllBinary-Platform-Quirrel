@@ -28,8 +28,8 @@
     function initFields_BasicPlayer() {
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.listenersList = ::BasicArrayListD().jinit_BasicArrayListD_0();
-        this.stateP = 0;
-        this.loopCountP = 0;
+        ;
+        ;
     }
     function staticGet_CONTROL_TYPE() {
         if (!("BasicPlayer.CONTROL_TYPE" in ::jstatic)) {

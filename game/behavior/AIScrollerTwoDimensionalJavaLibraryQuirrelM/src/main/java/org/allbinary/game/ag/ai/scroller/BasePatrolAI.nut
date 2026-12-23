@@ -28,7 +28,7 @@
     function initFields_BasePatrolAI() {
         ;
         ;
-        this.xTotalDistance = 0;
+        ;
         this.lastKeyDirection = ::Canvas.staticGet_RIGHT();
         this.keyDirection = ::Canvas.staticGet_RIGHT();
     }

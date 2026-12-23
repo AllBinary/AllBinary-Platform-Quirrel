@@ -47,7 +47,7 @@
     
 
     function addAll_1(usedList) {
-        for (local index = usedList.size_0(); (--index >= 0); ) {
+        for (local index = usedList.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             local anyType = usedList.objectArray[index];
             this.add_1(anyType);
         }
@@ -56,7 +56,7 @@
     
 
     function releaseUsedBackToPool_1(usedList) {
-        for (local index = usedList.size_0(); (--index >= 0); ) {
+        for (local index = usedList.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             local list = usedList.objectArray[index];
             if ((list.size_0() == 0)) {
                 usedList.removeAt_1(index);

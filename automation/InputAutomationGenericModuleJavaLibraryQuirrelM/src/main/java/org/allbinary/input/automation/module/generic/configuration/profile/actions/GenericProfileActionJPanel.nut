@@ -31,14 +31,14 @@
 
     function initFields_GenericProfileActionJPanel() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.genericProfileAction = null;
-        this.genericProfileActionScriptJPanel = null;
-        this.blankProfileActionScriptJPanel = null;
-        this.genericProfileActionScriptJScrollPane = null;
-        this.ifJLabel = null;
-        this.newAlwaysJButton = null;
-        this.newColorAtJButton = null;
-        this.newTimeIntervalJButton = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 
@@ -102,29 +102,11 @@
         this.genericProfileActionScriptJScrollPane.setViewportView_1(this.blankProfileActionScriptJPanel);
         this.ifJLabel.setText_1("Conditions:");
         this.newColorAtJButton.setText_1("Color Range At");
-        this.newColorAtJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.newColorAtJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.newColorAtJButton.addActionListener_1(::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1().jinit_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1_1(this));
         this.newTimeIntervalJButton.setText_1("Time Interval");
-        this.newTimeIntervalJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.newTimeIntervalJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.newTimeIntervalJButton.addActionListener_1(::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2().jinit_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2_1(this));
         this.newAlwaysJButton.setText_1("Always On/Off");
-        this.newAlwaysJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.newAlwaysJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.newAlwaysJButton.addActionListener_1(::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3().jinit_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3_1(this));
         local layout = ::GroupLayout().jinit_GroupLayout_1(this);
         this.setLayout_1(layout);
         layout.setHorizontalGroup_1(layout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGroup_1(layout.createSequentialGroup_0().addComponent_1(this.ifJLabel).addPreferredGap_1(::LayoutStyle.staticGet_ComponentPlacement().RELATED).addComponent_1(this.newColorAtJButton).addPreferredGap_1(::LayoutStyle.staticGet_ComponentPlacement().RELATED).addComponent_1(this.newTimeIntervalJButton).addPreferredGap_1(::LayoutStyle.staticGet_ComponentPlacement().RELATED).addComponent_1(this.newAlwaysJButton).addContainerGap_2(61, ::Short.staticGet_MAX_VALUE())).addComponent_4(this.genericProfileActionScriptJScrollPane, ::GroupLayout.staticGet_DEFAULT_SIZE(), 440, ::Short.staticGet_MAX_VALUE()));
@@ -151,6 +133,78 @@
         this.getGenericProfileAction_0().getGenericProfileActionScript_0().addCondition_1(::ColorAtActionScriptCondition().jinit_ColorAtActionScriptCondition_0());
         this.updateProfileActionUI_0();
     }
+}
+
+::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile.actions";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.newColorAtJButtonActionPerformed_1(evt);
+        }
+}
+
+::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2 <- class(::JObject) {
+    static jclassname = "GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2";
+    static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile.actions";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.newTimeIntervalJButtonActionPerformed_1(evt);
+        }
+}
+
+::GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3 <- class(::JObject) {
+    static jclassname = "GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3";
+    static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile.actions";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3() {
+            ;
+    }
+        
+
+        function jinit_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_GenericProfileActionJPanel_GenericProfileActionJPanel_Anon_initComponents_3();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.newAlwaysJButtonActionPerformed_1(evt);
+        }
 }
 
 

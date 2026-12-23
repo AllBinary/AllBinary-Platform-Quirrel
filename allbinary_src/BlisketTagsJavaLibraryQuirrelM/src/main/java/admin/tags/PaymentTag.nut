@@ -25,8 +25,8 @@
 
     function initFields_PaymentTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.storeName = null;
-        this.propertiesHashMap = null;
+        ;
+        ;
     }
     
 

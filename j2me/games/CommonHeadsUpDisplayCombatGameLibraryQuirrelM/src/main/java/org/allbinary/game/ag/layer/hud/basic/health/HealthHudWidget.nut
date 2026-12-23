@@ -34,7 +34,7 @@
         ;
         ;
         ;
-        this.max = 0;
+        ;
         ;
         this.gameTickTimeDelayHelper = ::GameTickTimeDelayHelperFactory.getInstance_0();
         this.timeDelayHelper = ::NoTimeDelayHelper.staticGet_SINGLETON();
@@ -50,7 +50,7 @@
         this.animationInterface = animationInterface;
         this.healthInterface = healthInterface;
         this.healthInterface.addListener_1(this);
-        this.healthScale = ::jint((::jint(this.healthInterface.getMaxHealth_0() / 6)) + 1);
+        this.healthScale = ::jint(((this.healthInterface.getMaxHealth_0() / 6)) + 1);
         this.onHealthChange_0();
         this.updateMaxWidth = ::jint(healthInterface.getMaxHealth_0() * 16);
         this.updateMaxHeight = 16;
@@ -80,9 +80,9 @@
         this.timeDelayHelper = ::NoTimeDelayHelper.staticGet_SINGLETON();
         if (((this.max <= 1) && this.healthInterface.isAlive_0())) {
             this.max = 1;
-            if ((::jint(this.healthScale - this.healthInterface.getHealth_0()) > ::jint((::jint(this.healthScale * 2)) / 3))) {
+            if ((::jint(this.healthScale - this.healthInterface.getHealth_0()) > ((::jint(this.healthScale * 2)) / 3))) {
                 this.timeDelayHelper = this.slowBeatTimeDelayHelper;
-            } else if ((::jint(this.healthScale - this.healthInterface.getHealth_0()) > ::jint(this.healthScale / 3))) {
+            } else if ((::jint(this.healthScale - this.healthInterface.getHealth_0()) > (this.healthScale / 3))) {
                 this.timeDelayHelper = this.mediumBeatTimeDelayHelper;
             } else {
                 this.timeDelayHelper = this.fastBeatTimeDelayHelper;

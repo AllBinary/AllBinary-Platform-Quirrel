@@ -24,7 +24,7 @@
     positionString = null;
 
     function initFields_PositionWidget() {
-        this.position = 0;
+        ;
         this.positionString = ::StringUtil.getInstance_0().EMPTY_STRING;
     }
     

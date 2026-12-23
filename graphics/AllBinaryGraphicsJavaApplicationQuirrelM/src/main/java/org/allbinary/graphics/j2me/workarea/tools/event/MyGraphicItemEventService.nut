@@ -109,7 +109,7 @@
 
     function fire_1(evt) {
         local listeners = ::MyGraphicItemEventService.staticGet_listenerList().getListenerList_0();
-        for (local i = 0; (i < listeners.len()); i = ::jint(i + 2)) {
+        for (local i = 0; (i < listeners.len()); i += (i <= 2147483645 ? 2 : 2 - 4294967296)) {
             if ((listeners[i] == ::jgetclass(listeners[::jint(i + 1)]))) {
                 if ((::jcall(evt.getCommand_0(), "compareTo_1", ::MyGraphicItemEventService.staticGet_SELECT()) == 0)) {
                     (listeners[::jint(i + 1)]).highlight_1(evt);

@@ -22,7 +22,7 @@
     id = null;
 
     function initFields_DeleteFileValidationView() {
-        this.id = null;
+        ;
     }
     
 

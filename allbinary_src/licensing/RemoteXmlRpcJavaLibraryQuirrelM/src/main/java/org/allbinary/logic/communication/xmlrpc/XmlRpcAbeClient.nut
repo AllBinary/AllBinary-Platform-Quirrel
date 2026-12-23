@@ -49,8 +49,8 @@
         ;
         this.client = ::NullXmlRpcHandler.staticGet_NULL_XML_RPC_HANDLER();
         ;
-        this.start = 0;
-        this.maxServers = 0;
+        ;
+        ;
         ;
         this.START_SERVER = "Start With Server #";
         this.TRYING = "Trying Server #";

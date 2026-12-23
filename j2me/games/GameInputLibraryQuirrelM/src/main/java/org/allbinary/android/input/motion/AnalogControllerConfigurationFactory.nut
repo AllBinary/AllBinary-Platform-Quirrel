@@ -27,7 +27,7 @@
     function initFields_AnalogControllerConfigurationFactory() {
         this.SCALE_FACTOR = ::ScaleFactorFactory.getInstance_0().DEFAULT_SCALE_FACTOR;
         this.SCALE_VALUE = ::ScaleFactorFactory.getInstance_0().DEFAULT_SCALE_VALUE;
-        this.available = false;
+        ;
         this.analogControllerConfigurationEvent = ::AnalogControllerConfigurationEvent().jinit_AnalogControllerConfigurationEvent_1(this);
     }
     function staticGet_instance() {

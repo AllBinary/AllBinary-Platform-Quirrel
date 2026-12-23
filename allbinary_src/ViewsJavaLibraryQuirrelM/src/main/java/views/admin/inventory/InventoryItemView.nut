@@ -32,11 +32,11 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.basicItemData = ::BasicItemData.getInstance_0();
         ;
-        this.imageFileName = null;
-        this.mediaData = null;
-        this.itemInterface = null;
-        this.downloadableItemVector = null;
-        this.requestHashMap = null;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_TYPE_ID() {
         if (!("InventoryItemView.TYPE_ID" in ::jstatic)) {

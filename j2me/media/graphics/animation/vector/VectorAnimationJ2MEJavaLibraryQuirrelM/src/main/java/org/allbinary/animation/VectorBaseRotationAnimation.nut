@@ -84,7 +84,7 @@
             local currentPointsFrame = this.currentPoints[this.circularIndexUtil.getIndex_0()];
             local size = currentPointsFrame.len();
             local index = ::jint(size - 2);
-            while ((--index >= 0)) {
+            while (((--index == -2147483649 ? (index += 4294967296) : index) >= 0)) {
                 nextPoint = currentPointsFrame[index];
                 point = currentPointsFrame[::jint(index + 1)];
                 nextPointX = nextPoint[0];
@@ -92,7 +92,7 @@
                 if ((nextPointX != 1000)) {
                     graphics.drawLine_4(::jint(point[0] + x), ::jint(point[1] + y), ::jint(nextPointX + x), ::jint(nextPointY + y));
                 } else {
-                    index--;
+                    index -= (index != -2147483648 ? 1 : -4294967295);
                 }
             }
         } catch (jcaught0v) {

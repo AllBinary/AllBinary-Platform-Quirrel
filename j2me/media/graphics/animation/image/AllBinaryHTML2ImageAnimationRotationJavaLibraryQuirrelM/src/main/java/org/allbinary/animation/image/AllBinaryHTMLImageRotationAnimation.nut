@@ -35,7 +35,7 @@
         this.twoImages = ::jnewarray(2, null);
         this.canvasSurfaceArray = ::jnewarray(2, null);
         ;
-        this.bufferedImageIndex = 0;
+        ;
         this.alphaProcessor = ::AlphaBaseProcessor.getInstance_0();
     }
     
@@ -59,7 +59,7 @@
         local playN = ::PlayN.getInstance_0();
         local htmlGraphics = playN.graphics_0();
         local canvas = htmlGraphics.get_1(canvasImage);
-        canvas.translate_2(::jint(this.originalImage.getWidth_0() / 2), ::jint(this.originalImage.getHeight_0() / 2));
+        canvas.translate_2((this.originalImage.getWidth_0() / 2), (this.originalImage.getHeight_0() / 2));
         return canvas;
     }
     

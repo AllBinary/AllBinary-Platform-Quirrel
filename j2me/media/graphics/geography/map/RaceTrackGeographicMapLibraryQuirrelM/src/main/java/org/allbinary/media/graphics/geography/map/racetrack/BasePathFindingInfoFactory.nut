@@ -33,8 +33,8 @@
     
 
     function init_3(geographicMapInterface, pathFindingInfo, mapArray) {
-        ::RaceTrackGeographicMapCellPositionFactoryInitVisitor <- class(::JObject) {
-    static jclassname = "RaceTrackGeographicMapCellPositionFactoryInitVisitor";
+        ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor <- class(::JObject) {
+    static jclassname = "BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack";
     static jinterfaces = " GeographicMapCellPositionFactoryInitVisitorInterface ";
     startLineId = 0;
@@ -44,7 +44,7 @@
     pathFindingInfo = null;
     mapArray = null;
 
-    function initFields_RaceTrackGeographicMapCellPositionFactoryInitVisitor() {
+    function initFields_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor() {
                 ;
                 ;
                 ;
@@ -54,9 +54,9 @@
     }
             
 
-            function jinit_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray) {
+            function jinit_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray) {
                 ::JObject.jinit_JObject_0.call(this);
-                this.initFields_RaceTrackGeographicMapCellPositionFactoryInitVisitor();
+                this.initFields_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor();
                 this.pathFindingInfoFactory = pathFindingInfoFactory;
                 this.geographicMapInterface = geographicMapInterface;
                 this.pathFindingInfo = pathFindingInfo;
@@ -104,7 +104,7 @@
             }
 };
 
-        geographicMapInterface.getGeographicMapCellPositionFactory_0().visit_1(::RaceTrackGeographicMapCellPositionFactoryInitVisitor().jinit_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, mapArray));
+        geographicMapInterface.getGeographicMapCellPositionFactory_0().visit_1(::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor().jinit_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, mapArray));
     }
     
 

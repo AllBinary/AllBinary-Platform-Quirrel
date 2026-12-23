@@ -31,12 +31,12 @@
     function initFields_SimpleStateTaxModule() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.streetAddress = null;
-        this.storeFrontInterface = null;
+        ;
+        ;
         this.ALL = ::CommonPhoneStrings.getInstance_0().STAR;
         this.STATETAXPATH = "/generic/taxes/";
         this.STATETAXFILE = "stateTaxation.xml";
-        this.document = null;
+        ;
     }
     
 

@@ -33,8 +33,8 @@
         this.bufferedImageVector = ::BasicArrayListD().jinit_BasicArrayListD_0();
         ;
         ;
-        this.running = false;
-        this.index2 = 0;
+        ;
+        ;
     }
     
 
@@ -92,7 +92,7 @@
                 }
             }
             this.bufferedImageVector.remove_1(0);
-            this.index2++;
+            this.index2 += (this.index2 != 2147483647 ? 1 : -4294967295);
             local message = ::jcall(::StringMaker().jinit_StringMaker_0().append_1("Frame: ").appendint_1(this.index2).append_1(::CommonLabels.getInstance_0().ELAPSED).appendlong_1(timeHelper.getElapsedTNT_0()), "toString_0");
             this.logUtil.putF_3(message, this, this.commonStrings.RUN);
             this.setRunning_1(false);

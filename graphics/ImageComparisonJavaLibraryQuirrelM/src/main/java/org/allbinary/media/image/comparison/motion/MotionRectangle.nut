@@ -23,8 +23,8 @@
     pixelDeltaVector = null;
 
     function initFields_MotionRectangle() {
-        this.rectangle = null;
-        this.pixelDeltaVector = null;
+        ;
+        ;
     }
     
 

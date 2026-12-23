@@ -155,8 +155,8 @@
         local cx = this.readInt_2(circle, this.KEY_CX);
         local cy = this.readInt_2(circle, this.KEY_CY);
         local radius = this.readInt_2(circle, this.KEY_R);
-        for (local index = 0; (index <= this.CIRCLE_SEGMENTS); index++) {
-            local angle = ((((::Math.staticGet_PI() * 2.0) * index)) / this.CIRCLE_SEGMENTS);
+        for (local index = 0; (index <= this.CIRCLE_SEGMENTS); index += (index != 2147483647 ? 1 : -4294967295)) {
+            local angle = ::jfdiv((((::Math.staticGet_PI() * 2.0) * (index).tofloat())), ((this.CIRCLE_SEGMENTS).tofloat()).tofloat());
             local x = ::jint(::Math.round_1(((cx).tofloat() + ((::Math.cos_1(angle) * (radius).tofloat())))));
             local y = ::jint(::Math.round_1(((cy).tofloat() + ((::Math.sin_1(angle) * (radius).tofloat())))));
             this.addPoint_3(pointVector, x, y);

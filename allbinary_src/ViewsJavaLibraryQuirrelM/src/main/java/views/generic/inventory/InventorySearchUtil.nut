@@ -134,13 +134,13 @@
                             inventoryNode.appendChild_1(itemNode.cloneNode_1(true));
                         }
                         currentPage = ::jint((::jint((::jint(numberOfResults + 1)) / pageLength)) - 1);
-                        numberOfResultsOnCurrentPage++;
+                        numberOfResultsOnCurrentPage += (numberOfResultsOnCurrentPage != 2147483647 ? 1 : -4294967295);
                         if ((lastPage < currentPage)) {
                             if (((currentPage >= startPage) && (currentPage <= endPage))) {
                                 inventoryNode.appendChild_1(::ModDomHelper.createNameValueNodes_3(viewDocumentInterface.getDoc_0(), ::SearchData.staticGet_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE(), ::jcall(numberOfResultsOnCurrentPage, "toString_0")));
                                 documents[currentPage] = viewDocumentInterface.getDoc_0();
                                 inventoryNodes[currentPage] = inventoryNode;
-                                savedPagesInRange++;
+                                savedPagesInRange += (savedPagesInRange != 2147483647 ? 1 : -4294967295);
                                 viewDocumentInterface = ::TransformStoreDocumentFactory.getInstance_1(searchRequest);
                                 inventoryNode = viewDocumentInterface.getDoc_0().createElement_1(::InventoryData.staticGet_INVENTORY());
                                 viewDocumentInterface.getBaseNode_0().appendChild_1(inventoryNode);
@@ -152,7 +152,7 @@
                             lastPage = currentPage;
                             numberOfResultsOnCurrentPage = 0;
                         }
-                        numberOfResults++;
+                        numberOfResults += (numberOfResults != 2147483647 ? 1 : -4294967295);
                         if ((lastPage >= ::jint(MAXPAGES - 1))) {
                             break;
                         }
@@ -162,20 +162,20 @@
                     inventoryNode.appendChild_1(::ModDomHelper.createNameValueNodes_3(viewDocumentInterface.getDoc_0(), ::SearchData.staticGet_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE(), ::jcall(::jint(numberOfResultsOnCurrentPage - 1), "toString_0")));
                     documents[::jint(lastPage + 1)] = viewDocumentInterface.getDoc_0();
                     inventoryNodes[::jint(lastPage + 1)] = inventoryNode;
-                    savedPagesInRange++;
+                    savedPagesInRange += (savedPagesInRange != 2147483647 ? 1 : -4294967295);
                 }
                 if ((numberOfResultsOnCurrentPage > 0)) {
-                    lastPage++;
+                    lastPage += (lastPage != 2147483647 ? 1 : -4294967295);
                 }
                 if ((endPage > ::jint(MAXPAGES - 1))) {
                     endPage = ::jint(MAXPAGES - 1);
                 }
-                for (local index = startPage; (index <= endPage); index++) {
+                for (local index = startPage; (index <= endPage); index += (index != 2147483647 ? 1 : -4294967295)) {
                     if ((index <= lastPage)) {
                         local tempDocument = documents[index];
                         inventoryNodes[index].appendChild_1(::ModDomHelper.createNameValueNodes_3(tempDocument, ::SearchData.staticGet_TOTAL_NUMBER_PAGES(), ::jcall(::jint(lastPage + 1), "toString_0")));
                         inventoryNodes[index].appendChild_1(::ModDomHelper.createNameValueNodes_3(tempDocument, ::SearchData.staticGet_TOTAL_NUMBER_ITEMS(), ::jcall(numberOfResults, "toString_0")));
-                        for (local pageIndex = 0; (pageIndex <= lastPage); pageIndex++) {
+                        for (local pageIndex = 0; (pageIndex <= lastPage); pageIndex += (pageIndex != 2147483647 ? 1 : -4294967295)) {
                             stringBuffer.delete_2(0, ::jcall(stringBuffer, "length_0"));
                             stringBuffer.append_1(searchRequest.getFileBaseName_0());
                             if ((::jcall(stringBuffer, "length_0") > 0)) {

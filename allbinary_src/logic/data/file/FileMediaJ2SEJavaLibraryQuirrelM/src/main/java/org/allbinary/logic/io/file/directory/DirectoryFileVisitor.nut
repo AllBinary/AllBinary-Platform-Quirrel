@@ -40,8 +40,10 @@
         local file = anyType;
         local index = 1;
         local aFile = file.getParentFile_0();
-        while ((((aFile = aFile.getParentFile_0())) != null)) {
-            index++;
+        while (true) {
+            let jloopTestN66957 = (((function() { local jassign = aFile.getParentFile_0(); aFile = jassign; return jassign; }).call(this)) != null);
+            if (!jloopTestN66957) break;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         if ((file.isDirectory_0() && (index < 5))) {
             return true;

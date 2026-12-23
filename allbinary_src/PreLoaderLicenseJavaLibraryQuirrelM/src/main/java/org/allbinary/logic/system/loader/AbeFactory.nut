@@ -53,7 +53,7 @@
 
     function getInstance_2(abeClientInformation, className) {
         try {
-            return this.getClass_2(abeClientInformation, className).newInstance_0();
+            return ::jcall(this.getClass_2(abeClientInformation, className), "newInstance_0");
         } catch (jcaught0v) {
             local jcaught0 = ::jcatch(jcaught0v);
             if (::jinstanceof(jcaught0, "LicensingException")) {
@@ -83,11 +83,11 @@
                 local loader = ::AbeClassLoader().jinit_AbeClassLoader_2(parent, ::AbKeys.getInstance_0().getKey_2(abeClientInformation, className));
                 local myClass = loader.loadClass_1(className);
                 constructor_ = myClass.getConstructor_1(classes);
-                return constructor_.newInstance_1(params);
+                return ::jcall(constructor_, "newInstance_1", params);
             } else {
                 local myClass = parent.loadClass_1(className);
                 constructor_ = myClass.getConstructor_1(classes);
-                return constructor_.newInstance_1(params);
+                return ::jcall(constructor_, "newInstance_1", params);
             }
         } catch (jcaught1v) {
             local jcaught1 = ::jcatch(jcaught1v);

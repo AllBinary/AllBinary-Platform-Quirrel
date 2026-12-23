@@ -30,8 +30,8 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.abeClientInformation = ::ServiceClientInformationInterfaceFactory.getInstance_0();
         ;
-        this.storeName = null;
-        this.searchParams = null;
+        ;
+        ;
         ;
     }
     

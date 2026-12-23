@@ -31,11 +31,11 @@
     function initFields_RootStoreCategoryProperties() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.pathData = ::AbPathData.getInstance_0();
-        this.fileAbPath = null;
         ;
         ;
         ;
-        this.webAppAbPath = null;
+        ;
+        ;
         ;
     }
     

@@ -25,8 +25,8 @@
 
     function initFields_BasicProfileActionScriptCondition() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.profileActionProcessorInterfaceVector = null;
-        this.profileActionConditionInterfaceVector = null;
+        ;
+        ;
     }
     
 

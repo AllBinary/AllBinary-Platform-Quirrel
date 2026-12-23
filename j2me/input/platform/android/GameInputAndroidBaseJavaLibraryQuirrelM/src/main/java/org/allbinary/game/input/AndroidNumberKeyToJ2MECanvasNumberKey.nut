@@ -22,16 +22,16 @@
     
 
     function init_0() {
-        ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap()[::KeyEvent.staticGet_KEYCODE_0()] = ::Canvas.staticGet_KEY_NUM0();
-        ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap()[::KeyEvent.staticGet_KEYCODE_1()] = ::Canvas.staticGet_KEY_NUM1();
-        ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap()[::KeyEvent.staticGet_KEYCODE_2()] = ::Canvas.staticGet_KEY_NUM2();
-        ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap()[::KeyEvent.staticGet_KEYCODE_3()] = ::Canvas.staticGet_KEY_NUM3();
-        ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap()[::KeyEvent.staticGet_KEYCODE_4()] = ::Canvas.staticGet_KEY_NUM4();
-        ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap()[::KeyEvent.staticGet_KEYCODE_5()] = ::Canvas.staticGet_KEY_NUM5();
-        ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap()[::KeyEvent.staticGet_KEYCODE_6()] = ::Canvas.staticGet_KEY_NUM6();
-        ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap()[::KeyEvent.staticGet_KEYCODE_7()] = ::Canvas.staticGet_KEY_NUM7();
-        ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap()[::KeyEvent.staticGet_KEYCODE_8()] = ::Canvas.staticGet_KEY_NUM8();
-        ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap()[::KeyEvent.staticGet_KEYCODE_9()] = ::Canvas.staticGet_KEY_NUM9();
+        { let jan1 = ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap(); let jix1 = ::KeyEvent.staticGet_KEYCODE_0(); jan1[jix1] = ::Canvas.staticGet_KEY_NUM0() };
+        { let jan1 = ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap(); let jix1 = ::KeyEvent.staticGet_KEYCODE_1(); jan1[jix1] = ::Canvas.staticGet_KEY_NUM1() };
+        { let jan1 = ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap(); let jix1 = ::KeyEvent.staticGet_KEYCODE_2(); jan1[jix1] = ::Canvas.staticGet_KEY_NUM2() };
+        { let jan1 = ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap(); let jix1 = ::KeyEvent.staticGet_KEYCODE_3(); jan1[jix1] = ::Canvas.staticGet_KEY_NUM3() };
+        { let jan1 = ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap(); let jix1 = ::KeyEvent.staticGet_KEYCODE_4(); jan1[jix1] = ::Canvas.staticGet_KEY_NUM4() };
+        { let jan1 = ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap(); let jix1 = ::KeyEvent.staticGet_KEYCODE_5(); jan1[jix1] = ::Canvas.staticGet_KEY_NUM5() };
+        { let jan1 = ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap(); let jix1 = ::KeyEvent.staticGet_KEYCODE_6(); jan1[jix1] = ::Canvas.staticGet_KEY_NUM6() };
+        { let jan1 = ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap(); let jix1 = ::KeyEvent.staticGet_KEYCODE_7(); jan1[jix1] = ::Canvas.staticGet_KEY_NUM7() };
+        { let jan1 = ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap(); let jix1 = ::KeyEvent.staticGet_KEYCODE_8(); jan1[jix1] = ::Canvas.staticGet_KEY_NUM8() };
+        { let jan1 = ::AndroidNumberKeyToJ2MECanvasNumberKey.staticGet_androidtoJavaMicroEditionKeyMap(); let jix1 = ::KeyEvent.staticGet_KEYCODE_9(); jan1[jix1] = ::Canvas.staticGet_KEY_NUM9() };
     }
     
 

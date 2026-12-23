@@ -39,7 +39,7 @@
 
     function paint_4(graphics, currentIndex, x, y) {
         if ((::LockedUtil.getInstance_0().isLocked_0() && (this.getPaintableForm_0().getSelectedIndex_0() >= this.getLockedIndex_0()))) {
-            this.getAnimation_0().paintXY_3(graphics, (this.getPaintableForm_0().getDx_0() - this.halfWidth), (this.getPaintableForm_0().getDy_0() + 34));
+            this.getAnimation_0().paintXY_3(graphics, ::jint(this.getPaintableForm_0().getDx_0() - this.halfWidth), ::jint(this.getPaintableForm_0().getDy_0() + 34));
         }
     }
     

@@ -24,7 +24,7 @@
 
     function initFields_GenericBodyCustomizerView() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.body = null;
+        ;
     }
     function staticGet_NAME() {
         if (!("GenericBodyCustomizerView.NAME" in ::jstatic)) {

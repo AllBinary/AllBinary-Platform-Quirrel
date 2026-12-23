@@ -25,7 +25,7 @@
 
     function initFields_ValidationStoreFrontStatisticsView() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.newStoreFrontInterface = null;
+        ;
     }
     
 

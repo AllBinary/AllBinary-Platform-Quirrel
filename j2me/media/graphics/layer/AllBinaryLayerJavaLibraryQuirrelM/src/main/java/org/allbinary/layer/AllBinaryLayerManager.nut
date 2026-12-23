@@ -77,7 +77,7 @@
         this.createLayerManagerEvent.setLayerInterface_1(layerInterface);
         this.layerManagerEventHandler.fireEvent_1(this.createLayerManagerEvent);
         local layerProcessorInterface = null;
-        for (local index = this.basicLayerProcessorArray.len(); (--index >= 0); ) {
+        for (local index = this.basicLayerProcessorArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             layerProcessorInterface = this.basicLayerProcessorArray[index];
             if (layerProcessorInterface.isProcessorLayer_1(layerInterface)) {
                 layerProcessorInterface.getLayerManager_0().append_1(layerInterface);
@@ -90,7 +90,7 @@
         this.deleteLayerManagerEvent.setLayerInterface_1(layerInterface);
         this.layerManagerEventHandler.fireDeleteEvent_1(this.deleteLayerManagerEvent);
         local layerProcessorInterface = null;
-        for (local index = this.basicLayerProcessorArray.len(); (--index >= 0); ) {
+        for (local index = this.basicLayerProcessorArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             layerProcessorInterface = this.basicLayerProcessorArray[index];
             layerProcessorInterface.getLayerManager_0().remove_1(layerInterface);
         }

@@ -53,7 +53,9 @@
     
 
     function jstaticinit() {
+        {
         ::jcall(::TsUtil.getInstance_0(), "hashCode_1", ::AcceptableResponseFactory.getInstance_0().HTML);
+        }
     }
     
 

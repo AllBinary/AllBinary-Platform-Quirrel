@@ -57,7 +57,7 @@
         this.animationFactoryInitializationVisitor.dx = ::jint(-((this.animationFactoryInitializationVisitor.width >> (2 & 31))));
         this.animationFactoryInitializationVisitor.dy = ::jint(-((this.animationFactoryInitializationVisitor.height >> (2 & 31))));
         if (::AndroidUtil.isAndroid_0()) {
-            this.animationFactoryInitializationVisitor.dx = ::jint(this.animationFactoryInitializationVisitor.dx + 3);
+            this.animationFactoryInitializationVisitor.dx += (this.animationFactoryInitializationVisitor.dx <= 2147483644 ? 3 : 3 - 4294967296);
         }
     }
     

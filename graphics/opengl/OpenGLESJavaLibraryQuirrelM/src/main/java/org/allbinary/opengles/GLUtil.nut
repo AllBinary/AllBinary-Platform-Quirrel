@@ -83,7 +83,7 @@
         local v = 0.0;
         while (byteBuffer.hasRemaining_0()) {
             unsigned = ((::jint(byteBuffer.get_0())) & 0xFF);
-            v = ::jtofloat((::jtofloat(unsigned)) / ::jtofloat(255.0));
+            v = ::jtofloat(::jfdiv((::jtofloat(unsigned)), ::jtofloat(255.0)));
             buffer.put_1(v);
         }
         this.position_2(buffer, 0);
@@ -100,7 +100,7 @@
         local angleRad = ::Math.toRadians_1(angleDegrees);
         local cosA = ::Math.cos_1(angleRad);
         local sinA = ::Math.sin_1(angleRad);
-        for (local i = 0; (i < uvs.len()); i = ::jint(i + 2)) {
+        for (local i = 0; (i < uvs.len()); i += (i <= 2147483645 ? 2 : 2 - 4294967296)) {
             local u = uvs[i];
             local v = uvs[::jint(i + 1)];
             local du = ::jtofloat(u - pivotU);

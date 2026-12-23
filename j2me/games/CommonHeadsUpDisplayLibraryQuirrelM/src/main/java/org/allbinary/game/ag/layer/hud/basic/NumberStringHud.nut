@@ -34,9 +34,9 @@
         ;
         ;
         ;
-        this.offset = 0;
         ;
-        this.valueTotalDigits = 0;
+        ;
+        ;
     }
     
 
@@ -58,7 +58,7 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        this.offset = (font.stringWidth_1(this.prependString) + ::MyFontProcessor.defaultCharWidth_1(font));
+        this.offset = ::jint(font.stringWidth_1(this.prependString) + ::MyFontProcessor.defaultCharWidth_1(font));
         ::BasicHud.updateMeasurement_1.call(this, graphics);
     }
     

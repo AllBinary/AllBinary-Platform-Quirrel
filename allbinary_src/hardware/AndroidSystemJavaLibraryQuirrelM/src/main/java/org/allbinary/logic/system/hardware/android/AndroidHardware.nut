@@ -82,7 +82,9 @@
         local nextLine = lineNumberReader.readLine_0();
         while ((nextLine != null)) {
             nextLine = lineNumberReader.readLine_0();
-            this.componentInterfaceVector.add_1(::UnknownHardware().jinit_UnknownHardware_1(nextLine));
+            if ((nextLine != null)) {
+                this.componentInterfaceVector.add_1(::UnknownHardware().jinit_UnknownHardware_1(nextLine));
+            }
         }
         return lineNumberReader;
     }

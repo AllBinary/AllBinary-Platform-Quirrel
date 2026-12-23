@@ -292,15 +292,15 @@
         local index = this.getSelectedIndex_0();
         if (((this.formType == formTypeFactory.HORIZONTAL_FORM) || (this.formType == formTypeFactory.TEMP_HORIZONTAL_FORM))) {
             if ((gameKeyCode == ::Canvas.staticGet_RIGHT())) {
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
             } else if ((gameKeyCode == ::Canvas.staticGet_LEFT())) {
-                index--;
+                index -= (index != -2147483648 ? 1 : -4294967295);
             }
         } else if ((this.formType == formTypeFactory.VERTICAL_CENTER_FORM)) {
             if ((gameKeyCode == ::Canvas.staticGet_DOWN())) {
-                index++;
+                index += (index != 2147483647 ? 1 : -4294967295);
             } else if ((gameKeyCode == ::Canvas.staticGet_UP())) {
-                index--;
+                index -= (index != -2147483648 ? 1 : -4294967295);
             }
         } else if ((this.formType == formTypeFactory.NULL_FORM_TYPE)) {
         } else {

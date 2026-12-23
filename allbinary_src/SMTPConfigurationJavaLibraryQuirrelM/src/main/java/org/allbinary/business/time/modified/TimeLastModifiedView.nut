@@ -22,7 +22,7 @@
     timeLastModified = null;
 
     function initFields_TimeLastModifiedView() {
-        this.timeLastModified = null;
+        ;
     }
     
 

@@ -85,76 +85,85 @@
 
     // jquirrel overload: AbFile
     function getLock_1_jo1(file) {
-        local jthrown0 = null;
+        local jthrown0 = null; local jfin0 = null; local jret0 = null;
         try {
             try {
-            return this.getLock_1(::AbFileOutputStream.createFromAbFileAppend_2(file, true));
+            { jret0 = this.getLock_1(::AbFileOutputStream.createFromAbFileAppend_2(file, true)); jfin0 = "r:"; throw ::jfinallyjump; }
         } catch (jcaught0v) {
             local jcaught0 = ::jcatch(jcaught0v);
             if (::jinstanceof(jcaught0, "Exception")) {
                 local e = jcaught0;
             this.logUtil.put_4("Exception returns null", this, "getLock", e);
-            return null;
+            { jret0 = null; jfin0 = "r:"; throw ::jfinallyjump; }
             } else {
                 throw jcaught0;
             }
         }
         } catch (jfinally0) {
-            jthrown0 = jfinally0;
+            if (jfinally0 != ::jfinallyjump) jthrown0 = jfinally0;
         }
         if (jthrown0 != null) throw jthrown0;
+        if (jfin0 != null) {
+            if (jfin0 == "r:") return jret0;
+        }
     }
     
 
     // jquirrel overload: AbFileOutputStream
     function getLock_1_jo2(fileOutputStream) {
-        local jthrown1 = null;
+        local jthrown1 = null; local jfin1 = null; local jret1 = null;
         try {
             try {
             local fileLock = this.getLock_1(fileOutputStream.getChannel_0());
-            return fileLock;
+            { jret1 = fileLock; jfin1 = "r:"; throw ::jfinallyjump; }
         } catch (jcaught1v) {
             local jcaught1 = ::jcatch(jcaught1v);
             if (::jinstanceof(jcaught1, "Exception")) {
                 local e = jcaught1;
             this.logUtil.put_4("Exception returns null", this, "getLock", e);
-            return null;
+            { jret1 = null; jfin1 = "r:"; throw ::jfinallyjump; }
             } else {
                 throw jcaught1;
             }
         }
         } catch (jfinally1) {
-            jthrown1 = jfinally1;
+            if (jfinally1 != ::jfinallyjump) jthrown1 = jfinally1;
         }
             this.logUtil.putF_3("Finally - Closing FileOutputStream", this, "getLock");
             ::StreamUtil.getInstance_0().close_1(fileOutputStream);
         if (jthrown1 != null) throw jthrown1;
+        if (jfin1 != null) {
+            if (jfin1 == "r:") return jret1;
+        }
     }
     
 
     // jquirrel overload: FileChannel
     function getLock_1_jo3(fileChannel) {
-        local jthrown2 = null;
+        local jthrown2 = null; local jfin2 = null; local jret2 = null;
         try {
             try {
             local fileLock = fileChannel.tryLock_0();
-            return fileLock;
+            { jret2 = fileLock; jfin2 = "r:"; throw ::jfinallyjump; }
         } catch (jcaught2v) {
             local jcaught2 = ::jcatch(jcaught2v);
             if (::jinstanceof(jcaught2, "Exception")) {
                 local e = jcaught2;
             this.logUtil.put_4("Exception returns null", this, "getLock", e);
-            return null;
+            { jret2 = null; jfin2 = "r:"; throw ::jfinallyjump; }
             } else {
                 throw jcaught2;
             }
         }
         } catch (jfinally2) {
-            jthrown2 = jfinally2;
+            if (jfinally2 != ::jfinallyjump) jthrown2 = jfinally2;
         }
             this.logUtil.putF_3("Finally - Closing FileChannel", this, "getLock");
             fileChannel.close_0();
         if (jthrown2 != null) throw jthrown2;
+        if (jfin2 != null) {
+            if (jfin2 == "r:") return jret2;
+        }
     }
 
     // Quirrel: Java overloads of getLock_1 with the same arity, chosen by the argument kinds (Quirrel has one class member per name)

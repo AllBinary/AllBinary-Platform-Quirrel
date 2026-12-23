@@ -31,7 +31,7 @@
         this.yArray = [::jint(this.halfHeight + 30), ::jint(this.halfHeight + 30), ::jint(::jint(this.halfHeight + 30) + 15), ::jint(::jint(this.halfHeight + 30) + 15), ::jint(::jint(this.halfHeight + 30) + 30), ::jint(::jint(this.halfHeight + 30) + 30), ::jint(::jint(this.halfHeight + 30) + 45), ::jint(::jint(this.halfHeight + 30) + 45)];
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         this.baseRefreshHelperCharArray = ::jnewarray2(0, 0, 0);
-        this.defaultStringWidth = 0;
+        ;
         this.RED = ::jcall(::BasicColorFactory.getInstance_0().RED, "intValue_0");
     }
 
@@ -66,7 +66,7 @@
         local size2 = 0;
         local size3 = 0;
         local size = ::jint(this.baseRefreshHelperCharArray.len() - 2);
-        for (local index = size; (index >= 0); index = ::jint(index - 2)) {
+        for (local index = size; (index >= 0); index -= (index >= -2147483646 ? 2 : 2 - 4294967296)) {
             charArray = this.baseRefreshHelperCharArray[index];
             charArray2 = this.baseRefreshHelperCharArray[::jint(index + 1)];
             size2 = charArray.len();

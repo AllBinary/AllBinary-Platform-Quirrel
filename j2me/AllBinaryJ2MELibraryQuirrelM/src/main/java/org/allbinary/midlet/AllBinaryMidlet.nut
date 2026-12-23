@@ -36,7 +36,7 @@
         this._DISPLAY_ = " Display: ";
         this.SETTING_NO_TITLE = "Setting: No Title, Display: ";
         this.hashtable = ::StdUtil.getInstance_0().createHashtable_0();
-        this.midletDestroyed = false;
+        ;
     }
     function staticGet_NULL_ALLBINARY_MIDLET() {
         if (!("AllBinaryMidlet.NULL_ALLBINARY_MIDLET" in ::jstatic)) {
@@ -71,6 +71,9 @@
         local title = ::StringUtil.getInstance_0().EMPTY_STRING;
         if ((newDisplay != ::NullCanvas.staticGet_NULL_CANVAS())) {
             title = newDisplay.getTitle_0();
+            if ((title == null)) {
+                title = ::StringUtil.getInstance_0().EMPTY_STRING;
+            }
             this.logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.SETTING_).append_1(title).append_1(this._DISPLAY_).append_1(::jcall(::StringUtil.getInstance_0(), "toString_1", newDisplay)), "toString_0"), this, this.SET_DISPLAY);
         }
         local display = this.getDisplay_0();

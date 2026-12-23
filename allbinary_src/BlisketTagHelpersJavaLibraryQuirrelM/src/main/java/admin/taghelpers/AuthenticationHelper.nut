@@ -30,11 +30,11 @@
     function initFields_AuthenticationHelper() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.authenticated = null;
-        this.sessionUserName = null;
-        this.role = null;
-        this.timeout = null;
-        this.attemptsInteger = null;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

@@ -24,7 +24,7 @@
 
     function initFields_StaticPagesTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.xslFile = null;
+        ;
     }
     
 

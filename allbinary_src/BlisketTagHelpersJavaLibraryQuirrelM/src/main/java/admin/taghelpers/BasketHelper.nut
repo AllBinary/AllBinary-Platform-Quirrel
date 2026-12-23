@@ -29,7 +29,7 @@
     function initFields_BasketHelper() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.storeFrontInterface = null;
+        ;
         ;
         ;
         this.MAX = 200;

@@ -31,7 +31,7 @@
         this.enumerationUtil = ::EnumerationUtil.getInstance_0();
         ;
         ;
-        this.ascending = null;
+        ;
         this.ASCENDING = "ASCENDING";
     }
     function staticGet_hashTable() {

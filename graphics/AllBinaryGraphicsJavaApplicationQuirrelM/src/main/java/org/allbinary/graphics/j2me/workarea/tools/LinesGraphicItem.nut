@@ -35,10 +35,10 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.gameInputStrings = ::GameInputStrings.getInstance_0();
-        this.treeNode = null;
-        this.pointTreeNodeVector = null;
-        this.currentMousePoint = null;
-        this.fulcrumPoint = null;
+        ;
+        ;
+        ;
+        ;
         this.active = false;
         this.theta = 0.0;
         this.color = ::Color().jinit_Color_1(::jcall(::BasicColorFactory.getInstance_0().WHITE, "intValue_0"));
@@ -336,7 +336,7 @@
             }
             for (local index = 1; (index < size); index++) {
                 local secondPoint = tempPointVector.get_1(index);
-                graphics.drawLine_4(::jint((::jint(firstPoint.getX_0() * x)) - (::jint(x / 4))), ::jint((::jint(firstPoint.getY_0() * y)) - (::jint(y / 4))), ::jint((::jint(secondPoint.getX_0() * x)) - (::jint(x / 4))), ::jint((::jint(secondPoint.getY_0() * y)) - (::jint(y / 4))));
+                graphics.drawLine_4(::jint((::jint(firstPoint.getX_0() * x)) - ((x / 4))), ::jint((::jint(firstPoint.getY_0() * y)) - ((y / 4))), ::jint((::jint(secondPoint.getX_0() * x)) - ((x / 4))), ::jint((::jint(secondPoint.getY_0() * y)) - ((y / 4))));
                 firstPoint = secondPoint;
             }
         } catch (jcaught1v) {

@@ -156,7 +156,7 @@
     
 
     function set_1(gl) {
-        for (local index = this.animationInterfaceArray.len(); (--index >= 0); ) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.animationInterfaceArray[index].set_1(gl);
         }
     }

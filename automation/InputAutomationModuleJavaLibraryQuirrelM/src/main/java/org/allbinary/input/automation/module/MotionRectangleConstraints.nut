@@ -25,10 +25,10 @@
     minArea = 0;
 
     function initFields_MotionRectangleConstraints() {
-        this.minDimension = null;
-        this.maxDimension = null;
-        this.maxMotionRectangles = 0;
-        this.minArea = 0;
+        ;
+        ;
+        ;
+        ;
     }
     
 

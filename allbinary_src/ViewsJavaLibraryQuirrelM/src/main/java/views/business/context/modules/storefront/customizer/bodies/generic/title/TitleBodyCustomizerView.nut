@@ -24,7 +24,7 @@
 
     function initFields_TitleBodyCustomizerView() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.titleBody = null;
+        ;
     }
     function staticGet_NAME() {
         if (!("TitleBodyCustomizerView.NAME" in ::jstatic)) {

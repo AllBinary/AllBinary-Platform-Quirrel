@@ -22,7 +22,7 @@
     id = 0;
 
     function initFields_ImageIconUnique() {
-        this.id = 0;
+        ;
     }
     
 

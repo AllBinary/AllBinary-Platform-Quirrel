@@ -58,37 +58,7 @@
     
 
     function fetchHighScoresPreload_3(gameInfo, highScoresResultsListener, preload) {
-        ::SecondaryThreadPool.getInstance_0().runTask_1((class(::ARunnable) {
-            
-
-            function run_0() {
-                local logUtil = ::LogUtil.getInstance_0();
-                try {
-                    logUtil.putF_3(this.commonStrings.START, this, this.FETCH);
-                    this.highScoresArray[0] = ::RecordStoreHighScores.getInstance_6(this.abeClientInformation, gameInfo, this.TOP, this.PERSONAL_HIGH_SCORES, this.SCORES, ::ScoreComparator().jinit_ScoreComparator_1(true));
-                    local gameType = gameInfo.getGameType_0();
-                    local gameTypeFactory = ::GameTypeFactory.getInstance_0();
-                    local gameInfo2 = gameInfo;
-                    if (((gameType == gameTypeFactory.SINGLE_PLAYER) || (gameType == gameTypeFactory.BOT))) {
-                        gameInfo2 = ::BasicHighScoresGameInfoFactory.getInstance_0().SINGLE_PLAYER_SERVER;
-                    } else if ((gameType == gameTypeFactory.MULTI_PLAYER)) {
-                        gameInfo2 = ::BasicHighScoresGameInfoFactory.getInstance_0().MULTI_PLAYER_SERVER;
-                    }
-                    this.highScoresArray[1] = ::RemoteHighScores.getInstancePreload_7(this.abeClientInformation, this.softwareInformation, gameInfo2, this.WORLD_TOP_SCORES, this.SCORES, ::BooleanFactory.getInstance_0().FALSE, preload);
-                    logUtil.putF_3(this.commonStrings.END, this, this.FETCH);
-                    ::LastFetchHighScoresFactory.getInstance_0().highScoresArray = this.highScoresArray;
-                    highScoresResultsListener.setHighScoresArray_1(this.highScoresArray);
-                } catch (jcaught0v) {
-                    local jcaught0 = ::jcatch(jcaught0v);
-                    if (::jinstanceof(jcaught0, "Exception")) {
-                        local e = jcaught0;
-                    logUtil.put_4(this.commonStrings.EXCEPTION, this, this.FETCH, e);
-                    } else {
-                        throw jcaught0;
-                    }
-                }
-            }
-        })().jinit_ARunnable_0());
+        ::SecondaryThreadPool.getInstance_0().runTask_1(::BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1().jinit_BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1_4(gameInfo, preload, highScoresResultsListener, this));
     }
     
 
@@ -103,6 +73,63 @@
         }
         return false;
     }
+}
+
+::BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1 <- class(::ARunnable) {
+    static jclassname = "BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1";
+    static jpackage = "org.allbinary.game.score";
+    static jinterfaces = " ";
+    gameInfo = null;
+    preload = false;
+    highScoresResultsListener = null;
+    jouter = null;
+
+    function initFields_BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1() {
+            ;
+            ;
+            ;
+            ;
+    }
+        
+
+        function jinit_BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1_4(gameInfo, preload, highScoresResultsListener, jouter) {
+            ::ARunnable.jinit_ARunnable_0.call(this);
+            this.initFields_BasicHighScoresFactory_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1();
+            this.gameInfo = gameInfo;
+            this.preload = preload;
+            this.highScoresResultsListener = highScoresResultsListener;
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function run_0() {
+            local logUtil = ::LogUtil.getInstance_0();
+            try {
+                logUtil.putF_3(this.jouter.commonStrings.START, this, this.jouter.FETCH);
+                this.jouter.highScoresArray[0] = ::RecordStoreHighScores.getInstance_6(this.jouter.abeClientInformation, this.gameInfo, this.jouter.TOP, this.jouter.PERSONAL_HIGH_SCORES, this.jouter.SCORES, ::ScoreComparator().jinit_ScoreComparator_1(true));
+                local gameType = this.gameInfo.getGameType_0();
+                local gameTypeFactory = ::GameTypeFactory.getInstance_0();
+                local gameInfo2 = this.gameInfo;
+                if (((gameType == gameTypeFactory.SINGLE_PLAYER) || (gameType == gameTypeFactory.BOT))) {
+                    gameInfo2 = ::BasicHighScoresGameInfoFactory.getInstance_0().SINGLE_PLAYER_SERVER;
+                } else if ((gameType == gameTypeFactory.MULTI_PLAYER)) {
+                    gameInfo2 = ::BasicHighScoresGameInfoFactory.getInstance_0().MULTI_PLAYER_SERVER;
+                }
+                this.jouter.highScoresArray[1] = ::RemoteHighScores.getInstancePreload_7(this.jouter.abeClientInformation, this.jouter.softwareInformation, gameInfo2, this.jouter.WORLD_TOP_SCORES, this.jouter.SCORES, ::BooleanFactory.getInstance_0().FALSE, this.preload);
+                logUtil.putF_3(this.jouter.commonStrings.END, this, this.jouter.FETCH);
+                ::LastFetchHighScoresFactory.getInstance_0().highScoresArray = this.jouter.highScoresArray;
+                this.highScoresResultsListener.setHighScoresArray_1(this.jouter.highScoresArray);
+            } catch (jcaught0v) {
+                local jcaught0 = ::jcatch(jcaught0v);
+                if (::jinstanceof(jcaught0, "Exception")) {
+                    local e = jcaught0;
+                logUtil.put_4(this.commonStrings.EXCEPTION, this, this.jouter.FETCH, e);
+                } else {
+                    throw jcaught0;
+                }
+            }
+        }
 }
 
 

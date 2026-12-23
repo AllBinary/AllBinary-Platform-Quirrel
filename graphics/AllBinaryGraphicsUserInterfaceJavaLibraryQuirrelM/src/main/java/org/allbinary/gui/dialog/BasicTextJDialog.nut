@@ -24,9 +24,9 @@
     textJLabel = null;
 
     function initFields_BasicTextJDialog() {
-        this.closeListenerInterface = null;
-        this.jButton1 = null;
-        this.textJLabel = null;
+        ;
+        ;
+        ;
     }
     
 
@@ -63,13 +63,7 @@
         this.textJLabel = ::JLabel().jinit_JLabel_0();
         this.setDefaultCloseOperation_1(::WindowConstants.staticGet_DISPOSE_ON_CLOSE());
         this.jButton1.setText_1("OK");
-        this.jButton1.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.jButton1ActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.jButton1.addActionListener_1(::BasicTextJDialog_BasicTextJDialog_Anon_initComponents_1().jinit_BasicTextJDialog_BasicTextJDialog_Anon_initComponents_1_1(this));
         this.textJLabel.setText_1("No Text Set");
         local layout = ::GroupLayout().jinit_GroupLayout_1(this.getContentPane_0());
         this.getContentPane_0().setLayout_1(layout);
@@ -88,14 +82,53 @@
     
 
     function main_1(args) {
-        ::EventQueue.invokeLater_1((class(::ARunnable) {
-            
-
-            function run_0() {
-                ::BasicTextJDialog().jinit_BasicTextJDialog_3(::JFrame().jinit_JFrame_0(), true, "Test").setVisible_1(true);
-            }
-        })().jinit_ARunnable_0());
+        ::EventQueue.invokeLater_1(::BasicTextJDialog_BasicTextJDialog_Anon_main_1().jinit_BasicTextJDialog_BasicTextJDialog_Anon_main_1_0());
     }
+}
+
+::BasicTextJDialog_BasicTextJDialog_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "BasicTextJDialog_BasicTextJDialog_Anon_initComponents_1";
+    static jpackage = "org.allbinary.gui.dialog";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_BasicTextJDialog_BasicTextJDialog_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_BasicTextJDialog_BasicTextJDialog_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_BasicTextJDialog_BasicTextJDialog_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.jButton1ActionPerformed_1(evt);
+        }
+}
+
+::BasicTextJDialog_BasicTextJDialog_Anon_main_1 <- class(::ARunnable) {
+    static jclassname = "BasicTextJDialog_BasicTextJDialog_Anon_main_1";
+    static jpackage = "org.allbinary.gui.dialog";
+    static jinterfaces = " ";
+
+    function initFields_BasicTextJDialog_BasicTextJDialog_Anon_main_1() {
+    }
+        
+
+        function jinit_BasicTextJDialog_BasicTextJDialog_Anon_main_1_0() {
+            ::ARunnable.jinit_ARunnable_0.call(this);
+            this.initFields_BasicTextJDialog_BasicTextJDialog_Anon_main_1();
+            return this;
+        }
+        
+
+        function run_0() {
+            ::BasicTextJDialog().jinit_BasicTextJDialog_3(::JFrame().jinit_JFrame_0(), true, "Test").setVisible_1(true);
+        }
 }
 
 

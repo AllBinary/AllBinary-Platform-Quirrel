@@ -48,13 +48,13 @@
             local color2 = colorCacheable.getColor_0();
             if ((this.imageComparatorConstraintsInterface.isColorAllowed_3(0, point, color) || this.imageComparatorConstraintsInterface.isColorAllowed_3(1, point, color2))) {
                 if ((::Math.abs_1(::jint(rgb1 - rgb2)) <= imageComparisonInfo.getTolerance_0())) {
-                    imageComparisonInfo.pixelsThatMatch++;
+                    imageComparisonInfo.pixelsThatMatch += (imageComparisonInfo.pixelsThatMatch != 2147483647 ? 1 : -4294967295);
                 } else {
                     imageComparisonInfo.add_1(::PixelDeltaFactory.getInstance_4(point.getX_0(), point.getY_0(), rgb1, rgb2));
                 }
             }
         } else {
-            imageComparisonInfo.pixelsIgnored++;
+            imageComparisonInfo.pixelsIgnored += (imageComparisonInfo.pixelsIgnored != 2147483647 ? 1 : -4294967295);
         }
     }
     

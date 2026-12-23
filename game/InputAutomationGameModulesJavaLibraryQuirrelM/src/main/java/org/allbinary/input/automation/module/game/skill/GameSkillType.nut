@@ -24,7 +24,7 @@
 
     function initFields_GameSkillType() {
         this.SPELL_GAME_SKILL_TYPE = "SpellGameSkillType: ";
-        this.name = null;
+        ;
     }
     function staticGet_MANA() {
         if (!("GameSkillType.MANA" in ::jstatic)) {

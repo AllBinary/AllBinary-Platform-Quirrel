@@ -28,7 +28,7 @@
         this.shaderName = ::StringUtil.getInstance_0().EMPTY_STRING;
         this.shaderStringList = ::BasicArrayListUtil.getInstance_0().getImmutableInstance_0();
         this.shaderAsString = ::StringUtil.getInstance_0().EMPTY_STRING;
-        this.shaderHandle = 0;
+        ;
     }
 
     function jinit_Shader_0() {

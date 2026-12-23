@@ -23,8 +23,8 @@
     dy = 0;
 
     function initFields_AdjustedLeftToRightImageAnimation() {
-        this.dx = 0;
-        this.dy = 0;
+        ;
+        ;
     }
     
 

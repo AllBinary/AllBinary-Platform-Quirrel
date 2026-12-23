@@ -30,9 +30,9 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.osgiServiceUtil = ::OSGIServiceUtil.getInstance_0();
-        this.registryName = null;
-        this.bundleContext = null;
-        this.osgiServiceVisitorInterface = null;
+        ;
+        ;
+        ;
     }
     
 

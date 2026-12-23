@@ -26,7 +26,7 @@
     function initFields_WaypointInfoHudPaintable() {
         ;
         this.rtsLayerP = ::NullPathFindingLayer.staticGet_NULL_PATH_FINDING_LAYER();
-        this.textLine2Y = 0;
+        ;
     }
     
 

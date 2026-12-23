@@ -38,7 +38,7 @@
     function jinit_TestRemoteLogUtil_0() {
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TestRemoteLogUtil();
-        ::Globals.getInstance_0().init_2(::jgetclass(this).getClassLoader_0(), ::TestRemoteLogUtil.staticGet_PATH());
+        ::Globals.getInstance_0().init_2(::jcall(::jgetclass(this), "getClassLoader_0"), ::TestRemoteLogUtil.staticGet_PATH());
         local logUtil = ::LogUtil.getInstance_0();
         local commonStrings = ::CommonStrings.getInstance_0();
         logUtil.put_4(commonStrings.EXCEPTION, "Test", "TestClass", ::Exception().jinit_Exception_1("Pretend Exception"));

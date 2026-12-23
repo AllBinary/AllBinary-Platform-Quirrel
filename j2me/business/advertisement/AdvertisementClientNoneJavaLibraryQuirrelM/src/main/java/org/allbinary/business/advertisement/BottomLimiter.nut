@@ -25,10 +25,10 @@
     higher = 0;
 
     function initFields_BottomLimiter() {
-        this.bottom = 0;
-        this.deltaY = 0;
-        this.lower = 0;
-        this.higher = 0;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_instance() {
         if (!("BottomLimiter.instance" in ::jstatic)) {

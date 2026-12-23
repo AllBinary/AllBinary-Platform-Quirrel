@@ -128,7 +128,7 @@
         for (local index = this.countedIndex; (index < size); index++) {
             nextCountedLayerInterfaceFactory = collidableDestroyableDamageableLayer.getPartInterfaceArray_0()[index];
             countedPickedUpLayerInterfaceFactory = nextCountedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory_0();
-            for (local index2 = pickedUpLayerTypeArray.len(); (--index2 >= 0); ) {
+            for (local index2 = pickedUpLayerTypeArray.len(); ((--index2 == -2147483649 ? (index2 += 4294967296) : index2) >= 0); ) {
                 if ((countedPickedUpLayerInterfaceFactory.getPickedUpLayerType_0() == pickedUpLayerTypeArray[index2])) {
                     if ((nextCountedLayerInterfaceFactory.getTotal_0() > 0)) {
                         return nextCountedLayerInterfaceFactory;
@@ -152,7 +152,7 @@
                 if ((currentSlot == slotIndex)) {
                     return nextCountedLayerInterfaceFactory;
                 } else {
-                    currentSlot++;
+                    currentSlot += (currentSlot != 2147483647 ? 1 : -4294967295);
                 }
             }
         }

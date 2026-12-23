@@ -48,9 +48,9 @@
 
     function moveOutsideRadius_4(layer, radius, angle, otherAngle) {
         local scaleFactorValue = this.speedBasicDecimal.getScaledFactorValue_0();
-        local xVector = ::jint(((this.axisMathVectorUtil.calculateX_2(radius, angle) / scaleFactorValue)));
-        local yVector = ::jint(((this.axisMathVectorUtil.calculateY_2(radius, angle) / scaleFactorValue)));
-        local zVector = ::jint(((this.axisMathVectorUtil.calculateZ_2(radius, otherAngle) / scaleFactorValue)));
+        local xVector = ::jint((::jldiv(this.axisMathVectorUtil.calculateX_2(radius, angle), scaleFactorValue)));
+        local yVector = ::jint((::jldiv(this.axisMathVectorUtil.calculateY_2(radius, angle), scaleFactorValue)));
+        local zVector = ::jint((::jldiv(this.axisMathVectorUtil.calculateZ_2(radius, otherAngle), scaleFactorValue)));
         layer.moveDXYZ_3(xVector, yVector, zVector);
     }
     

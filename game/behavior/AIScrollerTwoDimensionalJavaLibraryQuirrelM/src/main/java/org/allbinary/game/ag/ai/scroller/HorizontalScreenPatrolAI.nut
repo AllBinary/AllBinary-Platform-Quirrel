@@ -85,7 +85,7 @@
                     this.firedIndex = 0;
                     this.firingX = ::Integer.staticGet_MIN_VALUE();
                 }
-                this.firedIndex++;
+                this.firedIndex += (this.firedIndex != 2147483647 ? 1 : -4294967295);
             }
         }
     }

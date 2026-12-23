@@ -57,8 +57,8 @@
     
 
     function releaseCachedPaths_0() {
-        for (local columnIndex = this.paths.len(); (--columnIndex >= 0); ) {
-            for (local rowIndex = this.paths.len(); (--rowIndex >= 0); ) {
+        for (local columnIndex = this.paths.len(); ((--columnIndex == -2147483649 ? (columnIndex += 4294967296) : columnIndex) >= 0); ) {
+            for (local rowIndex = this.paths.len(); ((--rowIndex == -2147483649 ? (rowIndex += 4294967296) : rowIndex) >= 0); ) {
                 local pathsList = this.paths[columnIndex][rowIndex];
                 if ((pathsList != this.basicArrayListUtil.getImmutableInstance_0())) {
                     ::BasicGeographicMapExtractedPathsCacheFactory.getInstance_0().release_1(pathsList);
@@ -119,8 +119,8 @@
         local customMapGenerator = raceTrackGeographicMap.getCustomMapGenerator_0();
         customMapGenerator.copyMapIntoCustomMap_0();
         local customMapArray = customMapGenerator.getCustomMapArray_0();
-        customMapArray[startGeographicMapCellPosition.getRow_0()][startGeographicMapCellPosition.getColumn_0()] = raceTrackGeographicMapCellTypeFactory.getStartType_0();
-        customMapArray[endGeographicMapCellPosition.getRow_0()][endGeographicMapCellPosition.getColumn_0()] = raceTrackGeographicMapCellTypeFactory.getEndType_0();
+        { let jan1 = customMapArray[startGeographicMapCellPosition.getRow_0()]; let jix1 = startGeographicMapCellPosition.getColumn_0(); jan1[jix1] = raceTrackGeographicMapCellTypeFactory.getStartType_0() };
+        { let jan1 = customMapArray[endGeographicMapCellPosition.getRow_0()]; let jix1 = endGeographicMapCellPosition.getColumn_0(); jan1[jix1] = raceTrackGeographicMapCellTypeFactory.getEndType_0() };
         local pathFindingInfo = ::PathFindingInfoFactory.getInstance_0().getInstancePathFindingInfo_2(raceTrackGeographicMap, customMapArray);
         local list = ::PathGenerator.getInstance_0().getInstanceNoCache_3(geographicMapInterface, pathFindingInfo, 2);
         if ((list.size_0() < 1)) {
@@ -141,8 +141,8 @@
     
 
     function clearPaths_0() {
-        for (local columnIndex = this.paths.len(); (--columnIndex >= 0); ) {
-            for (local rowIndex = this.paths.len(); (--rowIndex >= 0); ) {
+        for (local columnIndex = this.paths.len(); ((--columnIndex == -2147483649 ? (columnIndex += 4294967296) : columnIndex) >= 0); ) {
+            for (local rowIndex = this.paths.len(); ((--rowIndex == -2147483649 ? (rowIndex += 4294967296) : rowIndex) >= 0); ) {
                 this.paths[columnIndex][rowIndex] = this.basicArrayListUtil.getImmutableInstance_0();
             }
         }

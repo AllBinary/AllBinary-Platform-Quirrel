@@ -23,8 +23,8 @@
     canvasNodeList = null;
 
     function initFields_WorkAreaDom() {
-        this.name = null;
-        this.canvasNodeList = null;
+        ;
+        ;
     }
     function staticGet_WORKAREA() {
         if (!("WorkAreaDom.WORKAREA" in ::jstatic)) {

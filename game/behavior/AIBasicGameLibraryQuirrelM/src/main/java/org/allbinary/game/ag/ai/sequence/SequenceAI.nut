@@ -22,7 +22,7 @@
     index = 0;
 
     function initFields_SequenceAI() {
-        this.index = 0;
+        ;
     }
     function staticGet_SEQUENCE_AI() {
         if (!("SequenceAI.SEQUENCE_AI" in ::jstatic)) {
@@ -50,7 +50,7 @@
     
 
     function next_0() {
-        this.index++;
+        this.index += (this.index != 2147483647 ? 1 : -4294967295);
         local artificialIntelligenceInterface = this.getSelectedArtificialIntelligenceInterface_0();
         if ((artificialIntelligenceInterface.getId_0() == ::ArtificialIntelligence.staticGet_AI_ID())) {
             local artificialIntelligenceTransitionInterface = artificialIntelligenceInterface;

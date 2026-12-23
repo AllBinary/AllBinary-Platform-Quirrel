@@ -26,7 +26,7 @@
     function initFields_ProfileActionScriptItem() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.jPopupMenu = null;
+        ;
     }
     function staticGet_EDIT() {
         if (!("ProfileActionScriptItem.EDIT" in ::jstatic)) {

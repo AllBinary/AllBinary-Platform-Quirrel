@@ -69,7 +69,7 @@
     
 
     function fireEvent_1(eventObject) {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local miniMapLayer = this.list.get_1(index);
                 miniMapLayer.onGeographicMapCellPositionEvent_1(eventObject);
@@ -89,7 +89,7 @@
 
     function fireRemoveEvent_1(eventObject) {
         local list = this.eventListenerInterfaceList;
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local miniMapLayer = this.list.get_1(index);
                 miniMapLayer.onRemoveGeographicMapCellPositionEvent_1(eventObject);

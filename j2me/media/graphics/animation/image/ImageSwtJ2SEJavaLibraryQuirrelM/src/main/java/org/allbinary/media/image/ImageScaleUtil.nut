@@ -71,8 +71,8 @@
         }
         local width = originalImage.getWidth_0();
         local height = originalImage.getHeight_0();
-        local scaleX = ::jtofloat(scaleNominatorX / scaleDenominatorX);
-        local scaleY = ::jtofloat(scaleNominatorY / scaleDenominatorY);
+        local scaleX = ::jtofloat((scaleDenominatorX != 0 ? scaleNominatorX / scaleDenominatorX : ::jfdiv(scaleNominatorX, scaleDenominatorX)));
+        local scaleY = ::jtofloat((scaleDenominatorY != 0 ? scaleNominatorY / scaleDenominatorY : ::jfdiv(scaleNominatorY, scaleDenominatorY)));
         local scaledImage = this.imageCopyUtil.createImageWH_4(originalImage, ::jd2i((::jtofloat(scaleX * ::jtofloat(width)))), ::jd2i((::jtofloat(scaleY * ::jtofloat(height)))), mutable);
         return scaledImage;
     }

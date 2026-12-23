@@ -28,9 +28,9 @@
     function initFields_OrderView() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.order = null;
-        this.orderHistory = null;
-        this.basketReview = null;
+        ;
+        ;
+        ;
     }
     
 

@@ -23,7 +23,7 @@
     maxLevel = 0;
 
     function initFields_DamageTechnology() {
-        this.level = 0;
+        ;
         ;
     }
     
@@ -90,7 +90,7 @@
     
 
     function upgrade_0() {
-        this.level++;
+        this.level += (this.level != 2147483647 ? 1 : -4294967295);
         local unitTechnologySingletonFactory = ::UnitTechnologySingletonFactory.getInstance_0();
         unitTechnologySingletonFactory.setDamage_1(::jint(unitTechnologySingletonFactory.getDamage_0() + (::jint(this.getLevel_0() * 100))));
     }

@@ -36,12 +36,12 @@
         this.guiLog = ::GuiLog.getInstance_0();
         this.gameInputStrings = ::GameInputStrings.getInstance_0();
         this.selectedTool = null;
-        this.graphicItemHashMap = null;
-        this.canvasDimension = null;
+        ;
+        ;
         this.angle = 0.0;
-        this.canvasTreeNode = null;
-        this.frameLabel = null;
-        this.workAreaJTreeJPanel = null;
+        ;
+        ;
+        ;
         ;
     }
     function staticGet_frame() {
@@ -147,7 +147,7 @@
         ::CanvasJPanel.staticSet_frame(::jint(::CanvasJPanel.staticGet_frame() + 1));
         this.workAreaJTreeJPanel.add_1(this.getTreeNode_0());
         this.graphicItemHashMap = ::StdUtil.getInstance_0().createHashMap_0();
-        this.grid.grid = ::PointFactory.getInstance_0().createXY_2(0, 0);
+        { let jso1 = this.grid; jso1.grid = ::PointFactory.getInstance_0().createXY_2(0, 0) };
         this.setCanvasDimension_1(::IntegerDimension().jinit_IntegerDimension_2(0, 0));
         this.selectedTool = null;
         this.addKeyListener_1(this);
@@ -195,13 +195,13 @@
 
     function setGrid_2(xSize, ySize) {
         try {
-            if (((xSize >= ::jint(this.getCanvasDimension_0().getWidth_0() / 2)) || (xSize < 1))) {
+            if (((xSize >= (this.getCanvasDimension_0().getWidth_0() / 2)) || (xSize < 1))) {
                 throw ::GraphicsException().jinit_GraphicsException_3(((("X Size Error: " + ::jstr(xSize)) + " WorkArea X: ") + ::jstr(this.getCanvasDimension_0().getWidth_0())), this, "setGrid");
             }
-            if (((ySize >= ::jint(this.getCanvasDimension_0().getHeight_0() / 2)) || (ySize < 1))) {
+            if (((ySize >= (this.getCanvasDimension_0().getHeight_0() / 2)) || (ySize < 1))) {
                 throw ::GraphicsException().jinit_GraphicsException_3(((("Y Size Error" + ::jstr(ySize)) + " WorkArea Y: ") + ::jstr(this.getCanvasDimension_0().getHeight_0())), this, "setGrid");
             }
-            this.grid.grid = ::PointFactory.getInstance_0().createXY_2(xSize, ySize);
+            { let jso1 = this.grid; jso1.grid = ::PointFactory.getInstance_0().createXY_2(xSize, ySize) };
             this.grid.isChanged = true;
         } catch (jcaught2v) {
             local jcaught2 = ::jcatch(jcaught2v);

@@ -33,8 +33,8 @@
         this.touchButtonProcessing = false;
         ;
         ;
-        this.lastX = 0;
-        this.lastY = 0;
+        ;
+        ;
     }
     function staticGet_index() {
         if (!("AllMotionRecognizer.index" in ::jstatic)) {
@@ -63,7 +63,7 @@
     function jinit_AllMotionRecognizer_0() {
         ::MotionRecognizer.jinit_MotionRecognizer_0.call(this);
         this.initFields_AllMotionRecognizer();
-        this.id = (::AllMotionRecognizer.staticSet_index(::jint(::AllMotionRecognizer.staticGet_index() + 1)) - 1);
+        this.id = ::jint(::AllMotionRecognizer.staticSet_index(::jint(::AllMotionRecognizer.staticGet_index() + 1)) - 1);
         this.motionGestureRecognizer = ::MotionGestureRecognizer().jinit_MotionGestureRecognizer_1(this.id);
         this.touchButtonRecognizer = ::TouchButtonRecognizer().jinit_TouchButtonRecognizer_0();
         return this;

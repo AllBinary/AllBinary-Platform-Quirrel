@@ -66,6 +66,7 @@
                 allBinaryLayerManager.remove_1(layerInterface);
                 destroyedEvent = destroyEventCircularStaticPool.getInstanceForLayer_1(layerInterface);
                 destroyedEventHandler.fireEvent_1(destroyedEvent);
+                layerInterface.release_0();
             } else {
                 local commonStrings = ::CommonStrings.getInstance_0();
             }

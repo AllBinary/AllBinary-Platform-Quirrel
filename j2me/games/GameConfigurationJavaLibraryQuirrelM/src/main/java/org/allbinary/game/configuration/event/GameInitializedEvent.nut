@@ -24,7 +24,7 @@
 
     function initFields_GameInitializedEvent() {
         this.resourceLoadingLevel = ::ResourceLoadingLevelFactory.getInstance_0().LEVEL;
-        this.level = 0;
+        ;
     }
     
 

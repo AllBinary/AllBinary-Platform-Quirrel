@@ -62,12 +62,12 @@
             j = ::jint(j - 1);
         }
         this.swap_3(data, ::jint(i - 1), ::jint(j - 1));
-        i++;
+        i += (i != 2147483647 ? 1 : -4294967295);
         j = length;
         while ((i < j)) {
             this.swap_3(data, ::jint(i - 1), ::jint(j - 1));
-            i++;
-            j--;
+            i += (i != 2147483647 ? 1 : -4294967295);
+            j -= (j != -2147483648 ? 1 : -4294967295);
         }
     }
     
@@ -82,7 +82,7 @@
     function factorial_1(dataLength) {
         local temp = 1;
         if ((dataLength > 1)) {
-            for (local i = 1; (i <= dataLength); i++) {
+            for (local i = 1; (i <= dataLength); i += (i != 2147483647 ? 1 : -4294967295)) {
                 temp = (temp * i);
             }
         }

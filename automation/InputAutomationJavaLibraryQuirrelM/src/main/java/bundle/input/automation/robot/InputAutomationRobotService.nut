@@ -22,7 +22,7 @@
     inputRobotInterfaceArray = null;
 
     function initFields_InputAutomationRobotService() {
-        this.inputRobotInterfaceArray = null;
+        ;
     }
     
 

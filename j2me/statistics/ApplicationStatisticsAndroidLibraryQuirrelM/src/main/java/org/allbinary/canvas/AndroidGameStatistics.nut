@@ -27,7 +27,7 @@
 
     function initFields_AndroidGameStatistics() {
         this.view = ::BaseViewWrapper.staticGet_NULL_VIEW_WRAPPER();
-        this.totalOnDraws = 0;
+        ;
         this.ANDROID_STRING_ARRAY = ::jnewarray(14, null);
         this.TOTAL_ONDRAWS = " Total onDraws: ";
         this.ONDRAWS_RATE = " onDraws(/10) Sec: ";
@@ -72,7 +72,7 @@
         this.ANDROID_STRING_ARRAY[10] = this.TOTAL_ONDRAWS;
         this.ANDROID_STRING_ARRAY[11] = ::Long.toString_1(this.totalOnDraws);
         this.ANDROID_STRING_ARRAY[12] = this.ONDRAWS_RATE;
-        this.ANDROID_STRING_ARRAY[13] = ::Long.toString_1((this.totalOnDraws / totalTime));
+        this.ANDROID_STRING_ARRAY[13] = ::Long.toString_1(::jldiv(this.totalOnDraws, totalTime));
         return this.ANDROID_STRING_ARRAY;
     }
     
@@ -87,7 +87,7 @@
                 stringBuffer.append_1(this.TOTAL_ONDRAWS);
                 stringBuffer.append_1(::Long.toString_1(this.totalOnDraws));
                 stringBuffer.append_1(this.ONDRAWS_RATE);
-                local drawsOverTime = ::Long.toString_1((this.totalOnDraws / totalTime));
+                local drawsOverTime = ::Long.toString_1(::jldiv(this.totalOnDraws, totalTime));
                 stringBuffer.append_1(drawsOverTime);
             }
             return ::jcall(stringBuffer, "toString_0");

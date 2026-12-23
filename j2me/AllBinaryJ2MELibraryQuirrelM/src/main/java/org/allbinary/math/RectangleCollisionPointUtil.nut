@@ -34,7 +34,7 @@
     function allPointsInside_5(rectX1, rectY1, rectX2, rectY2, list) {
         local rectangleCollisionUtil = ::RectangleCollisionUtil.getInstance_0();
         local point = null;
-        for (local index = list.size_0(); (--index >= 0); ) {
+        for (local index = list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             point = list.objectArray[index];
             if (!rectangleCollisionUtil.isInside_6(rectX1, rectY1, rectX2, rectY2, point.getX_0(), point.getY_0())) {
                 return false;
@@ -47,7 +47,7 @@
     function allPointsInsideCell_7(rectX1, rectY1, rectX2, rectY2, list, xCellSize, yCellSize) {
         local rectangleCollisionUtil = ::RectangleCollisionUtil.getInstance_0();
         local point = null;
-        for (local index = list.size_0(); (--index >= 0); ) {
+        for (local index = list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             point = list.objectArray[index];
             if (!rectangleCollisionUtil.isInside_6(rectX1, rectY1, rectX2, rectY2, ::jint(point.getX_0() * xCellSize), ::jint(point.getY_0() * yCellSize))) {
                 return false;

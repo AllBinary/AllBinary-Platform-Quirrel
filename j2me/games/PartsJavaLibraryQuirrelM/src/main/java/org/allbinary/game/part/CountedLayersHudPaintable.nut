@@ -36,7 +36,7 @@
         ;
         ;
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
-        this.height = 0;
+        ;
     }
     function staticGet_XXStringWidth() {
         if (!("CountedLayersHudPaintable.XXStringWidth" in ::jstatic)) {
@@ -100,7 +100,7 @@
                 countedLayerInterfaceFactory.paint_1(graphics);
                 charArray = countedLayerInterfaceFactory.getTotalString_0();
                 graphics.drawChars_6(charArray, 0, charArray.len(), ::jint(widthEdge - countedLayerInterfaceFactory.getXOffset_0()), y, 0);
-                count++;
+                count += (count != 2147483647 ? 1 : -4294967295);
             }
         }
         if ((count > 0)) {

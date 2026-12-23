@@ -25,7 +25,7 @@
 
     function initFields_ValidationTransformTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.xslFile = null;
+        ;
         ;
     }
     

@@ -176,7 +176,7 @@
     
 
     function setVolume_2(leftVolume, rightVolume) {
-        this.mediaPlayer.setVolume_2(::jtofloat((::jtofloat(leftVolume)) / ::jtofloat(100.0)), ::jtofloat((::jtofloat(rightVolume)) / ::jtofloat(100.0)));
+        this.mediaPlayer.setVolume_2(::jtofloat(::jfdiv((::jtofloat(leftVolume)), ::jtofloat(100.0))), ::jtofloat(::jfdiv((::jtofloat(rightVolume)), ::jtofloat(100.0))));
     }
     
 

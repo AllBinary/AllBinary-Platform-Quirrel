@@ -319,7 +319,7 @@
             while (rset.next_0()) {
                 result = this.stdUtil.createHashMap_0();
                 local columnCount = resultSetMetaData.getColumnCount_0();
-                for (local index = 1; (index <= columnCount); index++) {
+                for (local index = 1; (index <= columnCount); index += (index != 2147483647 ? 1 : -4294967295)) {
                     local columnName = resultSetMetaData.getColumnName_1(index);
                     local field = rset.getString_1(columnName);
                     result.put_2(columnName, field);
@@ -384,7 +384,7 @@
             while (rset.next_0()) {
                 local result = this.stdUtil.createHashMap_0();
                 local columnCount = resultSetMetaData.getColumnCount_0();
-                for (local index = 1; (index <= columnCount); index++) {
+                for (local index = 1; (index <= columnCount); index += (index != 2147483647 ? 1 : -4294967295)) {
                     local columnName = resultSetMetaData.getColumnName_1(index);
                     local field = rset.getString_1(columnName);
                     result.put_2(columnName, field);
@@ -426,7 +426,7 @@
             while (rset.next_0()) {
                 local result = this.stdUtil.createHashMap_0();
                 local columnCount = resultSetMetaData.getColumnCount_0();
-                for (local index = 1; (index <= columnCount); index++) {
+                for (local index = 1; (index <= columnCount); index += (index != 2147483647 ? 1 : -4294967295)) {
                     local columnName = resultSetMetaData.getColumnName_1(index);
                     local field = rset.getString_1(columnName);
                     result.put_2(columnName, field);
@@ -497,7 +497,7 @@
                 result = this.stdUtil.createHashMap_0();
                 columnNames = ::BasicArrayListD().jinit_BasicArrayListD_0();
                 columnCount = resultSetMetaData.getColumnCount_0();
-                for (local index = 1; (index <= columnCount); index++) {
+                for (local index = 1; (index <= columnCount); index += (index != 2147483647 ? 1 : -4294967295)) {
                     columnName = resultSetMetaData.getColumnName_1(index);
                     field = rset.getString_1(columnName);
                     result.put_2(columnName, field);
@@ -554,7 +554,7 @@
                 result = this.stdUtil.createHashMap_0();
                 columnNames = ::BasicArrayListD().jinit_BasicArrayListD_0();
                 columnCount = resultSetMetaData.getColumnCount_0();
-                for (local index = 1; (index <= columnCount); index++) {
+                for (local index = 1; (index <= columnCount); index += (index != 2147483647 ? 1 : -4294967295)) {
                     columnName = resultSetMetaData.getColumnName_1(index);
                     field = rset.getString_1(columnName);
                     result.put_2(columnName, field);

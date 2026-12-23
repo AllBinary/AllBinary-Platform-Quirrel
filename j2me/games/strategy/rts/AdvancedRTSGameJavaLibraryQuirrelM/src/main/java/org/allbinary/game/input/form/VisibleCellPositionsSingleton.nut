@@ -34,7 +34,7 @@
         this.ALL_VISIBLE_TILEDLAYER = ::SimpleTiledLayer().jinit_SimpleTiledLayer_4(0, 0, 0, 0);
         this.simpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
         this.paintSimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
-        this.currentIndex = 0;
+        ;
     }
     function staticGet_instance() {
         if (!("VisibleCellPositionsSingleton.instance" in ::jstatic)) {
@@ -117,7 +117,7 @@
                 }
             }
         }
-        this.currentIndex++;
+        this.currentIndex += (this.currentIndex != 2147483647 ? 1 : -4294967295);
         if ((this.currentIndex > 10)) {
             this.currentIndex = 0;
         }

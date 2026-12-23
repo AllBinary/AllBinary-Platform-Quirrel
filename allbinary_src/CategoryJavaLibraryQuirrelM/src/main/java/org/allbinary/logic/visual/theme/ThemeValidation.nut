@@ -38,7 +38,7 @@
         ;
         ;
         ;
-        this.fileAbPath = null;
+        ;
     }
     
 

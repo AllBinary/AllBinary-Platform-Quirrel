@@ -58,41 +58,41 @@
 
     function initFields_Initializer() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.userJdbcDriver = null;
-        this.userName = null;
-        this.userUserName = null;
-        this.userPassword = null;
-        this.userSchema = null;
-        this.userServer = null;
-        this.userPort = null;
-        this.historyJdbcDriver = null;
-        this.historyName = null;
-        this.historyUserName = null;
-        this.historyPassword = null;
-        this.historySchema = null;
-        this.historyServer = null;
-        this.historyPort = null;
-        this.logJdbcDriver = null;
-        this.logName = null;
-        this.logUserName = null;
-        this.logPassword = null;
-        this.logSchema = null;
-        this.logServer = null;
-        this.logPort = null;
-        this.inventoryJdbcDriver = null;
-        this.inventoryName = null;
-        this.inventoryUserName = null;
-        this.inventoryPassword = null;
-        this.inventorySchema = null;
-        this.inventoryServer = null;
-        this.inventoryPort = null;
-        this.staticPagesJdbcDriver = null;
-        this.staticPagesName = null;
-        this.staticPagesUserName = null;
-        this.staticPagesPassword = null;
-        this.staticPagesSchema = null;
-        this.staticPagesServer = null;
-        this.staticPagesPort = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_MAXDB() {
         if (!("Initializer.MAXDB" in ::jstatic)) {
@@ -232,7 +232,7 @@
 
     function isJdbcDriverValid_1(jdbcDriverClassPathString) {
         try {
-            ::Class.forName_1(jdbcDriverClassPathString).newInstance_0();
+            ::jcall(::Class.forName_1(jdbcDriverClassPathString), "newInstance_0");
             return true;
         } catch (jcaught1v) {
             local jcaught1 = ::jcatch(jcaught1v);

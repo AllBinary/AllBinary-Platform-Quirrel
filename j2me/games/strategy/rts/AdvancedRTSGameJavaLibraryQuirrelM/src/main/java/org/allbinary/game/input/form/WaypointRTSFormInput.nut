@@ -78,8 +78,8 @@
                 local geographicMapCompositeInterface = layerManager;
                 local geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0];
                 local allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0();
-                local x = (point.getX_0() + allBinaryTiledLayer.getXP_0());
-                local y = (point.getY_0() + allBinaryTiledLayer.getYP_0());
+                local x = ::jint(point.getX_0() + allBinaryTiledLayer.getXP_0());
+                local y = ::jint(point.getY_0() + allBinaryTiledLayer.getYP_0());
                 local geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY_2(x, y);
                 this.processCellPosition_3(rtsPlayerLayerInterface, layerManager, geographicMapCellPosition);
             } else {
@@ -140,7 +140,7 @@
         local geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0];
         local raceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory_0();
         local geographicMapCellType = null;
-        for (local index = list.size_0(); (--index >= 0); ) {
+        for (local index = list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             geographicMapCellType = geographicMapInterface.getCellTypeAt_1(list.get_1(index));
             if (raceTrackGeographicMapCellTypeFactory.isPath_1(geographicMapCellType)) {
                 rtsPlayerLayerInterface.add_1(::ErrorSound.getInstance_0());

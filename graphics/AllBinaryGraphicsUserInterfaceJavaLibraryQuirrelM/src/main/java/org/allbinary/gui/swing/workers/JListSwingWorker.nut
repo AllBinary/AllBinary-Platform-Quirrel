@@ -23,8 +23,8 @@
     listModel = null;
 
     function initFields_JListSwingWorker() {
-        this.jList = null;
-        this.listModel = null;
+        ;
+        ;
     }
     
 

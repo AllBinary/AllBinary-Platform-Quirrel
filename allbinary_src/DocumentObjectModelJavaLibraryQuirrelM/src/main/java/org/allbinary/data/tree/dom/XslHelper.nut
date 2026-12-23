@@ -20,8 +20,10 @@
     static jclassname = "XslHelper";
     static jpackage = "org.allbinary.data.tree.dom";
     static jinterfaces = " ";
+    processor = null;
 
     function initFields_XslHelper() {
+        this.processor = ::jinheritedstatic(::XslHelper_Processor, "JAXP");
     }
     function staticGet_instance() {
         if (!("XslHelper.instance" in ::jstatic)) {
@@ -34,6 +36,21 @@
         ::jstatic["XslHelper.instance"] <- value;
         return value;
     };
+    
+
+    function getProcessor_0() {
+        return this.processor;
+    }
+    
+
+    function setProcessor_1(processor) {
+        this.processor = ::Objects.requireNonNull_1(processor);
+    }
+    
+
+    function newTransformerFactory_0() {
+        return this.processor.newTransformerFactory_0();
+    }
     
 
     function getInstance_0() {
@@ -51,7 +68,7 @@
     // jquirrel overload: StreamSource StreamSource StreamResult
     function translate_3_jo1(xsltStreamSource, xmlStreamSource, streamResult) {
         try {
-            local transformerFactory = ::TransformerFactory.newInstance_0();
+            local transformerFactory = this.newTransformerFactory_0();
             local transformer = transformerFactory.newTransformer_1(xsltStreamSource);
             transformer.transform_2(xmlStreamSource, streamResult);
             return streamResult.getOutputStream_0();
@@ -69,7 +86,7 @@
 
     function translate_4(resolver, xsltStreamSource, xmlStreamSource, streamResult) {
         try {
-            local tFactory = ::TransformerFactory.newInstance_0();
+            local tFactory = this.newTransformerFactory_0();
             tFactory.setURIResolver_1(resolver);
             local transformer = tFactory.newTransformer_1(xsltStreamSource);
             transformer.transform_2(xmlStreamSource, streamResult);
@@ -181,6 +198,170 @@
             }
         }
     }
+}
+
+::XslHelper_Processor <- class(::JObject) {
+    static jclassname = "XslHelper_Processor";
+    static jpackage = "org.allbinary.data.tree.dom";
+    static jinterfaces = " ";
+    name = null;
+    factory = null;
+
+    function initFields_XslHelper_Processor() {
+            ;
+            ;
+    }
+        function staticGet_QUIXSLT_FACTORY_PROPERTY() {
+        if (!("XslHelper_Processor.QUIXSLT_FACTORY_PROPERTY" in ::jstatic)) {
+            ::jstatic["XslHelper_Processor.QUIXSLT_FACTORY_PROPERTY"] <- null;
+            ::jstatic["XslHelper_Processor.QUIXSLT_FACTORY_PROPERTY"] <- "allbinary.xslt.quixslt.factory";
+        }
+        return ::jstatic["XslHelper_Processor.QUIXSLT_FACTORY_PROPERTY"];
+    }
+    function staticSet_QUIXSLT_FACTORY_PROPERTY(value) {
+        ::jstatic["XslHelper_Processor.QUIXSLT_FACTORY_PROPERTY"] <- value;
+        return value;
+    };
+        function staticGet_GAE() {
+        if (!("XslHelper_Processor.GAE" in ::jstatic)) {
+            ::jstatic["XslHelper_Processor.GAE"] <- null;
+            ::jstatic["XslHelper_Processor.GAE"] <- this.named_2("GAE", "org.apache.xalan.processor.TransformerFactoryImpl");
+        }
+        return ::jstatic["XslHelper_Processor.GAE"];
+    }
+    function staticSet_GAE(value) {
+        ::jstatic["XslHelper_Processor.GAE"] <- value;
+        return value;
+    };
+        function staticGet_JAXP() {
+        if (!("XslHelper_Processor.JAXP" in ::jstatic)) {
+            ::jstatic["XslHelper_Processor.JAXP"] <- null;
+            ::jstatic["XslHelper_Processor.JAXP"] <- ::XslHelper_Processor().jinit_XslHelper_Processor_2("JAXP", ::jmethodref(::TransformerFactory, "newInstance"));
+        }
+        return ::jstatic["XslHelper_Processor.JAXP"];
+    }
+    function staticSet_JAXP(value) {
+        ::jstatic["XslHelper_Processor.JAXP"] <- value;
+        return value;
+    };
+        function staticGet_JDK_XSLTC() {
+        if (!("XslHelper_Processor.JDK_XSLTC" in ::jstatic)) {
+            ::jstatic["XslHelper_Processor.JDK_XSLTC"] <- null;
+            ::jstatic["XslHelper_Processor.JDK_XSLTC"] <- this.named_2("JDK_XSLTC", "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl");
+        }
+        return ::jstatic["XslHelper_Processor.JDK_XSLTC"];
+    }
+    function staticSet_JDK_XSLTC(value) {
+        ::jstatic["XslHelper_Processor.JDK_XSLTC"] <- value;
+        return value;
+    };
+        function staticGet_SAXON() {
+        if (!("XslHelper_Processor.SAXON" in ::jstatic)) {
+            ::jstatic["XslHelper_Processor.SAXON"] <- null;
+            ::jstatic["XslHelper_Processor.SAXON"] <- this.named_2("SAXON", "net.sf.saxon.TransformerFactoryImpl");
+        }
+        return ::jstatic["XslHelper_Processor.SAXON"];
+    }
+    function staticSet_SAXON(value) {
+        ::jstatic["XslHelper_Processor.SAXON"] <- value;
+        return value;
+    };
+        function staticGet_XALAN() {
+        if (!("XslHelper_Processor.XALAN" in ::jstatic)) {
+            ::jstatic["XslHelper_Processor.XALAN"] <- null;
+            ::jstatic["XslHelper_Processor.XALAN"] <- this.named_2("XALAN", "org.apache.xalan.xsltc.trax.TransformerFactoryImpl");
+        }
+        return ::jstatic["XslHelper_Processor.XALAN"];
+    }
+    function staticSet_XALAN(value) {
+        ::jstatic["XslHelper_Processor.XALAN"] <- value;
+        return value;
+    };
+        function staticGet_QUIXSLT() {
+        if (!("XslHelper_Processor.QUIXSLT" in ::jstatic)) {
+            ::jstatic["XslHelper_Processor.QUIXSLT"] <- null;
+            ::jstatic["XslHelper_Processor.QUIXSLT"] <- ::XslHelper_Processor().jinit_XslHelper_Processor_2("QUIXSLT", ::jmethodref(::XslHelper_Processor, "newQuiXsltFactory"));
+        }
+        return ::jstatic["XslHelper_Processor.QUIXSLT"];
+    }
+    function staticSet_QUIXSLT(value) {
+        ::jstatic["XslHelper_Processor.QUIXSLT"] <- value;
+        return value;
+    };
+        
+
+        function jinit_XslHelper_Processor_2(name, factory) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_XslHelper_Processor();
+            this.name = name;
+            this.factory = factory;
+            return this;
+        }
+        
+
+        function named_2(name, factoryClass) {
+            return ::XslHelper_Processor().jinit_XslHelper_Processor_2(name, ::jlambda(this, function() { return this.loadFactory_1(factoryClass); }));
+        }
+        
+
+        function loadFactory_1(factoryClass) {
+            return ::TransformerFactory.newInstance_2(factoryClass, ::Thread.currentThread_0().getContextClassLoader_0());
+        }
+        
+
+        function newQuiXsltFactory_0() {
+            local factoryClass = ::jcall(::System.getProperty_2(::XslHelper_Processor.staticGet_QUIXSLT_FACTORY_PROPERTY(), ""), "trim_0");
+            if (::jcall(factoryClass, "isEmpty_0")) {
+                throw ::TransformerFactoryConfigurationError().jinit_TransformerFactoryConfigurationError_1((("QuiXSLT requires a JAXP adapter on the classpath. Set " + ::XslHelper_Processor.staticGet_QUIXSLT_FACTORY_PROPERTY()) + " to its TransformerFactory class name."));
+            }
+            return this.loadFactory_1(factoryClass);
+        }
+        
+
+        function newTransformerFactory_0() {
+            return this.factory.get_0();
+        }
+        
+
+        function toString_0() {
+            return this.name;
+        }
+}
+
+// Caches a single stylesheet and recompiles it when the selected processor changes. 
+::XslHelper_TemplatesCache <- class(::JObject) {
+    static jclassname = "XslHelper_TemplatesCache";
+    static jpackage = "org.allbinary.data.tree.dom";
+    static jinterfaces = " ";
+    resolver = null;
+    processor = null;
+    templates = null;
+
+    function initFields_XslHelper_TemplatesCache() {
+            ;
+            ;
+            ;
+    }
+        
+
+        function jinit_XslHelper_TemplatesCache_1(resolver) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_XslHelper_TemplatesCache();
+            this.resolver = resolver;
+            return this;
+        }
+        
+
+        function get_1(stylesheet) {
+            local selected = ::XslHelper.getInstance_0().getProcessor_0();
+            if (((this.templates == null) || (this.processor != selected))) {
+                local factory = selected.newTransformerFactory_0();
+                factory.setURIResolver_1(this.resolver);
+                this.templates = factory.newTemplates_1(stylesheet.call_0());
+                this.processor = selected;
+            }
+            return this.templates;
+        }
 }
 
 

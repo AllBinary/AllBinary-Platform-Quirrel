@@ -26,8 +26,8 @@
 
     function initFields_StoreWorkFlowTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.viewName = null;
-        this.viewFile = null;
+        ;
+        ;
     }
     
 

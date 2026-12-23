@@ -34,7 +34,7 @@
     function getInstance_3(abeClientInformation, userEmailEventConfigurationInterface, userInterface) {
         local params = ::jnewarray(1, null);
         local classes = ::jnewarray(1, null);
-        classes[0] = "UserInterface";
+        classes[0] = "org.allbinary.business.user.UserInterface";
         params[0] = userInterface;
         return ::AbeFactory.getInstance_0().getInstance_4(abeClientInformation, userEmailEventConfigurationInterface.getEventListenerClassPath_0(), classes, params);
     }

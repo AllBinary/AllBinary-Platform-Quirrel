@@ -43,7 +43,7 @@
     
 
     function getNominator_4(bufferedImage, min_x, max_x, y) {
-        for (local index = ::jcall(max_x, "intValue_0"); (index > ::jcall(min_x, "intValue_0")); index = ::jint(index - 1)) {
+        for (local index = ::jcall(max_x, "intValue_0"); (index > ::jcall(min_x, "intValue_0")); index -= (index >= -2147483647 ? 1 : 1 - 4294967296)) {
             local colorInteger = ::Integer.valueOf_1(bufferedImage.getRGB_2(index, ::jcall(y, "intValue_0")));
             local automaticCacheInterface = ::ColorCacheFactory.getInstance_0();
             local colorCacheable = automaticCacheInterface.get_1(colorInteger);

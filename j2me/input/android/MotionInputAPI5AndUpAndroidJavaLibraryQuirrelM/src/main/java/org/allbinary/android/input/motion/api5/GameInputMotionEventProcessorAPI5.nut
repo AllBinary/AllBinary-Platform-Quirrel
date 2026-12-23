@@ -91,8 +91,8 @@
                     local pointerId = motionEvent.getPointerId_1(pointerIndex);
                     if (this.isValid_1(pointerId)) {
                         local scalableListener = this.displayInfo.getScalableListener_0();
-                        local x = ::jint(((((motionEvent.getX_1(pointerIndex) - this.displayInfo.getLeft_0())) / scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
-                        local y = ::jint(((((motionEvent.getY_1(pointerIndex) - this.displayInfo.getTop_0())) / scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
+                        local x = ::jint((::jfdiv(((motionEvent.getX_1(pointerIndex) - this.displayInfo.getLeft_0())), scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
+                        local y = ::jint((::jfdiv(((motionEvent.getY_1(pointerIndex) - this.displayInfo.getTop_0())), scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
                         this.motionRecognizerArray[pointerId].processStartMotionEvent_4(x, y, motionEvent.getDeviceId_0(), 0);
                     }
                 }
@@ -101,8 +101,8 @@
                     local pointerId = motionEvent.getPointerId_1(pointerIndex);
                     if (this.isValid_1(pointerId)) {
                         local scalableListener = this.displayInfo.getScalableListener_0();
-                        local x = ::jint(((((motionEvent.getX_1(pointerIndex) - this.displayInfo.getLeft_0())) / scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
-                        local y = ::jint(((((motionEvent.getY_1(pointerIndex) - this.displayInfo.getTop_0())) / scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
+                        local x = ::jint((::jfdiv(((motionEvent.getX_1(pointerIndex) - this.displayInfo.getLeft_0())), scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
+                        local y = ::jint((::jfdiv(((motionEvent.getY_1(pointerIndex) - this.displayInfo.getTop_0())), scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
                         this.motionRecognizerArray[pointerId].processEndMotionEvent_4(x, y, motionEvent.getDeviceId_0(), 0);
                     }
                 }
@@ -111,8 +111,8 @@
                     local pointerId = motionEvent.getPointerId_1(pointerIndex);
                     if (this.isValid_1(pointerId)) {
                         local scalableListener = this.displayInfo.getScalableListener_0();
-                        local x = ::jint(((((motionEvent.getX_1(pointerIndex) - this.displayInfo.getLeft_0())) / scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
-                        local y = ::jint(((((motionEvent.getY_1(pointerIndex) - this.displayInfo.getTop_0())) / scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
+                        local x = ::jint((::jfdiv(((motionEvent.getX_1(pointerIndex) - this.displayInfo.getLeft_0())), scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
+                        local y = ::jint((::jfdiv(((motionEvent.getY_1(pointerIndex) - this.displayInfo.getTop_0())), scalableListener.getRatio_1(this.displayInfo.getRatio_0()))));
                         this.motionRecognizerArray[pointerId].processDraggedMotionEvent_4(x, y, motionEvent.getDeviceId_0(), 0);
                     }
                 }

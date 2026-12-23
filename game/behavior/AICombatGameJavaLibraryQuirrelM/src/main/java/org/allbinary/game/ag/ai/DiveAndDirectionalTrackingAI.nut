@@ -45,8 +45,8 @@
         ;
         ;
         this.directionToKeyMap = [::Canvas.staticGet_LEFT(), ::Canvas.staticGet_DOWN(), ::Canvas.staticGet_UP(), ::Canvas.staticGet_RIGHT()];
-        this.initialDropped = false;
-        this.diveP = false;
+        ;
+        ;
         this.directionOfTarget = ::Direction.getInstance_1(0);
         this.MIN_DISTANCE = 40;
         this.lastTrackingLayerInterface = ::AllBinaryLayer.staticGet_NULL_ALLBINARY_LAYER();
@@ -266,6 +266,7 @@
         if ((this.getOwnerLayerInterface_0() == destroyedEvent.getLayerInterface_0())) {
             ::TrackingEventHandler.getInstance_0().removeListener_1(this);
             ::DestroyedEventHandler.getInstance_0().removeListener_1(this);
+            this.list.clear_0();
         }
     }
     

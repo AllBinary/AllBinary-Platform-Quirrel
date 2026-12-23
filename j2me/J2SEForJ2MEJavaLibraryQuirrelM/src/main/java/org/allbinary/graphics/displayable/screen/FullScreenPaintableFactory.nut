@@ -22,7 +22,7 @@
     paintable = null;
 
     function initFields_FullScreenPaintableFactory() {
-        this.paintable = ::NullPaintable.getInstance_0();
+        this.paintable = ::FullScreenPaintable.getInstance_0();
     }
 
     function jinit_FullScreenPaintableFactory_0() {

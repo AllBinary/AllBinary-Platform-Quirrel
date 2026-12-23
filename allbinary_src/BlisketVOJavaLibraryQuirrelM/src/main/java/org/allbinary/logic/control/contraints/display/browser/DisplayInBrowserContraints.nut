@@ -25,10 +25,10 @@
     mountedLink = null;
 
     function initFields_DisplayInBrowserContraints() {
-        this.frameable = false;
-        this.mountable = false;
-        this.quickFrameable = false;
-        this.mountedLink = null;
+        ;
+        ;
+        ;
+        ;
     }
     
 

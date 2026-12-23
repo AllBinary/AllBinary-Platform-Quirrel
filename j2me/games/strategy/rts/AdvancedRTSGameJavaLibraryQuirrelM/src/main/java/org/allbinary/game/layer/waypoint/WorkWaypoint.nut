@@ -43,6 +43,7 @@
     
 
     function visit_1(unitLayer) {
+        if (unitLayer != null && !::jinstanceof(unitLayer, "UnitLayer")) return ::Waypoint.visit_1.call(this, unitLayer);
         if ((unitLayer.getGroupInterface_0()[0] != this.ownerLayer.getGroupInterface_0()[0])) {
             return;
         }
@@ -52,7 +53,7 @@
             local outOfResources = true;
             local geologicalGeographicMapCellPosition = null;
             local geologicalResource = null;
-            for (local index = occupyList.size_0(); (--index >= 0); ) {
+            for (local index = occupyList.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
                 geologicalGeographicMapCellPosition = occupyList.get_1(index);
                 geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource_0();
                 if ((geologicalResource.getTotal_0() >= 1)) {

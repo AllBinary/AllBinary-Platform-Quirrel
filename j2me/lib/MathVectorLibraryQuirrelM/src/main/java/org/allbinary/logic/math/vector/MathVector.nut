@@ -26,7 +26,7 @@
     function initFields_MathVector() {
         ;
         ;
-        this.resultBasicDecimal = null;
+        ;
     }
     
 

@@ -22,7 +22,7 @@
     downloadItemId = null;
 
     function initFields_EditValidationView() {
-        this.downloadItemId = null;
+        ;
     }
     
 

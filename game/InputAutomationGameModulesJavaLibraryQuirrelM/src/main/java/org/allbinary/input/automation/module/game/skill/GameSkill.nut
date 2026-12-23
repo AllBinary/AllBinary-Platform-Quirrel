@@ -28,9 +28,9 @@
     TIME_LABEL = null;
 
     function initFields_GameSkill() {
-        this.gameSkillType = null;
-        this.extra = null;
-        this.time = 0;
+        ;
+        ;
+        ;
         ;
         this.GAME_SKILL_LABEL = "GameSkill: ";
         this.EXTRA_LABEL = "Extra: ";

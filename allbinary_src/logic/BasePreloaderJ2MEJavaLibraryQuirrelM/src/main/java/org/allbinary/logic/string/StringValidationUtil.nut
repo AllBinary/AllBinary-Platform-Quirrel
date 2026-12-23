@@ -67,7 +67,7 @@
                 return false;
             }
             if ((digit == '.')) {
-                numberOfDecimalPoints++;
+                numberOfDecimalPoints += (numberOfDecimalPoints != 2147483647 ? 1 : -4294967295);
                 if ((numberOfDecimalPoints > 1)) {
                     return false;
                 }

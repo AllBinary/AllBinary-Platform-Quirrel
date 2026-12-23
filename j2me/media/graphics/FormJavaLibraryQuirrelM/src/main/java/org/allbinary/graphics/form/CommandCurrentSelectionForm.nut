@@ -26,6 +26,33 @@
         this.selectedAnimationArray = ::jnewarray(16, null);
         this.unSelectedAnimationArray = ::jnewarray(16, null);
     }
+    function staticGet_BUTTON_GAP() {
+        if (!("CommandCurrentSelectionForm.BUTTON_GAP" in ::jstatic)) {
+            ::jstatic["CommandCurrentSelectionForm.BUTTON_GAP"] <- 0;
+            ::jstatic["CommandCurrentSelectionForm.BUTTON_GAP"] <- 3;
+        }
+        return ::jstatic["CommandCurrentSelectionForm.BUTTON_GAP"];
+    }
+    function staticSet_BUTTON_GAP(value) {
+        ::jstatic["CommandCurrentSelectionForm.BUTTON_GAP"] <- value;
+        return value;
+    };
+    
+
+    function centeredLeft_1(width) {
+        return ((::jint(this.rectangle.getMaxX_0() - width)) / 2);
+    }
+    
+
+    function getXVerticalForm_4(index, item, dx, dy) {
+        local buttonWidth = ((item.getMinimumWidth_0() + this.border) - ::CommandCurrentSelectionForm.staticGet_BUTTON_GAP());
+        return ((::jint(this.centeredLeft_1(buttonWidth) - dx) + this.halfBorder) + ::CommandCurrentSelectionForm.staticGet_BUTTON_GAP());
+    }
+    
+
+    function getSelectedIndexForPointVerticalDx_4(index, item, dx, dy) {
+        return this.centeredLeft_1((item.getMinimumWidth_0() + this.border));
+    }
     
 
     function jinit_CommandCurrentSelectionForm_6(title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor) {
@@ -45,17 +72,17 @@
 
     function initAnimations_0() {
         local nullAnimation = ::NullAnimationFactory.getFactoryInstance_0().getInstance_1(0);
-        for (local index = this.selectedAnimationArray.len(); (--index >= 0); ) {
+        for (local index = this.selectedAnimationArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.selectedAnimationArray[index] = nullAnimation;
         }
-        for (local index = this.unSelectedAnimationArray.len(); (--index >= 0); ) {
+        for (local index = this.unSelectedAnimationArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.unSelectedAnimationArray[index] = nullAnimation;
         }
     }
     
 
     function addAll_1(items) {
-        for (local index = items.len(); (--index >= 0); ) {
+        for (local index = items.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             this.addAt_2(index, items[index]);
         }
     }
@@ -67,7 +94,7 @@
         local selectedButtonColor = basicColorFactory.TRANSPARENT_RED;
         local width = item.getMinimumWidth_0();
         local height = item.getMinimumHeight_0();
-        local adjustedBorder = 3;
+        local adjustedBorder = ::CommandCurrentSelectionForm.staticGet_BUTTON_GAP();
         local offset = -((this.halfBorder + adjustedBorder));
         local rectWidth = ((width + this.border) - adjustedBorder);
         local rectHeight = ((height + this.border) - adjustedBorder);
@@ -86,7 +113,7 @@
     
 
     function updateAll_2(graphics, items) {
-        for (local index = items.len(); (--index >= 0); ) {
+        for (local index = items.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             items[index].preMeasurement_1(graphics);
             this.updateAt_2(index, items[index]);
         }
@@ -99,7 +126,7 @@
         local selectedButtonColor = basicColorFactory.TRANSPARENT_RED;
         local width = item.getMinimumWidth_0();
         local height = item.getMinimumHeight_0();
-        local adjustedBorder = 3;
+        local adjustedBorder = ::CommandCurrentSelectionForm.staticGet_BUTTON_GAP();
         local offset = -((this.halfBorder + adjustedBorder));
         local rectWidth = ((width + this.border) - adjustedBorder);
         local rectHeight = ((height + this.border) - adjustedBorder);

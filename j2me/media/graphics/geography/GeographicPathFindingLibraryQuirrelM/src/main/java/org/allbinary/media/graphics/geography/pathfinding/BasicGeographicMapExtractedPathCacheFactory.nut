@@ -9,8 +9,8 @@
     maxPaths = 0;
 
     function initFields_BasicGeographicMapExtractedPathCacheFactory() {
-        this.maxConcurrentPaths = 0;
-        this.maxPaths = 0;
+        ;
+        ;
     }
     function staticGet_instance() {
         if (!("BasicGeographicMapExtractedPathCacheFactory.instance" in ::jstatic)) {

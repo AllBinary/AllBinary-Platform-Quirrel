@@ -80,8 +80,8 @@
 
     function initWH_2(dx, dy) {
         this.init_2(dx, dy);
-        this.animationFactoryInitializationVisitor.dx = ::jint(this.animationFactoryInitializationVisitor.dx + ::jint(::jint(-this.animationFactoryInitializationVisitor.width) / 5));
-        this.animationFactoryInitializationVisitor.dy = ::jint(this.animationFactoryInitializationVisitor.dy + ::jint(::jint(-this.animationFactoryInitializationVisitor.height) / 5));
+        this.animationFactoryInitializationVisitor.dx = ::jint(this.animationFactoryInitializationVisitor.dx + (::jint(-this.animationFactoryInitializationVisitor.width) / 5));
+        this.animationFactoryInitializationVisitor.dy = ::jint(this.animationFactoryInitializationVisitor.dy + (::jint(-this.animationFactoryInitializationVisitor.height) / 5));
     }
     
 

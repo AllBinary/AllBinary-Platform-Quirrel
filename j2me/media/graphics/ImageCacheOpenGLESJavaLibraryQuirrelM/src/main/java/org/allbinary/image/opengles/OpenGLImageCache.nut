@@ -68,7 +68,7 @@
             textureSize = height;
         }
         while ((((textureSize % 4)) != 0)) {
-            textureSize++;
+            textureSize += (textureSize != 2147483647 ? 1 : -4294967295);
         }
         width = textureSize;
         height = textureSize;

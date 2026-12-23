@@ -22,7 +22,7 @@
     domDocumentQueueInterface = null;
 
     function initFields_FileEmailQueue() {
-        this.domDocumentQueueInterface = null;
+        ;
     }
     
 

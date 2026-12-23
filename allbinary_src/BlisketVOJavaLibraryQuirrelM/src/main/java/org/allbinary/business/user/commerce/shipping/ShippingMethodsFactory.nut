@@ -24,7 +24,7 @@
     shippingVector = null;
 
     function initFields_ShippingMethodsFactory() {
-        this.defaultShippingMethodInterface = null;
+        ;
         ;
         ;
     }
@@ -57,6 +57,7 @@
     
 
     function jstaticinit() {
+        {
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();
         local sep = ::AbPathData.getInstance_0().SEPARATOR;
         stringBuffer.append_1(sep);
@@ -65,6 +66,7 @@
         stringBuffer.append_1("shipping");
         stringBuffer.append_1(sep);
         ::ShippingMethodsFactory.staticSet_SHIPPINGMETHODSFILEPATHSTRING(::jcall(stringBuffer, "toString_0"));
+        }
     }
     
 

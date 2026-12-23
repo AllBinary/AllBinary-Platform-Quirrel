@@ -26,9 +26,9 @@
 
     function initFields_EmailServerConfiguration() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.accountName = null;
-        this.password = null;
-        this.smtpServer = null;
+        ;
+        ;
+        ;
     }
     
 

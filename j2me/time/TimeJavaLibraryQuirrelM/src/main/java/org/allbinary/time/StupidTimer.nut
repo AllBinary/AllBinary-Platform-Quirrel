@@ -40,7 +40,7 @@
             if (((index % 10) == 0)) {
                 ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(WAITING_FOR).appendint_1(index), "toString_0"), this, this.commonStrings.VISIT);
             }
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
             {
                 this.threadObjectUtil.waitObjectFor_2(this, 1800);
             }

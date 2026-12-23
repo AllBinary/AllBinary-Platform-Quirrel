@@ -54,7 +54,7 @@
     
 
     function getInstance_0() {
-        return (::FinalPositionRaceTrackFactory.staticSet_index(::jint(::FinalPositionRaceTrackFactory.staticGet_index() + 1)) - 1);
+        return ::jint(::FinalPositionRaceTrackFactory.staticSet_index(::jint(::FinalPositionRaceTrackFactory.staticGet_index() + 1)) - 1);
     }
     
 

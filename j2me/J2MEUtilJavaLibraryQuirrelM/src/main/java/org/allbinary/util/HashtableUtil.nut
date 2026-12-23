@@ -68,7 +68,7 @@
         local index = 0;
         local enumeration = hashtable.keys_0();
         while (this.enumerationUtil.hasMoreElements_1(enumeration)) {
-            objectArray[index++] = this.enumerationUtil.nextElement_1(enumeration);
+            { let jix1 = index++; objectArray[jix1] = this.enumerationUtil.nextElement_1(enumeration) };
         }
         return objectArray;
     }

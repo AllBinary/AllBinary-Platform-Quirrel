@@ -73,7 +73,7 @@
 
     function accelerate_0() {
         if ((this.currentSpeed < 20)) {
-            this.currentSpeed++;
+            this.currentSpeed += (this.currentSpeed != 2147483647 ? 1 : -4294967295);
         }
     }
     

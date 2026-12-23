@@ -26,8 +26,8 @@
 
     function initFields_InputAutomationConfiguration() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.installed = false;
-        this.inputAutomationModuleConfigurationList = null;
+        ;
+        ;
     }
     function staticGet_FILENAME() {
         if (!("InputAutomationConfiguration.FILENAME" in ::jstatic)) {
@@ -74,7 +74,7 @@
         local document = ::DomDocumentHelper.create_0();
         local file = ::File().jinit_File_1(::InputAutomationConfiguration.staticGet_FILENAME());
         ::FileUtil.getInstance_0().copy_2(::AbPath().jinit_AbPath_2(file.getAbsolutePath_0(), ::StringUtil.getInstance_0().EMPTY_STRING), ::AbPath().jinit_AbPath_2((file.getAbsolutePath_0() + ".bak.xml"), ::StringUtil.getInstance_0().EMPTY_STRING));
-        local jaxbContext = ::JAXBContext.newInstance_1("InputAutomationConfiguration");
+        local jaxbContext = ::JAXBContext.newInstance_1("org.allbinary.input.automation.configuration.InputAutomationConfiguration");
         local marshaller = jaxbContext.createMarshaller_0();
         marshaller.setProperty_2(::Marshaller.staticGet_JAXB_FORMATTED_OUTPUT(), true);
         marshaller.marshal_2(this, document);

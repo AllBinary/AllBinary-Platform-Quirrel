@@ -75,12 +75,12 @@
             total = 0;
             ahead = index;
             while (this.isDropAllowedAt_1(trackedList.get_1(ahead))) {
-                total++;
+                total += (total != 2147483647 ? 1 : -4294967295);
                 if ((total > this.STRAIGHTAWAY)) {
                     this.list.add_1(geographicMapCellPosition);
                     break;
                 }
-                ahead++;
+                ahead += (ahead != 2147483647 ? 1 : -4294967295);
                 if ((ahead > lastIndex)) {
                     break;
                 }

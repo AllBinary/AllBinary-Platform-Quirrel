@@ -40,19 +40,19 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.basicItemData = ::BasicItemData.getInstance_0();
         ;
-        this.id = null;
-        this.itemOne = null;
-        this.itemTwo = null;
-        this.itemThree = null;
-        this.itemFour = null;
-        this.itemFive = null;
-        this.itemSix = null;
-        this.itemSeven = null;
-        this.itemEight = null;
-        this.itemNine = null;
-        this.itemTen = null;
-        this.timeEntered = null;
-        this.lastModified = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

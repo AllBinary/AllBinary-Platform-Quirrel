@@ -24,7 +24,7 @@
 
     function initFields_UserView() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.user = null;
+        ;
     }
     
 

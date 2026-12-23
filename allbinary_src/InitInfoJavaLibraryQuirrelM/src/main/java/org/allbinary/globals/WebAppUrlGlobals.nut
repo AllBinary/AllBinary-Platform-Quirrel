@@ -23,7 +23,7 @@
     isWebappPathSet = false;
 
     function initFields_WebAppUrlGlobals() {
-        this.path = null;
+        ;
         this.isWebappPathSet = false;
     }
 

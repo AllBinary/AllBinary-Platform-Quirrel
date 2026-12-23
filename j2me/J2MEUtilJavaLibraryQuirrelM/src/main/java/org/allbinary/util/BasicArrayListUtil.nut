@@ -66,9 +66,9 @@
     function reverse_1(list) {
         local lastMinusOneIndex = ::jint(list.size_0() - 2);
         local temp = null;
-        local size = ::jint(lastMinusOneIndex / 2);
+        local size = (lastMinusOneIndex / 2);
         local secondSwapIndex = 0;
-        for (local index = 0; (index <= size); index++) {
+        for (local index = 0; (index <= size); index += (index != 2147483647 ? 1 : -4294967295)) {
             secondSwapIndex = ::jint(lastMinusOneIndex - index);
             temp = list.removeAt_1(index);
             list.addAt_2(index, list.removeAt_1(secondSwapIndex));

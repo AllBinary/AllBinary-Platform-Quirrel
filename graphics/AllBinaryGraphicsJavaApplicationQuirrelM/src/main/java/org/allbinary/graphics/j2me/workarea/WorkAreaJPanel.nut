@@ -31,14 +31,14 @@
 
     function initFields_WorkAreaJPanel() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.canvasJPanelList = null;
-        this.canvasHolderJPanel = null;
-        this.name = null;
-        this.selectedFrame = 0;
-        this.propertiesJPanel = null;
-        this.workAreaJTreeJPanel = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.isPlaying = false;
-        this.innerJPanel = null;
+        ;
     }
     function staticGet_document() {
         if (!("WorkAreaJPanel.document" in ::jstatic)) {
@@ -337,23 +337,7 @@
     function initComponents_0() {
         this.innerJPanel = ::JPanel().jinit_JPanel_0();
         this.setLayout_1(::GridLayout().jinit_GridLayout_2(1, 1));
-        this.innerJPanel.addKeyListener_1((class(::KeyAdapter) {
-            
-
-            function keyTyped_1(evt) {
-                this.innerJPanelKeyTyped_1(evt);
-            }
-            
-
-            function keyPressed_1(evt) {
-                this.innerJPanelKeyPressed_1(evt);
-            }
-            
-
-            function keyReleased_1(evt) {
-                this.innerJPanelKeyReleased_1(evt);
-            }
-        })().jinit_KeyAdapter_0());
+        this.innerJPanel.addKeyListener_1(::WorkAreaJPanel_WorkAreaJPanel_Anon_initComponents_1().jinit_WorkAreaJPanel_WorkAreaJPanel_Anon_initComponents_1_1(this));
         this.add_1(this.innerJPanel);
     }
     
@@ -483,6 +467,40 @@
             }
         }
     }
+}
+
+::WorkAreaJPanel_WorkAreaJPanel_Anon_initComponents_1 <- class(::KeyAdapter) {
+    static jclassname = "WorkAreaJPanel_WorkAreaJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.graphics.j2me.workarea";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_WorkAreaJPanel_WorkAreaJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_WorkAreaJPanel_WorkAreaJPanel_Anon_initComponents_1_1(jouter) {
+            ::KeyAdapter.jinit_KeyAdapter_0.call(this);
+            this.initFields_WorkAreaJPanel_WorkAreaJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function keyTyped_1(evt) {
+            this.jouter.innerJPanelKeyTyped_1(evt);
+        }
+        
+
+        function keyPressed_1(evt) {
+            this.jouter.innerJPanelKeyPressed_1(evt);
+        }
+        
+
+        function keyReleased_1(evt) {
+            this.jouter.innerJPanelKeyReleased_1(evt);
+        }
 }
 
 

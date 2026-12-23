@@ -46,6 +46,7 @@
 
     // jquirrel overload: Category
     function insert_1_jo1(category) {
+        if (category != null && !::jinstanceof(category, "Category")) return ::AbSqlBean.insert_1.call(this, category);
         try {
             local categoryVector = category.toVector_0();
             local values = ::BasicArrayListD().jinit_BasicArrayListD_0();

@@ -37,10 +37,10 @@
         ;
         this.myFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         ;
-        this.BORDER = 0;
-        this.heightOffset = 0;
-        this.offset = 0;
-        this.animationInterface = null;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_NAME() {
         if (!("BasicPopupMenuPaintable.NAME" in ::jstatic)) {
@@ -78,7 +78,7 @@
         this.drawStringUtil.updateMeasurement_2(graphics, this.label);
         local BORDER = 0;
         if ((::J2MEUtil.isHTML_0() || isOpenGL)) {
-            BORDER = ::jint(::MyFontProcessor.defaultCharWidth_1(font) / 2);
+            BORDER = (::MyFontProcessor.defaultCharWidth_1(font) / 2);
         } else if (((::AndroidUtil.isAndroid_0() || ::J2MEUtil.isJ2SE_0()) || ::SWTUtil.staticGet_isSWT())) {
             BORDER = ::MyFontProcessor.defaultCharWidth_1(font);
         } else {

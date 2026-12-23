@@ -25,8 +25,8 @@
 
     function initFields_UserEmailEventHandler() {
         ;
-        this.emailInfo = null;
-        this.userEmailEventNameData = null;
+        ;
+        ;
     }
     
 

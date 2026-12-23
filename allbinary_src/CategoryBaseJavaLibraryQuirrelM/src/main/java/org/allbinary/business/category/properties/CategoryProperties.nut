@@ -114,7 +114,7 @@
                     break;
                 }
                 nextParentCategoryInterface = nextParentCategoryInterface.getHierarchy_0().getParent_0();
-                depthIndex++;
+                depthIndex += (depthIndex != 2147483647 ? 1 : -4294967295);
                 if ((depthIndex > ::CategoryProperties.staticGet_MAXDEPTH())) {
                     throw ::Exception().jinit_Exception_1("Probably Major Error");
                 }

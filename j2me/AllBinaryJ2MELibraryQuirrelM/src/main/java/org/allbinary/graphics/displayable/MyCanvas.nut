@@ -41,7 +41,7 @@
         ;
         ;
         this.commandListener = ::NullCommandListener.staticGet_NULL_COMMAND_LISTENER();
-        this.paused = false;
+        ;
         this.touchME = ::TouchJ2ME().jinit_TouchJ2ME_0();
     }
     
@@ -158,6 +158,7 @@
     
 
     function draw_1(graphics) {
+        if (graphics != null && !::jinstanceof(graphics, "Graphics")) return ::Canvas.draw_1.call(this, graphics);
     }
     
 

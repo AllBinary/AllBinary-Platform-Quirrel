@@ -71,7 +71,7 @@
                 if ((tile == 0)) {
                     continue;
                 }
-                tile--;
+                tile -= (tile != -2147483648 ? 1 : -4294967295);
                 stringMaker.delete_2(0, ::jcall(stringMaker, "length_0"));
                 graphics.drawString_4(::jcall(stringMaker.appendint_1(columnIndex).append_1(commonSeps.COMMA).appendint_1(rowIndex).append_1(commonSeps.COLON).appendint_1(tile), "toString_0"), ::jint(x + 5), ::jint(y + 10), 0);
             }

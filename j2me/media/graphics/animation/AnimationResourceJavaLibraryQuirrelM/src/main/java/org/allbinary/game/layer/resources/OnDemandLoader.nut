@@ -58,7 +58,7 @@
         local index = 0;
         local portion = 120;
         local onDemandResources = null;
-        for (local onDemandIndex = this.onDemandResourcesFactory.size_0(); (--onDemandIndex >= 0); ) {
+        for (local onDemandIndex = this.onDemandResourcesFactory.size_0(); ((--onDemandIndex == -2147483649 ? (onDemandIndex += 4294967296) : onDemandIndex) >= 0); ) {
             onDemandResources = this.onDemandResourcesFactory.remove_1(onDemandIndex);
             if ((onDemandResources != ::OnDemandResources.staticGet_NULL_ON_DEMAND_RESOURCES())) {
                 index = onDemandResources.initAt_5(imageCache, this.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index);
@@ -74,7 +74,7 @@
         local onDemandArray = layerPlacementInterfaceBasicArrayListFactoryInterface.getOnDemandResources_0();
         ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(commonStrings.START).appendint_1(onDemandArray.len()), "toString_0"), this, "initLevel");
         local onDemandResources = null;
-        for (local onDemandIndex = onDemandArray.len(); (--onDemandIndex >= 0); ) {
+        for (local onDemandIndex = onDemandArray.len(); ((--onDemandIndex == -2147483649 ? (onDemandIndex += 4294967296) : onDemandIndex) >= 0); ) {
             onDemandResources = this.onDemandResourcesFactory.remove_1(onDemandArray[onDemandIndex]);
             if ((onDemandResources != ::OnDemandResources.staticGet_NULL_ON_DEMAND_RESOURCES())) {
                 index = onDemandResources.initAt_5(imageCache, this.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index);

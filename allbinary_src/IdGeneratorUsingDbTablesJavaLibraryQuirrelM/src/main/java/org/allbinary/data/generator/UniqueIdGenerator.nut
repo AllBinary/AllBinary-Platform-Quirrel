@@ -26,7 +26,7 @@
     function initFields_UniqueIdGenerator() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.name = null;
+        ;
     }
     function staticGet_EXT() {
         if (!("UniqueIdGenerator.EXT" in ::jstatic)) {

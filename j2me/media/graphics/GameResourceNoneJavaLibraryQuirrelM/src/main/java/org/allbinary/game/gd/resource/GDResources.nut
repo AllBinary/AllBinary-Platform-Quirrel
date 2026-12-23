@@ -24,7 +24,7 @@
 
     function initFields_GDResources() {
         this.resourceStringArray = [];
-        this.currentLayoutRequiredTotal = 0;
+        ;
     }
 
     function jinit_GDResources_0() {

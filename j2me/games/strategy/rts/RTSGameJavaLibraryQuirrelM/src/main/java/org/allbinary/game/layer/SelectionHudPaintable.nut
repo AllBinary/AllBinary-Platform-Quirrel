@@ -35,17 +35,17 @@
     backgroundColor = 0;
 
     function initFields_SelectionHudPaintable() {
-        this.y = (::CommonButtons.getInstance_0().STANDARD_BUTTON_SIZE + 17);
+        this.y = ::jint(::CommonButtons.getInstance_0().STANDARD_BUTTON_SIZE + 17);
         ;
         this.updateMyFontProcessor = ::UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
         this.myFontProcessor = this.updateMyFontProcessor;
-        this.x = 0;
-        this.textX = 0;
-        this.imageX = 0;
+        ;
+        ;
+        ;
         this.basicColor = ::BasicColorFactory.getInstance_0().BLACK;
-        this.color = 0;
-        this.width = 0;
-        this.height = 0;
+        ;
+        ;
+        ;
         this.name = ::StringUtil.getInstance_0().EMPTY_STRING;
         this.animationInterface = ::NullAnimationFactory.getFactoryInstance_0().getInstance_1(0);
         this.backgroundColor = ::jcall(::BasicColorFactory.getInstance_0().GREY, "intValue_0");
@@ -73,10 +73,10 @@
         local commonButtons = ::CommonButtons.getInstance_0();
         local touchButtonLocationHelper = ::TouchButtonLocationHelper().jinit_TouchButtonLocationHelper_0();
         local displayInfoSingleton = ::DisplayInfoSingleton.getInstance_0();
-        this.x = (commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf_0());
+        this.x = ::jint(commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf_0());
         this.textX = ::jint(this.getX_0() + 4);
-        this.width = (displayInfoSingleton.getLastWidth_0() - ::jint(this.getX_0() * 2));
-        this.imageX = ((this.getWidth_0() + touchButtonLocationHelper.getColumnsRemainderHalf_0()) - 10);
+        this.width = ::jint(displayInfoSingleton.getLastWidth_0() - ::jint(this.getX_0() * 2));
+        this.imageX = ::jint(::jint(this.getWidth_0() + touchButtonLocationHelper.getColumnsRemainderHalf_0()) - 10);
         this.myFontProcessor = this.updateMyFontProcessor;
     }
     

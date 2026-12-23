@@ -24,7 +24,7 @@
 
     function initFields_TopBarView() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.heading = null;
+        ;
     }
     
 

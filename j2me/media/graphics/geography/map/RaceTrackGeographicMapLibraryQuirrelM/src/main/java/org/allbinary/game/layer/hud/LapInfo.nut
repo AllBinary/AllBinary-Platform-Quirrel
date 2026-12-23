@@ -49,7 +49,7 @@
     
 
     function add_0() {
-        this.numberOfLaps++;
+        this.numberOfLaps += (this.numberOfLaps != 2147483647 ? 1 : -4294967295);
     }
     
 

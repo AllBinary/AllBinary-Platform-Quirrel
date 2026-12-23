@@ -25,10 +25,10 @@
     key = null;
 
     function initFields_AbBasicCrypt() {
-        this.cipher = null;
-        this.secretKey = null;
-        this.algorithm = null;
-        this.key = null;
+        ;
+        ;
+        ;
+        ;
     }
     
 

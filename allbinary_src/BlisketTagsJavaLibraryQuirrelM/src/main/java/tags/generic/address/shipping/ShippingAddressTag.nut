@@ -22,7 +22,7 @@
     value = null;
 
     function initFields_ShippingAddressTag() {
-        this.value = null;
+        ;
     }
     
 

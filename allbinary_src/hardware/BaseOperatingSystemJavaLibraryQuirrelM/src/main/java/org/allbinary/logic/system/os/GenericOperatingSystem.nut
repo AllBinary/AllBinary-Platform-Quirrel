@@ -26,9 +26,9 @@
     scalable = false;
 
     function initFields_GenericOperatingSystem() {
-        this.osName = null;
-        this.osArch = null;
-        this.osVersion = null;
+        ;
+        ;
+        ;
         this.characterSet = ::CharacterSet().jinit_CharacterSet_0();
         this.scalable = false;
     }

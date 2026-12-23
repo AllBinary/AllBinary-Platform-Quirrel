@@ -50,7 +50,7 @@
 
     function addCell_1(htmlCell) {
         this.htmlCellsVector.add_1(htmlCell);
-        this.numberOfColumns++;
+        this.numberOfColumns += (this.numberOfColumns != 2147483647 ? 1 : -4294967295);
     }
     
 

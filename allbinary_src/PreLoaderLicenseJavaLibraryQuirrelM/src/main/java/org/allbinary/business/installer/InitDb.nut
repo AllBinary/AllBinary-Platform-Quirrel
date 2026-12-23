@@ -29,7 +29,7 @@
     METHOD_CALL_MAIN_PATH = null;
 
     function initFields_InitDb() {
-        this.anyType = null;
+        ;
         this.METHOD_CALL_GET_HOST_NAME = "getHostName";
         this.METHOD_CALL_ADD_USERS = "addUsers";
         this.METHOD_CALL_ADD_DATABASES = "addDatabases";

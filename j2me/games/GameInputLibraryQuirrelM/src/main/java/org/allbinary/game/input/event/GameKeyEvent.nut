@@ -27,10 +27,10 @@
 
     function initFields_GameKeyEvent() {
         ;
-        this.repeated = false;
         ;
-        this.gameActionKey = 0;
-        this.originalKey = 0;
+        ;
+        ;
+        ;
     }
     function staticGet_NONE() {
         if (!("GameKeyEvent.NONE" in ::jstatic)) {

@@ -27,9 +27,9 @@
 
     function initFields_TouchScreenFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.touch = false;
-        this.multiTouch = false;
-        this.multiTouchDistinct = false;
+        ;
+        ;
+        ;
         this.touchScreenType = ::TouchScreenTypesFactory.getInstance_0().NOTOUCH;
     }
     function staticGet_SINGLETON() {

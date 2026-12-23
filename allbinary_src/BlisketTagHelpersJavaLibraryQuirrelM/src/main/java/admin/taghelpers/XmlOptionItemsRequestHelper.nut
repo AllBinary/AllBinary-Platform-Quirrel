@@ -32,11 +32,11 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.basicItemData = ::BasicItemData.getInstance_0();
         ;
-        this.id = null;
-        this.xmlFileStatus = null;
-        this.optionXmlFile = null;
-        this.timeEntered = null;
-        this.lastModified = null;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

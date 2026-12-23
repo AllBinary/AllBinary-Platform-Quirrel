@@ -22,7 +22,7 @@
     value = 0;
 
     function initFields_Capital() {
-        this.value = 0;
+        ;
     }
     
 

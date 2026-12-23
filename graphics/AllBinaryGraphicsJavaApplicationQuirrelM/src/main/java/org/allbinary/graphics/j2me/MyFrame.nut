@@ -85,52 +85,52 @@
         this.JAVAEXTENSION = ".javax";
         ;
         ;
-        this.animateJButton = null;
-        this.autoDamageJMenuItem = null;
-        this.autoExplodeJMenuItem = null;
-        this.autoGrowJMenuItem = null;
-        this.autoRotateGenerationJMenuItem = null;
-        this.autoSheildMenuItem = null;
-        this.autoShrinkJMenuItem = null;
-        this.centerJMenuItem = null;
-        this.copyJMenuItem1 = null;
-        this.exitJMenuItem = null;
-        this.explodeAllJMenuItem = null;
-        this.exportJMenuItem1 = null;
-        this.fileJMenu = null;
-        this.frameJMenu = null;
-        this.generateJMenu = null;
-        this.insertAfterJMenuItem = null;
-        this.insertBeforeJMenuItem = null;
-        this.jButton1 = null;
-        this.jButton2 = null;
-        this.jButton3 = null;
-        this.jButton4 = null;
-        this.jButton41 = null;
-        this.jButton5 = null;
-        this.jMenu1 = null;
-        this.jMenuItem1 = null;
-        this.jPanel1 = null;
-        this.jTabbedPane = null;
-        this.jToolBar1 = null;
-        this.mainJPanel = null;
-        this.menuJMenuBar = null;
-        this.newJMenuItem = null;
-        this.nextFrameJMenuItem = null;
-        this.objectJMenu = null;
-        this.openJButton = null;
-        this.openJMenuItem = null;
-        this.playJButton = null;
-        this.previousFrameJMenuItem = null;
-        this.removeJMenuItem = null;
-        this.saveAsJMenuItem = null;
-        this.saveJButton = null;
-        this.saveJMenuItem = null;
-        this.statusJPanel = null;
-        this.stopJjButton = null;
-        this.viewJMenu = null;
-        this.zoomInJMenuItem = null;
-        this.zoomOutJMenuItem = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_MAXWORKAREAS() {
         if (!("MyFrame.MAXWORKAREAS" in ::jstatic)) {
@@ -262,48 +262,18 @@
         this.autoSheildMenuItem = ::JMenuItem().jinit_JMenuItem_0();
         this.autoShrinkJMenuItem = ::JMenuItem().jinit_JMenuItem_0();
         this.jMenu1 = ::JMenu().jinit_JMenu_0();
-        this.addWindowListener_1((class(::WindowAdapter) {
-            
-
-            function windowClosing_1(evt) {
-                this.exitForm_1(evt);
-            }
-        })().jinit_WindowAdapter_0());
+        this.addWindowListener_1(::MyFrame_MyFrame_Anon_initComponents_1().jinit_MyFrame_MyFrame_Anon_initComponents_1_1(this));
         this.jButton2.setText_1("New");
-        this.jButton2.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.jButton2ActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.jButton2.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_2().jinit_MyFrame_MyFrame_Anon_initComponents_2_1(this));
         this.jToolBar1.add_1(this.jButton2);
         this.saveJButton.setText_1("Save");
-        this.saveJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.saveJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.saveJButton.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_3().jinit_MyFrame_MyFrame_Anon_initComponents_3_1(this));
         this.jToolBar1.add_1(this.saveJButton);
         this.jButton1.setText_1("Export");
-        this.jButton1.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.jButton1ActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.jButton1.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_4().jinit_MyFrame_MyFrame_Anon_initComponents_4_1(this));
         this.jToolBar1.add_1(this.jButton1);
         this.openJButton.setText_1("Open");
-        this.openJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.openJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.openJButton.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_5().jinit_MyFrame_MyFrame_Anon_initComponents_5_1(this));
         this.jToolBar1.add_1(this.openJButton);
         this.jButton3.setText_1("Copy");
         this.jToolBar1.add_1(this.jButton3);
@@ -316,136 +286,58 @@
         this.animateJButton.setText_1("AnimateEdit");
         this.jToolBar1.add_1(this.animateJButton);
         this.playJButton.setText_1("Play");
-        this.playJButton.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.playJButtonMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.playJButton.addMouseListener_1(::MyFrame_MyFrame_Anon_initComponents_6().jinit_MyFrame_MyFrame_Anon_initComponents_6_1(this));
         this.jToolBar1.add_1(this.playJButton);
         this.stopJjButton.setText_1("Stop");
-        this.stopJjButton.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.stopJjButtonMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.stopJjButton.addMouseListener_1(::MyFrame_MyFrame_Anon_initComponents_7().jinit_MyFrame_MyFrame_Anon_initComponents_7_1(this));
         this.jToolBar1.add_1(this.stopJjButton);
         this.getContentPane_0().add_2(this.jToolBar1, ::BorderLayout.staticGet_NORTH());
         this.jPanel1.setLayout_1(::GridLayout().jinit_GridLayout_2(1, 0));
         this.mainJPanel.setLayout_1(::GridLayout().jinit_GridLayout_2(1, 0));
         this.jTabbedPane.setMinimumSize_1(::Dimension().jinit_Dimension_2(550, 400));
-        this.jTabbedPane.addChangeListener_1((class(::ChangeListener) {
-            
-
-            function stateChanged_1(evt) {
-                this.jTabbedPaneStateChanged_1(evt);
-            }
-        })().jinit_ChangeListener_0());
+        this.jTabbedPane.addChangeListener_1(::MyFrame_MyFrame_Anon_initComponents_8().jinit_MyFrame_MyFrame_Anon_initComponents_8_1(this));
         this.mainJPanel.add_1(this.jTabbedPane);
         this.jPanel1.add_1(this.mainJPanel);
-        this.getContentPane_0().add_2(this.jPanel1, ::BorderLayout.staticGet_CENTER());
+        this.getContentPane_0().add_2(this.jPanel1, ::jinheritedstatic(::BorderLayout, "CENTER"));
         this.statusJPanel.setLayout_1(::GridLayout().jinit_GridLayout_2(1, 0));
         ::MyFrame.staticGet_statusJLabel().setText_1("Status Bar");
         this.statusJPanel.add_1(::MyFrame.staticGet_statusJLabel());
         this.getContentPane_0().add_2(this.statusJPanel, ::BorderLayout.staticGet_SOUTH());
         this.fileJMenu.setText_1("File");
-        this.fileJMenu.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.fileJMenuActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.fileJMenu.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_9().jinit_MyFrame_MyFrame_Anon_initComponents_9_1(this));
         this.newJMenuItem.setText_1("New");
-        this.newJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.newJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.newJMenuItem.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_10().jinit_MyFrame_MyFrame_Anon_initComponents_10_1(this));
         this.fileJMenu.add_1(this.newJMenuItem);
         this.openJMenuItem.setText_1("Open");
-        this.openJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.openJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.openJMenuItem.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_11().jinit_MyFrame_MyFrame_Anon_initComponents_11_1(this));
         this.fileJMenu.add_1(this.openJMenuItem);
         this.saveJMenuItem.setText_1("Save");
-        this.saveJMenuItem.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.saveJMenuItemMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.saveJMenuItem.addMouseListener_1(::MyFrame_MyFrame_Anon_initComponents_12().jinit_MyFrame_MyFrame_Anon_initComponents_12_1(this));
         this.fileJMenu.add_1(this.saveJMenuItem);
         this.saveAsJMenuItem.setText_1("SaveAs");
         this.fileJMenu.add_1(this.saveAsJMenuItem);
         this.exportJMenuItem1.setText_1("Export");
-        this.exportJMenuItem1.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.exportJMenuItem1ActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.exportJMenuItem1.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_13().jinit_MyFrame_MyFrame_Anon_initComponents_13_1(this));
         this.fileJMenu.add_1(this.exportJMenuItem1);
         this.exitJMenuItem.setText_1("Exit");
-        this.exitJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.exitJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.exitJMenuItem.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_14().jinit_MyFrame_MyFrame_Anon_initComponents_14_1(this));
         this.fileJMenu.add_1(this.exitJMenuItem);
         this.menuJMenuBar.add_1(this.fileJMenu);
         this.viewJMenu.setText_1("View");
         this.zoomInJMenuItem.setText_1("Zoom In");
-        this.zoomInJMenuItem.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.zoomInJMenuItemMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.zoomInJMenuItem.addMouseListener_1(::MyFrame_MyFrame_Anon_initComponents_15().jinit_MyFrame_MyFrame_Anon_initComponents_15_1(this));
         this.viewJMenu.add_1(this.zoomInJMenuItem);
         this.zoomOutJMenuItem.setText_1("Zoom Out");
-        this.zoomOutJMenuItem.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.zoomOutJMenuItemMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.zoomOutJMenuItem.addMouseListener_1(::MyFrame_MyFrame_Anon_initComponents_16().jinit_MyFrame_MyFrame_Anon_initComponents_16_1(this));
         this.viewJMenu.add_1(this.zoomOutJMenuItem);
         this.menuJMenuBar.add_1(this.viewJMenu);
         this.objectJMenu.setText_1("Objects");
         this.explodeAllJMenuItem.setText_1("Explode All");
-        this.explodeAllJMenuItem.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.explodeAllJMenuItemMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.explodeAllJMenuItem.addMouseListener_1(::MyFrame_MyFrame_Anon_initComponents_17().jinit_MyFrame_MyFrame_Anon_initComponents_17_1(this));
         this.objectJMenu.add_1(this.explodeAllJMenuItem);
         this.menuJMenuBar.add_1(this.objectJMenu);
         this.frameJMenu.setText_1("Frame");
-        this.frameJMenu.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.frameJMenuActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.frameJMenu.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_18().jinit_MyFrame_MyFrame_Anon_initComponents_18_1(this));
         this.previousFrameJMenuItem.setText_1("Previous");
         this.frameJMenu.add_1(this.previousFrameJMenuItem);
         this.nextFrameJMenuItem.setText_1(::CommonLabels.getInstance_0().NEXT);
@@ -461,44 +353,20 @@
         this.menuJMenuBar.add_1(this.frameJMenu);
         this.generateJMenu.setText_1("Generate");
         this.centerJMenuItem.setText_1("Center");
-        this.centerJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.centerJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.centerJMenuItem.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_19().jinit_MyFrame_MyFrame_Anon_initComponents_19_1(this));
         this.generateJMenu.add_1(this.centerJMenuItem);
         this.autoDamageJMenuItem.setText_1("Damage");
         this.generateJMenu.add_1(this.autoDamageJMenuItem);
         this.autoExplodeJMenuItem.setText_1("Explode");
-        this.autoExplodeJMenuItem.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.autoExplodeJMenuItemMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.autoExplodeJMenuItem.addMouseListener_1(::MyFrame_MyFrame_Anon_initComponents_20().jinit_MyFrame_MyFrame_Anon_initComponents_20_1(this));
         this.generateJMenu.add_1(this.autoExplodeJMenuItem);
         this.autoGrowJMenuItem.setText_1("Grow");
         this.generateJMenu.add_1(this.autoGrowJMenuItem);
         this.jMenuItem1.setText_1("Mirror");
-        this.jMenuItem1.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.jMenuItem1ActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.jMenuItem1.addActionListener_1(::MyFrame_MyFrame_Anon_initComponents_21().jinit_MyFrame_MyFrame_Anon_initComponents_21_1(this));
         this.generateJMenu.add_1(this.jMenuItem1);
         this.autoRotateGenerationJMenuItem.setText_1("Rotate");
-        this.autoRotateGenerationJMenuItem.addMouseListener_1((class(::MouseAdapter) {
-            
-
-            function mousePressed_1(evt) {
-                this.autoRotateGenerationJMenuItemMousePressed_1(evt);
-            }
-        })().jinit_MouseAdapter_0());
+        this.autoRotateGenerationJMenuItem.addMouseListener_1(::MyFrame_MyFrame_Anon_initComponents_22().jinit_MyFrame_MyFrame_Anon_initComponents_22_1(this));
         this.generateJMenu.add_1(this.autoRotateGenerationJMenuItem);
         this.autoSheildMenuItem.setText_1("Shield");
         this.generateJMenu.add_1(this.autoSheildMenuItem);
@@ -837,6 +705,534 @@
             }
         }
     }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_1 <- class(::WindowAdapter) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_1";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_1_1(jouter) {
+            ::WindowAdapter.jinit_WindowAdapter_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function windowClosing_1(evt) {
+            this.jouter.exitForm_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_2 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_2";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_2_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.jButton2ActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_3 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_3";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_3() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_3_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_3();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.saveJButtonActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_4 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_4";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_4() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_4_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_4();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.jButton1ActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_5 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_5";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_5() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_5_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_5();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.openJButtonActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_6 <- class(::MouseAdapter) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_6";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_6() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_6_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_6();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.playJButtonMousePressed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_7 <- class(::MouseAdapter) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_7";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_7() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_7_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_7();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.stopJjButtonMousePressed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_8 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_8";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ChangeListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_8() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_8_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_8();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function stateChanged_1(evt) {
+            this.jouter.jTabbedPaneStateChanged_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_9 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_9";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_9() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_9_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_9();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.fileJMenuActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_10 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_10";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_10() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_10_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_10();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.newJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_11 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_11";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_11() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_11_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_11();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.openJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_12 <- class(::MouseAdapter) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_12";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_12() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_12_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_12();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.saveJMenuItemMousePressed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_13 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_13";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_13() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_13_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_13();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.exportJMenuItem1ActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_14 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_14";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_14() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_14_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_14();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.exitJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_15 <- class(::MouseAdapter) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_15";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_15() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_15_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_15();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.zoomInJMenuItemMousePressed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_16 <- class(::MouseAdapter) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_16";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_16() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_16_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_16();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.zoomOutJMenuItemMousePressed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_17 <- class(::MouseAdapter) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_17";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_17() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_17_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_17();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.explodeAllJMenuItemMousePressed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_18 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_18";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_18() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_18_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_18();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.frameJMenuActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_19 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_19";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_19() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_19_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_19();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.centerJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_20 <- class(::MouseAdapter) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_20";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_20() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_20_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_20();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.autoExplodeJMenuItemMousePressed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_21 <- class(::JObject) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_21";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_21() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_21_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_21();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.jMenuItem1ActionPerformed_1(evt);
+        }
+}
+
+::MyFrame_MyFrame_Anon_initComponents_22 <- class(::MouseAdapter) {
+    static jclassname = "MyFrame_MyFrame_Anon_initComponents_22";
+    static jpackage = "org.allbinary.graphics.j2me";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_MyFrame_MyFrame_Anon_initComponents_22() {
+            ;
+    }
+        
+
+        function jinit_MyFrame_MyFrame_Anon_initComponents_22_1(jouter) {
+            ::MouseAdapter.jinit_MouseAdapter_0.call(this);
+            this.initFields_MyFrame_MyFrame_Anon_initComponents_22();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function mousePressed_1(evt) {
+            this.jouter.autoRotateGenerationJMenuItemMousePressed_1(evt);
+        }
 }
 
 

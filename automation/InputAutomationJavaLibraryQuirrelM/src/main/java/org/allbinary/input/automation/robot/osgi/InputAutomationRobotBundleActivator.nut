@@ -27,8 +27,8 @@
     function initFields_InputAutomationRobotBundleActivator() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.inputRobotInterface = null;
-        this.serviceFactory = null;
+        ;
+        ;
     }
     
 
@@ -46,12 +46,12 @@
     
 
     function registerAsService_1(bundleContext) {
-        ::OSGIActivatorUtil.registerAsService_3(bundleContext, this.getServiceFactory_0(), ::jcall("InputAutomationRobotServiceInterface", "getName_0"));
+        ::OSGIActivatorUtil.registerAsService_3(bundleContext, this.getServiceFactory_0(), ::jcall("bundle.input.automation.robot.InputAutomationRobotServiceInterface", "getName_0"));
     }
     
 
     function getInputAutomationRobotChangeListener_1(context) {
-        local serviceReference = context.getServiceReference_1(::jcall("InputAutomationRobotChangeListener", "getName_0"));
+        local serviceReference = context.getServiceReference_1(::jcall("bundle.input.automation.robot.InputAutomationRobotChangeListener", "getName_0"));
         if ((serviceReference != null)) {
             local inputAutomationRobotChangeListener = context.getService_1(serviceReference);
             if ((inputAutomationRobotChangeListener == null)) {
@@ -59,7 +59,7 @@
             }
             return inputAutomationRobotChangeListener;
         } else {
-            this.logUtil.putF_3(("No ServiceReference: " + ::jcall("InputAutomationRobotChangeListener", "getName_0")), this, "getInputAutomationRobotChangeListener");
+            this.logUtil.putF_3(("No ServiceReference: " + ::jcall("bundle.input.automation.robot.InputAutomationRobotChangeListener", "getName_0")), this, "getInputAutomationRobotChangeListener");
             return null;
         }
     }

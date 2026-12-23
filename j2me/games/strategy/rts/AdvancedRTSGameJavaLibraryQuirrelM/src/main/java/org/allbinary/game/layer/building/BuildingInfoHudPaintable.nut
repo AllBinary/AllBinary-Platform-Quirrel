@@ -69,10 +69,10 @@
             local basicColor = this.getBasicColorP_0();
             local textX = this.textX;
             local y = this.y;
-            productivityHud = ::BuildingNumberHud().jinit_BuildingNumberHud_9("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
-            efficiencyHud = ::BuildingNumberHud().jinit_BuildingNumberHud_9("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
-            healthHud = ::BuildingNumberHud().jinit_BuildingNumberHud_9(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
-            maxHealthHud = ::BuildingNumberHud().jinit_BuildingNumberHud_9("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, ::jint(::jcall(this.HEALTH, "length_0") + 1), false);
+            productivityHud = ::BuildingInfoHudPaintable_BuildingNumberHud().jinit_BuildingInfoHudPaintable_BuildingNumberHud_9("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
+            efficiencyHud = ::BuildingInfoHudPaintable_BuildingNumberHud().jinit_BuildingInfoHudPaintable_BuildingNumberHud_9("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
+            healthHud = ::BuildingInfoHudPaintable_BuildingNumberHud().jinit_BuildingInfoHudPaintable_BuildingNumberHud_9(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
+            maxHealthHud = ::BuildingInfoHudPaintable_BuildingNumberHud().jinit_BuildingInfoHudPaintable_BuildingNumberHud_9("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, ::jint(::jcall(this.HEALTH, "length_0") + 1), false);
         } catch (jcaught0v) {
             local jcaught0 = ::jcatch(jcaught0v);
             if (::jinstanceof(jcaught0, "Exception")) {
@@ -93,7 +93,7 @@
 
     function updateMeasurement_1(graphics) {
         local font = graphics.getFont_0();
-        local totalLength = (::jcall(this.HEALTH, "length_0") + ::MathUtil.getInstance_0().getTotalDigits_1(this.currentHealth));
+        local totalLength = ::jint(::jcall(this.HEALTH, "length_0") + ::MathUtil.getInstance_0().getTotalDigits_1(this.currentHealth));
         this.maxHealthHud.setX_1((this.textX + ::MyFontProcessor.defaultStringWidth_2(font, totalLength)));
         this.myFontProcessor = ::MyFontProcessor.getInstance_0();
     }
@@ -124,7 +124,7 @@
         this.setName_1(::jcall(buildingLayer, "getName_0"));
         this.setAnimationInterface_1(buildingLayer.getVerticleBuildAnimationInterface_0());
         this.productivityHud.set_1(buildingLayer.getProductivity_0());
-        this.efficiencyHud.set_1(::jint(buildingLayer.getEfficiency_0() / 100));
+        this.efficiencyHud.set_1((buildingLayer.getEfficiency_0() / 100));
         this.currentHealth = buildingLayer.getHealthInterface_0().getHealth_0();
         this.healthHud.set_1(this.currentHealth);
         this.myFontProcessor = this.updateMyFontProcessor;
@@ -137,8 +137,8 @@
     }
 }
 
-::BuildingNumberHud <- class(::NumberStringHud) {
-    static jclassname = "BuildingNumberHud";
+::BuildingInfoHudPaintable_BuildingNumberHud <- class(::NumberStringHud) {
+    static jclassname = "BuildingInfoHudPaintable_BuildingNumberHud";
     static jpackage = "org.allbinary.game.layer.building";
     static jinterfaces = " ";
     baseTextX = 0;
@@ -147,7 +147,7 @@
     prefixLength = 0;
     positionBeforeMeasurement = false;
 
-    function initFields_BuildingNumberHud() {
+    function initFields_BuildingInfoHudPaintable_BuildingNumberHud() {
             ;
             ;
             ;
@@ -156,9 +156,9 @@
     }
         
 
-        function jinit_BuildingNumberHud_9(label, maximum, basicHudFactory, basicColor, baseTextX, baseY, row, prefixLength, positionBeforeMeasurement) {
+        function jinit_BuildingInfoHudPaintable_BuildingNumberHud_9(label, maximum, basicHudFactory, basicColor, baseTextX, baseY, row, prefixLength, positionBeforeMeasurement) {
             ::NumberStringHud.jinit_NumberStringHud_6.call(this, label, maximum, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor);
-            this.initFields_BuildingNumberHud();
+            this.initFields_BuildingInfoHudPaintable_BuildingNumberHud();
             this.baseTextX = baseTextX;
             this.baseY = baseY;
             this.row = row;

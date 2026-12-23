@@ -12,11 +12,11 @@
     string = null;
 
     function initFields_AndroidResources() {
-        this.drawable = ::drawable().jinit_drawable_0();
-        this.id = ::id().jinit_id_0();
-        this.layout = ::layout().jinit_layout_0();
-        this.raw = ::raw().jinit_raw_0();
-        this.string = ::string().jinit_string_0();
+        this.drawable = ::R_drawable().jinit_R_drawable_0();
+        this.id = ::R_id().jinit_R_id_0();
+        this.layout = ::R_layout().jinit_R_layout_0();
+        this.raw = ::R_raw().jinit_R_raw_0();
+        this.string = ::R_string().jinit_R_string_0();
     }
 
     function jinit_AndroidResources_0() {

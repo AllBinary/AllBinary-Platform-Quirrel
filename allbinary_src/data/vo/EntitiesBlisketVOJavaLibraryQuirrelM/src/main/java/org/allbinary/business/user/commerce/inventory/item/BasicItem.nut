@@ -79,12 +79,12 @@
         ;
         ;
         ;
-        this.downloads = null;
         ;
         ;
         ;
         ;
-        this.downloadable = false;
+        ;
+        ;
         ;
         ;
     }

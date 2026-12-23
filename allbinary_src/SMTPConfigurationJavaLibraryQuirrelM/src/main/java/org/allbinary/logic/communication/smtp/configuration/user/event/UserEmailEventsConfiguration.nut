@@ -26,7 +26,7 @@
     function initFields_UserEmailEventsConfiguration() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.emailEventHashMap = null;
+        ;
     }
     
 

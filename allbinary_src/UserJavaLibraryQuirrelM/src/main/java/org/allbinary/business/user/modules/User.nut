@@ -46,28 +46,28 @@
 
     function initFields_User() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.userName = null;
-        this.prefixName = null;
-        this.firstName = null;
-        this.lastName = null;
-        this.middleName = null;
-        this.suffixName = null;
-        this.company = null;
-        this.positionAtCompany = null;
-        this.mainEmail = null;
-        this.secondaryEmail = null;
-        this.homePhone = null;
-        this.cellPhone = null;
-        this.workPhone = null;
-        this.otherContact = null;
-        this.electronicDevice = null;
-        this.fax = null;
-        this.role = null;
-        this.encryption = null;
-        this.secret = null;
         ;
-        this.enable = null;
-        this.permissions = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         ;
     }
     

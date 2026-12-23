@@ -51,7 +51,7 @@
     
 
     function drawCenterString_6(graphics, string, offset, length, x, y) {
-        local width = ((graphics.getFont_0().substringWidth_3(string, offset, length) >> 1));
+        local width = ((graphics.getFont_0().substringWidth_3(string, offset, length) >> (1 & 31)));
         try {
             graphics.drawSubstring_6(string, offset, length, ::jint(x - width), y, this.anchor);
         } catch (jcaught0v) {
@@ -86,17 +86,17 @@
                     }
                     if ((::jint(offset + currentLength) != size)) {
                         while (((currentLength > 0) && (::jcall(stringArray[index], "charAt_1", ::jint(offset + currentLength)) != ' '))) {
-                            currentLength--;
+                            currentLength -= (currentLength != -2147483648 ? 1 : -4294967295);
                         }
                         if ((currentLength <= 4)) {
                             currentLength = linePortion;
                         }
                     }
-                    this.drawCenterString_6(graphics, string, offset, currentLength, x, ::jint(y + (::jint((::jint(index + extraLines++)) * charHeight))));
+                    this.drawCenterString_6(graphics, string, offset, currentLength, x, ::jint(y + (::jint((::jint(index + (extraLines++ == 2147483647 ? (extraLines -= 4294967296) + 4294967295 : extraLines - 1))) * charHeight))));
                     offset = ::jint(offset + currentLength);
                     currentLength = linePortion;
                 }
-                extraLines--;
+                extraLines -= (extraLines != -2147483648 ? 1 : -4294967295);
             }
         }
     }

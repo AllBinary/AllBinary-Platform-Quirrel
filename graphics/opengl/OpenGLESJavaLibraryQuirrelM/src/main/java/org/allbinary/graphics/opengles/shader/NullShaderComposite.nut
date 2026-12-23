@@ -25,12 +25,7 @@
     function staticGet_instance() {
         if (!("NullShaderComposite.instance" in ::jstatic)) {
             ::jstatic["NullShaderComposite.instance"] <- null;
-            ::jstatic["NullShaderComposite.instance"] <- (class(::NullShaderComposite) {
-        
-
-        function init_1(gl) {
-        }
-    })().jinit_NullShaderComposite_8(::OpenGLCapabilities.getInstance_0().VERSION_2_0, [::Shader().jinit_Shader_0(), ::Shader().jinit_Shader_0()], ::CompositeShaderUpdater.getInstance_0(), ::ShaderInitializer.getInstance_0(), ::ModelViewProjection.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0());
+            ::jstatic["NullShaderComposite.instance"] <- ::NullShaderComposite_NullShaderComposite_Anon_instance_1().jinit_NullShaderComposite_NullShaderComposite_Anon_instance_1_8(::OpenGLCapabilities.getInstance_0().VERSION_2_0, [::Shader().jinit_Shader_0(), ::Shader().jinit_Shader_0()], ::CompositeShaderUpdater.getInstance_0(), ::ShaderInitializer.getInstance_0(), ::ModelViewProjection.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0());
         }
         return ::jstatic["NullShaderComposite.instance"];
     }
@@ -51,6 +46,26 @@
         this.useProgramShaderOpenGLProcessor = ::NullOpenGLProcessorFactory.getInstance_0();
         return this;
     }
+}
+
+::NullShaderComposite_NullShaderComposite_Anon_instance_1 <- class(::NullShaderComposite) {
+    static jclassname = "NullShaderComposite_NullShaderComposite_Anon_instance_1";
+    static jpackage = "org.allbinary.graphics.opengles.shader";
+    static jinterfaces = " ";
+
+    function initFields_NullShaderComposite_NullShaderComposite_Anon_instance_1() {
+    }
+        
+
+        function jinit_NullShaderComposite_NullShaderComposite_Anon_instance_1_8(jarg0, jarg1, jarg2, jarg3, jarg4, jarg5, jarg6, jarg7) {
+            ::NullShaderComposite.jinit_NullShaderComposite_8.call(this, jarg0, jarg1, jarg2, jarg3, jarg4, jarg5, jarg6, jarg7);
+            this.initFields_NullShaderComposite_NullShaderComposite_Anon_instance_1();
+            return this;
+        }
+        
+
+        function init_1(gl) {
+        }
 }
 
 

@@ -27,7 +27,7 @@
     function initFields_MouseActionScriptInput() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.buttons = 0;
+        ;
         ;
     }
     function staticGet_NAME() {

@@ -27,7 +27,7 @@
     function initFields_ScreenCaptureImagesWorker() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.running = false;
+        ;
         ;
     }
     function staticGet_index() {

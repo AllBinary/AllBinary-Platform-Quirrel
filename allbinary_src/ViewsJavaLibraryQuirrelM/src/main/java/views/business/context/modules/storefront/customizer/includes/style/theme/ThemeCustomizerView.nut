@@ -24,7 +24,7 @@
 
     function initFields_ThemeCustomizerView() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.validationInterface = null;
+        ;
     }
     
 

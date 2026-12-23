@@ -149,7 +149,7 @@
     function getSmallestCanvasGameKeyCode_1(canvas) {
         local nextKey = 0;
         local smallestKey = 0;
-        for (local index = this.mappedGameKeys.len(); (--index >= 0); ) {
+        for (local index = this.mappedGameKeys.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             nextKey = canvas.getKeyCode_1(this.mappedGameKeys[index].getId_0());
             if ((nextKey < smallestKey)) {
                 smallestKey = nextKey;
@@ -164,17 +164,17 @@
             local negativePlatformToGameKeyMapping = ::jnewarray(0, null);
             local smallestKey = this.getSmallestCanvasGameKeyCode_1(canvas);
             if ((smallestKey < 0)) {
-                smallestKey--;
+                smallestKey -= (smallestKey != -2147483648 ? 1 : -4294967295);
                 if ((smallestKey < ::jint(-256))) {
                     smallestKey = ::jint(-256);
                 }
                 negativePlatformToGameKeyMapping = ::jnewarray(::jint(-smallestKey), null);
-                for (local index = negativePlatformToGameKeyMapping.len(); (--index >= 0); ) {
+                for (local index = negativePlatformToGameKeyMapping.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
                     negativePlatformToGameKeyMapping[index] = this.gameKeyFactory.NONE;
                 }
                 this.negativePlatformToGameKeyMapping = negativePlatformToGameKeyMapping;
             }
-            for (local index = this.mappedGameKeys.len(); (--index >= 0); ) {
+            for (local index = this.mappedGameKeys.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
                 this.initGameKey_2(canvas, this.mappedGameKeys[index]);
             }
         } catch (jcaught0v) {

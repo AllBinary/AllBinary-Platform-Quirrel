@@ -24,7 +24,7 @@
 
     function initFields_QuoteRequestTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.storeName = null;
+        ;
     }
     
 

@@ -41,8 +41,8 @@
         this.initFields_TouchButtonLocationHelper();
         local buttonSize = ::CommonButtons.getInstance_0().STANDARD_BUTTON_SIZE;
         local displayInfo = ::DisplayInfoSingleton.getInstance_0();
-        this.totalColumns = ::Math.round_1(::jtofloat(::jtofloat(displayInfo.getLastWidth_0()) / ::jtofloat(buttonSize)));
-        this.totalRows = ::Math.round_1(::jtofloat(::jtofloat(displayInfo.getLastHeight_0()) / ::jtofloat(buttonSize)));
+        this.totalColumns = ::Math.round_1(::jtofloat(::jfdiv(::jtofloat(displayInfo.getLastWidth_0()), (::jtofloat(buttonSize)).tofloat())));
+        this.totalRows = ::Math.round_1(::jtofloat(::jfdiv(::jtofloat(displayInfo.getLastHeight_0()), (::jtofloat(buttonSize)).tofloat())));
         this.columnsRemainder = (displayInfo.getLastWidth_0() % buttonSize);
         this.columnsRemainderHalf = ((this.columnsRemainder >> (1 & 31)));
         this.rowsRemainder = (displayInfo.getLastHeight_0() % buttonSize);

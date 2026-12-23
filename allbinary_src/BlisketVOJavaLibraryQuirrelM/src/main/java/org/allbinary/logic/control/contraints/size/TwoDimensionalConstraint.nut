@@ -23,8 +23,8 @@
     heightSizeConstraintInterface = null;
 
     function initFields_TwoDimensionalConstraint() {
-        this.widthSizeConstraintInterface = null;
-        this.heightSizeConstraintInterface = null;
+        ;
+        ;
     }
     
 

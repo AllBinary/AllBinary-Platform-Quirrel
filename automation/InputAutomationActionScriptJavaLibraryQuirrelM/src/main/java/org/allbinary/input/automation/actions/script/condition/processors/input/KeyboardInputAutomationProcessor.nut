@@ -61,7 +61,7 @@
                 local timeHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(keyActionScriptInputInterface.getDelayBetweenKeys_0());
                 local toLong = 0;
                 while ((!timeHelper.isTimeTNT_0() || (toLong > 6000))) {
-                    toLong++;
+                    toLong += (toLong != 2147483647 ? 1 : -4294967295);
                     ::Thread.sleep_1(50);
                 }
             }

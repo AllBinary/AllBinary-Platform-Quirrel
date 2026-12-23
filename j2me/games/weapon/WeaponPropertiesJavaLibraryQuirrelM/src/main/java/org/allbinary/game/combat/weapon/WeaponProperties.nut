@@ -26,8 +26,8 @@
     ZERO = 0;
 
     function initFields_WeaponProperties() {
-        this.reloadTime = 0;
-        this.targetingTime = 0;
+        ;
+        ;
         this.speed = ::BasicDecimal.staticGet_ZERO_BIGDECIMAL();
         this.MAX = 10240;
         this.ZERO = 0;
@@ -106,8 +106,8 @@
         if ((dissipation != this.ZERO)) {
             local unscaledDamage = (this.speed.getUnscaled_0() * damage);
             local scaledDissipation = ::jint(::jint(dissipation) * this.speed.getScaledFactorValue_0());
-            local value = ((unscaledDamage / scaledDissipation));
-            this.setRange_1(::jint(::jint(((value * 9))) / 10));
+            local value = (::jldiv(unscaledDamage, scaledDissipation));
+            this.setRange_1((::jint(((value * 9))) / 10));
         }
         return this;
     }
@@ -152,11 +152,11 @@
         local index = 0;
         local stringArray = ::jnewarray(3, null);
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();
-        stringArray[index++] = ::jcall(stringBuffer.append_1(::WeaponProperties.staticGet_DAMAGE()).appendint_1(this.getDamage_0()), "toString_0");
+        { let jix1 = index++; stringArray[jix1] = ::jcall(stringBuffer.append_1(::WeaponProperties.staticGet_DAMAGE()).appendint_1(this.getDamage_0()), "toString_0") };
         stringBuffer.delete_2(0, ::jcall(stringBuffer, "length_0"));
-        stringArray[index++] = ::jcall(stringBuffer.append_1(::WeaponProperties.staticGet_RANGE()).appendint_1(this.getRange_0()), "toString_0");
+        { let jix1 = index++; stringArray[jix1] = ::jcall(stringBuffer.append_1(::WeaponProperties.staticGet_RANGE()).appendint_1(this.getRange_0()), "toString_0") };
         stringBuffer.delete_2(0, ::jcall(stringBuffer, "length_0"));
-        stringArray[index++] = ::jcall(stringBuffer.append_1(::WeaponProperties.staticGet_RELOAD()).appendlong_1(this.getReloadTime_0()), "toString_0");
+        { let jix1 = index++; stringArray[jix1] = ::jcall(stringBuffer.append_1(::WeaponProperties.staticGet_RELOAD()).appendlong_1(this.getReloadTime_0()), "toString_0") };
         return stringArray;
     }
     

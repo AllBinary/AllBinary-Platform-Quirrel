@@ -23,8 +23,8 @@
     lastFrame = 0;
 
     function initFields_SavedCaptureGenericProfileDataWorkerType() {
-        this.path = null;
-        this.lastFrame = 0;
+        ;
+        ;
     }
     function staticGet_SAVED_CAPTURE() {
         if (!("SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE" in ::jstatic)) {

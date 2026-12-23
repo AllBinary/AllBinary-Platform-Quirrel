@@ -24,9 +24,9 @@
     totalPixelsChecked = 0;
 
     function initFields_ImageColorRangeResults() {
-        this.colorRangeInterface = null;
-        this.matchingPixelsChecked = 0;
-        this.totalPixelsChecked = 0;
+        ;
+        ;
+        ;
     }
     
 
@@ -79,7 +79,7 @@
     
 
     function getPercent_0() {
-        return (::jtofloat(::jtofloat(this.getMatchingPixelsChecked_0()) / ::jtofloat(this.getTotalPixelsChecked_0())));
+        return (::jtofloat(::jfdiv(::jtofloat(this.getMatchingPixelsChecked_0()), (::jtofloat(this.getTotalPixelsChecked_0())).tofloat())));
     }
 }
 

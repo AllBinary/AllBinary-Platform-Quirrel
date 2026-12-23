@@ -113,7 +113,7 @@
     function paint_3(g, x, y) {
         {
             local comp = null;
-            for (local index = this.list.size_0(); (--index >= 0); ) {
+            for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
                 comp = this.list.objectArray[index];
                 if (((comp != null) && comp.isVisible_0())) {
                     comp.paint_1(g);

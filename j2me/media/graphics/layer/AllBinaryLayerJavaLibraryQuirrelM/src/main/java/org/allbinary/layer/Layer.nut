@@ -29,11 +29,11 @@
 
     function initFields_Layer() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.x = 0;
-        this.y = 0;
+        ;
+        ;
         this.z = 3;
-        this.width = 0;
-        this.height = 0;
+        ;
+        ;
         this.visible = true;
     }
     function staticGet_ID() {

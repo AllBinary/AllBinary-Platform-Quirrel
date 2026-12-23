@@ -23,7 +23,7 @@
     name = null;
 
     function initFields_ThirdPartyStore() {
-        this.authorized = false;
+        ;
         ;
     }
     

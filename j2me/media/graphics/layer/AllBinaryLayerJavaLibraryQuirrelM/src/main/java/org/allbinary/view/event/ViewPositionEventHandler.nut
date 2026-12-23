@@ -69,7 +69,7 @@
     
 
     function fireEvent_1(eventObject) {
-        for (local index = this.list.size_0(); (--index >= 0); ) {
+        for (local index = this.list.size_0(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             try {
                 local layerInterface = this.list.objectArray[index];
                 layerInterface.onChangeEvent_1(eventObject);

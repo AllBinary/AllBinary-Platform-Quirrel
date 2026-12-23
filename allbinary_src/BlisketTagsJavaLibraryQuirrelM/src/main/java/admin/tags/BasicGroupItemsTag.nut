@@ -22,7 +22,7 @@
     propertiesHashMap = null;
 
     function initFields_BasicGroupItemsTag() {
-        this.propertiesHashMap = null;
+        ;
     }
     
 

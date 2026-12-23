@@ -22,7 +22,7 @@
     jLabel1 = null;
 
     function initFields_BlankModuleConfigurationJPanel() {
-        this.jLabel1 = null;
+        ;
     }
     
 

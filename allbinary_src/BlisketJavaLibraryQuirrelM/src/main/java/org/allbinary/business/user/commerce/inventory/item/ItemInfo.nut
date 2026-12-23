@@ -26,11 +26,11 @@
     lastModified = null;
 
     function initFields_ItemInfo() {
-        this.type_ = null;
-        this.view = null;
-        this.data = null;
-        this.creationDate = null;
-        this.lastModified = null;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

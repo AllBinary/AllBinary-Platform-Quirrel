@@ -23,7 +23,7 @@
     point = null;
 
     function initFields_HudGraphicsPosition() {
-        this.anchor = 0;
+        ;
         this.point = ::PointFactory.getInstance_0().ZERO_ZERO;
     }
     function staticGet_NULL_HUD_GRAPHICS_POSITION() {

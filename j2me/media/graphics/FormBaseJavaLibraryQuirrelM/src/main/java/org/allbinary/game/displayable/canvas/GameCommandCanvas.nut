@@ -159,7 +159,7 @@
 
     function createRectangle_1(size) {
         local height = ::jint(size * this.fontHeight);
-        local startY = ::jint((::jint(::jint(this.displayInfo.getLastHeight_0() * 2) / 3)) - height);
+        local startY = ::jint(((::jint(this.displayInfo.getLastHeight_0() * 2) / 3)) - height);
         local pointFactory = ::PointFactory.getInstance_0();
         local rectangle = ::Rectangle().jinit_Rectangle_3(pointFactory.createXY_2(30, startY), ::jint(this.displayInfo.getLastWidth_0() - 30), startY);
         return rectangle;

@@ -29,7 +29,7 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.saved = false;
         this.display = false;
-        this.imageTypes = null;
+        ;
         ;
     }
     function staticGet_NAME() {

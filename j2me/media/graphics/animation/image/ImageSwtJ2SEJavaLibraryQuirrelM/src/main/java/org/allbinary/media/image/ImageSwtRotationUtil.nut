@@ -108,7 +108,7 @@
         }
         rows = (::jint(size / columns));
         if (((size % columns) != 0)) {
-            rows++;
+            rows += (rows != 2147483647 ? 1 : -4294967295);
         }
         local firstBufferedImage = bufferedImageArray[0];
         local imageData = firstBufferedImage.getImageData_0();
@@ -120,14 +120,14 @@
         local rowIndex = 0;
         local nextBufferedImage = null;
         for (local index = 0; (index < size); index++) {
-            if (((::jint(index / 9) != 0) && ((index % 9) == 0))) {
-                rowIndex++;
+            if ((((index / 9) != 0) && ((index % 9) == 0))) {
+                rowIndex += (rowIndex != 2147483647 ? 1 : -4294967295);
                 columnIndex = 0;
             }
             nextBufferedImage = bufferedImageArray[index];
             imageData = nextBufferedImage.getImageData_0();
             gc.drawImage_9(bufferedImage, 0, 0, bufferedImage.getBounds_0().width, bufferedImage.getBounds_0().height, ::jint(imageData.width * columnIndex), ::jint(imageData.height * rowIndex), imageData.width, imageData.height);
-            columnIndex++;
+            columnIndex += (columnIndex != 2147483647 ? 1 : -4294967295);
         }
         gc.dispose_0();
         return bufferedImage;

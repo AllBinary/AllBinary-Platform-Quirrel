@@ -22,7 +22,7 @@
     ftpConfigurationInterface = null;
 
     function initFields_FtpConfigurationView() {
-        this.ftpConfigurationInterface = null;
+        ;
     }
     
 

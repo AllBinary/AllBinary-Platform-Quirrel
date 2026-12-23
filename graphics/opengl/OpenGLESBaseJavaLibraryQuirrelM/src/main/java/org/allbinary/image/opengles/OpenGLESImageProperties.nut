@@ -36,7 +36,7 @@
         this.scaleY = ::jtofloat(1.0);
         this.scaleX2 = ::jtofloat(1.0);
         this.scaleY2 = ::jtofloat(1.0);
-        this.angle = 0;
+        ;
         this.redf = ::jtofloat(1.0);
         this.greenf = ::jtofloat(1.0);
         this.bluef = ::jtofloat(1.0);

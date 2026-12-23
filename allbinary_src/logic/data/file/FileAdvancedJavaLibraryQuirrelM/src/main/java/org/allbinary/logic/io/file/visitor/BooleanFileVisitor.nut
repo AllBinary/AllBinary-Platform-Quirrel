@@ -24,7 +24,7 @@
 
     function initFields_BooleanFileVisitor() {
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.filterStringBasicArrayList = null;
+        ;
     }
     
 

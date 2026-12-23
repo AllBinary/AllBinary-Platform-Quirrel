@@ -31,10 +31,10 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.basicItemData = ::BasicItemData.getInstance_0();
         ;
-        this.id = null;
-        this.itemInterface = null;
-        this.downloadableItem = null;
-        this.requestHashMap = null;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_TYPE_ID() {
         if (!("DownloadableInventoryItemView.TYPE_ID" in ::jstatic)) {

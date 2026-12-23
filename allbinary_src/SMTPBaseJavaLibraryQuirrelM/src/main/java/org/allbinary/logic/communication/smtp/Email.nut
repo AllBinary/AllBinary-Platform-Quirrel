@@ -29,9 +29,9 @@
     function initFields_Email() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.msg = null;
-        this.properties = null;
-        this.bs = null;
+        ;
+        ;
+        ;
         ;
     }
     function staticGet_DEBUG() {

@@ -26,7 +26,7 @@
     function initFields_CombatBaseBehavior() {
         ;
         ;
-        this.readyForExplosion = false;
+        ;
     }
     function staticGet_NULL_COMBAT_BEHAVIOR() {
         if (!("CombatBaseBehavior.NULL_COMBAT_BEHAVIOR" in ::jstatic)) {

@@ -25,7 +25,7 @@
 
     function initFields_UniqueIdGenerator() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.newFile = null;
+        ;
         this.id = 0;
     }
     function staticGet_EXT() {
@@ -76,7 +76,7 @@
     function getNext_0() {
         local idData = null;
         local idOutData = null;
-        local jthrown1 = null;
+        local jthrown1 = null; local jfin1 = null; local jret1 = null;
         try {
             try {
             local idFile = ::AbFileInputStream.createFromAbFile_1(this.newFile);
@@ -86,7 +86,7 @@
             idOutData = ::AbDataOutputStream().jinit_AbDataOutputStream_1(idOutFile);
             idOutData.writeLong_1((this.id + 1));
             local idLong = this.id;
-            return ::jcall(idLong, "toString_0");
+            { jret1 = ::jcall(idLong, "toString_0"); jfin1 = "r:"; throw ::jfinallyjump; }
         } catch (jcaught1v) {
             local jcaught1 = ::jcatch(jcaught1v);
             if (::jinstanceof(jcaught1, "Exception")) {
@@ -95,17 +95,20 @@
                 local commonStrings = ::CommonStrings.getInstance_0();
                 this.logUtil.put_4(commonStrings.EXCEPTION, this, "getNext", e);
             }
-            return "Error";
+            { jret1 = "Error"; jfin1 = "r:"; throw ::jfinallyjump; }
             } else {
                 throw jcaught1;
             }
         }
         } catch (jfinally1) {
-            jthrown1 = jfinally1;
+            if (jfinally1 != ::jfinallyjump) jthrown1 = jfinally1;
         }
             ::StreamUtil.getInstance_0().close_1(idData);
             ::StreamUtil.getInstance_0().close_1(idOutData);
         if (jthrown1 != null) throw jthrown1;
+        if (jfin1 != null) {
+            if (jfin1 == "r:") return jret1;
+        }
     }
 }
 

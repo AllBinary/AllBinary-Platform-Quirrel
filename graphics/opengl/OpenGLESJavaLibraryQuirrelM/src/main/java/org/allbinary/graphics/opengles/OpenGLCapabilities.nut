@@ -61,7 +61,7 @@
         this.glRenderer = this.stringUtil.EMPTY_STRING;
         this.glVendor = this.stringUtil.EMPTY_STRING;
         this.glExtensions = this.stringUtil.EMPTY_STRING;
-        this.possiblyAccelerated = false;
+        ;
         this.acceleratedString = this.stringUtil.EMPTY_STRING;
         this.maxTextureSize = 64;
         this.VERSION_1_0 = "1.0";
@@ -76,11 +76,11 @@
         this.GL_EXT_GPU_SHADER4 = "GL_EXT_gpu_shader4";
         this.glVersion = this.glVersionString;
         this.glInstanceVersion = this.VERSION_UNK;
-        this.glExtensionDrawTexture = false;
-        this.glThreedDrawTexture = false;
-        this.glExtensionGPUShader4 = false;
-        this.glExtensionGPUShader100 = false;
-        this.vertexBufferObjectSupport = false;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_instance() {
         if (!("OpenGLCapabilities.instance" in ::jstatic)) {
@@ -125,7 +125,8 @@
             local stringBuffer = ::StringMaker().jinit_StringMaker_0();
             this.glVersionString = gl.glGetString_1(::GL10.staticGet_GL_VERSION());
             local GL_SHADING_LANGUAGE_VERSION = 0x8b8c;
-            this.glShaderVersionString = gl.glGetString_1(GL_SHADING_LANGUAGE_VERSION);
+            local fixedES = ((this.glVersionString != null) && (((::jcall(this.glVersionString, "startsWith_1", "OpenGL ES-CM 1.") || ::jcall(this.glVersionString, "startsWith_1", "OpenGL ES-CL 1.")) || ::jcall(this.glVersionString, "startsWith_1", "OpenGL ES 1."))));
+            this.glShaderVersionString = (fixedES ? null : gl.glGetString_1(GL_SHADING_LANGUAGE_VERSION));
             if ((this.glShaderVersionString == null)) {
                 this.glShaderVersionString = this.stringUtil.EMPTY_STRING;
             }
@@ -178,6 +179,14 @@
                 this.glVersion = this.VERSION_1_0;
             } else if ((::jcall(this.glVersionString, "indexOf_1", " 1.1") >= 0)) {
                 this.glVersion = this.VERSION_1_1;
+            } else if (::jcall(this.glVersionString, "startsWith_1", "OpenGL ES 2.0")) {
+                this.glVersion = this.VERSION_2_0;
+            } else if (::jcall(this.glVersionString, "startsWith_1", "OpenGL ES 3.0")) {
+                this.glVersion = this.VERSION_3_0;
+            } else if (::jcall(this.glVersionString, "startsWith_1", "OpenGL ES 3.1")) {
+                this.glVersion = this.VERSION_3_1;
+            } else if (::jcall(this.glVersionString, "startsWith_1", "OpenGL ES 3.2")) {
+                this.glVersion = this.VERSION_3_2;
             } else {
                 this.glVersion = this.VERSION_UNK;
             }

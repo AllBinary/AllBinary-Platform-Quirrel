@@ -49,10 +49,10 @@
         this.closeRange = 0;
         this.nextUnvisitedPathGeographicMapCellPosition = ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
         this.afterNextUnvisitedPathGeographicMapCellPosition = ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
-        this.waitingOnTargetPath = false;
-        this.waitingOnWaypointPath = false;
+        ;
+        ;
         this.targetWithoutCachedPathLayerInterface = ::CollidableDestroyableDamageableLayer.getNullInstance_0();
-        this.buildingSteeringVisitor = ::BuildingSteeringVisitor().jinit_BuildingSteeringVisitor_0();
+        this.buildingSteeringVisitor = ::UnitWaypointBehavior2_BuildingSteeringVisitor().jinit_UnitWaypointBehavior2_BuildingSteeringVisitor_1(this);
     }
     function staticGet_runningWaypointPathList() {
         if (!("UnitWaypointBehavior2.runningWaypointPathList" in ::jstatic)) {
@@ -299,21 +299,21 @@
             local beyondMidPoint = true;
             if ((geographicMapCellPosition.getColumn_0() == this.afterNextUnvisitedPathGeographicMapCellPosition.getColumn_0())) {
             } else if ((point.getX_0() < afterNextPoint.getX_0())) {
-                if (((unitLayer.getXP_0() + unitLayer.getHalfWidth_0()) < point.getX_0())) {
+                if ((::jint(unitLayer.getXP_0() + unitLayer.getHalfWidth_0()) < point.getX_0())) {
                     beyondMidPoint = false;
                 }
             } else {
-                if (((unitLayer.getXP_0() + unitLayer.getHalfWidth_0()) > point.getX_0())) {
+                if ((::jint(unitLayer.getXP_0() + unitLayer.getHalfWidth_0()) > point.getX_0())) {
                     beyondMidPoint = false;
                 }
             }
             if ((geographicMapCellPosition.getRow_0() == this.afterNextUnvisitedPathGeographicMapCellPosition.getRow_0())) {
             } else if ((point.getY_0() < afterNextPoint.getY_0())) {
-                if (((unitLayer.getYP_0() + unitLayer.getHalfHeight_0()) < point.getY_0())) {
+                if ((::jint(unitLayer.getYP_0() + unitLayer.getHalfHeight_0()) < point.getY_0())) {
                     beyondMidPoint = false;
                 }
             } else {
-                if (((unitLayer.getYP_0() + unitLayer.getHalfHeight_0()) > point.getY_0())) {
+                if ((::jint(unitLayer.getYP_0() + unitLayer.getHalfHeight_0()) > point.getY_0())) {
                     beyondMidPoint = false;
                 }
             }
@@ -357,13 +357,13 @@
             if (this.isTrackingWaypoint_0()) {
                 this.updateCurrentPathGeographicMapCellPosition_0();
                 local point = this.nextUnvisitedPathGeographicMapCellPosition.getMidPoint_0();
-                dx = ((this.associatedAdvancedRTSGameLayer.getXP_0() + this.associatedAdvancedRTSGameLayer.getHalfWidth_0()) - point.getX_0());
-                dy = ((this.associatedAdvancedRTSGameLayer.getYP_0() + this.associatedAdvancedRTSGameLayer.getHalfHeight_0()) - point.getY_0());
+                dx = ::jint(::jint(this.associatedAdvancedRTSGameLayer.getXP_0() + this.associatedAdvancedRTSGameLayer.getHalfWidth_0()) - point.getX_0());
+                dy = ::jint(::jint(this.associatedAdvancedRTSGameLayer.getYP_0() + this.associatedAdvancedRTSGameLayer.getHalfHeight_0()) - point.getY_0());
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processTargeting_3(this.associatedAdvancedRTSGameLayer, dx, dy);
             } else {
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processTargetingNonWayPoint_3(this.associatedAdvancedRTSGameLayer, dx, dy);
-                dx = (((this.associatedAdvancedRTSGameLayer.getXP_0() + this.associatedAdvancedRTSGameLayer.getHalfWidth_0())) - ((this.currentTargetLayerInterfaceP.getXP_0() + this.currentTargetLayerInterfaceP.getHalfWidth_0())));
-                dy = (((this.associatedAdvancedRTSGameLayer.getYP_0() + this.associatedAdvancedRTSGameLayer.getHalfHeight_0())) - ((this.currentTargetLayerInterfaceP.getYP_0() + this.currentTargetLayerInterfaceP.getHalfHeight_0())));
+                dx = ::jint((::jint(this.associatedAdvancedRTSGameLayer.getXP_0() + this.associatedAdvancedRTSGameLayer.getHalfWidth_0())) - (::jint(this.currentTargetLayerInterfaceP.getXP_0() + this.currentTargetLayerInterfaceP.getHalfWidth_0())));
+                dy = ::jint((::jint(this.associatedAdvancedRTSGameLayer.getYP_0() + this.associatedAdvancedRTSGameLayer.getHalfHeight_0())) - (::jint(this.currentTargetLayerInterfaceP.getYP_0() + this.currentTargetLayerInterfaceP.getHalfHeight_0())));
             }
             this.associatedAdvancedRTSGameLayer.trackToDXY_2(dx, dy);
         } else {
@@ -453,12 +453,12 @@
     
 
     function isCloseRange_2(layerInterface, targetDistance) {
-        return (targetDistance < (this.closeRange + layerInterface.getHalfHeight_0()));
+        return (targetDistance < ::jint(this.closeRange + layerInterface.getHalfHeight_0()));
     }
     
 
     function isInSensorRange_2(layerInterface, targetDistance) {
-        return (targetDistance < (this.sensorRange + layerInterface.getHalfHeight_0()));
+        return (targetDistance < ::jint(this.sensorRange + layerInterface.getHalfHeight_0()));
     }
     
 
@@ -504,20 +504,16 @@
     }
 }
 
-::BuildingSteeringVisitor <- class(::SteeringVisitor) {
-    static jclassname = "BuildingSteeringVisitor";
+::UnitWaypointBehavior2_BuildingSteeringVisitor <- class(::SteeringVisitor) {
+    static jclassname = "UnitWaypointBehavior2_BuildingSteeringVisitor";
     static jpackage = "org.allbinary.game.layer.unit";
     static jinterfaces = " ";
+    jouter = null;
     positionList = null;
 
-    function initFields_BuildingSteeringVisitor() {
+    function initFields_UnitWaypointBehavior2_BuildingSteeringVisitor() {
+            ;
             this.positionList = ::BasicArrayListD().jinit_BasicArrayListD_0();
-    }
-
-    function jinit_BuildingSteeringVisitor_0() {
-        ::SteeringVisitor.jinit_SteeringVisitor_0.call(this);
-        this.initFields_BuildingSteeringVisitor();
-        return this;
     }
         
 
@@ -527,7 +523,7 @@
                 if ((this.getList_0().size_0() > 0)) {
                     local allbinaryLayer = this.getList_0().get_1(0);
                     local cellPosition = this.getPositionList_0().get_1(0);
-                    local clear = this.buildingChase_2(allbinaryLayer, cellPosition);
+                    local clear = this.jouter.buildingChase_2(allbinaryLayer, cellPosition);
                     if (clear) {
                         this.getList_0().clear_0();
                         this.positionList.clear_0();
@@ -552,6 +548,14 @@
 
         function getPositionList_0() {
             return this.positionList;
+        }
+        
+
+        function jinit_UnitWaypointBehavior2_BuildingSteeringVisitor_1(jouter) {
+            ::SteeringVisitor.jinit_SteeringVisitor_0.call(this);
+            this.initFields_UnitWaypointBehavior2_BuildingSteeringVisitor();
+            this.jouter = jouter;
+            return this;
         }
 }
 

@@ -30,11 +30,11 @@
 
     function initFields_InitDbCrypted() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.userDbInitInfo = null;
-        this.inventoryDbInitInfo = null;
-        this.historyDbInitInfo = null;
-        this.staticpagesDbInitInfo = null;
-        this.logDbInitInfo = null;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.SQL_FILE = "initWeblisket.sql";
     }
     

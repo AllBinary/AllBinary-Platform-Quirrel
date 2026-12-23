@@ -56,7 +56,7 @@
 
     function getNextGroup_0() {
         local group = this.list.objectArray[this.index];
-        this.index++;
+        this.index += (this.index != 2147483647 ? 1 : -4294967295);
         return group;
     }
     
@@ -85,7 +85,7 @@
                 name = ::jcall(stringMaker.append_1(TEAM).appendint_1(size), "toString_0");
             }
             this.list.add_1(::Group().jinit_Group_2(name, ::jshort((::jint(size + 3)))));
-            size++;
+            size += (size != 2147483647 ? 1 : -4294967295);
         }
     }
 }

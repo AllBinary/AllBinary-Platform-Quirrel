@@ -55,7 +55,7 @@
         this.initFields_CustomTextAnimationFactory();
         this.scaleProperties = ::ScaleProperties().jinit_ScaleProperties_0();
         this.text = text;
-        this.scaleProperties.scaleHeight = ::jint(fontSize - (::jint(fontSize / 4)));
+        this.scaleProperties.scaleHeight = ::jint(fontSize - ((fontSize / 4)));
         this.initScaleHeight = this.scaleProperties.scaleHeight;
         this.animationBehaviorFactory = animationBehaviorFactory;
         this.font = ::Font.getFont_3(::Font.staticGet_FACE_SYSTEM(), ::Font.staticGet_STYLE_PLAIN(), this.initScaleHeight);

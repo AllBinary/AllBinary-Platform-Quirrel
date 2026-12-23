@@ -38,21 +38,23 @@
     
 
     function jstaticinit() {
+        {
         local logUtil = ::LogUtil.getInstance_0();
         local commonStrings = ::CommonStrings.getInstance_0();
         local STATIC_BLOCK = "Static Block";
         try {
-            logUtil.putF_3(commonStrings.START, "ColorCacheFactory", STATIC_BLOCK);
+            logUtil.putF_3(commonStrings.START, "org.allbinary.graphics.color.ColorCacheFactory", STATIC_BLOCK);
             ::ColorCacheFactory.staticSet_cacheInterface(::AutomaticCacheInterfaceFactory.getInstance_3(::ColorCacheableFactory().jinit_ColorCacheableFactory_0(), ::CacheTypeFactory.getInstance_0().CACHE, ::CachePolicyFactory.getInstance_0().THIRTY_MINUTES_TEN_THOUSAND_MAX));
-            logUtil.putF_3(commonStrings.END, "ColorCacheFactory", STATIC_BLOCK);
+            logUtil.putF_3(commonStrings.END, "org.allbinary.graphics.color.ColorCacheFactory", STATIC_BLOCK);
         } catch (jcaught0v) {
             local jcaught0 = ::jcatch(jcaught0v);
             if (::jinstanceof(jcaught0, "Exception")) {
                 local e = jcaught0;
-            logUtil.put_4(commonStrings.EXCEPTION, "ColorCacheFactory", STATIC_BLOCK, e);
+            logUtil.put_4(commonStrings.EXCEPTION, "org.allbinary.graphics.color.ColorCacheFactory", STATIC_BLOCK, e);
             } else {
                 throw jcaught0;
             }
+        }
         }
     }
     

@@ -28,7 +28,7 @@
 
     function initFields_TestInputAutomationCaptureWorker() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.genericProfileActions = null;
+        ;
         this.MESSAGE = "GenericInputAutomationCaptureWorker";
         this.PROCESS_DATA_WORKER_RESULTS = "processDataWorkerResults";
         this.IMAGE_AVAILABLE_SO_PROCESSING = "Image Available so processing";

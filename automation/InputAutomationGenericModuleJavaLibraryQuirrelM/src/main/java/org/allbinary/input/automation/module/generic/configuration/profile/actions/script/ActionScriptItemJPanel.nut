@@ -26,11 +26,11 @@
     scriptItemJPanel = null;
 
     function initFields_ActionScriptItemJPanel() {
-        this.childActionScriptConditionJPanel = null;
-        this.newActionScriptConditionJPanel = null;
-        this.newActionScriptInputJPanel = null;
-        this.removeJPanel = null;
-        this.scriptItemJPanel = null;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

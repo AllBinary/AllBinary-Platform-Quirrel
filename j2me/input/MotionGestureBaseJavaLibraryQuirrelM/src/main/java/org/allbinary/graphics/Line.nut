@@ -27,8 +27,8 @@
     function initFields_Line() {
         ;
         ;
-        this.deltaX = 0.0;
-        this.deltaY = 0.0;
+        ;
+        ;
     }
     
 
@@ -44,7 +44,7 @@
     
 
     function getGradient_0() {
-        return (this.getDeltaY_0() / this.getDeltaX_0());
+        return ::jfdiv(this.getDeltaY_0(), this.getDeltaX_0());
     }
     
 

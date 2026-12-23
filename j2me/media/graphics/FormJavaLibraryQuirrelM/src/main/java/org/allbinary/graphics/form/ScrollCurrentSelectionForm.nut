@@ -34,8 +34,8 @@
         this.myFontProcessor = this.updateMyFontProcessor;
         this.processor = ::Processor.getInstance_0();
         this.preItemIndexDx = ::ItemIndexDx.getInstance_0();
-        this.dx = 0;
-        this.dy = 0;
+        ;
+        ;
         this.maxWidth = 0;
     }
     
@@ -109,9 +109,9 @@
             }
             totalHeight = ::jint(totalHeight + (item2.getMinimumHeight_0() + this.border));
         }
-        this.dx = (::jint((::jint(this.rectangle.getWidth_0() - this.maxWidth)) / 2));
+        this.dx = (((::jint(this.rectangle.getWidth_0() - this.maxWidth)) / 2));
         if ((this.size_0() > 0)) {
-            this.dy = (this.y + (::jint((::jint(this.rectangle.getHeight_0() - totalHeight)) / 2)));
+            this.dy = (this.y + (((::jint(this.rectangle.getHeight_0() - totalHeight)) / 2)));
             if (this.moveForSmallScreen) {
                 local maxTitleHeight = 175;
                 if ((this.dy < maxTitleHeight)) {

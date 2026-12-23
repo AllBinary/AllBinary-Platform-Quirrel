@@ -27,8 +27,8 @@
     function initFields_TransformDocument() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.baseNode = null;
-        this.document = null;
+        ;
+        ;
     }
     
 

@@ -34,7 +34,7 @@
         this.gameTickTimeDelayHelper = ::GameTickTimeDelayHelperFactory.getInstance_0();
         this.playerStateUtil = ::PlayerStateUtil.getInstance_0();
         this.timeDelayHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(0);
-        this.playerListener = ::MusicManagerPlayerListener().jinit_MusicManagerPlayerListener_1(this);
+        this.playerListener = ::MusicManager_MusicManagerPlayerListener().jinit_MusicManager_MusicManagerPlayerListener_2(this, this);
         this.PLAY = "Play ";
         this.SONG = " for: ";
         this.NEXT_SONG = (::CommonLabels.getInstance_0().NEXT + " Song: ");
@@ -46,8 +46,8 @@
         ;
         this.currentSongSound = ::NoSound.getInstance_0();
         this.nextSongSound = ::NoSound.getInstance_0();
-        this.reset = false;
-        this.noDuration = false;
+        ;
+        ;
         this.stopped = true;
     }
     
@@ -70,7 +70,7 @@
     
 
     function nextSong_3(nextSongSound, leftVolume, rightVolume) {
-        ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.NEXT_SONG).append_1(nextSongSound.getResource_0()), "toString_0"), this, this.commonStrings.PROCESS);
+        ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.NEXT_SONG).append_1(::jcall(nextSongSound, "getResource_0")), "toString_0"), this, this.commonStrings.PROCESS);
         this.nextSongSound = nextSongSound;
         this.reset_0();
         this.stopped = false;
@@ -106,23 +106,23 @@
                 this.timeDelayHelper.delay = ::jint(duration);
                 if ((duration <= 0)) {
                     local NO_DURATION_FOR = "No Duration for: ";
-                    ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(NO_DURATION_FOR).append_1(this.currentSongSound.getResource_0()), "toString_0"), this, this.commonStrings.PROCESS);
+                    ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(NO_DURATION_FOR).append_1(::jcall(this.currentSongSound, "getResource_0")), "toString_0"), this, this.commonStrings.PROCESS);
                     this.currentSongSound.getPlayerP_0().addPlayerListener_1(this.playerListener);
                     this.noDuration = true;
                 }
                 if ((endingCurrentSongSound != ::NoSound.getInstance_0())) {
                     if (((endingCurrentSongSound == startingCurrentSongSound) && (endingCurrentSongSound.getPlayerP_0().getState_0() == ::Player.staticGet_STARTED()))) {
-                        ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.ALREADY_PLAYING).append_1(endingCurrentSongSound.getResource_0()), "toString_0"), this, this.commonStrings.PROCESS);
-                        ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.STOPPING).append_1(endingCurrentSongSound.getResource_0()).append_1(this.SONG).appendlong_1(duration), "toString_0"), this, this.commonStrings.PROCESS);
+                        ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.ALREADY_PLAYING).append_1(::jcall(endingCurrentSongSound, "getResource_0")), "toString_0"), this, this.commonStrings.PROCESS);
+                        ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.STOPPING).append_1(::jcall(endingCurrentSongSound, "getResource_0")).append_1(this.SONG).appendlong_1(duration), "toString_0"), this, this.commonStrings.PROCESS);
                         endingCurrentSongSound.getPlayerP_0().stop_0();
                         this.waitForStateChange_2(endingCurrentSongSound, startingCurrentSongSound);
                     } else {
                         if ((endingCurrentSongSound.getPlayerP_0().getState_0() == ::Player.staticGet_STARTED())) {
-                            ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.STOPPING).append_1(endingCurrentSongSound.getResource_0()).append_1(this.SONG).appendlong_1(duration), "toString_0"), this, this.commonStrings.PROCESS);
+                            ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.STOPPING).append_1(::jcall(endingCurrentSongSound, "getResource_0")).append_1(this.SONG).appendlong_1(duration), "toString_0"), this, this.commonStrings.PROCESS);
                             endingCurrentSongSound.getPlayerP_0().stop_0();
                             this.waitForStateChange_2(endingCurrentSongSound, startingCurrentSongSound);
                         } else {
-                            ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.ALREADY_ENDED).append_1(this.PLAY).append_1(startingCurrentSongSound.getResource_0()), "toString_0"), this, this.commonStrings.PROCESS);
+                            ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.ALREADY_ENDED).append_1(this.PLAY).append_1(::jcall(startingCurrentSongSound, "getResource_0")), "toString_0"), this, this.commonStrings.PROCESS);
                             if (::AvianUtil.isAvian_0()) {
                                 endingCurrentSongSound.getPlayerP_0().stop_0();
                                 startingCurrentSongSound.getPlayerP_0().stop_0();
@@ -131,7 +131,7 @@
                         }
                     }
                 } else {
-                    ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.PLAY).append_1(this.currentSongSound.getResource_0()).append_1(this.SONG).appendlong_1(duration), "toString_0"), this, this.commonStrings.PROCESS);
+                    ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.PLAY).append_1(::jcall(this.currentSongSound, "getResource_0")).append_1(this.SONG).appendlong_1(duration), "toString_0"), this, this.commonStrings.PROCESS);
                     this.currentSongSound.getPlayerP_0().start_0();
                 }
             }
@@ -141,7 +141,7 @@
                 local e = jcaught0;
             local resource = ::StringUtil.getInstance_0().EMPTY_STRING;
             if ((this.currentSongSound != ::NoSound.getInstance_0())) {
-                resource = this.currentSongSound.getResource_0();
+                resource = ::jcall(this.currentSongSound, "getResource_0");
             }
             ::PreLogUtil.putOE_4((this.commonStrings.EXCEPTION_LABEL + resource), this, this.commonStrings.PROCESS, e);
             } else {
@@ -156,7 +156,7 @@
             ::PreLogUtil.put_3(this.WAITING_FOR_MEDIA_TO_END, this, this.commonStrings.PROCESS);
             ::Thread.sleep_1(100);
         }
-        ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.playerStateUtil.convert_1(endingCurrentSongSound.getPlayerP_0().getState_0())).append_1(this.commonSeps.SPACE).append_1(this.PLAY).append_1(startingCurrentSongSound.getResource_0()), "toString_0"), this, this.commonStrings.PROCESS);
+        ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.playerStateUtil.convert_1(endingCurrentSongSound.getPlayerP_0().getState_0())).append_1(this.commonSeps.SPACE).append_1(this.PLAY).append_1(::jcall(startingCurrentSongSound, "getResource_0")), "toString_0"), this, this.commonStrings.PROCESS);
         startingCurrentSongSound.getPlayerP_0().start_0();
     }
     
@@ -166,7 +166,7 @@
             local currentSongSound = this.currentSongSound;
             if ((currentSongSound != ::NoSound.getInstance_0())) {
                 this.stopped = true;
-                ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.ENDING).append_1(currentSongSound.getResource_0()), "toString_0"), this, this.commonStrings.PROCESS);
+                ::PreLogUtil.put_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1(this.ENDING).append_1(::jcall(currentSongSound, "getResource_0")), "toString_0"), this, this.commonStrings.PROCESS);
                 currentSongSound.getPlayerP_0().stop_0();
             }
             this.timeDelayHelper.setStartTime_1(0);
@@ -176,8 +176,8 @@
             if (::jinstanceof(jcaught1, "Exception")) {
                 local e = jcaught1;
             local resource = ::StringUtil.getInstance_0().EMPTY_STRING;
-            if ((currentSongSound != ::NoSound.getInstance_0())) {
-                resource = currentSongSound.getResource_0();
+            if ((this.currentSongSound != ::NoSound.getInstance_0())) {
+                resource = ::jcall(this.currentSongSound, "getResource_0");
             }
             ::PreLogUtil.putOE_4((this.commonStrings.EXCEPTION_LABEL + resource), this, this.commonStrings.END, e);
             } else {
@@ -188,20 +188,23 @@
 }
 
 //Handle Media ending for Avian
-::MusicManagerPlayerListener <- class(::JObject) {
-    static jclassname = "MusicManagerPlayerListener";
+::MusicManager_MusicManagerPlayerListener <- class(::JObject) {
+    static jclassname = "MusicManager_MusicManagerPlayerListener";
     static jpackage = "org.allbinary.media.audio.music";
     static jinterfaces = " PlayerListener ";
+    jouter = null;
     musicManager = null;
 
-    function initFields_MusicManagerPlayerListener() {
+    function initFields_MusicManager_MusicManagerPlayerListener() {
+            ;
             ;
     }
         
 
-        function jinit_MusicManagerPlayerListener_1(musicManager) {
+        function jinit_MusicManager_MusicManagerPlayerListener_2(jouter, musicManager) {
             ::JObject.jinit_JObject_0.call(this);
-            this.initFields_MusicManagerPlayerListener();
+            this.initFields_MusicManager_MusicManagerPlayerListener();
+            this.jouter = jouter;
             this.musicManager = musicManager;
             return this;
         }

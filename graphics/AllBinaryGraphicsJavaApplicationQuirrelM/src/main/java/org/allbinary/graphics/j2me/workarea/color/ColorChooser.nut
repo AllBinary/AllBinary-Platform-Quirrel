@@ -22,7 +22,7 @@
     jColorChooser1 = null;
 
     function initFields_ColorChooser() {
-        this.jColorChooser1 = null;
+        ;
     }
     
 

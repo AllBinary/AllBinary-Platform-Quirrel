@@ -22,7 +22,7 @@
     status = null;
 
     function initFields_UserNameOrderHistoryTag() {
-        this.status = null;
+        ;
     }
     
 

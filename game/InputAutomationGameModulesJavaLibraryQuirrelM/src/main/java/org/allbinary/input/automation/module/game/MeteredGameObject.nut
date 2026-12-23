@@ -31,13 +31,13 @@
     IS_DROPPPING_LABEL = null;
 
     function initFields_MeteredGameObject() {
-        this.ratios = null;
+        ;
         this.good = false;
         this.dropping = false;
-        this.minX = null;
-        this.maxX = null;
-        this.y = null;
-        this.size = null;
+        ;
+        ;
+        ;
+        ;
         this.RATIOS_LABEL = "Ratios: ";
         this.IS_GOOD_LABEL = "isGood: ";
         this.IS_DROPPPING_LABEL = "isDropping: ";
@@ -54,7 +54,7 @@
         this.setSize_1((maxX - minX));
         for (local index = 0; (index < bufferedImage.len()); index++) {
             local nominator = ::GraphicsAnalysisUtil.getNominator_4(bufferedImage[index], this.getMinX_0(), this.getMaxX_0(), this.getY_0());
-            this.getRatios_0()[index] = (nominator / this.getSize_0());
+            this.getRatios_0()[index] = ::jfdiv(nominator, this.getSize_0());
         }
         if ((::jcall(this.getRatios_0()[::jint(bufferedImage.len() - 1)], "doubleValue_0") > ::jtofloat(0.93))) {
             this.setGood_1(true);

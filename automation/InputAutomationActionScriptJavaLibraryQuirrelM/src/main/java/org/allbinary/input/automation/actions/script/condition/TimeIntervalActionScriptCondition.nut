@@ -25,8 +25,8 @@
 
     function initFields_TimeIntervalActionScriptCondition() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.timeIntervalActionScriptConditionJPanel = null;
-        this.timeHelper = null;
+        ;
+        ;
     }
     function staticGet_NAME() {
         if (!("TimeIntervalActionScriptCondition.NAME" in ::jstatic)) {

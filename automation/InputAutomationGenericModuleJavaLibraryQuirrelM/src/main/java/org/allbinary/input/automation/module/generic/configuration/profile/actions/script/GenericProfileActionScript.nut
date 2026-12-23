@@ -28,7 +28,7 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         ;
-        this.profileActionConditionInterfaceVector = null;
+        ;
     }
     function staticGet_NAME() {
         if (!("GenericProfileActionScript.NAME" in ::jstatic)) {

@@ -24,7 +24,7 @@
 
     function initFields_CollidableUnitBehavior() {
         this.layerPartialCellPositionsUtil = ::LayerPartialCellPositionsUtil.getInstance_0();
-        this.simpleSteeringVisitor = ::SimpleSteeringVisitor().jinit_SimpleSteeringVisitor_0();
+        this.simpleSteeringVisitor = ::CollidableUnitBehavior_SimpleSteeringVisitor().jinit_CollidableUnitBehavior_SimpleSteeringVisitor_1(this);
     }
     
 
@@ -49,7 +49,7 @@
         local unitLayer = collidableInterfaceCompositeInterface;
         local angleInfo2 = unitLayer.getRotationAnimationInterface_0().getAngleInfoP_0();
         local angleInfo = ownerUnitLayer.getRotationAnimationInterface_0().getAngleInfoP_0();
-        local angle = (angleInfo.getAngle_0() - angleInfo2.getAngle_0());
+        local angle = ::jint(angleInfo.getAngle_0() - angleInfo2.getAngle_0());
         if (((angle < 90) || (angle > 270))) {
             return true;
         } else if (((angle >= 90) || (angle <= 270))) {
@@ -88,7 +88,7 @@
             local diff = ::jint(ownerLayer.getWidth_0() + 1);
             this.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, ownerLayer, ::jint(-diff), 0, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)) {
-                local x = (unitLayer.getXP_0() - diff);
+                local x = ::jint(unitLayer.getXP_0() - diff);
                 local y = ownerLayer.getYP_0();
                 x = tiledLayerUtil.keepOnMapX_3(tiledLayer, x, ownerLayer.getWidth_0());
                 y = tiledLayerUtil.keepOnMapY_3(tiledLayer, y, ownerLayer.getHeight_0());
@@ -96,7 +96,7 @@
             }
             this.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, unitLayer, diff, 0, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)) {
-                local x = (unitLayer.getXP_0() + diff);
+                local x = ::jint(unitLayer.getXP_0() + diff);
                 local y = unitLayer.getYP_0();
                 x = tiledLayerUtil.keepOnMapX_3(tiledLayer, x, unitLayer.getWidth_0());
                 y = tiledLayerUtil.keepOnMapY_3(tiledLayer, y, unitLayer.getHeight_0());
@@ -108,7 +108,7 @@
             this.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, ownerLayer, 0, ::jint(-diff), partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)) {
                 local x = ownerLayer.getXP_0();
-                local y = (unitLayer.getYP_0() - diff);
+                local y = ::jint(unitLayer.getYP_0() - diff);
                 x = tiledLayerUtil.keepOnMapX_3(tiledLayer, x, ownerLayer.getWidth_0());
                 y = tiledLayerUtil.keepOnMapY_3(tiledLayer, y, ownerLayer.getHeight_0());
                 ownerLayer.setPosition_3(x, y, ownerLayer.getZP_0());
@@ -116,7 +116,7 @@
             this.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, unitLayer, 0, diff, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)) {
                 local x = unitLayer.getXP_0();
-                local y = (unitLayer.getYP_0() + diff);
+                local y = ::jint(unitLayer.getYP_0() + diff);
                 x = tiledLayerUtil.keepOnMapX_3(tiledLayer, x, unitLayer.getWidth_0());
                 y = tiledLayerUtil.keepOnMapY_3(tiledLayer, y, unitLayer.getHeight_0());
                 unitLayer.setPosition_3(x, y, unitLayer.getZP_0());
@@ -125,18 +125,14 @@
     }
 }
 
-::SimpleSteeringVisitor <- class(::SteeringVisitor) {
-    static jclassname = "SimpleSteeringVisitor";
+::CollidableUnitBehavior_SimpleSteeringVisitor <- class(::SteeringVisitor) {
+    static jclassname = "CollidableUnitBehavior_SimpleSteeringVisitor";
     static jpackage = "org.allbinary.game.layer.unit";
     static jinterfaces = " ";
+    jouter = null;
 
-    function initFields_SimpleSteeringVisitor() {
-    }
-
-    function jinit_SimpleSteeringVisitor_0() {
-        ::SteeringVisitor.jinit_SteeringVisitor_0.call(this);
-        this.initFields_SimpleSteeringVisitor();
-        return this;
+    function initFields_CollidableUnitBehavior_SimpleSteeringVisitor() {
+            ;
     }
         
 
@@ -146,7 +142,7 @@
                 local ownerLayer = anyType;
                 if ((this.getList_0().size_0() > 0)) {
                     local allbinaryLayer = this.getList_0().get_1(0);
-                    local clear = this.steer_2(ownerLayer, allbinaryLayer);
+                    local clear = this.jouter.steer_2(ownerLayer, allbinaryLayer);
                     if (clear) {
                         this.getList_0().clear_0();
                         return ::NullUtil.getInstance_0().NULL_OBJECT;
@@ -165,6 +161,14 @@
                     throw jcaught0;
                 }
             }
+        }
+        
+
+        function jinit_CollidableUnitBehavior_SimpleSteeringVisitor_1(jouter) {
+            ::SteeringVisitor.jinit_SteeringVisitor_0.call(this);
+            this.initFields_CollidableUnitBehavior_SimpleSteeringVisitor();
+            this.jouter = jouter;
+            return this;
         }
 }
 

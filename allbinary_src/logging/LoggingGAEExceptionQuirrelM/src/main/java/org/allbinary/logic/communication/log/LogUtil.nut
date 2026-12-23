@@ -24,7 +24,7 @@
     logFormatUtil = null;
 
     function initFields_LogUtil() {
-        this.logger = ::Logger.getLogger_1(::jcall("LogUtil", "getName_0"));
+        this.logger = ::Logger.getLogger_1(::jcall("org.allbinary.logic.communication.log.LogUtil", "getName_0"));
         this.logFormatUtil = ::LogFormatUtil.getInstance_0();
     }
     function staticGet_instance() {

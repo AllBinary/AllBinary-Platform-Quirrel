@@ -27,8 +27,8 @@
     function initFields_InputAutomationModuleBundleActivator() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.inputAutomationModuleInterface = null;
-        this.serviceFactory = null;
+        ;
+        ;
     }
     
 
@@ -46,7 +46,7 @@
     
 
     function getInputAutomationConfigurationModuleChangeListener_1(context) {
-        local serviceReference = context.getServiceReference_1(::jcall("InputAutomationConfigurationModuleChangeListener", "getName_0"));
+        local serviceReference = context.getServiceReference_1(::jcall("bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener", "getName_0"));
         if ((serviceReference != null)) {
             local inputAutomationConfigurationModuleChangeListener = context.getService_1(serviceReference);
             if ((inputAutomationConfigurationModuleChangeListener == null)) {
@@ -54,7 +54,7 @@
             }
             return inputAutomationConfigurationModuleChangeListener;
         } else {
-            this.logUtil.putF_3(("No ServiceReference: " + ::jcall("InputAutomationConfigurationModuleChangeListener", "getName_0")), this, "addModules");
+            this.logUtil.putF_3(("No ServiceReference: " + ::jcall("bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener", "getName_0")), this, "addModules");
             return null;
         }
     }
@@ -83,7 +83,7 @@
     
 
     function registerAsService_1(bundleContext) {
-        ::OSGIActivatorUtil.registerAsService_3(bundleContext, this.getServiceFactory_0(), ::jcall("InputAutomationModuleServiceInterface", "getName_0"));
+        ::OSGIActivatorUtil.registerAsService_3(bundleContext, this.getServiceFactory_0(), ::jcall("bundle.input.automation.module.InputAutomationModuleServiceInterface", "getName_0"));
     }
     
 

@@ -39,18 +39,18 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.basicItemData = ::BasicItemData.getInstance_0();
         ;
-        this.id = null;
-        this.enabled = null;
-        this.number = null;
-        this.who = null;
-        this.what = null;
-        this.type_ = null;
-        this.remoteAddr = null;
-        this.startTime = null;
-        this.endTime = null;
-        this.price = null;
-        this.timeEntered = null;
-        this.lastModified = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

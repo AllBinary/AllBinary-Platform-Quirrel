@@ -45,7 +45,9 @@
                     if (!entry.isDirectory_0()) {
                         local offset = 0;
                         local i = 0;
-                        while ((((i = jis.read_3(cache, offset, ::jint(cache.len() - offset)))) != ::jint(-1))) {
+                        while (true) {
+                            let jloopTestN67391 = (((function() { local jassign = jis.read_3(cache, offset, ::jint(cache.len() - offset)); i = jassign; return jassign; }).call(this)) != ::jint(-1));
+                            if (!jloopTestN67391) break;
                             offset = ::jint(offset + i);
                             if ((offset >= cache.len())) {
                                 local newcache = ::jnewarray(::jint(cache.len() + 1024), 0);

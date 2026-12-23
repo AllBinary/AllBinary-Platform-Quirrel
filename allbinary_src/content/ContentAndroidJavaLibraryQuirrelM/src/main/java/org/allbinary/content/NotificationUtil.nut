@@ -26,7 +26,7 @@
     function initFields_NotificationUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.notificationManager = ::ResourceUtil.getInstance_0().getContext_0().getSystemService_1(::Context.staticGet_NOTIFICATION_SERVICE());
-        this.notificationBuilder = null;
+        ;
     }
     function staticGet_SINGLETON() {
         if (!("NotificationUtil.SINGLETON" in ::jstatic)) {

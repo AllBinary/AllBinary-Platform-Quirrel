@@ -59,48 +59,12 @@
     function initInputProcessorsForTestInput_1(aTestInputInterface) {
         local testInputInterface = aTestInputInterface;
         this.testInputPaintable = testInputInterface;
-        this.inputProcessorArray[::Canvas.staticGet_UP()] = (class(::GameInputProcessor) {
-            
-
-            function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
-                testInputInterface.up_0();
-            }
-        })().jinit_GameInputProcessor_0();
-        this.inputProcessorArray[::Canvas.staticGet_DOWN()] = (class(::GameInputProcessor) {
-            
-
-            function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
-                testInputInterface.down_0();
-            }
-        })().jinit_GameInputProcessor_0();
-        this.inputProcessorArray[::Canvas.staticGet_LEFT()] = (class(::GameInputProcessor) {
-            
-
-            function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
-                testInputInterface.left_0();
-            }
-        })().jinit_GameInputProcessor_0();
-        this.inputProcessorArray[::Canvas.staticGet_RIGHT()] = (class(::GameInputProcessor) {
-            
-
-            function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
-                testInputInterface.right_0();
-            }
-        })().jinit_GameInputProcessor_0();
-        this.inputProcessorArray[::Canvas.staticGet_KEY_NUM7()] = (class(::GameInputProcessor) {
-            
-
-            function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
-                testInputInterface.strafeLeft_0();
-            }
-        })().jinit_GameInputProcessor_0();
-        this.inputProcessorArray[::Canvas.staticGet_KEY_NUM9()] = (class(::GameInputProcessor) {
-            
-
-            function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
-                testInputInterface.strafeRight_0();
-            }
-        })().jinit_GameInputProcessor_0();
+        { let jix1 = ::Canvas.staticGet_UP(); this.inputProcessorArray[jix1] = ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1().jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1_1(testInputInterface) };
+        { let jix1 = ::Canvas.staticGet_DOWN(); this.inputProcessorArray[jix1] = ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2().jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2_1(testInputInterface) };
+        { let jix1 = ::Canvas.staticGet_LEFT(); this.inputProcessorArray[jix1] = ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3().jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3_1(testInputInterface) };
+        { let jix1 = ::Canvas.staticGet_RIGHT(); this.inputProcessorArray[jix1] = ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4().jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4_1(testInputInterface) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM7(); this.inputProcessorArray[jix1] = ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5().jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5_1(testInputInterface) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM9(); this.inputProcessorArray[jix1] = ::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6().jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6_1(testInputInterface) };
         ::GameInputProcessorUtil.init_1(this.inputProcessorArray);
     }
     
@@ -131,6 +95,150 @@
     function implmentsGameInputInterface_0() {
         return true;
     }
+}
+
+::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1 <- class(::GameInputProcessor) {
+    static jclassname = "TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1";
+    static jpackage = "org.allbinary.game.input";
+    static jinterfaces = " ";
+    testInputInterface = null;
+
+    function initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1() {
+            ;
+    }
+        
+
+        function jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1_1(testInputInterface) {
+            ::GameInputProcessor.jinit_GameInputProcessor_0.call(this);
+            this.initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
+            this.testInputInterface.up_0();
+        }
+}
+
+::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2 <- class(::GameInputProcessor) {
+    static jclassname = "TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2";
+    static jpackage = "org.allbinary.game.input";
+    static jinterfaces = " ";
+    testInputInterface = null;
+
+    function initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2() {
+            ;
+    }
+        
+
+        function jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2_1(testInputInterface) {
+            ::GameInputProcessor.jinit_GameInputProcessor_0.call(this);
+            this.initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
+            this.testInputInterface.down_0();
+        }
+}
+
+::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3 <- class(::GameInputProcessor) {
+    static jclassname = "TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3";
+    static jpackage = "org.allbinary.game.input";
+    static jinterfaces = " ";
+    testInputInterface = null;
+
+    function initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3() {
+            ;
+    }
+        
+
+        function jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3_1(testInputInterface) {
+            ::GameInputProcessor.jinit_GameInputProcessor_0.call(this);
+            this.initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
+            this.testInputInterface.left_0();
+        }
+}
+
+::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4 <- class(::GameInputProcessor) {
+    static jclassname = "TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4";
+    static jpackage = "org.allbinary.game.input";
+    static jinterfaces = " ";
+    testInputInterface = null;
+
+    function initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4() {
+            ;
+    }
+        
+
+        function jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4_1(testInputInterface) {
+            ::GameInputProcessor.jinit_GameInputProcessor_0.call(this);
+            this.initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
+            this.testInputInterface.right_0();
+        }
+}
+
+::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5 <- class(::GameInputProcessor) {
+    static jclassname = "TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5";
+    static jpackage = "org.allbinary.game.input";
+    static jinterfaces = " ";
+    testInputInterface = null;
+
+    function initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5() {
+            ;
+    }
+        
+
+        function jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5_1(testInputInterface) {
+            ::GameInputProcessor.jinit_GameInputProcessor_0.call(this);
+            this.initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
+            this.testInputInterface.strafeLeft_0();
+        }
+}
+
+::TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6 <- class(::GameInputProcessor) {
+    static jclassname = "TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6";
+    static jpackage = "org.allbinary.game.input";
+    static jinterfaces = " ";
+    testInputInterface = null;
+
+    function initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6() {
+            ;
+    }
+        
+
+        function jinit_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6_1(testInputInterface) {
+            ::GameInputProcessor.jinit_GameInputProcessor_0.call(this);
+            this.initFields_TestingInputSingleton_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        function processEvent_2(allbinaryLayerManager, gameKeyEvent) {
+            this.testInputInterface.strafeRight_0();
+        }
 }
 
 

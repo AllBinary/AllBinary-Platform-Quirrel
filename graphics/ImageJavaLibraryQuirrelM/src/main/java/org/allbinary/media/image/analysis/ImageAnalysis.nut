@@ -81,9 +81,9 @@
         }
         local totalPixels = imageAnalysisResults.getImageColorRangeResults_0().getTotalPixelsChecked_0();
         local colorAverage = imageAnalysisResults.getImageColorResults_0().getColorAverage_0();
-        colorAverage.setAvgRed_1(::jtofloat(::jtofloat(redTotal) / ::jtofloat(totalPixels)));
-        colorAverage.setAvgGreen_1(::jtofloat(::jtofloat(greenTotal) / ::jtofloat(totalPixels)));
-        colorAverage.setAvgBlue_1(::jtofloat(::jtofloat(blueTotal) / ::jtofloat(totalPixels)));
+        colorAverage.setAvgRed_1(::jtofloat(::jfdiv(::jtofloat(redTotal), (::jtofloat(totalPixels)).tofloat())));
+        colorAverage.setAvgGreen_1(::jtofloat(::jfdiv(::jtofloat(greenTotal), (::jtofloat(totalPixels)).tofloat())));
+        colorAverage.setAvgBlue_1(::jtofloat(::jfdiv(::jtofloat(blueTotal), (::jtofloat(totalPixels)).tofloat())));
         return imageAnalysisResults;
     }
 

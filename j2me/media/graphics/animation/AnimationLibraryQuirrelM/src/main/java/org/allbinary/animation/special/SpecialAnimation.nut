@@ -49,7 +49,7 @@
 
     function nextFrame_0() {
         local indexedAnimationBehavior = (this.animationBehaviorP);
-        indexedAnimationBehavior.loopIndex++;
+        indexedAnimationBehavior.loopIndex += (indexedAnimationBehavior.loopIndex != 2147483647 ? 1 : -4294967295);
     }
     
 

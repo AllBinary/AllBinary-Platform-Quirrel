@@ -22,7 +22,7 @@
     email = null;
 
     function initFields_AbEmail() {
-        this.email = null;
+        ;
     }
     
 

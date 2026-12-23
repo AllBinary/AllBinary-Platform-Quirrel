@@ -23,7 +23,7 @@
     eventHandlerName = null;
 
     function initFields_UserEmailEventNameData() {
-        this.eventNameId = 0;
+        ;
         ;
     }
     function staticGet_userNameEvenNameHashMap() {

@@ -37,10 +37,10 @@
         ;
         ;
         ;
-        this.userComment = null;
-        this.userCancelComment = null;
-        this.storeComment = null;
-        this.storeCancelComment = null;
+        ;
+        ;
+        ;
+        ;
     }
     
 

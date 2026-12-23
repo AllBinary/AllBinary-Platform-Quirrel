@@ -24,7 +24,7 @@
 
     function initFields_OrderItemsTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.status = null;
+        ;
     }
     
 

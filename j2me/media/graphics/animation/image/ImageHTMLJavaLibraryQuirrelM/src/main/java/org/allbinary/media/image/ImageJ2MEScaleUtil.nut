@@ -49,7 +49,7 @@
 
     function scaleArray_3(images, width, height) {
         local scaledImages = ::jnewarray(images.len(), null);
-        for (local index = images.len(); (--index >= 0); ) {
+        for (local index = images.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
             scaledImages[index] = this.scale_3(images[index], width, height);
         }
         return scaledImages;

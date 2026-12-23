@@ -31,10 +31,10 @@
         this.initFields_ImageHealthGraphic();
         this.image = ::jnewarray(this.healthInterface.getMaxHealth_0(), null);
         local imageCacheFactory = ::ImageCacheFactory.getInstance_0();
-        for (local numOfHealth = 0; (numOfHealth <= this.max); numOfHealth++) {
+        for (local numOfHealth = 0; (numOfHealth <= this.max); numOfHealth += (numOfHealth != 2147483647 ? 1 : -4294967295)) {
             this.image[numOfHealth] = imageCacheFactory.get_3(this, ::jint(numOfHealth + ::jint(1 * 10)), 10);
         }
-        for (local numOfHealth = 0; (numOfHealth <= this.max); numOfHealth++) {
+        for (local numOfHealth = 0; (numOfHealth <= this.max); numOfHealth += (numOfHealth != 2147483647 ? 1 : -4294967295)) {
             for (local index = 0; (index < numOfHealth); index++) {
                 this.animationInterface.paint_3(this.image[numOfHealth].getGraphics_0(), ::jint(numOfHealth * 10), 0);
             }

@@ -25,8 +25,8 @@
 
     function initFields_GenericViewTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.output = null;
-        this.file = null;
+        ;
+        ;
     }
     
 

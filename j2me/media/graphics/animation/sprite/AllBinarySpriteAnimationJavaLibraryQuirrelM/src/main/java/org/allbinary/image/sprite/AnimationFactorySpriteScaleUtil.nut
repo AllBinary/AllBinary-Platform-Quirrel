@@ -61,8 +61,8 @@
         local sprite = null;
         local scaledImage = null;
         if (((scaleWidth != 0) && (scaleHeight != 0))) {
-            local scaleX = ::jtofloat((::jtofloat(scaleWidth)) / (::jtofloat(width)));
-            local scaleY = ::jtofloat((::jtofloat(scaleHeight)) / (::jtofloat(height)));
+            local scaleX = ::jtofloat(::jfdiv((::jtofloat(scaleWidth)), (::jtofloat(width))));
+            local scaleY = ::jtofloat(::jfdiv((::jtofloat(scaleHeight)), (::jtofloat(height))));
             if (((((scaleX == ::jtofloat(1.0)) && (scaleY == ::jtofloat(1.0)))) || (((scaleX == ::jtofloat(0.0)) || (scaleY == ::jtofloat(0.0)))))) {
                 scaledImage = this.openGLUtil.addImage_1(image);
                 sprite = spriteFactory.createSprite_3(scaledImage, width, height);
@@ -70,12 +70,12 @@
                 if (this.openGLESImageExclusionUtil.isCustomScaling_1(image)) {
                     local width2 = this.j2seMath.round_1(::jtofloat(::jtofloat((scaleWidth)) - ::jtofloat(0.5)));
                     local height2 = this.j2seMath.round_1(::jtofloat(::jtofloat((scaleHeight)) - ::jtofloat(0.5)));
-                    local multiplesOf16Width = ::jint(width2 / 16);
+                    local multiplesOf16Width = (width2 / 16);
                     local by16Width = ::jint(multiplesOf16Width * 16);
-                    scaleX = ::jtofloat((::jtofloat(by16Width)) / ::jtofloat(width));
-                    local multiplesOf16Height = ::jint(height2 / 16);
+                    scaleX = ::jtofloat(::jfdiv((::jtofloat(by16Width)), (::jtofloat(width)).tofloat()));
+                    local multiplesOf16Height = (height2 / 16);
                     local by16Height = ::jint(multiplesOf16Height * 16);
-                    scaleY = ::jtofloat((::jtofloat(by16Height)) / ::jtofloat(height));
+                    scaleY = ::jtofloat(::jfdiv((::jtofloat(by16Height)), (::jtofloat(height)).tofloat()));
                     if ((scaleWidth < width)) {
                         scaleX = ::jtofloat(scaleX * ::jtofloat(2.35));
                     }

@@ -36,8 +36,8 @@
         this.newUnconstructedRTSLayerInterfaceArray = ::jnewarray(7, null);
         ;
         this.selectedGeographicCellPosition = ::SimpleGeographicMapCellPositionFactory.staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
-        this.stickyItemSelected = false;
-        this.selectedStickyItemIndex = 0;
+        ;
+        ;
         this.selectedStickyItem = ::ABCustomItem.getNullInstance_0();
     }
     

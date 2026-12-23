@@ -61,7 +61,7 @@
         local index = 0;
         while (((highScores.getTotal_0() < 1) && (index < this.highScoresArrayP.len()))) {
             highScores = this.highScoresArrayP[this.circularIndexUtil.next_0()];
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         this.setSelectedHighScores_1(highScores);
     }

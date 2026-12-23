@@ -53,10 +53,13 @@
     
 
     function getStackTrace_1(e) {
-        local bs = ::ByteArrayOutputStream().jinit_ByteArrayOutputStream_0();
-        e.printStackTrace_0();
-        local output = ::jcall(bs, "toString_0");
-        return ::jnewstring(output);
+        if ((e != null)) {
+            local bs = ::ByteArrayOutputStream().jinit_ByteArrayOutputStream_0();
+            e.printStackTrace_0();
+            local output = ::jcall(bs, "toString_0");
+            return ::jnewstring(output);
+        }
+        return this.NONE;
     }
 }
 

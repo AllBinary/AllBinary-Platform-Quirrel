@@ -24,8 +24,8 @@
     key = null;
 
     function initFields_ColorDelta() {
-        this.rgb1 = 0;
-        this.rgb2 = 0;
+        ;
+        ;
         ;
     }
     

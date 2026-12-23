@@ -28,9 +28,9 @@
     function initFields_RTSLayerHudPaintable() {
         this.weaponProperties = ::StringUtil.getInstance_0().getArrayInstance_0();
         this.rtsLayer = ::CollidableDestroyableDamageableLayer.getNullInstance_0();
-        this.costY = 0;
-        this.costY1 = 0;
-        this.fontHeight = 0;
+        ;
+        ;
+        ;
     }
     function staticGet_instance() {
         if (!("RTSLayerHudPaintable.instance" in ::jstatic)) {

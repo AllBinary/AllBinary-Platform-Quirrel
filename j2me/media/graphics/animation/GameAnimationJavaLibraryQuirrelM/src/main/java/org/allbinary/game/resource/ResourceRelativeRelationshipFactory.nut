@@ -26,7 +26,7 @@
     function initFields_ResourceRelativeRelationshipFactory() {
         this.basicArrayListUtil = ::BasicArrayListUtil.getInstance_0();
         this.hashtable = ::StdUtil.getInstance_0().createHashtable_0();
-        this.initialized = false;
+        ;
     }
 
     function jinit_ResourceRelativeRelationshipFactory_0() {

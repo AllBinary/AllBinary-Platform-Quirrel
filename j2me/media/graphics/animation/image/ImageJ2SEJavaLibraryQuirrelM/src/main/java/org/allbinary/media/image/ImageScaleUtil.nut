@@ -61,8 +61,8 @@
     function createImage3_8(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable) {
         local width = originalImage.getWidth_0();
         local height = originalImage.getHeight_0();
-        local scaleX = ::jtofloat(scaleNominatorX / scaleDenominatorX);
-        local scaleY = ::jtofloat(scaleNominatorY / scaleDenominatorY);
+        local scaleX = ::jtofloat((scaleDenominatorX != 0 ? scaleNominatorX / scaleDenominatorX : ::jfdiv(scaleNominatorX, scaleDenominatorX)));
+        local scaleY = ::jtofloat((scaleDenominatorY != 0 ? scaleNominatorY / scaleDenominatorY : ::jfdiv(scaleNominatorY, scaleDenominatorY)));
         local image = null;
         if (cached) {
             image = imageCache.get_3(::jcall(::jgetclass(this), "getName_0"), ::jd2i((::jtofloat(::jtofloat(width) * scaleX))), ::jd2i((::jtofloat(::jtofloat(height) * scaleY))));

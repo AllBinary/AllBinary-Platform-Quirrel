@@ -28,7 +28,7 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         this.CPUFILE = "/proc/cpuinfo";
-        this.cpuHashMap = null;
+        ;
     }
     
 

@@ -39,18 +39,18 @@
     function initFields_LinuxHardware() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.componentInterfaceVector = null;
-        this.videoInterfaceVector = null;
-        this.hardDriveControllerInterfaceVector = null;
-        this.cpuInterfaceVector = null;
-        this.usbInterfaceVector = null;
-        this.ethernetInterfaceVector = null;
-        this.multimediaInterfaceVector = null;
-        this.fireWireInterfaceVector = null;
-        this.bridgeInterfaceVector = null;
-        this.hardDriveInterfaceVector = null;
-        this.macInterfaceVector = null;
-        this.monitorInterfaceVector = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
         this.NAME = "Linux Hardware Profile";
         this.MINHARDWARE = 5;
     }

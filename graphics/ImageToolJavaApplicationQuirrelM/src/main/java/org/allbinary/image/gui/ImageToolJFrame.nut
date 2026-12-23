@@ -58,37 +58,37 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
         ;
-        this.imageProcessorInput = null;
-        this.analysisActionJDialog = null;
-        this.analyzeJMenuItem = null;
-        this.blueJLabel = null;
-        this.colorRangeJLabel = null;
-        this.createStripImageJMenuItem = null;
-        this.fileJMenu = null;
-        this.generateSpriteSplitterMenuItem = null;
-        this.generateRotationMenuItem = null;
-        this.generateMirrorSpriteMenuItem = null;
-        this.generateRotationSpriteJMenuItem = null;
-        this.greenJLabel = null;
-        this.jPanel1 = null;
-        this.mainJMenuBar = null;
-        this.maxBlueJTextField = null;
-        this.maxGreenJTextField = null;
-        this.maxJLabel = null;
-        this.maxRedJTextField = null;
-        this.minBlueJTextField = null;
-        this.minGreenJTextField = null;
-        this.minJLabel = null;
-        this.minRedJTextField = null;
-        this.mirrorJMenuItem = null;
-        this.okJButton = null;
-        this.openImageJMenuItem = null;
-        this.processingJMenu = null;
-        this.redJLabel = null;
-        this.scaleImagesJMenuItem = null;
-        this.canvasImagesJMenuItem = null;
-        this.createIconImagesJMenuItem = null;
-        this.titleJLabel = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_imageProcessorInputCompositeInterface() {
         if (!("ImageToolJFrame.imageProcessorInputCompositeInterface" in ::jstatic)) {
@@ -161,136 +161,52 @@
         this.greenJLabel.setText_1("Green:");
         this.blueJLabel.setText_1("Blue:");
         this.okJButton.setText_1("OK");
-        this.okJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.okJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.okJButton.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1_1(this));
         local analysisActionJDialogLayout = ::GroupLayout().jinit_GroupLayout_1(this.analysisActionJDialog.getContentPane_0());
         this.analysisActionJDialog.getContentPane_0().setLayout_1(analysisActionJDialogLayout);
-        analysisActionJDialogLayout.setHorizontalGroup_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.LEADING).add_1(analysisActionJDialogLayout.createSequentialGroup_0().addContainerGap_0().add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.LEADING).add_1(analysisActionJDialogLayout.createSequentialGroup_0().add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.LEADING).add_1(this.blueJLabel).add_1(this.greenJLabel).add_1(this.redJLabel).add_1(this.colorRangeJLabel)).add_3(29, 29, 29).add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.LEADING).add_5(::org.staticGet_jdesktop().layout.GroupLayout.TRAILING, this.minJLabel, ::org.staticGet_jdesktop().layout.GroupLayout.DEFAULT_SIZE, 58, ::Short.staticGet_MAX_VALUE()).add_1(analysisActionJDialogLayout.createParallelGroup_2(::org.staticGet_jdesktop().layout.GroupLayout.TRAILING, false).add_2(::org.staticGet_jdesktop().layout.GroupLayout.LEADING, this.minBlueJTextField).add_2(::org.staticGet_jdesktop().layout.GroupLayout.LEADING, this.minGreenJTextField).add_5(::org.staticGet_jdesktop().layout.GroupLayout.LEADING, this.minRedJTextField, ::org.staticGet_jdesktop().layout.GroupLayout.DEFAULT_SIZE, 42, ::Short.staticGet_MAX_VALUE()).add_2(::org.staticGet_jdesktop().layout.GroupLayout.LEADING, this.okJButton))).addPreferredGap_1(::org.staticGet_jdesktop().layout.LayoutStyle.RELATED).add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.TRAILING).add_2(::org.staticGet_jdesktop().layout.GroupLayout.LEADING, analysisActionJDialogLayout.createSequentialGroup_0().add_1(analysisActionJDialogLayout.createParallelGroup_2(::org.staticGet_jdesktop().layout.GroupLayout.TRAILING, false).add_2(::org.staticGet_jdesktop().layout.GroupLayout.LEADING, this.maxRedJTextField).add_2(::org.staticGet_jdesktop().layout.GroupLayout.LEADING, analysisActionJDialogLayout.createSequentialGroup_0().add_3(1, 1, 1).add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.LEADING).add_1(this.maxBlueJTextField).add_4(this.maxGreenJTextField, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE, 43, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE)))).addPreferredGap_3(::org.staticGet_jdesktop().layout.LayoutStyle.RELATED, 17, ::Short.staticGet_MAX_VALUE())).add_5(::org.staticGet_jdesktop().layout.GroupLayout.LEADING, this.maxJLabel, ::org.staticGet_jdesktop().layout.GroupLayout.DEFAULT_SIZE, 61, ::Short.staticGet_MAX_VALUE())).addContainerGap_0()).add_2(::org.staticGet_jdesktop().layout.GroupLayout.TRAILING, analysisActionJDialogLayout.createSequentialGroup_0().add_1(this.titleJLabel).add_3(25, 25, 25)))));
-        analysisActionJDialogLayout.setVerticalGroup_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.LEADING).add_1(analysisActionJDialogLayout.createSequentialGroup_0().add_1(this.titleJLabel).addPreferredGap_1(::org.staticGet_jdesktop().layout.LayoutStyle.RELATED).add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.BASELINE).add_1(this.minJLabel).add_1(this.colorRangeJLabel).add_1(this.maxJLabel)).addPreferredGap_1(::org.staticGet_jdesktop().layout.LayoutStyle.RELATED).add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.TRAILING).add_1(this.redJLabel).add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.BASELINE).add_4(this.minRedJTextField, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.DEFAULT_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE).add_4(this.maxRedJTextField, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.DEFAULT_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE))).addPreferredGap_1(::org.staticGet_jdesktop().layout.LayoutStyle.RELATED).add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.TRAILING).add_1(this.greenJLabel).add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.BASELINE).add_4(this.minGreenJTextField, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.DEFAULT_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE).add_4(this.maxGreenJTextField, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.DEFAULT_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE))).addPreferredGap_1(::org.staticGet_jdesktop().layout.LayoutStyle.RELATED).add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.TRAILING).add_1(this.blueJLabel).add_1(analysisActionJDialogLayout.createParallelGroup_1(::org.staticGet_jdesktop().layout.GroupLayout.BASELINE).add_4(this.minBlueJTextField, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.DEFAULT_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE).add_4(this.maxBlueJTextField, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.DEFAULT_SIZE, ::org.staticGet_jdesktop().layout.GroupLayout.PREFERRED_SIZE))).add_3(16, 16, 16).add_1(this.okJButton).addContainerGap_2(::org.staticGet_jdesktop().layout.GroupLayout.DEFAULT_SIZE, ::Short.staticGet_MAX_VALUE())));
+        analysisActionJDialogLayout.setHorizontalGroup_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_LEADING()).add_1(analysisActionJDialogLayout.createSequentialGroup_0().addContainerGap_0().add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_LEADING()).add_1(analysisActionJDialogLayout.createSequentialGroup_0().add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_LEADING()).add_1(this.blueJLabel).add_1(this.greenJLabel).add_1(this.redJLabel).add_1(this.colorRangeJLabel)).add_3(29, 29, 29).add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_LEADING()).add_5(::GroupLayout.staticGet_TRAILING(), this.minJLabel, ::GroupLayout.staticGet_DEFAULT_SIZE(), 58, ::Short.staticGet_MAX_VALUE()).add_1(analysisActionJDialogLayout.createParallelGroup_2(::GroupLayout.staticGet_TRAILING(), false).add_2(::GroupLayout.staticGet_LEADING(), this.minBlueJTextField).add_2(::GroupLayout.staticGet_LEADING(), this.minGreenJTextField).add_5(::GroupLayout.staticGet_LEADING(), this.minRedJTextField, ::GroupLayout.staticGet_DEFAULT_SIZE(), 42, ::Short.staticGet_MAX_VALUE()).add_2(::GroupLayout.staticGet_LEADING(), this.okJButton))).addPreferredGap_1(::LayoutStyle.staticGet_RELATED()).add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_TRAILING()).add_2(::GroupLayout.staticGet_LEADING(), analysisActionJDialogLayout.createSequentialGroup_0().add_1(analysisActionJDialogLayout.createParallelGroup_2(::GroupLayout.staticGet_TRAILING(), false).add_2(::GroupLayout.staticGet_LEADING(), this.maxRedJTextField).add_2(::GroupLayout.staticGet_LEADING(), analysisActionJDialogLayout.createSequentialGroup_0().add_3(1, 1, 1).add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_LEADING()).add_1(this.maxBlueJTextField).add_4(this.maxGreenJTextField, ::GroupLayout.staticGet_PREFERRED_SIZE(), 43, ::GroupLayout.staticGet_PREFERRED_SIZE())))).addPreferredGap_3(::LayoutStyle.staticGet_RELATED(), 17, ::Short.staticGet_MAX_VALUE())).add_5(::GroupLayout.staticGet_LEADING(), this.maxJLabel, ::GroupLayout.staticGet_DEFAULT_SIZE(), 61, ::Short.staticGet_MAX_VALUE())).addContainerGap_0()).add_2(::GroupLayout.staticGet_TRAILING(), analysisActionJDialogLayout.createSequentialGroup_0().add_1(this.titleJLabel).add_3(25, 25, 25)))));
+        analysisActionJDialogLayout.setVerticalGroup_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_LEADING()).add_1(analysisActionJDialogLayout.createSequentialGroup_0().add_1(this.titleJLabel).addPreferredGap_1(::LayoutStyle.staticGet_RELATED()).add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_BASELINE()).add_1(this.minJLabel).add_1(this.colorRangeJLabel).add_1(this.maxJLabel)).addPreferredGap_1(::LayoutStyle.staticGet_RELATED()).add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_TRAILING()).add_1(this.redJLabel).add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_BASELINE()).add_4(this.minRedJTextField, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE()).add_4(this.maxRedJTextField, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE()))).addPreferredGap_1(::LayoutStyle.staticGet_RELATED()).add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_TRAILING()).add_1(this.greenJLabel).add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_BASELINE()).add_4(this.minGreenJTextField, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE()).add_4(this.maxGreenJTextField, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE()))).addPreferredGap_1(::LayoutStyle.staticGet_RELATED()).add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_TRAILING()).add_1(this.blueJLabel).add_1(analysisActionJDialogLayout.createParallelGroup_1(::GroupLayout.staticGet_BASELINE()).add_4(this.minBlueJTextField, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE()).add_4(this.maxBlueJTextField, ::GroupLayout.staticGet_PREFERRED_SIZE(), ::GroupLayout.staticGet_DEFAULT_SIZE(), ::GroupLayout.staticGet_PREFERRED_SIZE()))).add_3(16, 16, 16).add_1(this.okJButton).addContainerGap_2(::GroupLayout.staticGet_DEFAULT_SIZE(), ::Short.staticGet_MAX_VALUE())));
         this.setDefaultCloseOperation_1(::WindowConstants.staticGet_EXIT_ON_CLOSE());
         this.getContentPane_0().setLayout_1(::GridLayout().jinit_GridLayout_2(1, 0));
         this.jPanel1.setLayout_1(::GridLayout().jinit_GridLayout_2(1, 0));
         this.getContentPane_0().add_1(this.jPanel1);
         this.fileJMenu.setText_1("File");
-        this.fileJMenu.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.fileJMenuActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.fileJMenu.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2_1(this));
         this.openImageJMenuItem.setText_1("Open");
-        this.openImageJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.openImageJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.openImageJMenuItem.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3_1(this));
         this.fileJMenu.add_1(this.openImageJMenuItem);
         this.mainJMenuBar.add_1(this.fileJMenu);
         this.processingJMenu.setText_1("Processing");
-        this.processingJMenu.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.processingJMenuActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.processingJMenu.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4_1(this));
         this.analyzeJMenuItem.setText_1("Image Analyze");
-        this.analyzeJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.analyzeJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.analyzeJMenuItem.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5_1(this));
         this.processingJMenu.add_1(this.analyzeJMenuItem);
         this.generateMirrorSpriteMenuItem.setText_1("Mirror Sprite Generator");
-        this.generateMirrorSpriteMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.generateMirrorSpriteMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.generateMirrorSpriteMenuItem.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6_1(this));
         this.processingJMenu.add_1(this.generateMirrorSpriteMenuItem);
         this.generateRotationSpriteJMenuItem.setText_1("Rotation Sprite Generator");
-        this.generateRotationSpriteJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.generateRotationSpriteJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.generateRotationSpriteJMenuItem.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7_1(this));
         this.processingJMenu.add_1(this.generateRotationSpriteJMenuItem);
         this.generateSpriteSplitterMenuItem.setText_1("Sprite Splitter Generator");
-        this.generateSpriteSplitterMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.generateSpriteSplitterMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.generateSpriteSplitterMenuItem.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8_1(this));
         this.processingJMenu.add_1(this.generateSpriteSplitterMenuItem);
         this.generateRotationMenuItem.setText_1("Rotate Image Generator");
-        this.generateRotationMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.generateRotationMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.generateRotationMenuItem.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9_1(this));
         this.processingJMenu.add_1(this.generateRotationMenuItem);
         this.createStripImageJMenuItem.setText_1("Multi Image Unifier");
-        this.createStripImageJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.createStripImageJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.createStripImageJMenuItem.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10_1(this));
         this.processingJMenu.add_1(this.createStripImageJMenuItem);
         this.mirrorJMenuItem.setText_1("Mirror Image(s)");
-        this.mirrorJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.mirrorJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.mirrorJMenuItem.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11_1(this));
         this.processingJMenu.add_1(this.mirrorJMenuItem);
         this.scaleImagesJMenuItem.setText_1("Scale Image(s)");
-        this.scaleImagesJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.scaleImagesJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.scaleImagesJMenuItem.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12_1(this));
         this.processingJMenu.add_1(this.scaleImagesJMenuItem);
         this.canvasImagesJMenuItem.setText_1("Canvas Image(s)");
-        this.canvasImagesJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.canvasImagesJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.canvasImagesJMenuItem.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13_1(this));
         this.processingJMenu.add_1(this.canvasImagesJMenuItem);
         this.createIconImagesJMenuItem.setText_1("Create Icon Image(s)");
-        this.createIconImagesJMenuItem.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.createIconsJMenuItemActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.createIconImagesJMenuItem.addActionListener_1(::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14().jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14_1(this));
         this.processingJMenu.add_1(this.createIconImagesJMenuItem);
         this.mainJMenuBar.add_1(this.processingJMenu);
         this.setJMenuBar_1(this.mainJMenuBar);
@@ -361,35 +277,7 @@
     function onFiles_1(files) {
         try {
             this.logUtil.putF_3((("Reading " + ::jstr(files.len())) + " files."), this, "onFiles");
-            ::Arrays.sort_2(files, (class(::Comparator) {
-                
-
-                function compare_2(file1, file2) {
-                    local fileNameIndexValue1 = this.extractIndexNumberIfAnyFromFileName_1(::jcall(file1, "getName_0"));
-                    local fileNameIndexValue2 = this.extractIndexNumberIfAnyFromFileName_1(::jcall(file2, "getName_0"));
-                    return ::jint(fileNameIndexValue1 - fileNameIndexValue2);
-                }
-                
-
-                function extractIndexNumberIfAnyFromFileName_1(name) {
-                    local i = 0;
-                    try {
-                        local start = ::jint(::jcall(name, "lastIndexOf_1", '_') + 1);
-                        local end = ::jcall(name, "lastIndexOf_1", '.');
-                        local number = ::jcall(name, "substring_2", start, end);
-                        i = ::Integer.parseInt_1(number);
-                    } catch (jcaught4v) {
-                        local jcaught4 = ::jcatch(jcaught4v);
-                        if (::jinstanceof(jcaught4, "Exception")) {
-                            local e = jcaught4;
-                        i = 0;
-                        } else {
-                            throw jcaught4;
-                        }
-                    }
-                    return i;
-                }
-            })().jinit_Comparator_0());
+            ::Arrays.sort_2(files, ::ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1().jinit_ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1_0());
             local bufferedImageArray = ::jnewarray(files.len(), null);
             for (local index = 0; (index < files.len()); index++) {
                 bufferedImageArray[index] = ::ImageIO.read_1(files[index]);
@@ -422,13 +310,13 @@
         try {
             this.logUtil.putF_3("Starting", this, "analyzeJMenuItemActionPerformed");
             this.analysisActionJDialog.setVisible_1(true);
-        } catch (jcaught5v) {
-            local jcaught5 = ::jcatch(jcaught5v);
-            if (::jinstanceof(jcaught5, "Exception")) {
-                local e = jcaught5;
+        } catch (jcaught4v) {
+            local jcaught4 = ::jcatch(jcaught4v);
+            if (::jinstanceof(jcaught4, "Exception")) {
+                local e = jcaught4;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "analyzeJMenuItemActionPerformed", e);
             } else {
-                throw jcaught5;
+                throw jcaught4;
             }
         }
     }
@@ -442,13 +330,13 @@
             this.jPanel1.add_1(spriteImageJPanel);
             this.jPanel1.updateUI_0();
             ::ImageToolJFrame.staticSet_imageProcessorInputCompositeInterface(spriteImageJPanel);
-        } catch (jcaught6v) {
-            local jcaught6 = ::jcatch(jcaught6v);
-            if (::jinstanceof(jcaught6, "Exception")) {
-                local e = jcaught6;
+        } catch (jcaught5v) {
+            local jcaught5 = ::jcatch(jcaught5v);
+            if (::jinstanceof(jcaught5, "Exception")) {
+                local e = jcaught5;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "generateRotationSpriteJMenuItemActionPerformed", e);
             } else {
-                throw jcaught6;
+                throw jcaught5;
             }
         }
     }
@@ -462,13 +350,13 @@
             this.jPanel1.add_1(imageJPanel);
             this.jPanel1.updateUI_0();
             ::ImageToolJFrame.staticSet_imageProcessorInputCompositeInterface(imageJPanel);
-        } catch (jcaught7v) {
-            local jcaught7 = ::jcatch(jcaught7v);
-            if (::jinstanceof(jcaught7, "Exception")) {
-                local e = jcaught7;
+        } catch (jcaught6v) {
+            local jcaught6 = ::jcatch(jcaught6v);
+            if (::jinstanceof(jcaught6, "Exception")) {
+                local e = jcaught6;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "generateRotationMenuItemActionPerformed", e);
             } else {
-                throw jcaught7;
+                throw jcaught6;
             }
         }
     }
@@ -482,13 +370,13 @@
             this.jPanel1.add_1(rotationImageJPanel);
             this.jPanel1.updateUI_0();
             ::ImageToolJFrame.staticSet_imageProcessorInputCompositeInterface(rotationImageJPanel);
-        } catch (jcaught8v) {
-            local jcaught8 = ::jcatch(jcaught8v);
-            if (::jinstanceof(jcaught8, "Exception")) {
-                local e = jcaught8;
+        } catch (jcaught7v) {
+            local jcaught7 = ::jcatch(jcaught7v);
+            if (::jinstanceof(jcaught7, "Exception")) {
+                local e = jcaught7;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "generateRotationMenuItemActionPerformed", e);
             } else {
-                throw jcaught8;
+                throw jcaught7;
             }
         }
     }
@@ -502,13 +390,13 @@
             this.jPanel1.add_1(resizeImageJPanel);
             this.jPanel1.updateUI_0();
             ::ImageToolJFrame.staticSet_imageProcessorInputCompositeInterface(resizeImageJPanel);
-        } catch (jcaught9v) {
-            local jcaught9 = ::jcatch(jcaught9v);
-            if (::jinstanceof(jcaught9, "Exception")) {
-                local e = jcaught9;
+        } catch (jcaught8v) {
+            local jcaught8 = ::jcatch(jcaught8v);
+            if (::jinstanceof(jcaught8, "Exception")) {
+                local e = jcaught8;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "scaleImagesJMenuItemActionPerformed", e);
             } else {
-                throw jcaught9;
+                throw jcaught8;
             }
         }
     }
@@ -522,13 +410,13 @@
             this.jPanel1.add_1(createIconImagesJPanel);
             this.jPanel1.updateUI_0();
             ::ImageToolJFrame.staticSet_imageProcessorInputCompositeInterface(createIconImagesJPanel);
-        } catch (jcaught10v) {
-            local jcaught10 = ::jcatch(jcaught10v);
-            if (::jinstanceof(jcaught10, "Exception")) {
-                local e = jcaught10;
+        } catch (jcaught9v) {
+            local jcaught9 = ::jcatch(jcaught9v);
+            if (::jinstanceof(jcaught9, "Exception")) {
+                local e = jcaught9;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "scaleImagesJMenuItemActionPerformed", e);
             } else {
-                throw jcaught10;
+                throw jcaught9;
             }
         }
     }
@@ -542,13 +430,13 @@
             this.jPanel1.add_1(resizeImageJPanel);
             this.jPanel1.updateUI_0();
             ::ImageToolJFrame.staticSet_imageProcessorInputCompositeInterface(resizeImageJPanel);
-        } catch (jcaught11v) {
-            local jcaught11 = ::jcatch(jcaught11v);
-            if (::jinstanceof(jcaught11, "Exception")) {
-                local e = jcaught11;
+        } catch (jcaught10v) {
+            local jcaught10 = ::jcatch(jcaught10v);
+            if (::jinstanceof(jcaught10, "Exception")) {
+                local e = jcaught10;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "scaleImagesJMenuItemActionPerformed", e);
             } else {
-                throw jcaught11;
+                throw jcaught10;
             }
         }
     }
@@ -562,13 +450,13 @@
             this.jPanel1.add_1(spriteImageJPanel);
             this.jPanel1.updateUI_0();
             ::ImageToolJFrame.staticSet_imageProcessorInputCompositeInterface(spriteImageJPanel);
-        } catch (jcaught12v) {
-            local jcaught12 = ::jcatch(jcaught12v);
-            if (::jinstanceof(jcaught12, "Exception")) {
-                local e = jcaught12;
+        } catch (jcaught11v) {
+            local jcaught11 = ::jcatch(jcaught11v);
+            if (::jinstanceof(jcaught11, "Exception")) {
+                local e = jcaught11;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "generateMirrorSpriteJMenuItemActionPerformed", e);
             } else {
-                throw jcaught12;
+                throw jcaught11;
             }
         }
     }
@@ -582,13 +470,13 @@
             this.jPanel1.add_1(mirrorImageJPanel);
             this.jPanel1.updateUI_0();
             ::ImageToolJFrame.staticSet_imageProcessorInputCompositeInterface(mirrorImageJPanel);
-        } catch (jcaught13v) {
-            local jcaught13 = ::jcatch(jcaught13v);
-            if (::jinstanceof(jcaught13, "Exception")) {
-                local e = jcaught13;
+        } catch (jcaught12v) {
+            local jcaught12 = ::jcatch(jcaught12v);
+            if (::jinstanceof(jcaught12, "Exception")) {
+                local e = jcaught12;
             this.logUtil.put_4(this.commonStrings.EXCEPTION, this, "generateMirrorJMenuItemActionPerformed", e);
             } else {
-                throw jcaught13;
+                throw jcaught12;
             }
         }
     }
@@ -664,6 +552,385 @@
     function setMinRedJTextField_1(minRedJTextField) {
         this.minRedJTextField = this.minRedJTextField;
     }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.okJButtonActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.fileJMenuActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_3();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.openImageJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_4();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.processingJMenuActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_5();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.analyzeJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_6();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.generateMirrorSpriteMenuItemActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_7();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.generateRotationSpriteJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_8();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.generateSpriteSplitterMenuItemActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_9();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.generateRotationMenuItemActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_10();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.createStripImageJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_11();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.mirrorJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_12();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.scaleImagesJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_13();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.canvasImagesJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14() {
+            ;
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_initComponents_14();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.createIconsJMenuItemActionPerformed_1(evt);
+        }
+}
+
+::ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1 <- class(::JObject) {
+    static jclassname = "ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " Comparator ";
+
+    function initFields_ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1() {
+    }
+        
+
+        function jinit_ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1_0() {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_ImageToolJFrame_ImageToolJFrame_Anon_onFiles_1();
+            return this;
+        }
+        
+
+        function compare_2(file1, file2) {
+            local fileNameIndexValue1 = this.extractIndexNumberIfAnyFromFileName_1(::jcall(file1, "getName_0"));
+            local fileNameIndexValue2 = this.extractIndexNumberIfAnyFromFileName_1(::jcall(file2, "getName_0"));
+            return ::jint(fileNameIndexValue1 - fileNameIndexValue2);
+        }
+        
+
+        function extractIndexNumberIfAnyFromFileName_1(name) {
+            local i = 0;
+            try {
+                local start = ::jint(::jcall(name, "lastIndexOf_1", '_') + 1);
+                local end = ::jcall(name, "lastIndexOf_1", '.');
+                local number = ::jcall(name, "substring_2", start, end);
+                i = ::Integer.parseInt_1(number);
+            } catch (jcaught13v) {
+                local jcaught13 = ::jcatch(jcaught13v);
+                if (::jinstanceof(jcaught13, "Exception")) {
+                    local e = jcaught13;
+                i = 0;
+                } else {
+                    throw jcaught13;
+                }
+            }
+            return i;
+        }
 }
 
 

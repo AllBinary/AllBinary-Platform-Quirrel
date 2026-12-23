@@ -26,7 +26,7 @@
     function initFields_HelperTag() {
         this.logUtil = ::LogUtil.getInstance_0();
         ;
-        this.anyType = null;
+        ;
     }
     
 

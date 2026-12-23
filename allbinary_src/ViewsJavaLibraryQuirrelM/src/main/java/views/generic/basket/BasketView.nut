@@ -62,7 +62,7 @@
                 } else {
                     this.logUtil.putF_3(("Product Failed: " + product), this, "toXmlNode");
                 }
-                numberOfResults++;
+                numberOfResults += (numberOfResults != 2147483647 ? 1 : -4294967295);
             }
             local totalNumberNode = document.createElement_1(::SearchData.staticGet_TOTAL_NUMBER_ITEMS());
             local totalNumberTextNode = document.createTextNode_1(::jcall(basketInterface.getNumberOfItems_0(), "toString_0"));

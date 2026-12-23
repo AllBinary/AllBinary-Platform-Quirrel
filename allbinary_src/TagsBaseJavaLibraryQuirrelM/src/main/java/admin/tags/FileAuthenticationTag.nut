@@ -35,18 +35,18 @@
 
     function initFields_FileAuthenticationTag() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.attemptsInteger = null;
-        this.weblisketSession = null;
-        this.request = null;
-        this.command = null;
-        this.userName = null;
-        this.password = null;
-        this.newPassword = null;
-        this.authenticated = null;
-        this.sessionUserName = null;
-        this.role = null;
-        this.timeout = null;
-        this.roles = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

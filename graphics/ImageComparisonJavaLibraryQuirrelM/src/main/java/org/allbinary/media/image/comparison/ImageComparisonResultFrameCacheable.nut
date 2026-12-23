@@ -24,7 +24,7 @@
 
     function initFields_ImageComparisonResultFrameCacheable() {
         ;
-        this.imageComparisonResult = null;
+        ;
     }
     
 

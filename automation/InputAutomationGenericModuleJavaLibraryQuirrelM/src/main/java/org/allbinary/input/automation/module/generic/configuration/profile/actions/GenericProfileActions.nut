@@ -29,10 +29,10 @@
     function initFields_GenericProfileActions() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonFileStrings = ::CommonDataFileStrings.getInstance_0();
-        this.name = null;
-        this.genericProfileActionsJPanel = null;
-        this.actionsDefaultListModelHelper = null;
-        this.hashMap = null;
+        ;
+        ;
+        ;
+        ;
     }
     function staticGet_DEFAULT_PROFILE_ACTIONS_PATH() {
         if (!("GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH" in ::jstatic)) {

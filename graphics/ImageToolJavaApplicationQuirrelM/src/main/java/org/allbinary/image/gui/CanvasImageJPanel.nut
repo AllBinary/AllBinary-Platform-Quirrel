@@ -45,20 +45,20 @@
         this.commonSeps = ::CommonSeps.getInstance_0();
         this.imageStrings = ::ImageStrings.getInstance_0();
         ;
-        this.result = null;
-        this.generateJButton = null;
-        this.heightReductionTextField = null;
-        this.heightReductionTextField1 = null;
-        this.jLabel4 = null;
-        this.jLabel5 = null;
-        this.jLabel6 = null;
-        this.jLabel7 = null;
-        this.jLabel8 = null;
-        this.jPanel1 = null;
-        this.jPanel2 = null;
-        this.widthReductionTextField = null;
-        this.widthReductionTextField1 = null;
-        this.writeOverOriginalJCheckBox = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 
@@ -72,48 +72,13 @@
     
 
     function process_0() {
-        (class(::Thread) {
-            
-
-            function run_0() {
-                local logUtil = ::LogUtil.getInstance_0();
-                try {
-                    local canvasTrimUtil = ::CanvasTrimUtil.getInstance_0();
-                    local canvasExpandUtil = ::CanvasExpandUtil.getInstance_0();
-                    local leftReduction = ::Integer.valueOf_1(this.widthReductionTextField1.getText_0());
-                    local topReduction = ::Integer.valueOf_1(this.heightReductionTextField1.getText_0());
-                    local widthReduction = ::Integer.valueOf_1(this.widthReductionTextField.getText_0());
-                    local heightReduction = ::Integer.valueOf_1(this.heightReductionTextField.getText_0());
-                    if (((((leftReduction <= 0) || (topReduction <= 0)) || (widthReduction <= 0)) || (heightReduction <= 0))) {
-                        canvasTrimUtil.process_6(this.getImageProcessorInput_0(), ::jint(-leftReduction), ::jint(-topReduction), ::jint(-widthReduction), ::jint(-heightReduction), this);
-                    } else {
-                        canvasExpandUtil.process_4(this.getImageProcessorInput_0(), leftReduction, topReduction, this);
-                    }
-                } catch (jcaught0v) {
-                    local jcaught0 = ::jcatch(jcaught0v);
-                    if (::jinstanceof(jcaught0, "Exception")) {
-                        local e = jcaught0;
-                    logUtil.put_4(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
-                    } else {
-                        throw jcaught0;
-                    }
-                }
-            }
-        })().jinit_Thread_0().start_0();
+        ::CanvasImageJPanel_CanvasImageJPanel_Anon_process_1().jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_process_1_1(this).start_0();
     }
     
 
     function initComponents_0() {
         this.writeOverOriginalJCheckBox = ::JCheckBox().jinit_JCheckBox_0();
-        this.jPanel1 = (class(::JPanel) {
-            
-
-            function paint_1(graphics) {
-                if ((this.result != null)) {
-                    graphics.drawImage_6(this.result, 0, 0, this.result.getWidth_1(null), this.result.getHeight_1(null), null);
-                }
-            }
-        })().jinit_JPanel_0();
+        this.jPanel1 = ::CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_1().jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_1_1(this);
         this.generateJButton = ::JButton().jinit_JButton_0();
         this.jLabel4 = ::JLabel().jinit_JLabel_0();
         this.jPanel2 = ::JPanel().jinit_JPanel_0();
@@ -127,45 +92,21 @@
         this.heightReductionTextField1 = ::JTextField().jinit_JTextField_0();
         this.writeOverOriginalJCheckBox.setSelected_1(true);
         this.writeOverOriginalJCheckBox.setText_1("Write Over Original");
-        this.writeOverOriginalJCheckBox.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.writeOverOriginalJCheckBoxActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.writeOverOriginalJCheckBox.addActionListener_1(::CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_2().jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_2_1(this));
         local jPanel1Layout = ::GroupLayout().jinit_GroupLayout_1(this.jPanel1);
         this.jPanel1.setLayout_1(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup_1(jPanel1Layout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGap_3(0, 0, ::Short.staticGet_MAX_VALUE()));
         jPanel1Layout.setVerticalGroup_1(jPanel1Layout.createParallelGroup_1(::GroupLayout.staticGet_Alignment().LEADING).addGap_3(0, 196, ::Short.staticGet_MAX_VALUE()));
         this.generateJButton.setText_1("Generate");
-        this.generateJButton.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.generateJButtonActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.generateJButton.addActionListener_1(::CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_3().jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_3_1(this));
         this.jLabel4.setText_1("Results:");
         this.jLabel5.setText_1("Right:");
         this.widthReductionTextField.setText_1(::CommonPhoneStrings.getInstance_0().ZERO);
-        this.widthReductionTextField.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.widthReductionTextFieldActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.widthReductionTextField.addActionListener_1(::CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_4().jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_4_1(this));
         this.jLabel6.setText_1("Bottom");
         this.heightReductionTextField.setText_1(::CommonPhoneStrings.getInstance_0().ZERO);
         this.widthReductionTextField1.setText_1(::CommonPhoneStrings.getInstance_0().ZERO);
-        this.widthReductionTextField1.addActionListener_1((class(::ActionListener) {
-            
-
-            function actionPerformed_1(evt) {
-                this.widthReductionTextField1ActionPerformed_1(evt);
-            }
-        })().jinit_ActionListener_0());
+        this.widthReductionTextField1.addActionListener_1(::CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_5().jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_5_1(this));
         this.jLabel7.setText_1("Top");
         this.jLabel8.setText_1("Left:");
         this.heightReductionTextField1.setText_1(::CommonPhoneStrings.getInstance_0().ZERO);
@@ -221,6 +162,173 @@
         local isWritten = ::ImageIO.write_3(this.result, this.imageStrings.PNG, file);
         this.logUtil.putF_3(::jcall(::StringMaker().jinit_StringMaker_0().append_1("File: ").append_1(::jcall(::StringUtil.getInstance_0(), "toString_1", file)).append_1(" Wrote: ").appendboolean_1(isWritten), "toString_0"), this, this.commonStrings.RUN);
     }
+}
+
+::CanvasImageJPanel_CanvasImageJPanel_Anon_process_1 <- class(::Thread) {
+    static jclassname = "CanvasImageJPanel_CanvasImageJPanel_Anon_process_1";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_process_1() {
+            ;
+    }
+        
+
+        function jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_process_1_1(jouter) {
+            ::Thread.jinit_Thread_0.call(this);
+            this.initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_process_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function run_0() {
+            local logUtil = ::LogUtil.getInstance_0();
+            try {
+                local canvasTrimUtil = ::CanvasTrimUtil.getInstance_0();
+                local canvasExpandUtil = ::CanvasExpandUtil.getInstance_0();
+                local leftReduction = ::Integer.valueOf_1(this.jouter.widthReductionTextField1.getText_0());
+                local topReduction = ::Integer.valueOf_1(this.jouter.heightReductionTextField1.getText_0());
+                local widthReduction = ::Integer.valueOf_1(this.jouter.widthReductionTextField.getText_0());
+                local heightReduction = ::Integer.valueOf_1(this.jouter.heightReductionTextField.getText_0());
+                if (((((leftReduction <= 0) || (topReduction <= 0)) || (widthReduction <= 0)) || (heightReduction <= 0))) {
+                    canvasTrimUtil.process_6(this.jouter.getImageProcessorInput_0(), ::jint(-leftReduction), ::jint(-topReduction), ::jint(-widthReduction), ::jint(-heightReduction), this.jouter);
+                } else {
+                    canvasExpandUtil.process_4(this.jouter.getImageProcessorInput_0(), leftReduction, topReduction, this.jouter);
+                }
+            } catch (jcaught0v) {
+                local jcaught0 = ::jcatch(jcaught0v);
+                if (::jinstanceof(jcaught0, "Exception")) {
+                    local e = jcaught0;
+                logUtil.put_4(this.jouter.commonStrings.EXCEPTION, this, this.jouter.commonStrings.RUN, e);
+                } else {
+                    throw jcaught0;
+                }
+            }
+        }
+}
+
+::CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_1 <- class(::JPanel) {
+    static jclassname = "CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_1";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ";
+    jouter = null;
+
+    function initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_1() {
+            ;
+    }
+        
+
+        function jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_1_1(jouter) {
+            ::JPanel.jinit_JPanel_0.call(this);
+            this.initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function paint_1(graphics) {
+            if ((this.jouter.result != null)) {
+                graphics.drawImage_6(this.jouter.result, 0, 0, this.jouter.result.getWidth_1(null), this.jouter.result.getHeight_1(null), null);
+            }
+        }
+}
+
+::CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_2 <- class(::JObject) {
+    static jclassname = "CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_2";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_2() {
+            ;
+    }
+        
+
+        function jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_2_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_2();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.writeOverOriginalJCheckBoxActionPerformed_1(evt);
+        }
+}
+
+::CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_3 <- class(::JObject) {
+    static jclassname = "CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_3";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_3() {
+            ;
+    }
+        
+
+        function jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_3_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_3();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.generateJButtonActionPerformed_1(evt);
+        }
+}
+
+::CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_4 <- class(::JObject) {
+    static jclassname = "CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_4";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_4() {
+            ;
+    }
+        
+
+        function jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_4_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_4();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.widthReductionTextFieldActionPerformed_1(evt);
+        }
+}
+
+::CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_5 <- class(::JObject) {
+    static jclassname = "CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_5";
+    static jpackage = "org.allbinary.image.gui";
+    static jinterfaces = " ActionListener ";
+    jouter = null;
+
+    function initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_5() {
+            ;
+    }
+        
+
+        function jinit_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_5_1(jouter) {
+            ::JObject.jinit_JObject_0.call(this);
+            this.initFields_CanvasImageJPanel_CanvasImageJPanel_Anon_initComponents_5();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        function actionPerformed_1(evt) {
+            this.jouter.widthReductionTextField1ActionPerformed_1(evt);
+        }
 }
 
 

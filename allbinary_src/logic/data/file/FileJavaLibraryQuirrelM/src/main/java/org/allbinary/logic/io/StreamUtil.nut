@@ -65,11 +65,11 @@
 
     function getByteArray_3(inputStream, outputStream2, byteArray) {
         local outputStream = outputStream2;
-        local jthrown0 = null;
+        local jthrown0 = null; local jfin0 = null; local jret0 = null;
         try {
             try {
             this.get_3(inputStream, outputStream, byteArray);
-            return outputStream.toByteArray_0();
+            { jret0 = outputStream.toByteArray_0(); jfin0 = "r:"; throw ::jfinallyjump; }
         } catch (jcaught0v) {
             local jcaught0 = ::jcatch(jcaught0v);
             if (::jinstanceof(jcaught0, "Exception")) {
@@ -80,10 +80,13 @@
             }
         }
         } catch (jfinally0) {
-            jthrown0 = jfinally0;
+            if (jfinally0 != ::jfinallyjump) jthrown0 = jfinally0;
         }
             this.close_1(outputStream);
         if (jthrown0 != null) throw jthrown0;
+        if (jfin0 != null) {
+            if (jfin0 == "r:") return jret0;
+        }
     }
     
 

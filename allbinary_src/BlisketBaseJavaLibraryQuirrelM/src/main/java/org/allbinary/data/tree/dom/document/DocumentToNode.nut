@@ -112,7 +112,9 @@
 
     function remove_3(documentString, start, end) {
         local startIndex = 0;
-        while ((((startIndex = ::jcall(documentString, "indexOf_1", start))) != ::jint(-1))) {
+        while (true) {
+            let jloopTestN67102 = (((function() { local jassign = ::jcall(documentString, "indexOf_1", start); startIndex = jassign; return jassign; }).call(this)) != ::jint(-1));
+            if (!jloopTestN67102) break;
             if ((startIndex >= 0)) {
                 local endIndex = ::jcall(documentString, "indexOf_2", end, startIndex);
                 if ((endIndex >= 0)) {

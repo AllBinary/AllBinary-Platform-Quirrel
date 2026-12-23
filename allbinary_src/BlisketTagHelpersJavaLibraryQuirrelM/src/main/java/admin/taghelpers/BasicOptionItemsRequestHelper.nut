@@ -35,14 +35,14 @@
         this.logUtil = ::LogUtil.getInstance_0();
         this.basicItemData = ::BasicItemData.getInstance_0();
         ;
-        this.id = null;
-        this.optionOneTitle = null;
-        this.defaultOptionItem = null;
-        this.defaultOptionValue = null;
-        this.optionItem = null;
-        this.optionValue = null;
-        this.timeEntered = null;
-        this.lastModified = null;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
     }
     
 

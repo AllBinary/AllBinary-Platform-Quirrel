@@ -22,7 +22,7 @@
     inputRobotInterface = null;
 
     function initFields_InputAutomationRobotInterfaceWrapper() {
-        this.inputRobotInterface = null;
+        ;
     }
     
 

@@ -62,9 +62,9 @@
         this.accelerationBasicDecimal = ::BasicDecimal().jinit_BasicDecimal_1(1600);
         this.decelerationBasicDecimal = ::BasicDecimal().jinit_BasicDecimal_1(::jint(-1000));
         ;
-        this.damageFloaters = null;
-        this.damageFloatersPaintableInterface = null;
-        this.healthBar = null;
+        ;
+        ;
+        ;
         ;
         ;
         this.resourceAnimation = ::NullIndexedAnimationFactory.getFactoryInstance_0().getInstance_1(0);
@@ -74,7 +74,7 @@
         ;
         ;
         this.resourceLoad = 0;
-        this.weaponRange = 0;
+        ;
         this.rtsLogHelper = ::RTSLayerLogHelper.getInstance_0();
         ;
         this.movementAngle = this.angleFactory.NOT_ANGLE;
@@ -190,7 +190,7 @@
             local geographicMapCompositeInterface = this.allBinaryGameLayerManagerP;
             local geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0];
             local tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0();
-            local totalCells = ::jint((::jint(sensorRange / tiledLayer.getCellHeight_0())) / 2);
+            local totalCells = ((::jint(sensorRange / tiledLayer.getCellHeight_0())) / 2);
             local geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory_0();
             local column = currentGeographicMapCellPosition.getColumn_0();
             local row = currentGeographicMapCellPosition.getRow_0();
@@ -317,7 +317,7 @@
         local sensorRange = ::jint(this.weaponRange * ::UnitLayer.staticGet_SENSOR_RANGE_MULTIPLIER());
         this.initSensorRangeAnimation = ::AdjustedCircleAnimation.createW_4(sensorRange, sensorRange, this.getWidth_0(), this.basicColorFactory.RED);
         this.getUnitWaypointBehavior_0().initRange_1(this.weaponRange);
-        this.fireTimeHelper.delay = (::jint(weaponProperties.getReloadTime_0()));
+        { let jso1 = this.fireTimeHelper; jso1.delay = (::jint(weaponProperties.getReloadTime_0())) };
     }
     
 
@@ -325,7 +325,7 @@
         if (!this.getHealthInterface_0().isAlive_0()) {
             if (this.isReadyForExplosion_0()) {
                 local currentFrame = this.destroyAnimationInterface.getFrame_0();
-                local size = ::jint(this.destroyAnimationInterface.getSize_0() - 1);
+                local size = (this.destroyAnimationInterface.getSize_0() - 1);
                 if ((currentFrame == size)) {
                     if (!this.getHealthInterface_0().isAlive_0()) {
                         this.setDestroyed_1(true);
@@ -350,7 +350,7 @@
 
     function teleportTo_1(geographicMapCellPosition) {
         local point = geographicMapCellPosition.getMidPoint_0();
-        this.setPosition_3((point.getX_0() - this.getHalfWidth_0()), (point.getY_0() - this.getHalfHeight_0()), this.z);
+        this.setPosition_3(::jint(point.getX_0() - this.getHalfWidth_0()), ::jint(point.getY_0() - this.getHalfHeight_0()), this.z);
     }
     
 
@@ -406,12 +406,12 @@
     
 
     function initInputProcessors_0() {
-        this.inputProcessorArray[::Canvas.staticGet_RIGHT()] = ::SpecialRightGameInputProcessor().jinit_SpecialRightGameInputProcessor_1(this);
-        this.inputProcessorArray[::Canvas.staticGet_LEFT()] = ::SpecialLeftGameInputProcessor().jinit_SpecialLeftGameInputProcessor_1(this);
-        this.inputProcessorArray[::Canvas.staticGet_KEY_NUM0()] = ::SpecialFireGameInputProcessor().jinit_SpecialFireGameInputProcessor_1(this);
-        this.inputProcessorArray[::Canvas.staticGet_KEY_POUND()] = this.inputProcessorArray[::Canvas.staticGet_KEY_NUM0()];
-        this.inputProcessorArray[::Canvas.staticGet_DOWN()] = ::SpecialDownGameInputProcessor().jinit_SpecialDownGameInputProcessor_1(this);
-        this.inputProcessorArray[::Canvas.staticGet_UP()] = ::SpecialUpGameInputProcessor().jinit_SpecialUpGameInputProcessor_1(this);
+        { let jix1 = ::Canvas.staticGet_RIGHT(); this.inputProcessorArray[jix1] = ::SpecialRightGameInputProcessor().jinit_SpecialRightGameInputProcessor_1(this) };
+        { let jix1 = ::Canvas.staticGet_LEFT(); this.inputProcessorArray[jix1] = ::SpecialLeftGameInputProcessor().jinit_SpecialLeftGameInputProcessor_1(this) };
+        { let jix1 = ::Canvas.staticGet_KEY_NUM0(); this.inputProcessorArray[jix1] = ::SpecialFireGameInputProcessor().jinit_SpecialFireGameInputProcessor_1(this) };
+        { let jix1 = ::Canvas.staticGet_KEY_POUND(); this.inputProcessorArray[jix1] = this.inputProcessorArray[::Canvas.staticGet_KEY_NUM0()] };
+        { let jix1 = ::Canvas.staticGet_DOWN(); this.inputProcessorArray[jix1] = ::SpecialDownGameInputProcessor().jinit_SpecialDownGameInputProcessor_1(this) };
+        { let jix1 = ::Canvas.staticGet_UP(); this.inputProcessorArray[jix1] = ::SpecialUpGameInputProcessor().jinit_SpecialUpGameInputProcessor_1(this) };
         ::AdvancedRTSGameLayer.initInputProcessors_0.call(this);
     }
     
@@ -438,7 +438,7 @@
     function fireAll_1(layerManager) {
         local angleInfo = this.rotationAnimationInterfaceP.getAngleInfoP_0();
         local angle = ::jint(((angleInfo.getAngle_0() + this.slightAngle)));
-        this.hashtable.put_2(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(1), ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(::AngleFactory.getInstance_0().getAt_1(angle).getValue_0()));
+        this.hashtable.put_2(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(1), ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(::jint(::AngleFactory.getInstance_0().getAt_1(angle).getValue_0())));
         local salvoInterface = this.getPartInterfaceArray_0()[0];
         salvoInterface.process_3(layerManager, ::jshort(angle), ::jshort(90));
     }
@@ -467,8 +467,8 @@
         local waypointBehaviorBase = this.waypointBehaviorBase;
         local nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition_0();
         local point = nextUnvisitedPathGeographicMapCellPosition.getMidPoint_0();
-        local dx = (((this.getXP_0() + this.getHalfWidth_0())) - point.getX_0());
-        local dy = (((this.getYP_0() + this.getHalfHeight_0())) - point.getY_0());
+        local dx = ::jint((::jint(this.getXP_0() + this.getHalfWidth_0())) - point.getX_0());
+        local dy = ::jint((::jint(this.getYP_0() + this.getHalfHeight_0())) - point.getY_0());
         this.rtsLogHelper.trackTo_5(this, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason);
         this.trackToDXY_2(dx, dy);
     }
@@ -487,16 +487,16 @@
         if ((this.getUnitWaypointBehavior_0().getSensorAction_0() == ::SensorActionFactory.getInstance_0().EVADE)) {
             this.rtsLogHelper.evade_1(this);
             evading = true;
-            targetAngle = ::jint(targetAngle + 180);
+            targetAngle += (targetAngle <= 2147483467 ? 180 : 180 - 4294967296);
         }
         local angleInfo = this.rotationAnimationInterfaceP.getAngleInfoP_0();
-        local angle = ::FrameUtil.getInstance_0().adjustAngleToFrameAngle_1((angleInfo.getAngle_0() - 270));
+        local angle = ::FrameUtil.getInstance_0().adjustAngleToFrameAngle_1(::jint(::jint(angleInfo.getAngle_0()) - 270));
         this.rtsLogHelper.turnTo_8(this, dx, dy, angleInfo, angle, this.movementAngle, evading, targetAngle);
         local gameKeyEventFactory = ::GameKeyEventFactory.getInstance_0();
         if (((dx == 0) && (dy == 0))) {
             this.rtsLogHelper.doneMoving_1(this);
             return true;
-        } else if (((this.movementAngle.getValue_0()) == angle)) {
+        } else if (((::jint(this.movementAngle.getValue_0())) == angle)) {
             if (((dx > 0) && (this.movementAngle == this.angleFactory.LEFT))) {
                 this.rtsLogHelper.movingLeft_1(this);
                 return false;
@@ -531,7 +531,7 @@
                         this.handleDeltalY_2(dx, dy);
                     }
                 }
-                local deltaAngle2 = ::jint(this.movementAngle.getValue_0() - angle);
+                local deltaAngle2 = (this.movementAngle.getValue_0() - angle);
                 if ((deltaAngle2 > 0)) {
                     this.rtsLogHelper.rotateRight_1(this);
                     this.getGameKeyEventList_0().add_1(gameKeyEventFactory.getInstanceForKey_2(this, ::Canvas.staticGet_RIGHT()));

@@ -81,7 +81,7 @@
             stringBuffer.appendint_1(index);
             stringBuffer.append_1(commonSeps.BRACKET_CLOSE);
             hashMap.put_2(::jcall(stringBuffer, "toString_0"), value);
-            index++;
+            index += (index != 2147483647 ? 1 : -4294967295);
         }
         return hashMap;
     }

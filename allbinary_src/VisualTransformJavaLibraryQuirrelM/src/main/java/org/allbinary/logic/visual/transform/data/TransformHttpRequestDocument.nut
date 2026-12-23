@@ -27,8 +27,8 @@
     function initFields_TransformHttpRequestDocument() {
         this.logUtil = ::LogUtil.getInstance_0();
         this.commonStrings = ::CommonStrings.getInstance_0();
-        this.baseNode = null;
-        this.document = null;
+        ;
+        ;
     }
     function staticGet_language() {
         if (!("TransformHttpRequestDocument.language" in ::jstatic)) {

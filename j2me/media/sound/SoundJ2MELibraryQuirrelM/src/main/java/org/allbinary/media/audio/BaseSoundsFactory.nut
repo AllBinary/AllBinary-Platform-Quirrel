@@ -22,7 +22,7 @@
     initialized = false;
 
     function initFields_BaseSoundsFactory() {
-        this.initialized = false;
+        ;
     }
 
     function jinit_BaseSoundsFactory_0() {
