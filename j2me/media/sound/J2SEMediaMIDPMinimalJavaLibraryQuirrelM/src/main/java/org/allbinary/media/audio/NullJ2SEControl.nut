@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio
 
-::NullJ2SEControl <- class(::Control) {
+::NullJ2SEControl <- class(::SampledControl) {
     static jclassname = "NullJ2SEControl";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
@@ -25,7 +25,7 @@
     
 
     function jinit_NullJ2SEControl_1(type_) {
-        ::Control.jinit_Control_1.call(this, type_);
+        ::SampledControl.jinit_SampledControl_1.call(this, type_);
         this.initFields_NullJ2SEControl();
         return this;
     }
