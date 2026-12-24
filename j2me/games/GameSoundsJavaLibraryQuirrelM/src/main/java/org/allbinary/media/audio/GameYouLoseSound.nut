@@ -20,23 +20,33 @@
     static jclassname = "GameYouLoseSound";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameYouLoseSound"];
 
     function initFields_GameYouLoseSound() {
     }
     function staticGet_soundInterface() {
-        if (!("GameYouLoseSound.soundInterface" in ::jstatic)) {
-            ::jstatic["GameYouLoseSound.soundInterface"] <- null;
-            ::jstatic["GameYouLoseSound.soundInterface"] <- ::GameYouLoseSound().jinit_GameYouLoseSound_0();
+        if (::GameYouLoseSound.jclinitstate[0] != 3) {
+            ::jclinit(::GameYouLoseSound);
+            if (!("GameYouLoseSound.soundInterface" in ::jstatic)) {
+                ::jstatic["GameYouLoseSound.soundInterface"] <- null;
+                ::jstatic["GameYouLoseSound.soundInterface"] <- ::GameYouLoseSound().jinit_GameYouLoseSound_0();
+            }
         }
         return ::jstatic["GameYouLoseSound.soundInterface"];
     }
     function staticSet_soundInterface(value) {
+        if (::GameYouLoseSound.jclinitstate[0] != 3) ::jclinit(::GameYouLoseSound);
         ::jstatic["GameYouLoseSound.soundInterface"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameYouLoseSound, ["soundInterface"]);
+    }
     
 
     function jinit_GameYouLoseSound_0() {
+        if (::GameYouLoseSound.jclinitstate[0] != 3) ::jclinit(::GameYouLoseSound);
         ::CompositeSound.jinit_CompositeSound_1.call(this, "resource:/wav/youlose.wav");
         this.initFields_GameYouLoseSound();
         return this;

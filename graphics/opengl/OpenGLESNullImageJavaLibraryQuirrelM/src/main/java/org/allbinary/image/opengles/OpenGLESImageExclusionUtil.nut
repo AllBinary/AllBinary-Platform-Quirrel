@@ -19,6 +19,7 @@
     static jclassname = "OpenGLESImageExclusionUtil";
     static jpackage = "org.allbinary.image.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLESImageExclusionUtil"];
     list = null;
 
     function initFields_OpenGLESImageExclusionUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_OpenGLESImageExclusionUtil_0() {
+        if (::OpenGLESImageExclusionUtil.jclinitstate[0] != 3) ::jclinit(::OpenGLESImageExclusionUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OpenGLESImageExclusionUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("OpenGLESImageExclusionUtil.instance" in ::jstatic)) {
-            ::jstatic["OpenGLESImageExclusionUtil.instance"] <- null;
-            ::jstatic["OpenGLESImageExclusionUtil.instance"] <- ::OpenGLESImageExclusionUtil().jinit_OpenGLESImageExclusionUtil_0();
+        if (::OpenGLESImageExclusionUtil.jclinitstate[0] != 3) {
+            ::jclinit(::OpenGLESImageExclusionUtil);
+            if (!("OpenGLESImageExclusionUtil.instance" in ::jstatic)) {
+                ::jstatic["OpenGLESImageExclusionUtil.instance"] <- null;
+                ::jstatic["OpenGLESImageExclusionUtil.instance"] <- ::OpenGLESImageExclusionUtil().jinit_OpenGLESImageExclusionUtil_0();
+            }
         }
         return ::jstatic["OpenGLESImageExclusionUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLESImageExclusionUtil.jclinitstate[0] != 3) ::jclinit(::OpenGLESImageExclusionUtil);
         ::jstatic["OpenGLESImageExclusionUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OpenGLESImageExclusionUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

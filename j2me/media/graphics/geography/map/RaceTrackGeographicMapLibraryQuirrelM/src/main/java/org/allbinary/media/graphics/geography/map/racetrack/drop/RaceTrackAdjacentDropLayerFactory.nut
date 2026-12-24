@@ -19,6 +19,7 @@
     static jclassname = "RaceTrackAdjacentDropLayerFactory";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack.drop";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RaceTrackAdjacentDropLayerFactory"];
     list = null;
     basicArrayListUtil = null;
 
@@ -27,19 +28,28 @@
         this.basicArrayListUtil = ::BasicArrayListUtil.getInstance_0();
     }
     function staticGet_DROP_LAYER_FACTORY() {
-        if (!("RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY" in ::jstatic)) {
-            ::jstatic["RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY"] <- null;
-            ::jstatic["RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY"] <- ::RaceTrackAdjacentDropLayerFactory().jinit_RaceTrackAdjacentDropLayerFactory_0();
+        if (::RaceTrackAdjacentDropLayerFactory.jclinitstate[0] != 3) {
+            ::jclinit(::RaceTrackAdjacentDropLayerFactory);
+            if (!("RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY" in ::jstatic)) {
+                ::jstatic["RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY"] <- null;
+                ::jstatic["RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY"] <- ::RaceTrackAdjacentDropLayerFactory().jinit_RaceTrackAdjacentDropLayerFactory_0();
+            }
         }
         return ::jstatic["RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY"];
     }
     function staticSet_DROP_LAYER_FACTORY(value) {
+        if (::RaceTrackAdjacentDropLayerFactory.jclinitstate[0] != 3) ::jclinit(::RaceTrackAdjacentDropLayerFactory);
         ::jstatic["RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RaceTrackAdjacentDropLayerFactory, ["DROP_LAYER_FACTORY"]);
+    }
     
 
     function jinit_RaceTrackAdjacentDropLayerFactory_0() {
+        if (::RaceTrackAdjacentDropLayerFactory.jclinitstate[0] != 3) ::jclinit(::RaceTrackAdjacentDropLayerFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RaceTrackAdjacentDropLayerFactory();
         return this;

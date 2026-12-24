@@ -19,26 +19,36 @@
     static jclassname = "LicenseUtil";
     static jpackage = "org.allbinary.logic.system.security.licensing";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LicenseUtil"];
 
     function initFields_LicenseUtil() {
     }
 
     function jinit_LicenseUtil_0() {
+        if (::LicenseUtil.jclinitstate[0] != 3) ::jclinit(::LicenseUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LicenseUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("LicenseUtil.instance" in ::jstatic)) {
-            ::jstatic["LicenseUtil.instance"] <- null;
-            ::jstatic["LicenseUtil.instance"] <- ::LicenseUtil().jinit_LicenseUtil_0();
+        if (::LicenseUtil.jclinitstate[0] != 3) {
+            ::jclinit(::LicenseUtil);
+            if (!("LicenseUtil.instance" in ::jstatic)) {
+                ::jstatic["LicenseUtil.instance"] <- null;
+                ::jstatic["LicenseUtil.instance"] <- ::LicenseUtil().jinit_LicenseUtil_0();
+            }
         }
         return ::jstatic["LicenseUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LicenseUtil.jclinitstate[0] != 3) ::jclinit(::LicenseUtil);
         ::jstatic["LicenseUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LicenseUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

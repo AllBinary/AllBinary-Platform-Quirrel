@@ -20,6 +20,7 @@
     static jclassname = "PathUtil";
     static jpackage = "org.allbinary.logic.io.path";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PathUtil"];
     abPathData = null;
     filePathData = null;
 
@@ -28,16 +29,24 @@
         this.filePathData = ::FilePathData.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("PathUtil.instance" in ::jstatic)) {
-            ::jstatic["PathUtil.instance"] <- null;
-            ::jstatic["PathUtil.instance"] <- ::PathUtil().jinit_PathUtil_0();
+        if (::PathUtil.jclinitstate[0] != 3) {
+            ::jclinit(::PathUtil);
+            if (!("PathUtil.instance" in ::jstatic)) {
+                ::jstatic["PathUtil.instance"] <- null;
+                ::jstatic["PathUtil.instance"] <- ::PathUtil().jinit_PathUtil_0();
+            }
         }
         return ::jstatic["PathUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::PathUtil.jclinitstate[0] != 3) ::jclinit(::PathUtil);
         ::jstatic["PathUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PathUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -46,6 +55,7 @@
     
 
     function jinit_PathUtil_0() {
+        if (::PathUtil.jclinitstate[0] != 3) ::jclinit(::PathUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PathUtil();
         return this;

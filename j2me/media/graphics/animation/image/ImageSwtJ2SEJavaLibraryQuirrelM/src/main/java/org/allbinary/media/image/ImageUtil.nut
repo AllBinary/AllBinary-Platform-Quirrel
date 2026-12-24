@@ -19,6 +19,7 @@
     static jclassname = "ImageUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageUtil"];
     logUtil = null;
     commonStrings = null;
     commonSeps = null;
@@ -33,16 +34,24 @@
         this.CREATE_BUFFERED_IMAGE = "createBufferedImage";
     }
     function staticGet_instance() {
-        if (!("ImageUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageUtil.instance"] <- null;
-            ::jstatic["ImageUtil.instance"] <- ::ImageUtil().jinit_ImageUtil_0();
+        if (::ImageUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImageUtil);
+            if (!("ImageUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageUtil.instance"] <- null;
+                ::jstatic["ImageUtil.instance"] <- ::ImageUtil().jinit_ImageUtil_0();
+            }
         }
         return ::jstatic["ImageUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageUtil.jclinitstate[0] != 3) ::jclinit(::ImageUtil);
         ::jstatic["ImageUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@
     
 
     function jinit_ImageUtil_0() {
+        if (::ImageUtil.jclinitstate[0] != 3) ::jclinit(::ImageUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageUtil();
         try {

@@ -19,6 +19,7 @@
     static jclassname = "VectorRotationGenerator";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "VectorRotationGenerator"];
     logUtil = null;
     vectorAnimationUtil = null;
     angleFactory = null;
@@ -29,16 +30,24 @@
         this.angleFactory = ::AngleFactory.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("VectorRotationGenerator.instance" in ::jstatic)) {
-            ::jstatic["VectorRotationGenerator.instance"] <- null;
-            ::jstatic["VectorRotationGenerator.instance"] <- ::VectorRotationGenerator().jinit_VectorRotationGenerator_0();
+        if (::VectorRotationGenerator.jclinitstate[0] != 3) {
+            ::jclinit(::VectorRotationGenerator);
+            if (!("VectorRotationGenerator.instance" in ::jstatic)) {
+                ::jstatic["VectorRotationGenerator.instance"] <- null;
+                ::jstatic["VectorRotationGenerator.instance"] <- ::VectorRotationGenerator().jinit_VectorRotationGenerator_0();
+            }
         }
         return ::jstatic["VectorRotationGenerator.instance"];
     }
     function staticSet_instance(value) {
+        if (::VectorRotationGenerator.jclinitstate[0] != 3) ::jclinit(::VectorRotationGenerator);
         ::jstatic["VectorRotationGenerator.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VectorRotationGenerator, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_VectorRotationGenerator_0() {
+        if (::VectorRotationGenerator.jclinitstate[0] != 3) ::jclinit(::VectorRotationGenerator);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_VectorRotationGenerator();
         return this;

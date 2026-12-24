@@ -19,20 +19,29 @@
     static jclassname = "NoPlayerGameInput";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NoPlayerGameInput"];
 
     function initFields_NoPlayerGameInput() {
     }
     function staticGet_SINGLETON() {
-        if (!("NoPlayerGameInput.SINGLETON" in ::jstatic)) {
-            ::jstatic["NoPlayerGameInput.SINGLETON"] <- null;
-            ::jstatic["NoPlayerGameInput.SINGLETON"] <- ::NoPlayerGameInput().jinit_NoPlayerGameInput_0();
+        if (::NoPlayerGameInput.jclinitstate[0] != 3) {
+            ::jclinit(::NoPlayerGameInput);
+            if (!("NoPlayerGameInput.SINGLETON" in ::jstatic)) {
+                ::jstatic["NoPlayerGameInput.SINGLETON"] <- null;
+                ::jstatic["NoPlayerGameInput.SINGLETON"] <- ::NoPlayerGameInput().jinit_NoPlayerGameInput_0();
+            }
         }
         return ::jstatic["NoPlayerGameInput.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::NoPlayerGameInput.jclinitstate[0] != 3) ::jclinit(::NoPlayerGameInput);
         ::jstatic["NoPlayerGameInput.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoPlayerGameInput, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_NoPlayerGameInput_0() {
+        if (::NoPlayerGameInput.jclinitstate[0] != 3) ::jclinit(::NoPlayerGameInput);
         ::PlayerGameInput.jinit_PlayerGameInput_3.call(this, ::BasicArrayListD().jinit_BasicArrayListD_0(), ::BasicArrayListD().jinit_BasicArrayListD_0(), ::jint(-1));
         this.initFields_NoPlayerGameInput();
         return this;

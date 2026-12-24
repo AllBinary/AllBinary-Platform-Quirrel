@@ -19,22 +19,31 @@
     static jclassname = "StoreTagWorkFlowFactory";
     static jpackage = "org.allbinary.logic.control.workflow";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StoreTagWorkFlowFactory"];
     logUtil = null;
 
     function initFields_StoreTagWorkFlowFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("StoreTagWorkFlowFactory.instance" in ::jstatic)) {
-            ::jstatic["StoreTagWorkFlowFactory.instance"] <- null;
-            ::jstatic["StoreTagWorkFlowFactory.instance"] <- ::StoreTagWorkFlowFactory().jinit_StoreTagWorkFlowFactory_0();
+        if (::StoreTagWorkFlowFactory.jclinitstate[0] != 3) {
+            ::jclinit(::StoreTagWorkFlowFactory);
+            if (!("StoreTagWorkFlowFactory.instance" in ::jstatic)) {
+                ::jstatic["StoreTagWorkFlowFactory.instance"] <- null;
+                ::jstatic["StoreTagWorkFlowFactory.instance"] <- ::StoreTagWorkFlowFactory().jinit_StoreTagWorkFlowFactory_0();
+            }
         }
         return ::jstatic["StoreTagWorkFlowFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::StoreTagWorkFlowFactory.jclinitstate[0] != 3) ::jclinit(::StoreTagWorkFlowFactory);
         ::jstatic["StoreTagWorkFlowFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StoreTagWorkFlowFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_StoreTagWorkFlowFactory_0() {
+        if (::StoreTagWorkFlowFactory.jclinitstate[0] != 3) ::jclinit(::StoreTagWorkFlowFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StoreTagWorkFlowFactory();
         return this;

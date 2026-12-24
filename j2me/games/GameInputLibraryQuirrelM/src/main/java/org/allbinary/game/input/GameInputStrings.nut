@@ -19,6 +19,7 @@
     static jclassname = "GameInputStrings";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameInputStrings"];
     PROCESS_INPUT = null;
     KEY_PRESSED = null;
     KEY_RELEASED = null;
@@ -56,21 +57,30 @@
     }
 
     function jinit_GameInputStrings_0() {
+        if (::GameInputStrings.jclinitstate[0] != 3) ::jclinit(::GameInputStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameInputStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameInputStrings.instance" in ::jstatic)) {
-            ::jstatic["GameInputStrings.instance"] <- null;
-            ::jstatic["GameInputStrings.instance"] <- ::GameInputStrings().jinit_GameInputStrings_0();
+        if (::GameInputStrings.jclinitstate[0] != 3) {
+            ::jclinit(::GameInputStrings);
+            if (!("GameInputStrings.instance" in ::jstatic)) {
+                ::jstatic["GameInputStrings.instance"] <- null;
+                ::jstatic["GameInputStrings.instance"] <- ::GameInputStrings().jinit_GameInputStrings_0();
+            }
         }
         return ::jstatic["GameInputStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameInputStrings.jclinitstate[0] != 3) ::jclinit(::GameInputStrings);
         ::jstatic["GameInputStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameInputStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

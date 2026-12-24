@@ -19,6 +19,7 @@
     static jclassname = "InputRobotFactory";
     static jpackage = "org.allbinary.input.automation.robot";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InputRobotFactory"];
     logUtil = null;
     commonStrings = null;
     hashtable = null;
@@ -31,16 +32,24 @@
         ;
     }
     function staticGet_inputRobotFactory() {
-        if (!("InputRobotFactory.inputRobotFactory" in ::jstatic)) {
-            ::jstatic["InputRobotFactory.inputRobotFactory"] <- null;
-            ::jstatic["InputRobotFactory.inputRobotFactory"] <- ::InputRobotFactory().jinit_InputRobotFactory_0();
+        if (::InputRobotFactory.jclinitstate[0] != 3) {
+            ::jclinit(::InputRobotFactory);
+            if (!("InputRobotFactory.inputRobotFactory" in ::jstatic)) {
+                ::jstatic["InputRobotFactory.inputRobotFactory"] <- null;
+                ::jstatic["InputRobotFactory.inputRobotFactory"] <- ::InputRobotFactory().jinit_InputRobotFactory_0();
+            }
         }
         return ::jstatic["InputRobotFactory.inputRobotFactory"];
     }
     function staticSet_inputRobotFactory(value) {
+        if (::InputRobotFactory.jclinitstate[0] != 3) ::jclinit(::InputRobotFactory);
         ::jstatic["InputRobotFactory.inputRobotFactory"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InputRobotFactory, ["inputRobotFactory"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_InputRobotFactory_0() {
+        if (::InputRobotFactory.jclinitstate[0] != 3) ::jclinit(::InputRobotFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InputRobotFactory();
         try {
@@ -111,6 +121,7 @@
     
 
     function loadLibraries_1(collection) {
+        if (::InputRobotFactory.jclinitstate[0] != 3) ::jclinit(::InputRobotFactory);
         local logUtil = ::LogUtil.getInstance_0();
         logUtil.putF_3("Loading Libraries", "InputRobotFactory", "loadLibraries");
         local iterator = collection.iterator_0();
@@ -121,6 +132,7 @@
     
 
     function loadLibrary_1(inputRobotInterface) {
+        if (::InputRobotFactory.jclinitstate[0] != 3) ::jclinit(::InputRobotFactory);
         local logUtil = ::LogUtil.getInstance_0();
         if (::InterfaceUtil.isImplemented_2("org.allbinary.logic.system.loader.SecuredNativeLibraryInterface", inputRobotInterface)) {
             logUtil.putF_3(("Loading Library: " + ::jcall(inputRobotInterface, "getName_0")), "InputRobotFactory", "loadLibraries");

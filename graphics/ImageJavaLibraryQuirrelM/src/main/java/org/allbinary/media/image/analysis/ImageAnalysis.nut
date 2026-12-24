@@ -19,22 +19,31 @@
     static jclassname = "ImageAnalysis";
     static jpackage = "org.allbinary.media.image.analysis";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageAnalysis"];
     logUtil = null;
 
     function initFields_ImageAnalysis() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("ImageAnalysis.instance" in ::jstatic)) {
-            ::jstatic["ImageAnalysis.instance"] <- null;
-            ::jstatic["ImageAnalysis.instance"] <- ::ImageAnalysis().jinit_ImageAnalysis_0();
+        if (::ImageAnalysis.jclinitstate[0] != 3) {
+            ::jclinit(::ImageAnalysis);
+            if (!("ImageAnalysis.instance" in ::jstatic)) {
+                ::jstatic["ImageAnalysis.instance"] <- null;
+                ::jstatic["ImageAnalysis.instance"] <- ::ImageAnalysis().jinit_ImageAnalysis_0();
+            }
         }
         return ::jstatic["ImageAnalysis.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageAnalysis.jclinitstate[0] != 3) ::jclinit(::ImageAnalysis);
         ::jstatic["ImageAnalysis.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageAnalysis, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_ImageAnalysis_0() {
+        if (::ImageAnalysis.jclinitstate[0] != 3) ::jclinit(::ImageAnalysis);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageAnalysis();
         return this;
@@ -63,6 +73,7 @@
 
     // jquirrel overload: BufferedImage ColorRangeInterface
     function process_2_jo2(bufferedImage, colorRangeInterface) {
+        if (::ImageAnalysis.jclinitstate[0] != 3) ::jclinit(::ImageAnalysis);
         local imageAnalysisResults = ::ImageAnalysisResults().jinit_ImageAnalysisResults_0();
         local redTotal = 0;
         local greenTotal = 0;
@@ -95,6 +106,7 @@
     
 
     function processColorRangeResults_3(imageAnalysisResults, colorRangeInterface, color) {
+        if (::ImageAnalysis.jclinitstate[0] != 3) ::jclinit(::ImageAnalysis);
         if (colorRangeInterface.isInRange_1(color)) {
             imageAnalysisResults.getImageColorRangeResults_0().addMatchingPixelsChecked_0();
         } else {
@@ -104,6 +116,7 @@
     
 
     function processImageColorResults_3(imageColorResults, colorRangeInterface, color) {
+        if (::ImageAnalysis.jclinitstate[0] != 3) ::jclinit(::ImageAnalysis);
         if ((color.getRed_0() < imageColorResults.getColorRange_0().getMinRed_0())) {
             imageColorResults.getColorRange_0().setMinRed_1(color.getRed_0());
         }

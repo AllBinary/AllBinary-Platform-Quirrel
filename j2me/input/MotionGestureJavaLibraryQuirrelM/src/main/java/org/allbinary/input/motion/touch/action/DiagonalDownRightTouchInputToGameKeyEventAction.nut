@@ -19,23 +19,33 @@
     static jclassname = "DiagonalDownRightTouchInputToGameKeyEventAction";
     static jpackage = "org.allbinary.input.motion.touch.action";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DiagonalDownRightTouchInputToGameKeyEventAction"];
 
     function initFields_DiagonalDownRightTouchInputToGameKeyEventAction() {
     }
     function staticGet_instance() {
-        if (!("DiagonalDownRightTouchInputToGameKeyEventAction.instance" in ::jstatic)) {
-            ::jstatic["DiagonalDownRightTouchInputToGameKeyEventAction.instance"] <- null;
-            ::jstatic["DiagonalDownRightTouchInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::DiagonalDownRightTouchInputToGameKeyEventAction.jclinitstate[0] != 3) {
+            ::jclinit(::DiagonalDownRightTouchInputToGameKeyEventAction);
+            if (!("DiagonalDownRightTouchInputToGameKeyEventAction.instance" in ::jstatic)) {
+                ::jstatic["DiagonalDownRightTouchInputToGameKeyEventAction.instance"] <- null;
+                ::jstatic["DiagonalDownRightTouchInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["DiagonalDownRightTouchInputToGameKeyEventAction.instance"];
     }
     function staticSet_instance(value) {
+        if (::DiagonalDownRightTouchInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::DiagonalDownRightTouchInputToGameKeyEventAction);
         ::jstatic["DiagonalDownRightTouchInputToGameKeyEventAction.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DiagonalDownRightTouchInputToGameKeyEventAction, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::DiagonalDownRightTouchInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::DiagonalDownRightTouchInputToGameKeyEventAction);
         if ((::DiagonalDownRightTouchInputToGameKeyEventAction.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::DiagonalDownRightTouchInputToGameKeyEventAction.staticSet_instance(::DiagonalDownRightTouchInputToGameKeyEventAction().jinit_DiagonalDownRightTouchInputToGameKeyEventAction_0());
         }
@@ -44,6 +54,7 @@
     
 
     function jinit_DiagonalDownRightTouchInputToGameKeyEventAction_0() {
+        if (::DiagonalDownRightTouchInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::DiagonalDownRightTouchInputToGameKeyEventAction);
         ::GameKeyCompleteMotionGestureInputEvent.jinit_GameKeyCompleteMotionGestureInputEvent_3.call(this, "Diagonal Down Right Action", ::TouchMotionGestureFactory.getInstance_0().DIAGONAL_DOWN_RIGHT, ::PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0());
         this.initFields_DiagonalDownRightTouchInputToGameKeyEventAction();
         return this;

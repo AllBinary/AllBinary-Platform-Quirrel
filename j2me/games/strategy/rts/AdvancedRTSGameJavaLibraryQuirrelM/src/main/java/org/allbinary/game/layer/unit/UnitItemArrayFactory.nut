@@ -19,6 +19,7 @@
     static jclassname = "UnitItemArrayFactory";
     static jpackage = "org.allbinary.game.layer.unit";
     static jinterfaces = " ItemArraySingletonFactoryInterface ";
+    static jclinitstate = [0, "UnitItemArrayFactory"];
     commonSeps = null;
     basicColor = null;
     resources = null;
@@ -29,19 +30,28 @@
         ;
     }
     function staticGet_ITEMS() {
-        if (!("UnitItemArrayFactory.ITEMS" in ::jstatic)) {
-            ::jstatic["UnitItemArrayFactory.ITEMS"] <- null;
-            ::jstatic["UnitItemArrayFactory.ITEMS"] <- ::CustomItemUtil.getInstance_0().CUSTOM_ITEM_ARRAY;
+        if (::UnitItemArrayFactory.jclinitstate[0] != 3) {
+            ::jclinit(::UnitItemArrayFactory);
+            if (!("UnitItemArrayFactory.ITEMS" in ::jstatic)) {
+                ::jstatic["UnitItemArrayFactory.ITEMS"] <- null;
+                ::jstatic["UnitItemArrayFactory.ITEMS"] <- ::CustomItemUtil.getInstance_0().CUSTOM_ITEM_ARRAY;
+            }
         }
         return ::jstatic["UnitItemArrayFactory.ITEMS"];
     }
     function staticSet_ITEMS(value) {
+        if (::UnitItemArrayFactory.jclinitstate[0] != 3) ::jclinit(::UnitItemArrayFactory);
         ::jstatic["UnitItemArrayFactory.ITEMS"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UnitItemArrayFactory, ["ITEMS"]);
+    }
     
 
     function jinit_UnitItemArrayFactory_1(resources) {
+        if (::UnitItemArrayFactory.jclinitstate[0] != 3) ::jclinit(::UnitItemArrayFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_UnitItemArrayFactory();
         this.resources = resources;

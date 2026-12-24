@@ -19,26 +19,36 @@
     static jclassname = "LoadedShaderManager";
     static jpackage = "org.allbinary.graphics.opengles.shader";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LoadedShaderManager"];
 
     function initFields_LoadedShaderManager() {
     }
 
     function jinit_LoadedShaderManager_0() {
+        if (::LoadedShaderManager.jclinitstate[0] != 3) ::jclinit(::LoadedShaderManager);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LoadedShaderManager();
         return this;
     }
     function staticGet_instance() {
-        if (!("LoadedShaderManager.instance" in ::jstatic)) {
-            ::jstatic["LoadedShaderManager.instance"] <- null;
-            ::jstatic["LoadedShaderManager.instance"] <- ::ShaderManager().jinit_ShaderManager_2(::jint(-1), ::jint(-1));
+        if (::LoadedShaderManager.jclinitstate[0] != 3) {
+            ::jclinit(::LoadedShaderManager);
+            if (!("LoadedShaderManager.instance" in ::jstatic)) {
+                ::jstatic["LoadedShaderManager.instance"] <- null;
+                ::jstatic["LoadedShaderManager.instance"] <- ::ShaderManager().jinit_ShaderManager_2(::jint(-1), ::jint(-1));
+            }
         }
         return ::jstatic["LoadedShaderManager.instance"];
     }
     function staticSet_instance(value) {
+        if (::LoadedShaderManager.jclinitstate[0] != 3) ::jclinit(::LoadedShaderManager);
         ::jstatic["LoadedShaderManager.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LoadedShaderManager, ["instance"]);
+    }
     
 
     function getInstance_0() {

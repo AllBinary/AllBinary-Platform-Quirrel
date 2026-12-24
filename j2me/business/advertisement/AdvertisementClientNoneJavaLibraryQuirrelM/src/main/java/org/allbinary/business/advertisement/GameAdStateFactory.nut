@@ -5,6 +5,7 @@
     static jclassname = "GameAdStateFactory";
     static jpackage = "org.allbinary.business.advertisement";
     static jinterfaces = " GameAdStateFactoryInterface ";
+    static jclinitstate = [0, "GameAdStateFactory"];
     gameAdStateArray = null;
     gameAdState = null;
 
@@ -14,21 +15,30 @@
     }
 
     function jinit_GameAdStateFactory_0() {
+        if (::GameAdStateFactory.jclinitstate[0] != 3) ::jclinit(::GameAdStateFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameAdStateFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameAdStateFactory.instance" in ::jstatic)) {
-            ::jstatic["GameAdStateFactory.instance"] <- null;
-            ::jstatic["GameAdStateFactory.instance"] <- ::GameAdStateFactory().jinit_GameAdStateFactory_0();
+        if (::GameAdStateFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameAdStateFactory);
+            if (!("GameAdStateFactory.instance" in ::jstatic)) {
+                ::jstatic["GameAdStateFactory.instance"] <- null;
+                ::jstatic["GameAdStateFactory.instance"] <- ::GameAdStateFactory().jinit_GameAdStateFactory_0();
+            }
         }
         return ::jstatic["GameAdStateFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameAdStateFactory.jclinitstate[0] != 3) ::jclinit(::GameAdStateFactory);
         ::jstatic["GameAdStateFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameAdStateFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

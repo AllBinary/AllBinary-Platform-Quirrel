@@ -19,23 +19,33 @@
     static jclassname = "Unit1DecalGameResources";
     static jpackage = "org.allbinary.game.layer.unit";
     static jinterfaces = " ";
+    static jclinitstate = [0, "Unit1DecalGameResources"];
 
     function initFields_Unit1DecalGameResources() {
     }
     function staticGet_instance() {
-        if (!("Unit1DecalGameResources.instance" in ::jstatic)) {
-            ::jstatic["Unit1DecalGameResources.instance"] <- null;
-            ::jstatic["Unit1DecalGameResources.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::Unit1DecalGameResources.jclinitstate[0] != 3) {
+            ::jclinit(::Unit1DecalGameResources);
+            if (!("Unit1DecalGameResources.instance" in ::jstatic)) {
+                ::jstatic["Unit1DecalGameResources.instance"] <- null;
+                ::jstatic["Unit1DecalGameResources.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["Unit1DecalGameResources.instance"];
     }
     function staticSet_instance(value) {
+        if (::Unit1DecalGameResources.jclinitstate[0] != 3) ::jclinit(::Unit1DecalGameResources);
         ::jstatic["Unit1DecalGameResources.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Unit1DecalGameResources, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::Unit1DecalGameResources.jclinitstate[0] != 3) ::jclinit(::Unit1DecalGameResources);
         if ((::Unit1DecalGameResources.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::Unit1DecalGameResources.staticSet_instance(::Unit1DecalGameResources().jinit_Unit1DecalGameResources_0());
         }
@@ -44,6 +54,7 @@
     
 
     function jinit_Unit1DecalGameResources_0() {
+        if (::Unit1DecalGameResources.jclinitstate[0] != 3) ::jclinit(::Unit1DecalGameResources);
         ::BasicGameResources.jinit_BasicGameResources_0.call(this);
         this.initFields_Unit1DecalGameResources();
         local ROOT = "/unit_decal";

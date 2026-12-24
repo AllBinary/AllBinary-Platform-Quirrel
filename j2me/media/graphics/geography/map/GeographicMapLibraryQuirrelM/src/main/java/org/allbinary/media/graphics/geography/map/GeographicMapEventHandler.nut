@@ -19,22 +19,31 @@
     static jclassname = "GeographicMapEventHandler";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GeographicMapEventHandler"];
     list = null;
 
     function initFields_GeographicMapEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("GeographicMapEventHandler.instance" in ::jstatic)) {
-            ::jstatic["GeographicMapEventHandler.instance"] <- null;
-            ::jstatic["GeographicMapEventHandler.instance"] <- ::GeographicMapEventHandler().jinit_GeographicMapEventHandler_0();
+        if (::GeographicMapEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::GeographicMapEventHandler);
+            if (!("GeographicMapEventHandler.instance" in ::jstatic)) {
+                ::jstatic["GeographicMapEventHandler.instance"] <- null;
+                ::jstatic["GeographicMapEventHandler.instance"] <- ::GeographicMapEventHandler().jinit_GeographicMapEventHandler_0();
+            }
         }
         return ::jstatic["GeographicMapEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::GeographicMapEventHandler.jclinitstate[0] != 3) ::jclinit(::GeographicMapEventHandler);
         ::jstatic["GeographicMapEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GeographicMapEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_GeographicMapEventHandler_0() {
+        if (::GeographicMapEventHandler.jclinitstate[0] != 3) ::jclinit(::GeographicMapEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_GeographicMapEventHandler();
         return this;

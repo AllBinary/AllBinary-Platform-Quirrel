@@ -19,6 +19,7 @@
     static jclassname = "GameNotification";
     static jpackage = "org.allbinary.game.ag.layer.hud.basic.notification";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameNotification"];
     stringList = null;
     timeList = null;
     colorList = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_GameNotification_0() {
+        if (::GameNotification.jclinitstate[0] != 3) ::jclinit(::GameNotification);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameNotification();
         return this;
     }
     function staticGet_NULL_GAME_NOTIFICATION_EVENT() {
-        if (!("GameNotification.NULL_GAME_NOTIFICATION_EVENT" in ::jstatic)) {
-            ::jstatic["GameNotification.NULL_GAME_NOTIFICATION_EVENT"] <- null;
-            ::jstatic["GameNotification.NULL_GAME_NOTIFICATION_EVENT"] <- ::GameNotificationEvent().jinit_GameNotificationEvent_5(::NullUtil.getInstance_0().NULL_OBJECT, ::StringUtil.getInstance_0().EMPTY_STRING, 0, ::BasicColorFactory.getInstance_0().RED, ::BooleanFactory.getInstance_0().FALSE);
+        if (::GameNotification.jclinitstate[0] != 3) {
+            ::jclinit(::GameNotification);
+            if (!("GameNotification.NULL_GAME_NOTIFICATION_EVENT" in ::jstatic)) {
+                ::jstatic["GameNotification.NULL_GAME_NOTIFICATION_EVENT"] <- null;
+                ::jstatic["GameNotification.NULL_GAME_NOTIFICATION_EVENT"] <- ::GameNotificationEvent().jinit_GameNotificationEvent_5(::NullUtil.getInstance_0().NULL_OBJECT, ::StringUtil.getInstance_0().EMPTY_STRING, 0, ::BasicColorFactory.getInstance_0().RED, ::BooleanFactory.getInstance_0().FALSE);
+            }
         }
         return ::jstatic["GameNotification.NULL_GAME_NOTIFICATION_EVENT"];
     }
     function staticSet_NULL_GAME_NOTIFICATION_EVENT(value) {
+        if (::GameNotification.jclinitstate[0] != 3) ::jclinit(::GameNotification);
         ::jstatic["GameNotification.NULL_GAME_NOTIFICATION_EVENT"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameNotification, ["NULL_GAME_NOTIFICATION_EVENT"]);
+    }
     
 
     function add_3(string, seconds, basicColor) {

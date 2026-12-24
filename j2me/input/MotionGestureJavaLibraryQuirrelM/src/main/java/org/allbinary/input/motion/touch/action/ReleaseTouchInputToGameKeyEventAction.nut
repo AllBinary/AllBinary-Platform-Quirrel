@@ -19,25 +19,35 @@
     static jclassname = "ReleaseTouchInputToGameKeyEventAction";
     static jpackage = "org.allbinary.input.motion.touch.action";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ReleaseTouchInputToGameKeyEventAction"];
     NONE = null;
 
     function initFields_ReleaseTouchInputToGameKeyEventAction() {
         this.NONE = ::GameKeyFactory.getInstance_0().NONE;
     }
     function staticGet_instance() {
-        if (!("ReleaseTouchInputToGameKeyEventAction.instance" in ::jstatic)) {
-            ::jstatic["ReleaseTouchInputToGameKeyEventAction.instance"] <- null;
-            ::jstatic["ReleaseTouchInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::ReleaseTouchInputToGameKeyEventAction.jclinitstate[0] != 3) {
+            ::jclinit(::ReleaseTouchInputToGameKeyEventAction);
+            if (!("ReleaseTouchInputToGameKeyEventAction.instance" in ::jstatic)) {
+                ::jstatic["ReleaseTouchInputToGameKeyEventAction.instance"] <- null;
+                ::jstatic["ReleaseTouchInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["ReleaseTouchInputToGameKeyEventAction.instance"];
     }
     function staticSet_instance(value) {
+        if (::ReleaseTouchInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::ReleaseTouchInputToGameKeyEventAction);
         ::jstatic["ReleaseTouchInputToGameKeyEventAction.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ReleaseTouchInputToGameKeyEventAction, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::ReleaseTouchInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::ReleaseTouchInputToGameKeyEventAction);
         if ((::ReleaseTouchInputToGameKeyEventAction.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::ReleaseTouchInputToGameKeyEventAction.staticSet_instance(::ReleaseTouchInputToGameKeyEventAction().jinit_ReleaseTouchInputToGameKeyEventAction_0());
         }
@@ -46,6 +56,7 @@
     
 
     function jinit_ReleaseTouchInputToGameKeyEventAction_0() {
+        if (::ReleaseTouchInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::ReleaseTouchInputToGameKeyEventAction);
         ::GameKeyCompleteMotionGestureInputEvent.jinit_GameKeyCompleteMotionGestureInputEvent_3.call(this, "Release Action", ::TouchMotionGestureFactory.getInstance_0().RELEASED, ::PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0());
         this.initFields_ReleaseTouchInputToGameKeyEventAction();
         try {

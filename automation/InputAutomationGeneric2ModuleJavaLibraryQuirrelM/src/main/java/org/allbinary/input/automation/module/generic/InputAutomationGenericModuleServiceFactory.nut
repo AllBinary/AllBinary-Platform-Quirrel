@@ -19,25 +19,35 @@
     static jclassname = "InputAutomationGenericModuleServiceFactory";
     static jpackage = "org.allbinary.input.automation.module.generic";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InputAutomationGenericModuleServiceFactory"];
     logUtil = null;
 
     function initFields_InputAutomationGenericModuleServiceFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_inputAutomationGenericModuleServiceFactory() {
-        if (!("InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory" in ::jstatic)) {
-            ::jstatic["InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory"] <- null;
-            ::jstatic["InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory"] <- ::InputAutomationGenericModuleServiceFactory().jinit_InputAutomationGenericModuleServiceFactory_0();
+        if (::InputAutomationGenericModuleServiceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::InputAutomationGenericModuleServiceFactory);
+            if (!("InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory" in ::jstatic)) {
+                ::jstatic["InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory"] <- null;
+                ::jstatic["InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory"] <- ::InputAutomationGenericModuleServiceFactory().jinit_InputAutomationGenericModuleServiceFactory_0();
+            }
         }
         return ::jstatic["InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory"];
     }
     function staticSet_inputAutomationGenericModuleServiceFactory(value) {
+        if (::InputAutomationGenericModuleServiceFactory.jclinitstate[0] != 3) ::jclinit(::InputAutomationGenericModuleServiceFactory);
         ::jstatic["InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InputAutomationGenericModuleServiceFactory, ["inputAutomationGenericModuleServiceFactory"]);
+    }
     
 
     function jinit_InputAutomationGenericModuleServiceFactory_0() {
+        if (::InputAutomationGenericModuleServiceFactory.jclinitstate[0] != 3) ::jclinit(::InputAutomationGenericModuleServiceFactory);
         ::InputAutomationModuleServiceFactory.jinit_InputAutomationModuleServiceFactory_0.call(this);
         this.initFields_InputAutomationGenericModuleServiceFactory();
         try {

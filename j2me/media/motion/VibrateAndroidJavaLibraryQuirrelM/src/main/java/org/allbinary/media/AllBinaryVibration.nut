@@ -19,25 +19,35 @@
     static jclassname = "AllBinaryVibration";
     static jpackage = "org.allbinary.media";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AllBinaryVibration"];
     vibrator = null;
 
     function initFields_AllBinaryVibration() {
         this.vibrator = ::ResourceUtil.getInstance_0().getContext_0().getSystemService_1(::Context.staticGet_VIBRATOR_SERVICE());
     }
     function staticGet_VIBRATION() {
-        if (!("AllBinaryVibration.VIBRATION" in ::jstatic)) {
-            ::jstatic["AllBinaryVibration.VIBRATION"] <- null;
-            ::jstatic["AllBinaryVibration.VIBRATION"] <- ::AllBinaryNoVibration.staticGet_NO_VIBRATION();
+        if (::AllBinaryVibration.jclinitstate[0] != 3) {
+            ::jclinit(::AllBinaryVibration);
+            if (!("AllBinaryVibration.VIBRATION" in ::jstatic)) {
+                ::jstatic["AllBinaryVibration.VIBRATION"] <- null;
+                ::jstatic["AllBinaryVibration.VIBRATION"] <- ::AllBinaryNoVibration.staticGet_NO_VIBRATION();
+            }
         }
         return ::jstatic["AllBinaryVibration.VIBRATION"];
     }
     function staticSet_VIBRATION(value) {
+        if (::AllBinaryVibration.jclinitstate[0] != 3) ::jclinit(::AllBinaryVibration);
         ::jstatic["AllBinaryVibration.VIBRATION"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AllBinaryVibration, ["VIBRATION"]);
+    }
     
 
     function jinit_AllBinaryVibration_0() {
+        if (::AllBinaryVibration.jclinitstate[0] != 3) ::jclinit(::AllBinaryVibration);
         ::AllBinaryVibrationME.jinit_AllBinaryVibrationME_0.call(this);
         this.initFields_AllBinaryVibration();
         return this;
@@ -50,6 +60,7 @@
     
 
     function init_0() {
+        if (::AllBinaryVibration.jclinitstate[0] != 3) ::jclinit(::AllBinaryVibration);
         if ((::jcall(::GameConfigurationCentral.getInstance_0().VIBRATION.getValue_0(), "intValue_0") == 0)) {
             ::AllBinaryVibration.staticSet_VIBRATION(::AllBinaryNoVibration.staticGet_NO_VIBRATION());
         } else {

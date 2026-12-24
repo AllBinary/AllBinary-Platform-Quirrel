@@ -19,26 +19,36 @@
     static jclassname = "VectorUtil";
     static jpackage = "org.allbinary.logic";
     static jinterfaces = " ";
+    static jclinitstate = [0, "VectorUtil"];
 
     function initFields_VectorUtil() {
     }
 
     function jinit_VectorUtil_0() {
+        if (::VectorUtil.jclinitstate[0] != 3) ::jclinit(::VectorUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_VectorUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("VectorUtil.instance" in ::jstatic)) {
-            ::jstatic["VectorUtil.instance"] <- null;
-            ::jstatic["VectorUtil.instance"] <- ::VectorUtil().jinit_VectorUtil_0();
+        if (::VectorUtil.jclinitstate[0] != 3) {
+            ::jclinit(::VectorUtil);
+            if (!("VectorUtil.instance" in ::jstatic)) {
+                ::jstatic["VectorUtil.instance"] <- null;
+                ::jstatic["VectorUtil.instance"] <- ::VectorUtil().jinit_VectorUtil_0();
+            }
         }
         return ::jstatic["VectorUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::VectorUtil.jclinitstate[0] != 3) ::jclinit(::VectorUtil);
         ::jstatic["VectorUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VectorUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,20 +19,29 @@
     static jclassname = "SWTRunnableProcessor";
     static jpackage = "org.allbinary.emulator.swt";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SWTRunnableProcessor"];
 
     function initFields_SWTRunnableProcessor() {
     }
     function staticGet_instanceR() {
-        if (!("SWTRunnableProcessor.instanceR" in ::jstatic)) {
-            ::jstatic["SWTRunnableProcessor.instanceR"] <- null;
-            ::jstatic["SWTRunnableProcessor.instanceR"] <- ::SWTRunnableProcessor().jinit_SWTRunnableProcessor_0();
+        if (::SWTRunnableProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::SWTRunnableProcessor);
+            if (!("SWTRunnableProcessor.instanceR" in ::jstatic)) {
+                ::jstatic["SWTRunnableProcessor.instanceR"] <- null;
+                ::jstatic["SWTRunnableProcessor.instanceR"] <- ::SWTRunnableProcessor().jinit_SWTRunnableProcessor_0();
+            }
         }
         return ::jstatic["SWTRunnableProcessor.instanceR"];
     }
     function staticSet_instanceR(value) {
+        if (::SWTRunnableProcessor.jclinitstate[0] != 3) ::jclinit(::SWTRunnableProcessor);
         ::jstatic["SWTRunnableProcessor.instanceR"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SWTRunnableProcessor, ["instanceR"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_SWTRunnableProcessor_0() {
+        if (::SWTRunnableProcessor.jclinitstate[0] != 3) ::jclinit(::SWTRunnableProcessor);
         ::SWTProcessor.jinit_SWTProcessor_0.call(this);
         this.initFields_SWTRunnableProcessor();
         return this;

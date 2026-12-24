@@ -19,6 +19,7 @@
     static jclassname = "GameTickDisplayInfoSingleton";
     static jpackage = "org.allbinary.graphics.displayable";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameTickDisplayInfoSingleton"];
     displayInfoSingleton = null;
     lastWidth = 0;
     lastHeight = 0;
@@ -34,21 +35,30 @@
     }
 
     function jinit_GameTickDisplayInfoSingleton_0() {
+        if (::GameTickDisplayInfoSingleton.jclinitstate[0] != 3) ::jclinit(::GameTickDisplayInfoSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameTickDisplayInfoSingleton();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameTickDisplayInfoSingleton.instance" in ::jstatic)) {
-            ::jstatic["GameTickDisplayInfoSingleton.instance"] <- null;
-            ::jstatic["GameTickDisplayInfoSingleton.instance"] <- ::GameTickDisplayInfoSingleton().jinit_GameTickDisplayInfoSingleton_0();
+        if (::GameTickDisplayInfoSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::GameTickDisplayInfoSingleton);
+            if (!("GameTickDisplayInfoSingleton.instance" in ::jstatic)) {
+                ::jstatic["GameTickDisplayInfoSingleton.instance"] <- null;
+                ::jstatic["GameTickDisplayInfoSingleton.instance"] <- ::GameTickDisplayInfoSingleton().jinit_GameTickDisplayInfoSingleton_0();
+            }
         }
         return ::jstatic["GameTickDisplayInfoSingleton.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameTickDisplayInfoSingleton.jclinitstate[0] != 3) ::jclinit(::GameTickDisplayInfoSingleton);
         ::jstatic["GameTickDisplayInfoSingleton.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameTickDisplayInfoSingleton, ["instance"]);
+    }
     
 
     function getInstance_0() {

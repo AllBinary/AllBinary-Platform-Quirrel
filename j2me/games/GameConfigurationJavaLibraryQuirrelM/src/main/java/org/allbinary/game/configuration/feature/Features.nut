@@ -19,6 +19,7 @@
     static jclassname = "Features";
     static jpackage = "org.allbinary.game.configuration.feature";
     static jinterfaces = " ";
+    static jclinitstate = [0, "Features"];
     logUtil = null;
     commonStrings = null;
     list = null;
@@ -31,19 +32,28 @@
         ;
     }
     function staticGet_SINGLETON() {
-        if (!("Features.SINGLETON" in ::jstatic)) {
-            ::jstatic["Features.SINGLETON"] <- null;
-            ::jstatic["Features.SINGLETON"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::Features.jclinitstate[0] != 3) {
+            ::jclinit(::Features);
+            if (!("Features.SINGLETON" in ::jstatic)) {
+                ::jstatic["Features.SINGLETON"] <- null;
+                ::jstatic["Features.SINGLETON"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["Features.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::Features.jclinitstate[0] != 3) ::jclinit(::Features);
         ::jstatic["Features.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Features, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
+        if (::Features.jclinitstate[0] != 3) ::jclinit(::Features);
         if ((::Features.staticGet_SINGLETON() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::Features.staticSet_SINGLETON(::Features().jinit_Features_0());
         }
@@ -52,6 +62,7 @@
     
 
     function jinit_Features_0() {
+        if (::Features.jclinitstate[0] != 3) ::jclinit(::Features);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Features();
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();

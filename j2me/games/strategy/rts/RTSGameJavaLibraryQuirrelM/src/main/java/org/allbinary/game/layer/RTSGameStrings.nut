@@ -19,6 +19,7 @@
     static jclassname = "RTSGameStrings";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RTSGameStrings"];
     DRAG_TO_SPOT = null;
     NOT_YOURS = null;
     NEW_UNIT = null;
@@ -56,21 +57,30 @@
     }
 
     function jinit_RTSGameStrings_0() {
+        if (::RTSGameStrings.jclinitstate[0] != 3) ::jclinit(::RTSGameStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RTSGameStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("RTSGameStrings.instance" in ::jstatic)) {
-            ::jstatic["RTSGameStrings.instance"] <- null;
-            ::jstatic["RTSGameStrings.instance"] <- ::RTSGameStrings().jinit_RTSGameStrings_0();
+        if (::RTSGameStrings.jclinitstate[0] != 3) {
+            ::jclinit(::RTSGameStrings);
+            if (!("RTSGameStrings.instance" in ::jstatic)) {
+                ::jstatic["RTSGameStrings.instance"] <- null;
+                ::jstatic["RTSGameStrings.instance"] <- ::RTSGameStrings().jinit_RTSGameStrings_0();
+            }
         }
         return ::jstatic["RTSGameStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::RTSGameStrings.jclinitstate[0] != 3) ::jclinit(::RTSGameStrings);
         ::jstatic["RTSGameStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RTSGameStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "GameKeyFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameKeyFactory"];
     NONE = null;
     UP = null;
     DOWN = null;
@@ -72,24 +73,34 @@
     }
 
     function jinit_GameKeyFactory_0() {
+        if (::GameKeyFactory.jclinitstate[0] != 3) ::jclinit(::GameKeyFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameKeyFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameKeyFactory.instance" in ::jstatic)) {
-            ::jstatic["GameKeyFactory.instance"] <- null;
-            ::jstatic["GameKeyFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::GameKeyFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameKeyFactory);
+            if (!("GameKeyFactory.instance" in ::jstatic)) {
+                ::jstatic["GameKeyFactory.instance"] <- null;
+                ::jstatic["GameKeyFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["GameKeyFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameKeyFactory.jclinitstate[0] != 3) ::jclinit(::GameKeyFactory);
         ::jstatic["GameKeyFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameKeyFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::GameKeyFactory.jclinitstate[0] != 3) ::jclinit(::GameKeyFactory);
         if ((::GameKeyFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::GameKeyFactory.staticSet_instance(::GameKeyFactory().jinit_GameKeyFactory_0());
         }

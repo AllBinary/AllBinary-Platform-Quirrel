@@ -19,6 +19,7 @@
     static jclassname = "CanvasJPanel";
     static jpackage = "org.allbinary.graphics.j2me.workarea.canvas";
     static jinterfaces = " MouseListener MouseMotionListener KeyListener MyGraphicItemEventListener ";
+    static jclinitstate = [0, "CanvasJPanel"];
     logUtil = null;
     guiLog = null;
     gameInputStrings = null;
@@ -45,41 +46,58 @@
         ;
     }
     function staticGet_frame() {
-        if (!("CanvasJPanel.frame" in ::jstatic)) {
-            ::jstatic["CanvasJPanel.frame"] <- 0;
-            ::jstatic["CanvasJPanel.frame"] <- 0;
+        if (::CanvasJPanel.jclinitstate[0] != 3) {
+            ::jclinit(::CanvasJPanel);
+            if (!("CanvasJPanel.frame" in ::jstatic)) {
+                ::jstatic["CanvasJPanel.frame"] <- 0;
+                ::jstatic["CanvasJPanel.frame"] <- 0;
+            }
         }
         return ::jstatic["CanvasJPanel.frame"];
     }
     function staticSet_frame(value) {
+        if (::CanvasJPanel.jclinitstate[0] != 3) ::jclinit(::CanvasJPanel);
         ::jstatic["CanvasJPanel.frame"] <- value;
         return value;
     };
     function staticGet_gridColor() {
-        if (!("CanvasJPanel.gridColor" in ::jstatic)) {
-            ::jstatic["CanvasJPanel.gridColor"] <- null;
-            ::jstatic["CanvasJPanel.gridColor"] <- ::Color().jinit_Color_1(::jcall(::BasicColorFactory.getInstance_0().WHITE, "intValue_0"));
+        if (::CanvasJPanel.jclinitstate[0] != 3) {
+            ::jclinit(::CanvasJPanel);
+            if (!("CanvasJPanel.gridColor" in ::jstatic)) {
+                ::jstatic["CanvasJPanel.gridColor"] <- null;
+                ::jstatic["CanvasJPanel.gridColor"] <- ::Color().jinit_Color_1(::jcall(::BasicColorFactory.getInstance_0().WHITE, "intValue_0"));
+            }
         }
         return ::jstatic["CanvasJPanel.gridColor"];
     }
     function staticSet_gridColor(value) {
+        if (::CanvasJPanel.jclinitstate[0] != 3) ::jclinit(::CanvasJPanel);
         ::jstatic["CanvasJPanel.gridColor"] <- value;
         return value;
     };
     function staticGet_backgroundColor() {
-        if (!("CanvasJPanel.backgroundColor" in ::jstatic)) {
-            ::jstatic["CanvasJPanel.backgroundColor"] <- null;
-            ::jstatic["CanvasJPanel.backgroundColor"] <- ::Color().jinit_Color_1(::jcall(::BasicColorFactory.getInstance_0().CLEAR_COLOR, "intValue_0"));
+        if (::CanvasJPanel.jclinitstate[0] != 3) {
+            ::jclinit(::CanvasJPanel);
+            if (!("CanvasJPanel.backgroundColor" in ::jstatic)) {
+                ::jstatic["CanvasJPanel.backgroundColor"] <- null;
+                ::jstatic["CanvasJPanel.backgroundColor"] <- ::Color().jinit_Color_1(::jcall(::BasicColorFactory.getInstance_0().CLEAR_COLOR, "intValue_0"));
+            }
         }
         return ::jstatic["CanvasJPanel.backgroundColor"];
     }
     function staticSet_backgroundColor(value) {
+        if (::CanvasJPanel.jclinitstate[0] != 3) ::jclinit(::CanvasJPanel);
         ::jstatic["CanvasJPanel.backgroundColor"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CanvasJPanel, ["frame", "gridColor", "backgroundColor"]);
+    }
     
 
     function jinit_CanvasJPanel_4(workAreaJTreeJPanel, dimension, x, y) {
+        if (::CanvasJPanel.jclinitstate[0] != 3) ::jclinit(::CanvasJPanel);
         ::JPanel.jinit_JPanel_0.call(this);
         this.initFields_CanvasJPanel();
         this.grid = ::Grid().jinit_Grid_0();
@@ -105,6 +123,7 @@
     
 
     function jinit_CanvasJPanel_3(workAreaJTreeJPanel, dimension, canvasDom) {
+        if (::CanvasJPanel.jclinitstate[0] != 3) ::jclinit(::CanvasJPanel);
         ::JPanel.jinit_JPanel_0.call(this);
         this.initFields_CanvasJPanel();
         this.grid = ::Grid().jinit_Grid_1(canvasDom.getGrid_0());

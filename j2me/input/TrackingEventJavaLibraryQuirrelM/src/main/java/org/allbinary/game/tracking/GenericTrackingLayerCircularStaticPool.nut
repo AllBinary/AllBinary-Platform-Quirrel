@@ -19,23 +19,33 @@
     static jclassname = "GenericTrackingLayerCircularStaticPool";
     static jpackage = "org.allbinary.game.tracking";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GenericTrackingLayerCircularStaticPool"];
 
     function initFields_GenericTrackingLayerCircularStaticPool() {
     }
     function staticGet_SINGLETON() {
-        if (!("GenericTrackingLayerCircularStaticPool.SINGLETON" in ::jstatic)) {
-            ::jstatic["GenericTrackingLayerCircularStaticPool.SINGLETON"] <- null;
-            ::jstatic["GenericTrackingLayerCircularStaticPool.SINGLETON"] <- ::GenericTrackingLayerCircularStaticPool().jinit_GenericTrackingLayerCircularStaticPool_0();
+        if (::GenericTrackingLayerCircularStaticPool.jclinitstate[0] != 3) {
+            ::jclinit(::GenericTrackingLayerCircularStaticPool);
+            if (!("GenericTrackingLayerCircularStaticPool.SINGLETON" in ::jstatic)) {
+                ::jstatic["GenericTrackingLayerCircularStaticPool.SINGLETON"] <- null;
+                ::jstatic["GenericTrackingLayerCircularStaticPool.SINGLETON"] <- ::GenericTrackingLayerCircularStaticPool().jinit_GenericTrackingLayerCircularStaticPool_0();
+            }
         }
         return ::jstatic["GenericTrackingLayerCircularStaticPool.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::GenericTrackingLayerCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::GenericTrackingLayerCircularStaticPool);
         ::jstatic["GenericTrackingLayerCircularStaticPool.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GenericTrackingLayerCircularStaticPool, ["SINGLETON"]);
+    }
     
 
     function jinit_GenericTrackingLayerCircularStaticPool_0() {
+        if (::GenericTrackingLayerCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::GenericTrackingLayerCircularStaticPool);
         ::AllBinaryLayerCircularPool.jinit_AllBinaryLayerCircularPool_0.call(this);
         this.initFields_GenericTrackingLayerCircularStaticPool();
         return this;

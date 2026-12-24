@@ -5,6 +5,7 @@
     static jclassname = "GameMidletStateFactory";
     static jpackage = "org.allbinary.game.midlet";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameMidletStateFactory"];
     logUtil = null;
     currentGameState = null;
 
@@ -13,19 +14,28 @@
         this.currentGameState = ::GameStateFactory.getInstance_0().NO_GAME_STATE;
     }
     function staticGet_INSTANCE() {
-        if (!("GameMidletStateFactory.INSTANCE" in ::jstatic)) {
-            ::jstatic["GameMidletStateFactory.INSTANCE"] <- null;
-            ::jstatic["GameMidletStateFactory.INSTANCE"] <- ::GameMidletStateFactory().jinit_GameMidletStateFactory_0();
+        if (::GameMidletStateFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameMidletStateFactory);
+            if (!("GameMidletStateFactory.INSTANCE" in ::jstatic)) {
+                ::jstatic["GameMidletStateFactory.INSTANCE"] <- null;
+                ::jstatic["GameMidletStateFactory.INSTANCE"] <- ::GameMidletStateFactory().jinit_GameMidletStateFactory_0();
+            }
         }
         return ::jstatic["GameMidletStateFactory.INSTANCE"];
     }
     function staticSet_INSTANCE(value) {
+        if (::GameMidletStateFactory.jclinitstate[0] != 3) ::jclinit(::GameMidletStateFactory);
         ::jstatic["GameMidletStateFactory.INSTANCE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameMidletStateFactory, ["INSTANCE"]);
+    }
     
 
     function jinit_GameMidletStateFactory_0() {
+        if (::GameMidletStateFactory.jclinitstate[0] != 3) ::jclinit(::GameMidletStateFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameMidletStateFactory();
         return this;

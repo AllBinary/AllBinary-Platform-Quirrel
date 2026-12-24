@@ -19,6 +19,7 @@
     static jclassname = "BasicGroupFactory";
     static jpackage = "org.allbinary.game.identification";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicGroupFactory"];
     NAME = null;
     NO_SUCH_GROUP = null;
     GOOD = null;
@@ -44,24 +45,34 @@
     }
 
     function jinit_BasicGroupFactory_0() {
+        if (::BasicGroupFactory.jclinitstate[0] != 3) ::jclinit(::BasicGroupFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicGroupFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("BasicGroupFactory.instance" in ::jstatic)) {
-            ::jstatic["BasicGroupFactory.instance"] <- null;
-            ::jstatic["BasicGroupFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::BasicGroupFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BasicGroupFactory);
+            if (!("BasicGroupFactory.instance" in ::jstatic)) {
+                ::jstatic["BasicGroupFactory.instance"] <- null;
+                ::jstatic["BasicGroupFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["BasicGroupFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicGroupFactory.jclinitstate[0] != 3) ::jclinit(::BasicGroupFactory);
         ::jstatic["BasicGroupFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicGroupFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::BasicGroupFactory.jclinitstate[0] != 3) ::jclinit(::BasicGroupFactory);
         if ((::BasicGroupFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::BasicGroupFactory.staticSet_instance(::BasicGroupFactory().jinit_BasicGroupFactory_0());
         }

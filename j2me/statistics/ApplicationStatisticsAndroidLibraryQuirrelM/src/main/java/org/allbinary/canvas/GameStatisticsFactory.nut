@@ -20,6 +20,7 @@
     static jclassname = "GameStatisticsFactory";
     static jpackage = "org.allbinary.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameStatisticsFactory"];
     stringBuffer = null;
 
     function initFields_GameStatisticsFactory() {
@@ -27,21 +28,30 @@
     }
 
     function jinit_GameStatisticsFactory_0() {
+        if (::GameStatisticsFactory.jclinitstate[0] != 3) ::jclinit(::GameStatisticsFactory);
         ::AndroidGameStatistics.jinit_AndroidGameStatistics_0.call(this);
         this.initFields_GameStatisticsFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("GameStatisticsFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["GameStatisticsFactory.SINGLETON"] <- null;
-            ::jstatic["GameStatisticsFactory.SINGLETON"] <- ::GameStatisticsFactory().jinit_GameStatisticsFactory_0();
+        if (::GameStatisticsFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameStatisticsFactory);
+            if (!("GameStatisticsFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["GameStatisticsFactory.SINGLETON"] <- null;
+                ::jstatic["GameStatisticsFactory.SINGLETON"] <- ::GameStatisticsFactory().jinit_GameStatisticsFactory_0();
+            }
         }
         return ::jstatic["GameStatisticsFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::GameStatisticsFactory.jclinitstate[0] != 3) ::jclinit(::GameStatisticsFactory);
         ::jstatic["GameStatisticsFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameStatisticsFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "InputFeatureFactory";
     static jpackage = "org.allbinary.game.configuration.feature";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InputFeatureFactory"];
     REMOVE_DUPLICATE_KEY_PRESSES = null;
     INPUT_MAPPING = null;
     MULTI_KEY_PRESS = null;
@@ -33,16 +34,24 @@
         this.SINGLE_KEY_PRESS = ::InputFeature().jinit_InputFeature_1("Single Key Press");
     }
     function staticGet_instance() {
-        if (!("InputFeatureFactory.instance" in ::jstatic)) {
-            ::jstatic["InputFeatureFactory.instance"] <- null;
-            ::jstatic["InputFeatureFactory.instance"] <- ::InputFeatureFactory().jinit_InputFeatureFactory_0();
+        if (::InputFeatureFactory.jclinitstate[0] != 3) {
+            ::jclinit(::InputFeatureFactory);
+            if (!("InputFeatureFactory.instance" in ::jstatic)) {
+                ::jstatic["InputFeatureFactory.instance"] <- null;
+                ::jstatic["InputFeatureFactory.instance"] <- ::InputFeatureFactory().jinit_InputFeatureFactory_0();
+            }
         }
         return ::jstatic["InputFeatureFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::InputFeatureFactory.jclinitstate[0] != 3) ::jclinit(::InputFeatureFactory);
         ::jstatic["InputFeatureFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InputFeatureFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@
     
 
     function jinit_InputFeatureFactory_0() {
+        if (::InputFeatureFactory.jclinitstate[0] != 3) ::jclinit(::InputFeatureFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InputFeatureFactory();
         return this;

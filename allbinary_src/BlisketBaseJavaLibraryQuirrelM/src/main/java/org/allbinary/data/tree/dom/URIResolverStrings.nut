@@ -19,6 +19,7 @@
     static jclassname = "URIResolverStrings";
     static jpackage = "org.allbinary.data.tree.dom";
     static jinterfaces = " ";
+    static jclinitstate = [0, "URIResolverStrings"];
     IMPORT_URL = null;
     ATTEMPT = null;
     BASE = null;
@@ -40,21 +41,30 @@
     }
 
     function jinit_URIResolverStrings_0() {
+        if (::URIResolverStrings.jclinitstate[0] != 3) ::jclinit(::URIResolverStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_URIResolverStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("URIResolverStrings.instance" in ::jstatic)) {
-            ::jstatic["URIResolverStrings.instance"] <- null;
-            ::jstatic["URIResolverStrings.instance"] <- ::URIResolverStrings().jinit_URIResolverStrings_0();
+        if (::URIResolverStrings.jclinitstate[0] != 3) {
+            ::jclinit(::URIResolverStrings);
+            if (!("URIResolverStrings.instance" in ::jstatic)) {
+                ::jstatic["URIResolverStrings.instance"] <- null;
+                ::jstatic["URIResolverStrings.instance"] <- ::URIResolverStrings().jinit_URIResolverStrings_0();
+            }
         }
         return ::jstatic["URIResolverStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::URIResolverStrings.jclinitstate[0] != 3) ::jclinit(::URIResolverStrings);
         ::jstatic["URIResolverStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::URIResolverStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

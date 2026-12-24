@@ -19,36 +19,50 @@
     static jclassname = "NullIndexedAnimationFactory";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface ";
+    static jclinitstate = [0, "NullIndexedAnimationFactory"];
     NULL_ANIMATION = null;
 
     function initFields_NullIndexedAnimationFactory() {
         this.NULL_ANIMATION = ::NullIndexedAnimationInner().jinit_NullIndexedAnimationInner_0();
     }
     function staticGet_NULL_INDEXED_ANIMATION_ARRAY() {
-        if (!("NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY" in ::jstatic)) {
-            ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY"] <- null;
-            ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY"] <- ::jnewarray(0, null);
+        if (::NullIndexedAnimationFactory.jclinitstate[0] != 3) {
+            ::jclinit(::NullIndexedAnimationFactory);
+            if (!("NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY" in ::jstatic)) {
+                ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY"] <- null;
+                ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY"] <- ::jnewarray(0, null);
+            }
         }
         return ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY"];
     }
     function staticSet_NULL_INDEXED_ANIMATION_ARRAY(value) {
+        if (::NullIndexedAnimationFactory.jclinitstate[0] != 3) ::jclinit(::NullIndexedAnimationFactory);
         ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY"] <- value;
         return value;
     };
     function staticGet_NULL_INDEXED_ANIMATION_FACTORY() {
-        if (!("NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_FACTORY" in ::jstatic)) {
-            ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_FACTORY"] <- null;
-            ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_FACTORY"] <- ::NullIndexedAnimationFactory().jinit_NullIndexedAnimationFactory_0();
+        if (::NullIndexedAnimationFactory.jclinitstate[0] != 3) {
+            ::jclinit(::NullIndexedAnimationFactory);
+            if (!("NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_FACTORY" in ::jstatic)) {
+                ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_FACTORY"] <- null;
+                ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_FACTORY"] <- ::NullIndexedAnimationFactory().jinit_NullIndexedAnimationFactory_0();
+            }
         }
         return ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_FACTORY"];
     }
     function staticSet_NULL_INDEXED_ANIMATION_FACTORY(value) {
+        if (::NullIndexedAnimationFactory.jclinitstate[0] != 3) ::jclinit(::NullIndexedAnimationFactory);
         ::jstatic["NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_FACTORY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullIndexedAnimationFactory, ["NULL_INDEXED_ANIMATION_ARRAY", "NULL_INDEXED_ANIMATION_FACTORY"]);
+    }
     
 
     function jinit_NullIndexedAnimationFactory_0() {
+        if (::NullIndexedAnimationFactory.jclinitstate[0] != 3) ::jclinit(::NullIndexedAnimationFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullIndexedAnimationFactory();
         return this;

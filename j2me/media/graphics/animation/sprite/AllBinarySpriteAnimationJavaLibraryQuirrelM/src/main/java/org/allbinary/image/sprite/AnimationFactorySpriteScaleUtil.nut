@@ -19,6 +19,7 @@
     static jclassname = "AnimationFactorySpriteScaleUtil";
     static jpackage = "org.allbinary.image.sprite";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AnimationFactorySpriteScaleUtil"];
     imageCache = null;
     imageScaleUtil = null;
     openGLUtil = null;
@@ -34,21 +35,30 @@
     }
 
     function jinit_AnimationFactorySpriteScaleUtil_0() {
+        if (::AnimationFactorySpriteScaleUtil.jclinitstate[0] != 3) ::jclinit(::AnimationFactorySpriteScaleUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AnimationFactorySpriteScaleUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("AnimationFactorySpriteScaleUtil.instance" in ::jstatic)) {
-            ::jstatic["AnimationFactorySpriteScaleUtil.instance"] <- null;
-            ::jstatic["AnimationFactorySpriteScaleUtil.instance"] <- ::AnimationFactorySpriteScaleUtil().jinit_AnimationFactorySpriteScaleUtil_0();
+        if (::AnimationFactorySpriteScaleUtil.jclinitstate[0] != 3) {
+            ::jclinit(::AnimationFactorySpriteScaleUtil);
+            if (!("AnimationFactorySpriteScaleUtil.instance" in ::jstatic)) {
+                ::jstatic["AnimationFactorySpriteScaleUtil.instance"] <- null;
+                ::jstatic["AnimationFactorySpriteScaleUtil.instance"] <- ::AnimationFactorySpriteScaleUtil().jinit_AnimationFactorySpriteScaleUtil_0();
+            }
         }
         return ::jstatic["AnimationFactorySpriteScaleUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AnimationFactorySpriteScaleUtil.jclinitstate[0] != 3) ::jclinit(::AnimationFactorySpriteScaleUtil);
         ::jstatic["AnimationFactorySpriteScaleUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AnimationFactorySpriteScaleUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

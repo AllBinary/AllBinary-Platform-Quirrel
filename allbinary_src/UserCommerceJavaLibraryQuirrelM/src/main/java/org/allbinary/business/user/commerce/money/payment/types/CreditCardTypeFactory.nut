@@ -19,6 +19,7 @@
     static jclassname = "CreditCardTypeFactory";
     static jpackage = "org.allbinary.business.user.commerce.money.payment.types";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CreditCardTypeFactory"];
     VISA = null;
     MASTERCARD = null;
     DISCOVER = null;
@@ -32,21 +33,30 @@
     }
 
     function jinit_CreditCardTypeFactory_0() {
+        if (::CreditCardTypeFactory.jclinitstate[0] != 3) ::jclinit(::CreditCardTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CreditCardTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("CreditCardTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["CreditCardTypeFactory.instance"] <- null;
-            ::jstatic["CreditCardTypeFactory.instance"] <- ::CreditCardTypeFactory().jinit_CreditCardTypeFactory_0();
+        if (::CreditCardTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CreditCardTypeFactory);
+            if (!("CreditCardTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["CreditCardTypeFactory.instance"] <- null;
+                ::jstatic["CreditCardTypeFactory.instance"] <- ::CreditCardTypeFactory().jinit_CreditCardTypeFactory_0();
+            }
         }
         return ::jstatic["CreditCardTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::CreditCardTypeFactory.jclinitstate[0] != 3) ::jclinit(::CreditCardTypeFactory);
         ::jstatic["CreditCardTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CreditCardTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

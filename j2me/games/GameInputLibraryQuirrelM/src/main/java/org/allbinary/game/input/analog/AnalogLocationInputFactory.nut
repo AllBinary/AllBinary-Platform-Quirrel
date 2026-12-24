@@ -5,22 +5,31 @@
     static jclassname = "AnalogLocationInputFactory";
     static jpackage = "org.allbinary.game.input.analog";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AnalogLocationInputFactory"];
     list = null;
 
     function initFields_AnalogLocationInputFactory() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("AnalogLocationInputFactory.instance" in ::jstatic)) {
-            ::jstatic["AnalogLocationInputFactory.instance"] <- null;
-            ::jstatic["AnalogLocationInputFactory.instance"] <- ::AnalogLocationInputFactory().jinit_AnalogLocationInputFactory_0();
+        if (::AnalogLocationInputFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AnalogLocationInputFactory);
+            if (!("AnalogLocationInputFactory.instance" in ::jstatic)) {
+                ::jstatic["AnalogLocationInputFactory.instance"] <- null;
+                ::jstatic["AnalogLocationInputFactory.instance"] <- ::AnalogLocationInputFactory().jinit_AnalogLocationInputFactory_0();
+            }
         }
         return ::jstatic["AnalogLocationInputFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AnalogLocationInputFactory.jclinitstate[0] != 3) ::jclinit(::AnalogLocationInputFactory);
         ::jstatic["AnalogLocationInputFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AnalogLocationInputFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -29,6 +38,7 @@
     
 
     function jinit_AnalogLocationInputFactory_0() {
+        if (::AnalogLocationInputFactory.jclinitstate[0] != 3) ::jclinit(::AnalogLocationInputFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AnalogLocationInputFactory();
         return this;

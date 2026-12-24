@@ -19,6 +19,7 @@
     static jclassname = "GameTypeFactory";
     static jpackage = "org.allbinary.game";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameTypeFactory"];
     NULL_GAME_TYPE_ARRAY = null;
     NONE = null;
     SINGLE_PLAYER = null;
@@ -34,21 +35,30 @@
     }
 
     function jinit_GameTypeFactory_0() {
+        if (::GameTypeFactory.jclinitstate[0] != 3) ::jclinit(::GameTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["GameTypeFactory.instance"] <- null;
-            ::jstatic["GameTypeFactory.instance"] <- ::GameTypeFactory().jinit_GameTypeFactory_0();
+        if (::GameTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameTypeFactory);
+            if (!("GameTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["GameTypeFactory.instance"] <- null;
+                ::jstatic["GameTypeFactory.instance"] <- ::GameTypeFactory().jinit_GameTypeFactory_0();
+            }
         }
         return ::jstatic["GameTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameTypeFactory.jclinitstate[0] != 3) ::jclinit(::GameTypeFactory);
         ::jstatic["GameTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

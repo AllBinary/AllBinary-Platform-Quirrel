@@ -19,6 +19,7 @@
     static jclassname = "ScreenListenerHandler";
     static jpackage = "org.allbinary.graphics";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ScreenListenerHandler"];
     screenListenerInterface = null;
 
     function initFields_ScreenListenerHandler() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_ScreenListenerHandler_0() {
+        if (::ScreenListenerHandler.jclinitstate[0] != 3) ::jclinit(::ScreenListenerHandler);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ScreenListenerHandler();
         return this;
     }
     function staticGet_instance() {
-        if (!("ScreenListenerHandler.instance" in ::jstatic)) {
-            ::jstatic["ScreenListenerHandler.instance"] <- null;
-            ::jstatic["ScreenListenerHandler.instance"] <- ::ScreenListenerHandler().jinit_ScreenListenerHandler_0();
+        if (::ScreenListenerHandler.jclinitstate[0] != 3) {
+            ::jclinit(::ScreenListenerHandler);
+            if (!("ScreenListenerHandler.instance" in ::jstatic)) {
+                ::jstatic["ScreenListenerHandler.instance"] <- null;
+                ::jstatic["ScreenListenerHandler.instance"] <- ::ScreenListenerHandler().jinit_ScreenListenerHandler_0();
+            }
         }
         return ::jstatic["ScreenListenerHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::ScreenListenerHandler.jclinitstate[0] != 3) ::jclinit(::ScreenListenerHandler);
         ::jstatic["ScreenListenerHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ScreenListenerHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,22 +19,31 @@
     static jclassname = "XmlOptionItemsEntityFactory";
     static jpackage = "org.allbinary.data.tables.user.commerce.inventory.item.options";
     static jinterfaces = " ";
+    static jclinitstate = [0, "XmlOptionItemsEntityFactory"];
     logUtil = null;
 
     function initFields_XmlOptionItemsEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("XmlOptionItemsEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["XmlOptionItemsEntityFactory.instance"] <- null;
-            ::jstatic["XmlOptionItemsEntityFactory.instance"] <- ::XmlOptionItemsEntityFactory().jinit_XmlOptionItemsEntityFactory_0();
+        if (::XmlOptionItemsEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::XmlOptionItemsEntityFactory);
+            if (!("XmlOptionItemsEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["XmlOptionItemsEntityFactory.instance"] <- null;
+                ::jstatic["XmlOptionItemsEntityFactory.instance"] <- ::XmlOptionItemsEntityFactory().jinit_XmlOptionItemsEntityFactory_0();
+            }
         }
         return ::jstatic["XmlOptionItemsEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::XmlOptionItemsEntityFactory.jclinitstate[0] != 3) ::jclinit(::XmlOptionItemsEntityFactory);
         ::jstatic["XmlOptionItemsEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::XmlOptionItemsEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_XmlOptionItemsEntityFactory_0() {
+        if (::XmlOptionItemsEntityFactory.jclinitstate[0] != 3) ::jclinit(::XmlOptionItemsEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_XmlOptionItemsEntityFactory();
         return this;

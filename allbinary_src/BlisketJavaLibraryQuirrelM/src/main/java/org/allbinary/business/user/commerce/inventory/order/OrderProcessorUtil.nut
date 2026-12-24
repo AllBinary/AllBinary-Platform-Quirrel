@@ -19,6 +19,7 @@
     static jclassname = "OrderProcessorUtil";
     static jpackage = "org.allbinary.business.user.commerce.inventory.order";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OrderProcessorUtil"];
     ORDER_PROCESSED = null;
 
     function initFields_OrderProcessorUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_OrderProcessorUtil_0() {
+        if (::OrderProcessorUtil.jclinitstate[0] != 3) ::jclinit(::OrderProcessorUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OrderProcessorUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("OrderProcessorUtil.instance" in ::jstatic)) {
-            ::jstatic["OrderProcessorUtil.instance"] <- null;
-            ::jstatic["OrderProcessorUtil.instance"] <- ::OrderProcessorUtil().jinit_OrderProcessorUtil_0();
+        if (::OrderProcessorUtil.jclinitstate[0] != 3) {
+            ::jclinit(::OrderProcessorUtil);
+            if (!("OrderProcessorUtil.instance" in ::jstatic)) {
+                ::jstatic["OrderProcessorUtil.instance"] <- null;
+                ::jstatic["OrderProcessorUtil.instance"] <- ::OrderProcessorUtil().jinit_OrderProcessorUtil_0();
+            }
         }
         return ::jstatic["OrderProcessorUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::OrderProcessorUtil.jclinitstate[0] != 3) ::jclinit(::OrderProcessorUtil);
         ::jstatic["OrderProcessorUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OrderProcessorUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

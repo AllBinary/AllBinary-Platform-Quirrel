@@ -19,22 +19,31 @@
     static jclassname = "AbCryptUtil";
     static jpackage = "org.allbinary.logic.system.security";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbCryptUtil"];
     streamUtil = null;
 
     function initFields_AbCryptUtil() {
         this.streamUtil = ::StreamUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("AbCryptUtil.instance" in ::jstatic)) {
-            ::jstatic["AbCryptUtil.instance"] <- null;
-            ::jstatic["AbCryptUtil.instance"] <- ::AbCryptUtil().jinit_AbCryptUtil_0();
+        if (::AbCryptUtil.jclinitstate[0] != 3) {
+            ::jclinit(::AbCryptUtil);
+            if (!("AbCryptUtil.instance" in ::jstatic)) {
+                ::jstatic["AbCryptUtil.instance"] <- null;
+                ::jstatic["AbCryptUtil.instance"] <- ::AbCryptUtil().jinit_AbCryptUtil_0();
+            }
         }
         return ::jstatic["AbCryptUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbCryptUtil.jclinitstate[0] != 3) ::jclinit(::AbCryptUtil);
         ::jstatic["AbCryptUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbCryptUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_AbCryptUtil_0() {
+        if (::AbCryptUtil.jclinitstate[0] != 3) ::jclinit(::AbCryptUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbCryptUtil();
         return this;

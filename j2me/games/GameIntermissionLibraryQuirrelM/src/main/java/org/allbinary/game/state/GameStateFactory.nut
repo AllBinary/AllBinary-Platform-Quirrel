@@ -19,6 +19,7 @@
     static jclassname = "GameStateFactory";
     static jpackage = "org.allbinary.game.state";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameStateFactory"];
     index = 0;
     NO_GAME_STATE = null;
     PLAYING_GAME_STATE = null;
@@ -33,19 +34,28 @@
         this.SHOW_HIGH_SCORE_GAME_STATE = this.createGameState_1("SHOW_HIGH_SCORE_GAME_STATE");
     }
     function staticGet_instance() {
-        if (!("GameStateFactory.instance" in ::jstatic)) {
-            ::jstatic["GameStateFactory.instance"] <- null;
-            ::jstatic["GameStateFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::GameStateFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameStateFactory);
+            if (!("GameStateFactory.instance" in ::jstatic)) {
+                ::jstatic["GameStateFactory.instance"] <- null;
+                ::jstatic["GameStateFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["GameStateFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameStateFactory.jclinitstate[0] != 3) ::jclinit(::GameStateFactory);
         ::jstatic["GameStateFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameStateFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::GameStateFactory.jclinitstate[0] != 3) ::jclinit(::GameStateFactory);
         if ((::GameStateFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::GameStateFactory.staticSet_instance(::GameStateFactory().jinit_GameStateFactory_0());
         }
@@ -54,6 +64,7 @@
     
 
     function jinit_GameStateFactory_0() {
+        if (::GameStateFactory.jclinitstate[0] != 3) ::jclinit(::GameStateFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameStateFactory();
         return this;

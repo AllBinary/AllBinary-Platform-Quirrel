@@ -19,6 +19,7 @@
     static jclassname = "CommonStrings";
     static jpackage = "org.allbinary.string";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CommonStrings"];
     EMPTY = null;
     CREATE_IMAGE = null;
     PLEASE_WAIT = null;
@@ -128,21 +129,30 @@
     }
 
     function jinit_CommonStrings_0() {
+        if (::CommonStrings.jclinitstate[0] != 3) ::jclinit(::CommonStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CommonStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("CommonStrings.instance" in ::jstatic)) {
-            ::jstatic["CommonStrings.instance"] <- null;
-            ::jstatic["CommonStrings.instance"] <- ::CommonStrings().jinit_CommonStrings_0();
+        if (::CommonStrings.jclinitstate[0] != 3) {
+            ::jclinit(::CommonStrings);
+            if (!("CommonStrings.instance" in ::jstatic)) {
+                ::jstatic["CommonStrings.instance"] <- null;
+                ::jstatic["CommonStrings.instance"] <- ::CommonStrings().jinit_CommonStrings_0();
+            }
         }
         return ::jstatic["CommonStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::CommonStrings.jclinitstate[0] != 3) ::jclinit(::CommonStrings);
         ::jstatic["CommonStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CommonStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

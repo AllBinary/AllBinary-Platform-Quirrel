@@ -19,6 +19,7 @@
     static jclassname = "RecordStoreHighScores";
     static jpackage = "org.allbinary.game.score";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RecordStoreHighScores"];
     logUtil = null;
     commonStrings = null;
     platformRecordIdUtil = null;
@@ -41,19 +42,28 @@
         ;
     }
     function staticGet_hashTable() {
-        if (!("RecordStoreHighScores.hashTable" in ::jstatic)) {
-            ::jstatic["RecordStoreHighScores.hashTable"] <- null;
-            ::jstatic["RecordStoreHighScores.hashTable"] <- ::StdUtil.getInstance_0().createHashtable_0();
+        if (::RecordStoreHighScores.jclinitstate[0] != 3) {
+            ::jclinit(::RecordStoreHighScores);
+            if (!("RecordStoreHighScores.hashTable" in ::jstatic)) {
+                ::jstatic["RecordStoreHighScores.hashTable"] <- null;
+                ::jstatic["RecordStoreHighScores.hashTable"] <- ::StdUtil.getInstance_0().createHashtable_0();
+            }
         }
         return ::jstatic["RecordStoreHighScores.hashTable"];
     }
     function staticSet_hashTable(value) {
+        if (::RecordStoreHighScores.jclinitstate[0] != 3) ::jclinit(::RecordStoreHighScores);
         ::jstatic["RecordStoreHighScores.hashTable"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RecordStoreHighScores, ["hashTable"]);
+    }
     
 
     function jinit_RecordStoreHighScores_6(abeClientInformation, gameInfo, name, heading, columnTwoHeading, recordComparatorInterface) {
+        if (::RecordStoreHighScores.jclinitstate[0] != 3) ::jclinit(::RecordStoreHighScores);
         ::HighScores.jinit_HighScores_3.call(this, name, heading, columnTwoHeading);
         this.initFields_RecordStoreHighScores();
         this.abeClientInformation = abeClientInformation;
@@ -65,6 +75,7 @@
     
 
     function getInstance_6(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface) {
+        if (::RecordStoreHighScores.jclinitstate[0] != 3) ::jclinit(::RecordStoreHighScores);
         local highScoresCanBeNull = ::RecordStoreHighScores.staticGet_hashTable().get_1(highScoreName);
         if ((highScoresCanBeNull == null)) {
             local highScores = ::RecordStoreHighScores().jinit_RecordStoreHighScores_6(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface);

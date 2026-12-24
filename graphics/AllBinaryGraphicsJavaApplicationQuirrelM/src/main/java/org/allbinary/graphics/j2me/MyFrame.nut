@@ -19,6 +19,7 @@
     static jclassname = "MyFrame";
     static jpackage = "org.allbinary.graphics.j2me";
     static jinterfaces = " FileJDialogListenerInterface HashMapJDialogListenerInterface KeyListener ";
+    static jclinitstate = [0, "MyFrame"];
     logUtil = null;
     commonStrings = null;
     guiLog = null;
@@ -133,74 +134,91 @@
         ;
     }
     function staticGet_MAXWORKAREAS() {
-        if (!("MyFrame.MAXWORKAREAS" in ::jstatic)) {
-            ::jstatic["MyFrame.MAXWORKAREAS"] <- 0;
-            ::jstatic["MyFrame.MAXWORKAREAS"] <- 10;
-        }
+        if (!("MyFrame.MAXWORKAREAS" in ::jstatic)) ::jstatic["MyFrame.MAXWORKAREAS"] <- 10;
         return ::jstatic["MyFrame.MAXWORKAREAS"];
     }
     function staticSet_MAXWORKAREAS(value) {
+        if (::MyFrame.jclinitstate[0] != 3) ::jclinit(::MyFrame);
         ::jstatic["MyFrame.MAXWORKAREAS"] <- value;
         return value;
     };
     function staticGet_numberOfWorkAreas() {
-        if (!("MyFrame.numberOfWorkAreas" in ::jstatic)) {
-            ::jstatic["MyFrame.numberOfWorkAreas"] <- 0;
-            ::jstatic["MyFrame.numberOfWorkAreas"] <- 0;
+        if (::MyFrame.jclinitstate[0] != 3) {
+            ::jclinit(::MyFrame);
+            if (!("MyFrame.numberOfWorkAreas" in ::jstatic)) {
+                ::jstatic["MyFrame.numberOfWorkAreas"] <- 0;
+                ::jstatic["MyFrame.numberOfWorkAreas"] <- 0;
+            }
         }
         return ::jstatic["MyFrame.numberOfWorkAreas"];
     }
     function staticSet_numberOfWorkAreas(value) {
+        if (::MyFrame.jclinitstate[0] != 3) ::jclinit(::MyFrame);
         ::jstatic["MyFrame.numberOfWorkAreas"] <- value;
         return value;
     };
     function staticGet_PATH() {
-        if (!("MyFrame.PATH" in ::jstatic)) {
-            ::jstatic["MyFrame.PATH"] <- null;
-            ::jstatic["MyFrame.PATH"] <- "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication";
-        }
+        if (!("MyFrame.PATH" in ::jstatic)) ::jstatic["MyFrame.PATH"] <- "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication";
         return ::jstatic["MyFrame.PATH"];
     }
     function staticSet_PATH(value) {
+        if (::MyFrame.jclinitstate[0] != 3) ::jclinit(::MyFrame);
         ::jstatic["MyFrame.PATH"] <- value;
         return value;
     };
     function staticGet_SAVE_PATH() {
-        if (!("MyFrame.SAVE_PATH" in ::jstatic)) {
-            ::jstatic["MyFrame.SAVE_PATH"] <- null;
-            ::jstatic["MyFrame.SAVE_PATH"] <- (::MyFrame.staticGet_PATH() + "/save");
+        if (::MyFrame.jclinitstate[0] != 3) {
+            ::jclinit(::MyFrame);
+            if (!("MyFrame.SAVE_PATH" in ::jstatic)) {
+                ::jstatic["MyFrame.SAVE_PATH"] <- null;
+                ::jstatic["MyFrame.SAVE_PATH"] <- (::MyFrame.staticGet_PATH() + "/save");
+            }
         }
         return ::jstatic["MyFrame.SAVE_PATH"];
     }
     function staticSet_SAVE_PATH(value) {
+        if (::MyFrame.jclinitstate[0] != 3) ::jclinit(::MyFrame);
         ::jstatic["MyFrame.SAVE_PATH"] <- value;
         return value;
     };
     function staticGet_TEMPLATE_EXPORT_PATH() {
-        if (!("MyFrame.TEMPLATE_EXPORT_PATH" in ::jstatic)) {
-            ::jstatic["MyFrame.TEMPLATE_EXPORT_PATH"] <- null;
-            ::jstatic["MyFrame.TEMPLATE_EXPORT_PATH"] <- (::MyFrame.staticGet_PATH() + "/templates/export");
+        if (::MyFrame.jclinitstate[0] != 3) {
+            ::jclinit(::MyFrame);
+            if (!("MyFrame.TEMPLATE_EXPORT_PATH" in ::jstatic)) {
+                ::jstatic["MyFrame.TEMPLATE_EXPORT_PATH"] <- null;
+                ::jstatic["MyFrame.TEMPLATE_EXPORT_PATH"] <- (::MyFrame.staticGet_PATH() + "/templates/export");
+            }
         }
         return ::jstatic["MyFrame.TEMPLATE_EXPORT_PATH"];
     }
     function staticSet_TEMPLATE_EXPORT_PATH(value) {
+        if (::MyFrame.jclinitstate[0] != 3) ::jclinit(::MyFrame);
         ::jstatic["MyFrame.TEMPLATE_EXPORT_PATH"] <- value;
         return value;
     };
     function staticGet_statusJLabel() {
-        if (!("MyFrame.statusJLabel" in ::jstatic)) {
-            ::jstatic["MyFrame.statusJLabel"] <- null;
-            ::jstatic["MyFrame.statusJLabel"] <- null;
+        if (::MyFrame.jclinitstate[0] != 3) {
+            ::jclinit(::MyFrame);
+            if (!("MyFrame.statusJLabel" in ::jstatic)) {
+                ::jstatic["MyFrame.statusJLabel"] <- null;
+                ::jstatic["MyFrame.statusJLabel"] <- null;
+            }
         }
         return ::jstatic["MyFrame.statusJLabel"];
     }
     function staticSet_statusJLabel(value) {
+        if (::MyFrame.jclinitstate[0] != 3) ::jclinit(::MyFrame);
         ::jstatic["MyFrame.statusJLabel"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MyFrame, ["MAXWORKAREAS", "numberOfWorkAreas", "PATH", "SAVE_PATH", "TEMPLATE_EXPORT_PATH", "statusJLabel"]);
+    }
     
 
     function jinit_MyFrame_0() {
+        if (::MyFrame.jclinitstate[0] != 3) ::jclinit(::MyFrame);
         ::JFrame.jinit_JFrame_0.call(this);
         this.initFields_MyFrame();
         this.initComponents_0();
@@ -690,6 +708,7 @@
     
 
     function main_1(args) {
+        if (::MyFrame.jclinitstate[0] != 3) ::jclinit(::MyFrame);
         try {
             ::AngleFactory.getInstance_0();
             ::SmallIntegerSingletonFactory.getInstance_0().init_0();

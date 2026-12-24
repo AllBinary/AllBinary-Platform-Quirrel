@@ -19,6 +19,7 @@
     static jclassname = "AbSqlTableUtil";
     static jpackage = "org.allbinary.logic.communication.sql";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbSqlTableUtil"];
     TABLE_LABEL = null;
     stringUtil = null;
     commonStrings = null;
@@ -34,21 +35,30 @@
     }
 
     function jinit_AbSqlTableUtil_0() {
+        if (::AbSqlTableUtil.jclinitstate[0] != 3) ::jclinit(::AbSqlTableUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbSqlTableUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("AbSqlTableUtil.instance" in ::jstatic)) {
-            ::jstatic["AbSqlTableUtil.instance"] <- null;
-            ::jstatic["AbSqlTableUtil.instance"] <- ::AbSqlTableUtil().jinit_AbSqlTableUtil_0();
+        if (::AbSqlTableUtil.jclinitstate[0] != 3) {
+            ::jclinit(::AbSqlTableUtil);
+            if (!("AbSqlTableUtil.instance" in ::jstatic)) {
+                ::jstatic["AbSqlTableUtil.instance"] <- null;
+                ::jstatic["AbSqlTableUtil.instance"] <- ::AbSqlTableUtil().jinit_AbSqlTableUtil_0();
+            }
         }
         return ::jstatic["AbSqlTableUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbSqlTableUtil.jclinitstate[0] != 3) ::jclinit(::AbSqlTableUtil);
         ::jstatic["AbSqlTableUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbSqlTableUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

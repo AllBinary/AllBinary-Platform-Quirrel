@@ -19,6 +19,7 @@
     static jclassname = "EntryData";
     static jpackage = "org.allbinary.business.entry";
     static jinterfaces = " ";
+    static jclinitstate = [0, "EntryData"];
     ID = null;
     ENCRYPTION = null;
     TIMECREATED = null;
@@ -41,16 +42,24 @@
         this.NO = "No";
     }
     function staticGet_instance() {
-        if (!("EntryData.instance" in ::jstatic)) {
-            ::jstatic["EntryData.instance"] <- null;
-            ::jstatic["EntryData.instance"] <- ::EntryData().jinit_EntryData_0();
+        if (::EntryData.jclinitstate[0] != 3) {
+            ::jclinit(::EntryData);
+            if (!("EntryData.instance" in ::jstatic)) {
+                ::jstatic["EntryData.instance"] <- null;
+                ::jstatic["EntryData.instance"] <- ::EntryData().jinit_EntryData_0();
+            }
         }
         return ::jstatic["EntryData.instance"];
     }
     function staticSet_instance(value) {
+        if (::EntryData.jclinitstate[0] != 3) ::jclinit(::EntryData);
         ::jstatic["EntryData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::EntryData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -59,6 +68,7 @@
     
 
     function jinit_EntryData_0() {
+        if (::EntryData.jclinitstate[0] != 3) ::jclinit(::EntryData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_EntryData();
         return this;

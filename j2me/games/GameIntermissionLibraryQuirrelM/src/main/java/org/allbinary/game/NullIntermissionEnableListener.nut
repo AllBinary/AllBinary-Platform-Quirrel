@@ -19,20 +19,29 @@
     static jclassname = "NullIntermissionEnableListener";
     static jpackage = "org.allbinary.game";
     static jinterfaces = " IntermissionEnableListenerInterface ";
+    static jclinitstate = [0, "NullIntermissionEnableListener"];
 
     function initFields_NullIntermissionEnableListener() {
     }
     function staticGet_SINGLETON() {
-        if (!("NullIntermissionEnableListener.SINGLETON" in ::jstatic)) {
-            ::jstatic["NullIntermissionEnableListener.SINGLETON"] <- null;
-            ::jstatic["NullIntermissionEnableListener.SINGLETON"] <- ::NullIntermissionEnableListener().jinit_NullIntermissionEnableListener_0();
+        if (::NullIntermissionEnableListener.jclinitstate[0] != 3) {
+            ::jclinit(::NullIntermissionEnableListener);
+            if (!("NullIntermissionEnableListener.SINGLETON" in ::jstatic)) {
+                ::jstatic["NullIntermissionEnableListener.SINGLETON"] <- null;
+                ::jstatic["NullIntermissionEnableListener.SINGLETON"] <- ::NullIntermissionEnableListener().jinit_NullIntermissionEnableListener_0();
+            }
         }
         return ::jstatic["NullIntermissionEnableListener.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::NullIntermissionEnableListener.jclinitstate[0] != 3) ::jclinit(::NullIntermissionEnableListener);
         ::jstatic["NullIntermissionEnableListener.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullIntermissionEnableListener, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_NullIntermissionEnableListener_0() {
+        if (::NullIntermissionEnableListener.jclinitstate[0] != 3) ::jclinit(::NullIntermissionEnableListener);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullIntermissionEnableListener();
         return this;

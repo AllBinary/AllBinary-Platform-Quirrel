@@ -19,6 +19,7 @@
     static jclassname = "NoGameNotificationHudSingleton";
     static jpackage = "org.allbinary.game.ag.layer.hud.basic.notification";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NoGameNotificationHudSingleton"];
     logUtil = null;
     gameNotificationHud = null;
 
@@ -27,16 +28,24 @@
         this.gameNotificationHud = ::GameNotificationHud.staticGet_NULL_GAME_NOTIFICATION();
     }
     function staticGet_instance() {
-        if (!("NoGameNotificationHudSingleton.instance" in ::jstatic)) {
-            ::jstatic["NoGameNotificationHudSingleton.instance"] <- null;
-            ::jstatic["NoGameNotificationHudSingleton.instance"] <- ::NoGameNotificationHudSingleton().jinit_NoGameNotificationHudSingleton_0();
+        if (::NoGameNotificationHudSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::NoGameNotificationHudSingleton);
+            if (!("NoGameNotificationHudSingleton.instance" in ::jstatic)) {
+                ::jstatic["NoGameNotificationHudSingleton.instance"] <- null;
+                ::jstatic["NoGameNotificationHudSingleton.instance"] <- ::NoGameNotificationHudSingleton().jinit_NoGameNotificationHudSingleton_0();
+            }
         }
         return ::jstatic["NoGameNotificationHudSingleton.instance"];
     }
     function staticSet_instance(value) {
+        if (::NoGameNotificationHudSingleton.jclinitstate[0] != 3) ::jclinit(::NoGameNotificationHudSingleton);
         ::jstatic["NoGameNotificationHudSingleton.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoGameNotificationHudSingleton, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_NoGameNotificationHudSingleton_0() {
+        if (::NoGameNotificationHudSingleton.jclinitstate[0] != 3) ::jclinit(::NoGameNotificationHudSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NoGameNotificationHudSingleton();
         try {

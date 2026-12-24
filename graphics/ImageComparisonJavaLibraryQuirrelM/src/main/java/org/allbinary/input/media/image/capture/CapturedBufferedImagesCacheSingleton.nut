@@ -19,39 +19,30 @@
     static jclassname = "CapturedBufferedImagesCacheSingleton";
     static jpackage = "org.allbinary.input.media.image.capture";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CapturedBufferedImagesCacheSingleton"];
     logUtil = null;
 
     function initFields_CapturedBufferedImagesCacheSingleton() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_cacheInterface() {
-        ::jclinit(::CapturedBufferedImagesCacheSingleton);
-        if (!("CapturedBufferedImagesCacheSingleton.cacheInterface" in ::jstatic)) {
-            ::jstatic["CapturedBufferedImagesCacheSingleton.cacheInterface"] <- null;
-            ::jstatic["CapturedBufferedImagesCacheSingleton.cacheInterface"] <- null;
+        if (::CapturedBufferedImagesCacheSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::CapturedBufferedImagesCacheSingleton);
+            if (!("CapturedBufferedImagesCacheSingleton.cacheInterface" in ::jstatic)) {
+                ::jstatic["CapturedBufferedImagesCacheSingleton.cacheInterface"] <- null;
+                ::jstatic["CapturedBufferedImagesCacheSingleton.cacheInterface"] <- null;
+            }
         }
         return ::jstatic["CapturedBufferedImagesCacheSingleton.cacheInterface"];
     }
     function staticSet_cacheInterface(value) {
-        ::jclinit(::CapturedBufferedImagesCacheSingleton);
+        if (::CapturedBufferedImagesCacheSingleton.jclinitstate[0] != 3) ::jclinit(::CapturedBufferedImagesCacheSingleton);
         ::jstatic["CapturedBufferedImagesCacheSingleton.cacheInterface"] <- value;
         return value;
     };
-    
-
-    function jinit_CapturedBufferedImagesCacheSingleton_0() {
-        ::JObject.jinit_JObject_0.call(this);
-        this.initFields_CapturedBufferedImagesCacheSingleton();
-        return this;
-    }
-    
-
-    function getInstance_0() {
-        return ::CapturedBufferedImagesCacheSingleton.staticGet_cacheInterface();
-    }
-    
 
     function jstaticinit() {
+        ::jstaticfields(::CapturedBufferedImagesCacheSingleton, ["cacheInterface"]);
         {
         local logUtil = ::LogUtil.getInstance_0();
         local commonStrings = ::CommonStrings.getInstance_0();
@@ -72,6 +63,20 @@
         }
         }
     }
+    
+
+    function jinit_CapturedBufferedImagesCacheSingleton_0() {
+        if (::CapturedBufferedImagesCacheSingleton.jclinitstate[0] != 3) ::jclinit(::CapturedBufferedImagesCacheSingleton);
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_CapturedBufferedImagesCacheSingleton();
+        return this;
+    }
+    
+
+    function getInstance_0() {
+        return ::CapturedBufferedImagesCacheSingleton.staticGet_cacheInterface();
+    }
+    
 }
 
 

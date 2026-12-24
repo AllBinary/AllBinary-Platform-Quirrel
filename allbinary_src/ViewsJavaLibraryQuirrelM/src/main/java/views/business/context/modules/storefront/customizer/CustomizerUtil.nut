@@ -19,22 +19,31 @@
     static jclassname = "CustomizerUtil";
     static jpackage = "views.business.context.modules.storefront.customizer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CustomizerUtil"];
     logUtil = null;
 
     function initFields_CustomizerUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("CustomizerUtil.instance" in ::jstatic)) {
-            ::jstatic["CustomizerUtil.instance"] <- null;
-            ::jstatic["CustomizerUtil.instance"] <- ::CustomizerUtil().jinit_CustomizerUtil_0();
+        if (::CustomizerUtil.jclinitstate[0] != 3) {
+            ::jclinit(::CustomizerUtil);
+            if (!("CustomizerUtil.instance" in ::jstatic)) {
+                ::jstatic["CustomizerUtil.instance"] <- null;
+                ::jstatic["CustomizerUtil.instance"] <- ::CustomizerUtil().jinit_CustomizerUtil_0();
+            }
         }
         return ::jstatic["CustomizerUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::CustomizerUtil.jclinitstate[0] != 3) ::jclinit(::CustomizerUtil);
         ::jstatic["CustomizerUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CustomizerUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_CustomizerUtil_0() {
+        if (::CustomizerUtil.jclinitstate[0] != 3) ::jclinit(::CustomizerUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CustomizerUtil();
         return this;

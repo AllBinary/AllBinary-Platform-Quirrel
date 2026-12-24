@@ -19,6 +19,7 @@
     static jclassname = "ActivityFractureUtilAPI5";
     static jpackage = "org.allbinary.android.api5";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ActivityFractureUtilAPI5"];
     FEATURE_TOUCHSCREEN_MULTITOUCH = null;
     FEATURE_TOUCHSCREEN = null;
     FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_ActivityFractureUtilAPI5_0() {
+        if (::ActivityFractureUtilAPI5.jclinitstate[0] != 3) ::jclinit(::ActivityFractureUtilAPI5);
         ::ActivityFractureUtilAPI1.jinit_ActivityFractureUtilAPI1_0.call(this);
         this.initFields_ActivityFractureUtilAPI5();
         return this;
     }
     function staticGet_instance5() {
-        if (!("ActivityFractureUtilAPI5.instance5" in ::jstatic)) {
-            ::jstatic["ActivityFractureUtilAPI5.instance5"] <- null;
-            ::jstatic["ActivityFractureUtilAPI5.instance5"] <- ::ActivityFractureUtilAPI5().jinit_ActivityFractureUtilAPI5_0();
+        if (::ActivityFractureUtilAPI5.jclinitstate[0] != 3) {
+            ::jclinit(::ActivityFractureUtilAPI5);
+            if (!("ActivityFractureUtilAPI5.instance5" in ::jstatic)) {
+                ::jstatic["ActivityFractureUtilAPI5.instance5"] <- null;
+                ::jstatic["ActivityFractureUtilAPI5.instance5"] <- ::ActivityFractureUtilAPI5().jinit_ActivityFractureUtilAPI5_0();
+            }
         }
         return ::jstatic["ActivityFractureUtilAPI5.instance5"];
     }
     function staticSet_instance5(value) {
+        if (::ActivityFractureUtilAPI5.jclinitstate[0] != 3) ::jclinit(::ActivityFractureUtilAPI5);
         ::jstatic["ActivityFractureUtilAPI5.instance5"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ActivityFractureUtilAPI5, ["instance5"]);
+    }
     
 
     function getInstance_0() {

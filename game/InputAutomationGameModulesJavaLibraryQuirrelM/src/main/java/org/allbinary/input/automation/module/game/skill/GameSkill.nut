@@ -19,6 +19,7 @@
     static jclassname = "GameSkill";
     static jpackage = "org.allbinary.input.automation.module.game.skill";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameSkill"];
     gameSkillType = null;
     extra = null;
     time = 0;
@@ -37,19 +38,28 @@
         this.TIME_LABEL = "Time: ";
     }
     function staticGet_hashMap() {
-        if (!("GameSkill.hashMap" in ::jstatic)) {
-            ::jstatic["GameSkill.hashMap"] <- null;
-            ::jstatic["GameSkill.hashMap"] <- ::StdUtil.getInstance_0().createHashMap_0();
+        if (::GameSkill.jclinitstate[0] != 3) {
+            ::jclinit(::GameSkill);
+            if (!("GameSkill.hashMap" in ::jstatic)) {
+                ::jstatic["GameSkill.hashMap"] <- null;
+                ::jstatic["GameSkill.hashMap"] <- ::StdUtil.getInstance_0().createHashMap_0();
+            }
         }
         return ::jstatic["GameSkill.hashMap"];
     }
     function staticSet_hashMap(value) {
+        if (::GameSkill.jclinitstate[0] != 3) ::jclinit(::GameSkill);
         ::jstatic["GameSkill.hashMap"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameSkill, ["hashMap"]);
+    }
     
 
     function jinit_GameSkill_3(gameSkillType, extra, time) {
+        if (::GameSkill.jclinitstate[0] != 3) ::jclinit(::GameSkill);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameSkill();
         this.setGameSkillType_1(gameSkillType);
@@ -102,6 +112,7 @@
     
 
     function getInstance_2(gameSkillType, extra) {
+        if (::GameSkill.jclinitstate[0] != 3) ::jclinit(::GameSkill);
         return ::GameSkill.staticGet_hashMap().get_1(::jcall(::StringMaker().jinit_StringMaker_0().append_1(::jcall(gameSkillType, "getName_0")).append_1(::CommonSeps.getInstance_0().SPACE).append_1(extra), "toString_0"));
     }
     

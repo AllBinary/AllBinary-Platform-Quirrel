@@ -19,6 +19,7 @@
     static jclassname = "MineCountedPickedUpLayerInterfaceFactory";
     static jpackage = "org.allbinary.game.ag.layer.weapon.mine";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MineCountedPickedUpLayerInterfaceFactory"];
     weaponLayerCircularStaticPool = null;
     weaponProperties = null;
     smallIntegerSingletonFactory = null;
@@ -29,24 +30,34 @@
         this.smallIntegerSingletonFactory = ::SmallIntegerSingletonFactory.getInstance_0();
     }
     function staticGet_pickedUpLayerInterfaceFactoryInterface() {
-        if (!("MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface" in ::jstatic)) {
-            ::jstatic["MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"] <- null;
-            ::jstatic["MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"] <- ::CountedPickedUpLayerInterfaceFactory.staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY();
+        if (::MineCountedPickedUpLayerInterfaceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::MineCountedPickedUpLayerInterfaceFactory);
+            if (!("MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface" in ::jstatic)) {
+                ::jstatic["MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"] <- null;
+                ::jstatic["MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"] <- ::CountedPickedUpLayerInterfaceFactory.staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY();
+            }
         }
         return ::jstatic["MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"];
     }
     function staticSet_pickedUpLayerInterfaceFactoryInterface(value) {
+        if (::MineCountedPickedUpLayerInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::MineCountedPickedUpLayerInterfaceFactory);
         ::jstatic["MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MineCountedPickedUpLayerInterfaceFactory, ["pickedUpLayerInterfaceFactoryInterface"]);
+    }
     
 
     function init_0() {
+        if (::MineCountedPickedUpLayerInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::MineCountedPickedUpLayerInterfaceFactory);
         ::MineCountedPickedUpLayerInterfaceFactory.staticSet_pickedUpLayerInterfaceFactoryInterface(::MineCountedPickedUpLayerInterfaceFactory().jinit_MineCountedPickedUpLayerInterfaceFactory_0());
     }
     
 
     function jinit_MineCountedPickedUpLayerInterfaceFactory_0() {
+        if (::MineCountedPickedUpLayerInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::MineCountedPickedUpLayerInterfaceFactory);
         ::CountedPickedUpLayerInterfaceFactory.jinit_CountedPickedUpLayerInterfaceFactory_3.call(this, ::PickedUpLayerTypeFactory.getInstance_0().MINE, ::IconLayerFactory.getInstance_3(::FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(::MineWeaponResources.getInstance_0().DROP_ICON_RESOURCE).getInstance_1(0), 10, 10), ::FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(::MineWeaponResources.getInstance_0().DROP_RESOURCE).getInstance_1(0));
         this.initFields_MineCountedPickedUpLayerInterfaceFactory();
         return this;

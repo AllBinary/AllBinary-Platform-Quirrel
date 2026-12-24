@@ -19,29 +19,40 @@
     static jclassname = "PostGameCommandFactory";
     static jpackage = "org.allbinary";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PostGameCommandFactory"];
 
     function initFields_PostGameCommandFactory() {
     }
 
     function jinit_PostGameCommandFactory_0() {
+        if (::PostGameCommandFactory.jclinitstate[0] != 3) ::jclinit(::PostGameCommandFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PostGameCommandFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("PostGameCommandFactory.instance" in ::jstatic)) {
-            ::jstatic["PostGameCommandFactory.instance"] <- null;
-            ::jstatic["PostGameCommandFactory.instance"] <- ::PostGameCommandFactory().jinit_PostGameCommandFactory_0();
+        if (::PostGameCommandFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PostGameCommandFactory);
+            if (!("PostGameCommandFactory.instance" in ::jstatic)) {
+                ::jstatic["PostGameCommandFactory.instance"] <- null;
+                ::jstatic["PostGameCommandFactory.instance"] <- ::PostGameCommandFactory().jinit_PostGameCommandFactory_0();
+            }
         }
         return ::jstatic["PostGameCommandFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PostGameCommandFactory.jclinitstate[0] != 3) ::jclinit(::PostGameCommandFactory);
         ::jstatic["PostGameCommandFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PostGameCommandFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::PostGameCommandFactory.jclinitstate[0] != 3) ::jclinit(::PostGameCommandFactory);
         throw ::RuntimeException().jinit_RuntimeException_0();
     }
     

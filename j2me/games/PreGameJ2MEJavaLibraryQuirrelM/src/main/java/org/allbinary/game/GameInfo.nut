@@ -19,6 +19,7 @@
     static jclassname = "GameInfo";
     static jpackage = "org.allbinary.game";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameInfo"];
     logUtil = null;
     gameInfoData = null;
     gameType = null;
@@ -43,30 +44,37 @@
         this.NEXT_GAME_LEVEL = "nextGameLevel";
     }
     function staticGet_NONE() {
-        if (!("GameInfo.NONE" in ::jstatic)) {
-            ::jstatic["GameInfo.NONE"] <- null;
-            ::jstatic["GameInfo.NONE"] <- ::GameInfo().jinit_GameInfo_5(::GameTypeFactory.getInstance_0().NONE, ::GameMode.staticGet_NONE(), ::PlayerTypesFactory.getInstance_0().PLAYER_TYPE_ONE, ::jint(-1), ::jint(-1));
+        if (::GameInfo.jclinitstate[0] != 3) {
+            ::jclinit(::GameInfo);
+            if (!("GameInfo.NONE" in ::jstatic)) {
+                ::jstatic["GameInfo.NONE"] <- null;
+                ::jstatic["GameInfo.NONE"] <- ::GameInfo().jinit_GameInfo_5(::GameTypeFactory.getInstance_0().NONE, ::GameMode.staticGet_NONE(), ::PlayerTypesFactory.getInstance_0().PLAYER_TYPE_ONE, ::jint(-1), ::jint(-1));
+            }
         }
         return ::jstatic["GameInfo.NONE"];
     }
     function staticSet_NONE(value) {
+        if (::GameInfo.jclinitstate[0] != 3) ::jclinit(::GameInfo);
         ::jstatic["GameInfo.NONE"] <- value;
         return value;
     };
     function staticGet_LEVEL_NAME() {
-        if (!("GameInfo.LEVEL_NAME" in ::jstatic)) {
-            ::jstatic["GameInfo.LEVEL_NAME"] <- null;
-            ::jstatic["GameInfo.LEVEL_NAME"] <- "LEVEL";
-        }
+        if (!("GameInfo.LEVEL_NAME" in ::jstatic)) ::jstatic["GameInfo.LEVEL_NAME"] <- "LEVEL";
         return ::jstatic["GameInfo.LEVEL_NAME"];
     }
     function staticSet_LEVEL_NAME(value) {
+        if (::GameInfo.jclinitstate[0] != 3) ::jclinit(::GameInfo);
         ::jstatic["GameInfo.LEVEL_NAME"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameInfo, ["NONE", "LEVEL_NAME"]);
+    }
     
 
     function jinit_GameInfo_5(gameType, gameMode, playerType, highestLevel, currentLevel) {
+        if (::GameInfo.jclinitstate[0] != 3) ::jclinit(::GameInfo);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameInfo();
         this.gameType = gameType;

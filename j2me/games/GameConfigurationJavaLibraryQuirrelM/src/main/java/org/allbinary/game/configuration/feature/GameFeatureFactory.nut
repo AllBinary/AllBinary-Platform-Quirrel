@@ -19,6 +19,7 @@
     static jclassname = "GameFeatureFactory";
     static jpackage = "org.allbinary.game.configuration.feature";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameFeatureFactory"];
     SOUND = null;
     MUSIC = null;
     SCREEN_SHAKE = null;
@@ -55,16 +56,24 @@
         this.COLLISIONS_FORCED_TWO_DIMENSIONAL = ::GameFeature().jinit_GameFeature_1("Collisions Forced Two Dimensional");
     }
     function staticGet_instance() {
-        if (!("GameFeatureFactory.instance" in ::jstatic)) {
-            ::jstatic["GameFeatureFactory.instance"] <- null;
-            ::jstatic["GameFeatureFactory.instance"] <- ::GameFeatureFactory().jinit_GameFeatureFactory_0();
+        if (::GameFeatureFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameFeatureFactory);
+            if (!("GameFeatureFactory.instance" in ::jstatic)) {
+                ::jstatic["GameFeatureFactory.instance"] <- null;
+                ::jstatic["GameFeatureFactory.instance"] <- ::GameFeatureFactory().jinit_GameFeatureFactory_0();
+            }
         }
         return ::jstatic["GameFeatureFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameFeatureFactory.jclinitstate[0] != 3) ::jclinit(::GameFeatureFactory);
         ::jstatic["GameFeatureFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameFeatureFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -73,6 +82,7 @@
     
 
     function jinit_GameFeatureFactory_0() {
+        if (::GameFeatureFactory.jclinitstate[0] != 3) ::jclinit(::GameFeatureFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameFeatureFactory();
         return this;

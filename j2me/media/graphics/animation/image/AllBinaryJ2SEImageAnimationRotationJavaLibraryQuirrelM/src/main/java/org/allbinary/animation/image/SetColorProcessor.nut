@@ -19,26 +19,36 @@
     static jclassname = "SetColorProcessor";
     static jpackage = "org.allbinary.animation.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SetColorProcessor"];
 
     function initFields_SetColorProcessor() {
     }
 
     function jinit_SetColorProcessor_0() {
+        if (::SetColorProcessor.jclinitstate[0] != 3) ::jclinit(::SetColorProcessor);
         ::ModifierBaseProcessor.jinit_ModifierBaseProcessor_0.call(this);
         this.initFields_SetColorProcessor();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("SetColorProcessor.instanceC" in ::jstatic)) {
-            ::jstatic["SetColorProcessor.instanceC"] <- null;
-            ::jstatic["SetColorProcessor.instanceC"] <- ::SetColorProcessor().jinit_SetColorProcessor_0();
+        if (::SetColorProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::SetColorProcessor);
+            if (!("SetColorProcessor.instanceC" in ::jstatic)) {
+                ::jstatic["SetColorProcessor.instanceC"] <- null;
+                ::jstatic["SetColorProcessor.instanceC"] <- ::SetColorProcessor().jinit_SetColorProcessor_0();
+            }
         }
         return ::jstatic["SetColorProcessor.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::SetColorProcessor.jclinitstate[0] != 3) ::jclinit(::SetColorProcessor);
         ::jstatic["SetColorProcessor.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SetColorProcessor, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "PlatformTextureBaseFactory";
     static jpackage = "org.allbinary.platform.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PlatformTextureBaseFactory"];
     commonStrings = null;
 
     function initFields_PlatformTextureBaseFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_PlatformTextureBaseFactory_0() {
+        if (::PlatformTextureBaseFactory.jclinitstate[0] != 3) ::jclinit(::PlatformTextureBaseFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PlatformTextureBaseFactory();
         return this;
     }
     function staticGet_NULL_PLATFORM_TEXTURE_BASE_FACTORY() {
-        if (!("PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY" in ::jstatic)) {
-            ::jstatic["PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY"] <- null;
-            ::jstatic["PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY"] <- ::PlatformTextureBaseFactory().jinit_PlatformTextureBaseFactory_0();
+        if (::PlatformTextureBaseFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PlatformTextureBaseFactory);
+            if (!("PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY" in ::jstatic)) {
+                ::jstatic["PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY"] <- null;
+                ::jstatic["PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY"] <- ::PlatformTextureBaseFactory().jinit_PlatformTextureBaseFactory_0();
+            }
         }
         return ::jstatic["PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY"];
     }
     function staticSet_NULL_PLATFORM_TEXTURE_BASE_FACTORY(value) {
+        if (::PlatformTextureBaseFactory.jclinitstate[0] != 3) ::jclinit(::PlatformTextureBaseFactory);
         ::jstatic["PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PlatformTextureBaseFactory, ["NULL_PLATFORM_TEXTURE_BASE_FACTORY"]);
+    }
     
 
     function load_6(gl, target, level, image, border, flip) {

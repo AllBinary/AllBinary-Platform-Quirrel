@@ -19,23 +19,33 @@
     static jclassname = "RollRightOrientationInputToGameKeyEventAction";
     static jpackage = "org.allbinary.input.motion.gyro.action";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RollRightOrientationInputToGameKeyEventAction"];
 
     function initFields_RollRightOrientationInputToGameKeyEventAction() {
     }
     function staticGet_instance() {
-        if (!("RollRightOrientationInputToGameKeyEventAction.instance" in ::jstatic)) {
-            ::jstatic["RollRightOrientationInputToGameKeyEventAction.instance"] <- null;
-            ::jstatic["RollRightOrientationInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::RollRightOrientationInputToGameKeyEventAction.jclinitstate[0] != 3) {
+            ::jclinit(::RollRightOrientationInputToGameKeyEventAction);
+            if (!("RollRightOrientationInputToGameKeyEventAction.instance" in ::jstatic)) {
+                ::jstatic["RollRightOrientationInputToGameKeyEventAction.instance"] <- null;
+                ::jstatic["RollRightOrientationInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["RollRightOrientationInputToGameKeyEventAction.instance"];
     }
     function staticSet_instance(value) {
+        if (::RollRightOrientationInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::RollRightOrientationInputToGameKeyEventAction);
         ::jstatic["RollRightOrientationInputToGameKeyEventAction.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RollRightOrientationInputToGameKeyEventAction, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::RollRightOrientationInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::RollRightOrientationInputToGameKeyEventAction);
         if ((::RollRightOrientationInputToGameKeyEventAction.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::RollRightOrientationInputToGameKeyEventAction.staticSet_instance(::RollRightOrientationInputToGameKeyEventAction().jinit_RollRightOrientationInputToGameKeyEventAction_0());
         }
@@ -44,6 +54,7 @@
     
 
     function jinit_RollRightOrientationInputToGameKeyEventAction_0() {
+        if (::RollRightOrientationInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::RollRightOrientationInputToGameKeyEventAction);
         ::GameKeyCompleteMotionGestureInputEvent.jinit_GameKeyCompleteMotionGestureInputEvent_3.call(this, "Roll Right Action", ::OrientationMotionGestureFactory.getInstance_0().ROLL_RIGHT, ::PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0());
         this.initFields_RollRightOrientationInputToGameKeyEventAction();
         return this;

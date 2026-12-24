@@ -19,22 +19,31 @@
     static jclassname = "TransformTemplateFactory";
     static jpackage = "org.allbinary.logic.visual.transform.template";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TransformTemplateFactory"];
     logUtil = null;
 
     function initFields_TransformTemplateFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("TransformTemplateFactory.instance" in ::jstatic)) {
-            ::jstatic["TransformTemplateFactory.instance"] <- null;
-            ::jstatic["TransformTemplateFactory.instance"] <- ::TransformTemplateFactory().jinit_TransformTemplateFactory_0();
+        if (::TransformTemplateFactory.jclinitstate[0] != 3) {
+            ::jclinit(::TransformTemplateFactory);
+            if (!("TransformTemplateFactory.instance" in ::jstatic)) {
+                ::jstatic["TransformTemplateFactory.instance"] <- null;
+                ::jstatic["TransformTemplateFactory.instance"] <- ::TransformTemplateFactory().jinit_TransformTemplateFactory_0();
+            }
         }
         return ::jstatic["TransformTemplateFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TransformTemplateFactory.jclinitstate[0] != 3) ::jclinit(::TransformTemplateFactory);
         ::jstatic["TransformTemplateFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TransformTemplateFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_TransformTemplateFactory_0() {
+        if (::TransformTemplateFactory.jclinitstate[0] != 3) ::jclinit(::TransformTemplateFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformTemplateFactory();
         return this;

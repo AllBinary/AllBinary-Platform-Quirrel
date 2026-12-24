@@ -19,6 +19,7 @@
     static jclassname = "VectorExplosionGenerator";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "VectorExplosionGenerator"];
     RANDOM = null;
     ROTATION = null;
     vectorAnimationUtil = null;
@@ -31,16 +32,24 @@
         this.randomRotationFactory = ::RandomRotationFactory.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("VectorExplosionGenerator.instance" in ::jstatic)) {
-            ::jstatic["VectorExplosionGenerator.instance"] <- null;
-            ::jstatic["VectorExplosionGenerator.instance"] <- ::VectorExplosionGenerator().jinit_VectorExplosionGenerator_0();
+        if (::VectorExplosionGenerator.jclinitstate[0] != 3) {
+            ::jclinit(::VectorExplosionGenerator);
+            if (!("VectorExplosionGenerator.instance" in ::jstatic)) {
+                ::jstatic["VectorExplosionGenerator.instance"] <- null;
+                ::jstatic["VectorExplosionGenerator.instance"] <- ::VectorExplosionGenerator().jinit_VectorExplosionGenerator_0();
+            }
         }
         return ::jstatic["VectorExplosionGenerator.instance"];
     }
     function staticSet_instance(value) {
+        if (::VectorExplosionGenerator.jclinitstate[0] != 3) ::jclinit(::VectorExplosionGenerator);
         ::jstatic["VectorExplosionGenerator.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VectorExplosionGenerator, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_VectorExplosionGenerator_0() {
+        if (::VectorExplosionGenerator.jclinitstate[0] != 3) ::jclinit(::VectorExplosionGenerator);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_VectorExplosionGenerator();
         return this;

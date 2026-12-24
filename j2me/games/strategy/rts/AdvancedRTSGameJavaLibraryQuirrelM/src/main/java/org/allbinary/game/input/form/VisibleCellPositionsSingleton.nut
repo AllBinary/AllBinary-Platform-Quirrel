@@ -19,6 +19,7 @@
     static jclassname = "VisibleCellPositionsSingleton";
     static jpackage = "org.allbinary.game.input.form";
     static jinterfaces = " BuildingEventListenerInterface ScrollMapEventListenerInterface ";
+    static jclinitstate = [0, "VisibleCellPositionsSingleton"];
     stationaryVisibleCellPositions = null;
     visibleCellPositions = null;
     currentlyVisibleCellPositions = null;
@@ -37,16 +38,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("VisibleCellPositionsSingleton.instance" in ::jstatic)) {
-            ::jstatic["VisibleCellPositionsSingleton.instance"] <- null;
-            ::jstatic["VisibleCellPositionsSingleton.instance"] <- ::VisibleCellPositionsSingleton().jinit_VisibleCellPositionsSingleton_0();
+        if (::VisibleCellPositionsSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::VisibleCellPositionsSingleton);
+            if (!("VisibleCellPositionsSingleton.instance" in ::jstatic)) {
+                ::jstatic["VisibleCellPositionsSingleton.instance"] <- null;
+                ::jstatic["VisibleCellPositionsSingleton.instance"] <- ::VisibleCellPositionsSingleton().jinit_VisibleCellPositionsSingleton_0();
+            }
         }
         return ::jstatic["VisibleCellPositionsSingleton.instance"];
     }
     function staticSet_instance(value) {
+        if (::VisibleCellPositionsSingleton.jclinitstate[0] != 3) ::jclinit(::VisibleCellPositionsSingleton);
         ::jstatic["VisibleCellPositionsSingleton.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VisibleCellPositionsSingleton, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -55,6 +64,7 @@
     
 
     function jinit_VisibleCellPositionsSingleton_0() {
+        if (::VisibleCellPositionsSingleton.jclinitstate[0] != 3) ::jclinit(::VisibleCellPositionsSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_VisibleCellPositionsSingleton();
         ::LocalPlayerBuildingEventHandler.getInstance_0().addListenerInterface_1(this);
@@ -93,7 +103,7 @@
     function addStationaryCellPositions_1(list) {
         for (local index = ::jint(list.size_0() - 1); (index >= 0); index--) {
             local cellPosition = list.get_1(index);
-            this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()]++;
+            this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = ::jshort(this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] + 1);
         }
     }
     
@@ -101,7 +111,7 @@
     function removeStationaryCellPositions_1(list) {
         for (local index = ::jint(list.size_0() - 1); (index >= 0); index--) {
             local cellPosition = list.get_1(index);
-            this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()]--;
+            this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = ::jshort(this.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] - 1);
         }
     }
     
@@ -136,13 +146,13 @@
     function addCellPositions_1(list) {
         for (local index = ::jint(list.size_0() - 1); (index >= 0); index--) {
             local cellPosition = list.get_1(index);
-            this.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()]++;
+            this.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = ::jshort(this.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] + 1);
         }
     }
     
 
     function isVisible_1(cellPosition) {
-        if ((this.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] > 0)) {
+        if ((::jint(this.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()]) > 0)) {
             return true;
         } else {
             return false;

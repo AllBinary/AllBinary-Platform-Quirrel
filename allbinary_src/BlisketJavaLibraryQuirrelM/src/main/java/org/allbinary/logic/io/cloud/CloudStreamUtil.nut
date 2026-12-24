@@ -19,6 +19,7 @@
     static jclassname = "CloudStreamUtil";
     static jpackage = "org.allbinary.logic.io";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CloudStreamUtil"];
     logUtil = null;
 
     function initFields_CloudStreamUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_CloudStreamUtil_0() {
+        if (::CloudStreamUtil.jclinitstate[0] != 3) ::jclinit(::CloudStreamUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CloudStreamUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("CloudStreamUtil.instance" in ::jstatic)) {
-            ::jstatic["CloudStreamUtil.instance"] <- null;
-            ::jstatic["CloudStreamUtil.instance"] <- ::CloudStreamUtil().jinit_CloudStreamUtil_0();
+        if (::CloudStreamUtil.jclinitstate[0] != 3) {
+            ::jclinit(::CloudStreamUtil);
+            if (!("CloudStreamUtil.instance" in ::jstatic)) {
+                ::jstatic["CloudStreamUtil.instance"] <- null;
+                ::jstatic["CloudStreamUtil.instance"] <- ::CloudStreamUtil().jinit_CloudStreamUtil_0();
+            }
         }
         return ::jstatic["CloudStreamUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::CloudStreamUtil.jclinitstate[0] != 3) ::jclinit(::CloudStreamUtil);
         ::jstatic["CloudStreamUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CloudStreamUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,22 +19,31 @@
     static jclassname = "NewWorkFlowFactory";
     static jpackage = "org.allbinary.logic.control.workflow";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NewWorkFlowFactory"];
     logUtil = null;
 
     function initFields_NewWorkFlowFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("NewWorkFlowFactory.instance" in ::jstatic)) {
-            ::jstatic["NewWorkFlowFactory.instance"] <- null;
-            ::jstatic["NewWorkFlowFactory.instance"] <- ::NewWorkFlowFactory().jinit_NewWorkFlowFactory_0();
+        if (::NewWorkFlowFactory.jclinitstate[0] != 3) {
+            ::jclinit(::NewWorkFlowFactory);
+            if (!("NewWorkFlowFactory.instance" in ::jstatic)) {
+                ::jstatic["NewWorkFlowFactory.instance"] <- null;
+                ::jstatic["NewWorkFlowFactory.instance"] <- ::NewWorkFlowFactory().jinit_NewWorkFlowFactory_0();
+            }
         }
         return ::jstatic["NewWorkFlowFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::NewWorkFlowFactory.jclinitstate[0] != 3) ::jclinit(::NewWorkFlowFactory);
         ::jstatic["NewWorkFlowFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NewWorkFlowFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_NewWorkFlowFactory_0() {
+        if (::NewWorkFlowFactory.jclinitstate[0] != 3) ::jclinit(::NewWorkFlowFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NewWorkFlowFactory();
         return this;

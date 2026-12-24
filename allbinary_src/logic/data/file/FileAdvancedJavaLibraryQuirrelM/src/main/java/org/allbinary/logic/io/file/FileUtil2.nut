@@ -19,6 +19,7 @@
     static jclassname = "FileUtil2";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileUtil2"];
     logUtil = null;
     commonStrings = null;
     streamUtil = null;
@@ -29,16 +30,24 @@
         this.streamUtil = ::StreamUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("FileUtil2.instance" in ::jstatic)) {
-            ::jstatic["FileUtil2.instance"] <- null;
-            ::jstatic["FileUtil2.instance"] <- ::FileUtil2().jinit_FileUtil2_0();
+        if (::FileUtil2.jclinitstate[0] != 3) {
+            ::jclinit(::FileUtil2);
+            if (!("FileUtil2.instance" in ::jstatic)) {
+                ::jstatic["FileUtil2.instance"] <- null;
+                ::jstatic["FileUtil2.instance"] <- ::FileUtil2().jinit_FileUtil2_0();
+            }
         }
         return ::jstatic["FileUtil2.instance"];
     }
     function staticSet_instance(value) {
+        if (::FileUtil2.jclinitstate[0] != 3) ::jclinit(::FileUtil2);
         ::jstatic["FileUtil2.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileUtil2, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_FileUtil2_0() {
+        if (::FileUtil2.jclinitstate[0] != 3) ::jclinit(::FileUtil2);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileUtil2();
         return this;

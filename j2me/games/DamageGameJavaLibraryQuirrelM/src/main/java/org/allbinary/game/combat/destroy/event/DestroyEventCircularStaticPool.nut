@@ -19,22 +19,31 @@
     static jclassname = "DestroyEventCircularStaticPool";
     static jpackage = "org.allbinary.game.combat.destroy.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DestroyEventCircularStaticPool"];
     EVENT_POOL = null;
 
     function initFields_DestroyEventCircularStaticPool() {
         this.EVENT_POOL = ::AllBinaryEventCircularPool().jinit_AllBinaryEventCircularPool_1(20);
     }
     function staticGet_instance() {
-        if (!("DestroyEventCircularStaticPool.instance" in ::jstatic)) {
-            ::jstatic["DestroyEventCircularStaticPool.instance"] <- null;
-            ::jstatic["DestroyEventCircularStaticPool.instance"] <- ::DestroyEventCircularStaticPool().jinit_DestroyEventCircularStaticPool_0();
+        if (::DestroyEventCircularStaticPool.jclinitstate[0] != 3) {
+            ::jclinit(::DestroyEventCircularStaticPool);
+            if (!("DestroyEventCircularStaticPool.instance" in ::jstatic)) {
+                ::jstatic["DestroyEventCircularStaticPool.instance"] <- null;
+                ::jstatic["DestroyEventCircularStaticPool.instance"] <- ::DestroyEventCircularStaticPool().jinit_DestroyEventCircularStaticPool_0();
+            }
         }
         return ::jstatic["DestroyEventCircularStaticPool.instance"];
     }
     function staticSet_instance(value) {
+        if (::DestroyEventCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::DestroyEventCircularStaticPool);
         ::jstatic["DestroyEventCircularStaticPool.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DestroyEventCircularStaticPool, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_DestroyEventCircularStaticPool_0() {
+        if (::DestroyEventCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::DestroyEventCircularStaticPool);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DestroyEventCircularStaticPool();
         return this;

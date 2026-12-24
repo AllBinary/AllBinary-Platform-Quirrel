@@ -19,26 +19,36 @@
     static jclassname = "HttpFilePermissionsUtil";
     static jpackage = "org.allbinary.logic.communication.http.file.upload";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HttpFilePermissionsUtil"];
 
     function initFields_HttpFilePermissionsUtil() {
     }
 
     function jinit_HttpFilePermissionsUtil_0() {
+        if (::HttpFilePermissionsUtil.jclinitstate[0] != 3) ::jclinit(::HttpFilePermissionsUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HttpFilePermissionsUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("HttpFilePermissionsUtil.instance" in ::jstatic)) {
-            ::jstatic["HttpFilePermissionsUtil.instance"] <- null;
-            ::jstatic["HttpFilePermissionsUtil.instance"] <- ::HttpFilePermissionsUtil().jinit_HttpFilePermissionsUtil_0();
+        if (::HttpFilePermissionsUtil.jclinitstate[0] != 3) {
+            ::jclinit(::HttpFilePermissionsUtil);
+            if (!("HttpFilePermissionsUtil.instance" in ::jstatic)) {
+                ::jstatic["HttpFilePermissionsUtil.instance"] <- null;
+                ::jstatic["HttpFilePermissionsUtil.instance"] <- ::HttpFilePermissionsUtil().jinit_HttpFilePermissionsUtil_0();
+            }
         }
         return ::jstatic["HttpFilePermissionsUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::HttpFilePermissionsUtil.jclinitstate[0] != 3) ::jclinit(::HttpFilePermissionsUtil);
         ::jstatic["HttpFilePermissionsUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HttpFilePermissionsUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "AdvertisementCampaignData";
     static jpackage = "org.allbinary.business.advertisement.campaign";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AdvertisementCampaignData"];
     NAME = null;
     DESCRIPTION = null;
     CONFIG = null;
@@ -29,16 +30,24 @@
         this.CONFIG = "ADVERTISEMENTCAMPAIGN_CONFIG";
     }
     function staticGet_instance() {
-        if (!("AdvertisementCampaignData.instance" in ::jstatic)) {
-            ::jstatic["AdvertisementCampaignData.instance"] <- null;
-            ::jstatic["AdvertisementCampaignData.instance"] <- ::AdvertisementCampaignData().jinit_AdvertisementCampaignData_0();
+        if (::AdvertisementCampaignData.jclinitstate[0] != 3) {
+            ::jclinit(::AdvertisementCampaignData);
+            if (!("AdvertisementCampaignData.instance" in ::jstatic)) {
+                ::jstatic["AdvertisementCampaignData.instance"] <- null;
+                ::jstatic["AdvertisementCampaignData.instance"] <- ::AdvertisementCampaignData().jinit_AdvertisementCampaignData_0();
+            }
         }
         return ::jstatic["AdvertisementCampaignData.instance"];
     }
     function staticSet_instance(value) {
+        if (::AdvertisementCampaignData.jclinitstate[0] != 3) ::jclinit(::AdvertisementCampaignData);
         ::jstatic["AdvertisementCampaignData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AdvertisementCampaignData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_AdvertisementCampaignData_0() {
+        if (::AdvertisementCampaignData.jclinitstate[0] != 3) ::jclinit(::AdvertisementCampaignData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AdvertisementCampaignData();
         return this;

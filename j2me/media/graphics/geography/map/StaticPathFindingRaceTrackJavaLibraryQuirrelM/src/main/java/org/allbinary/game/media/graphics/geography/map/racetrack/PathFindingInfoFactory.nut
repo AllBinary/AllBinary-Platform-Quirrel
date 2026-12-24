@@ -19,20 +19,29 @@
     static jclassname = "PathFindingInfoFactory";
     static jpackage = "org.allbinary.game.media.graphics.geography.map.racetrack";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PathFindingInfoFactory"];
 
     function initFields_PathFindingInfoFactory() {
     }
     function staticGet_instance() {
-        if (!("PathFindingInfoFactory.instance" in ::jstatic)) {
-            ::jstatic["PathFindingInfoFactory.instance"] <- null;
-            ::jstatic["PathFindingInfoFactory.instance"] <- ::PathFindingInfoFactory().jinit_PathFindingInfoFactory_0();
+        if (::PathFindingInfoFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PathFindingInfoFactory);
+            if (!("PathFindingInfoFactory.instance" in ::jstatic)) {
+                ::jstatic["PathFindingInfoFactory.instance"] <- null;
+                ::jstatic["PathFindingInfoFactory.instance"] <- ::PathFindingInfoFactory().jinit_PathFindingInfoFactory_0();
+            }
         }
         return ::jstatic["PathFindingInfoFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PathFindingInfoFactory.jclinitstate[0] != 3) ::jclinit(::PathFindingInfoFactory);
         ::jstatic["PathFindingInfoFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PathFindingInfoFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_PathFindingInfoFactory_0() {
+        if (::PathFindingInfoFactory.jclinitstate[0] != 3) ::jclinit(::PathFindingInfoFactory);
         ::BasePathFindingInfoFactory.jinit_BasePathFindingInfoFactory_0.call(this);
         this.initFields_PathFindingInfoFactory();
         return this;

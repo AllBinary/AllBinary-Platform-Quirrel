@@ -19,6 +19,7 @@
     static jclassname = "BuildingPropertiesFactory";
     static jpackage = "org.allbinary.game.layer.building";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BuildingPropertiesFactory"];
     damageFloatersPaintableInterface = null;
 
     function initFields_BuildingPropertiesFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_BuildingPropertiesFactory_0() {
+        if (::BuildingPropertiesFactory.jclinitstate[0] != 3) ::jclinit(::BuildingPropertiesFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BuildingPropertiesFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("BuildingPropertiesFactory.instance" in ::jstatic)) {
-            ::jstatic["BuildingPropertiesFactory.instance"] <- null;
-            ::jstatic["BuildingPropertiesFactory.instance"] <- ::BuildingPropertiesFactory().jinit_BuildingPropertiesFactory_0();
+        if (::BuildingPropertiesFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BuildingPropertiesFactory);
+            if (!("BuildingPropertiesFactory.instance" in ::jstatic)) {
+                ::jstatic["BuildingPropertiesFactory.instance"] <- null;
+                ::jstatic["BuildingPropertiesFactory.instance"] <- ::BuildingPropertiesFactory().jinit_BuildingPropertiesFactory_0();
+            }
         }
         return ::jstatic["BuildingPropertiesFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BuildingPropertiesFactory.jclinitstate[0] != 3) ::jclinit(::BuildingPropertiesFactory);
         ::jstatic["BuildingPropertiesFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BuildingPropertiesFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

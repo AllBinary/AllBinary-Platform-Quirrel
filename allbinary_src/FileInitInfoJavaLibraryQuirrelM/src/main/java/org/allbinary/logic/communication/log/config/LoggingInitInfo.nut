@@ -19,56 +19,72 @@
     static jclassname = "LoggingInitInfo";
     static jpackage = "org.allbinary.logic.communication.log.config";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LoggingInitInfo"];
 
     function initFields_LoggingInitInfo() {
     }
     function staticGet_INITFILENAME() {
-        if (!("LoggingInitInfo.INITFILENAME" in ::jstatic)) {
-            ::jstatic["LoggingInitInfo.INITFILENAME"] <- null;
-            ::jstatic["LoggingInitInfo.INITFILENAME"] <- "logConfig.xml";
-        }
+        if (!("LoggingInitInfo.INITFILENAME" in ::jstatic)) ::jstatic["LoggingInitInfo.INITFILENAME"] <- "logConfig.xml";
         return ::jstatic["LoggingInitInfo.INITFILENAME"];
     }
     function staticSet_INITFILENAME(value) {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         ::jstatic["LoggingInitInfo.INITFILENAME"] <- value;
         return value;
     };
     function staticGet_PACKAGE() {
-        if (!("LoggingInitInfo.PACKAGE" in ::jstatic)) {
-            ::jstatic["LoggingInitInfo.PACKAGE"] <- null;
-            ::jstatic["LoggingInitInfo.PACKAGE"] <- ::PATH_GLOBALS.getInstance_0().INIT_PATH;
+        if (::LoggingInitInfo.jclinitstate[0] != 3) {
+            ::jclinit(::LoggingInitInfo);
+            if (!("LoggingInitInfo.PACKAGE" in ::jstatic)) {
+                ::jstatic["LoggingInitInfo.PACKAGE"] <- null;
+                ::jstatic["LoggingInitInfo.PACKAGE"] <- ::PATH_GLOBALS.getInstance_0().INIT_PATH;
+            }
         }
         return ::jstatic["LoggingInitInfo.PACKAGE"];
     }
     function staticSet_PACKAGE(value) {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         ::jstatic["LoggingInitInfo.PACKAGE"] <- value;
         return value;
     };
     function staticGet_logConfigInfoList() {
-        if (!("LoggingInitInfo.logConfigInfoList" in ::jstatic)) {
-            ::jstatic["LoggingInitInfo.logConfigInfoList"] <- null;
-            ::jstatic["LoggingInitInfo.logConfigInfoList"] <- null;
+        if (::LoggingInitInfo.jclinitstate[0] != 3) {
+            ::jclinit(::LoggingInitInfo);
+            if (!("LoggingInitInfo.logConfigInfoList" in ::jstatic)) {
+                ::jstatic["LoggingInitInfo.logConfigInfoList"] <- null;
+                ::jstatic["LoggingInitInfo.logConfigInfoList"] <- null;
+            }
         }
         return ::jstatic["LoggingInitInfo.logConfigInfoList"];
     }
     function staticSet_logConfigInfoList(value) {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         ::jstatic["LoggingInitInfo.logConfigInfoList"] <- value;
         return value;
     };
     function staticGet_hasRead() {
-        if (!("LoggingInitInfo.hasRead" in ::jstatic)) {
-            ::jstatic["LoggingInitInfo.hasRead"] <- false;
-            ::jstatic["LoggingInitInfo.hasRead"] <- false;
+        if (::LoggingInitInfo.jclinitstate[0] != 3) {
+            ::jclinit(::LoggingInitInfo);
+            if (!("LoggingInitInfo.hasRead" in ::jstatic)) {
+                ::jstatic["LoggingInitInfo.hasRead"] <- false;
+                ::jstatic["LoggingInitInfo.hasRead"] <- false;
+            }
         }
         return ::jstatic["LoggingInitInfo.hasRead"];
     }
     function staticSet_hasRead(value) {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         ::jstatic["LoggingInitInfo.hasRead"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LoggingInitInfo, ["INITFILENAME", "PACKAGE", "logConfigInfoList", "hasRead"]);
+    }
     
 
     function jinit_LoggingInitInfo_0() {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LoggingInitInfo();
         return this;
@@ -76,6 +92,7 @@
     
 
     function getDoc_0() {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         local path = (::URLGLOBALS.getWebappPath_0() + ::LoggingInitInfo.staticGet_PACKAGE());
         local FILEABPATH = ::AbPath().jinit_AbPath_2(path, ::LoggingInitInfo.staticGet_INITFILENAME());
         local file = ::AbFile.createAbFileFromAbPath_1(FILEABPATH);
@@ -85,6 +102,7 @@
     
 
     function write_0() {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         try {
             ::LoggingInitInfo.staticSet_hasRead(false);
         } catch (jcaught0v) {
@@ -100,6 +118,7 @@
     
 
     function read_0() {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         try {
             local document = ::LoggingInitInfo.getDoc_0();
             local logConfigsNodeList = document.getElementsByTagName_1(::LogConfigsData.getInstance_0().NAME);
@@ -125,11 +144,13 @@
     
 
     function setHasRead_1(value) {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         ::LoggingInitInfo.staticSet_hasRead(value);
     }
     
 
     function updateIfNeeded_0() {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         if (!::LoggingInitInfo.staticGet_hasRead()) {
             ::LoggingInitInfo.read_0();
             ::LoggingInitInfo.staticSet_hasRead(true);
@@ -156,17 +177,20 @@
     
 
     function set_1(logConfigInfoVector) {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         ::LoggingInitInfo.staticSet_logConfigInfoList(logConfigInfoVector);
     }
     
 
     function get_0() {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         ::LoggingInitInfo.updateIfNeeded_0();
         return ::LoggingInitInfo.staticGet_logConfigInfoList();
     }
     
 
     function getTypeNameList_0() {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         ::LoggingInitInfo.updateIfNeeded_0();
         local allLogTypeVector = ::BasicArrayListD().jinit_BasicArrayListD_0();
         local size = ::LoggingInitInfo.staticGet_logConfigInfoList().size_0();
@@ -182,6 +206,7 @@
     
 
     function getTypeList_0() {
+        if (::LoggingInitInfo.jclinitstate[0] != 3) ::jclinit(::LoggingInitInfo);
         ::LoggingInitInfo.updateIfNeeded_0();
         local allLogTypeVector = ::BasicArrayListD().jinit_BasicArrayListD_0();
         local size = ::LoggingInitInfo.staticGet_logConfigInfoList().size_0();

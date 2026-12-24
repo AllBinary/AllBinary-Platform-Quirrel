@@ -19,6 +19,7 @@
     static jclassname = "TrackballGameInputMotionEventProcessor";
     static jpackage = "org.allbinary.android.input.motion";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TrackballGameInputMotionEventProcessor"];
     logUtil = null;
     listener = null;
     commonStrings = null;
@@ -29,16 +30,24 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
     }
     function staticGet_PROCESSOR() {
-        if (!("TrackballGameInputMotionEventProcessor.PROCESSOR" in ::jstatic)) {
-            ::jstatic["TrackballGameInputMotionEventProcessor.PROCESSOR"] <- null;
-            ::jstatic["TrackballGameInputMotionEventProcessor.PROCESSOR"] <- ::TrackballGameInputMotionEventProcessor().jinit_TrackballGameInputMotionEventProcessor_0();
+        if (::TrackballGameInputMotionEventProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::TrackballGameInputMotionEventProcessor);
+            if (!("TrackballGameInputMotionEventProcessor.PROCESSOR" in ::jstatic)) {
+                ::jstatic["TrackballGameInputMotionEventProcessor.PROCESSOR"] <- null;
+                ::jstatic["TrackballGameInputMotionEventProcessor.PROCESSOR"] <- ::TrackballGameInputMotionEventProcessor().jinit_TrackballGameInputMotionEventProcessor_0();
+            }
         }
         return ::jstatic["TrackballGameInputMotionEventProcessor.PROCESSOR"];
     }
     function staticSet_PROCESSOR(value) {
+        if (::TrackballGameInputMotionEventProcessor.jclinitstate[0] != 3) ::jclinit(::TrackballGameInputMotionEventProcessor);
         ::jstatic["TrackballGameInputMotionEventProcessor.PROCESSOR"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TrackballGameInputMotionEventProcessor, ["PROCESSOR"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_TrackballGameInputMotionEventProcessor_0() {
+        if (::TrackballGameInputMotionEventProcessor.jclinitstate[0] != 3) ::jclinit(::TrackballGameInputMotionEventProcessor);
         ::MotionEventProcessor.jinit_MotionEventProcessor_0.call(this);
         this.initFields_TrackballGameInputMotionEventProcessor();
         return this;

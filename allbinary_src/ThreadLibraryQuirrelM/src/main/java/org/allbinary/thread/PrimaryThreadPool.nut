@@ -19,20 +19,29 @@
     static jclassname = "PrimaryThreadPool";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PrimaryThreadPool"];
 
     function initFields_PrimaryThreadPool() {
     }
     function staticGet_THREAD_POOL() {
-        if (!("PrimaryThreadPool.THREAD_POOL" in ::jstatic)) {
-            ::jstatic["PrimaryThreadPool.THREAD_POOL"] <- null;
-            ::jstatic["PrimaryThreadPool.THREAD_POOL"] <- ::ThreadPool().jinit_ThreadPool_3("Primary", 1, ::ThreadPool.staticGet_NORMAL_PRIORITY());
+        if (::PrimaryThreadPool.jclinitstate[0] != 3) {
+            ::jclinit(::PrimaryThreadPool);
+            if (!("PrimaryThreadPool.THREAD_POOL" in ::jstatic)) {
+                ::jstatic["PrimaryThreadPool.THREAD_POOL"] <- null;
+                ::jstatic["PrimaryThreadPool.THREAD_POOL"] <- ::ThreadPool().jinit_ThreadPool_3("Primary", 1, ::ThreadPool.staticGet_NORMAL_PRIORITY());
+            }
         }
         return ::jstatic["PrimaryThreadPool.THREAD_POOL"];
     }
     function staticSet_THREAD_POOL(value) {
+        if (::PrimaryThreadPool.jclinitstate[0] != 3) ::jclinit(::PrimaryThreadPool);
         ::jstatic["PrimaryThreadPool.THREAD_POOL"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PrimaryThreadPool, ["THREAD_POOL"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_PrimaryThreadPool_3(poolName, numThreads, priority) {
+        if (::PrimaryThreadPool.jclinitstate[0] != 3) ::jclinit(::PrimaryThreadPool);
         ::ThreadPool.jinit_ThreadPool_3.call(this, poolName, numThreads, priority);
         this.initFields_PrimaryThreadPool();
         return this;

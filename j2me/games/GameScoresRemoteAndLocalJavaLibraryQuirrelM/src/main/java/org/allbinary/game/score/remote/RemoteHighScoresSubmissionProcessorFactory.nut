@@ -19,26 +19,36 @@
     static jclassname = "RemoteHighScoresSubmissionProcessorFactory";
     static jpackage = "org.allbinary.game.score.remote";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RemoteHighScoresSubmissionProcessorFactory"];
 
     function initFields_RemoteHighScoresSubmissionProcessorFactory() {
     }
 
     function jinit_RemoteHighScoresSubmissionProcessorFactory_0() {
+        if (::RemoteHighScoresSubmissionProcessorFactory.jclinitstate[0] != 3) ::jclinit(::RemoteHighScoresSubmissionProcessorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RemoteHighScoresSubmissionProcessorFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("RemoteHighScoresSubmissionProcessorFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["RemoteHighScoresSubmissionProcessorFactory.SINGLETON"] <- null;
-            ::jstatic["RemoteHighScoresSubmissionProcessorFactory.SINGLETON"] <- ::RemoteHighScoresSubmissionProcessor().jinit_RemoteHighScoresSubmissionProcessor_0();
+        if (::RemoteHighScoresSubmissionProcessorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::RemoteHighScoresSubmissionProcessorFactory);
+            if (!("RemoteHighScoresSubmissionProcessorFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["RemoteHighScoresSubmissionProcessorFactory.SINGLETON"] <- null;
+                ::jstatic["RemoteHighScoresSubmissionProcessorFactory.SINGLETON"] <- ::RemoteHighScoresSubmissionProcessor().jinit_RemoteHighScoresSubmissionProcessor_0();
+            }
         }
         return ::jstatic["RemoteHighScoresSubmissionProcessorFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::RemoteHighScoresSubmissionProcessorFactory.jclinitstate[0] != 3) ::jclinit(::RemoteHighScoresSubmissionProcessorFactory);
         ::jstatic["RemoteHighScoresSubmissionProcessorFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RemoteHighScoresSubmissionProcessorFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

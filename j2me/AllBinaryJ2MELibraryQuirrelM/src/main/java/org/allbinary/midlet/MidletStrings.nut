@@ -19,6 +19,7 @@
     static jclassname = "MidletStrings";
     static jpackage = "org.allbinary.midlet";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MidletStrings"];
     COMMAND_ACTION = null;
 
     function initFields_MidletStrings() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_MidletStrings_0() {
+        if (::MidletStrings.jclinitstate[0] != 3) ::jclinit(::MidletStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MidletStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("MidletStrings.instance" in ::jstatic)) {
-            ::jstatic["MidletStrings.instance"] <- null;
-            ::jstatic["MidletStrings.instance"] <- ::MidletStrings().jinit_MidletStrings_0();
+        if (::MidletStrings.jclinitstate[0] != 3) {
+            ::jclinit(::MidletStrings);
+            if (!("MidletStrings.instance" in ::jstatic)) {
+                ::jstatic["MidletStrings.instance"] <- null;
+                ::jstatic["MidletStrings.instance"] <- ::MidletStrings().jinit_MidletStrings_0();
+            }
         }
         return ::jstatic["MidletStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::MidletStrings.jclinitstate[0] != 3) ::jclinit(::MidletStrings);
         ::jstatic["MidletStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MidletStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

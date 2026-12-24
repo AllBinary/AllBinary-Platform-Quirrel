@@ -19,26 +19,36 @@
     static jclassname = "DestroyableBaseBehavior";
     static jpackage = "org.allbinary.game.combat.destroy";
     static jinterfaces = " DestroyableInterface ";
+    static jclinitstate = [0, "DestroyableBaseBehavior"];
 
     function initFields_DestroyableBaseBehavior() {
     }
 
     function jinit_DestroyableBaseBehavior_0() {
+        if (::DestroyableBaseBehavior.jclinitstate[0] != 3) ::jclinit(::DestroyableBaseBehavior);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DestroyableBaseBehavior();
         return this;
     }
     function staticGet_instance() {
-        if (!("DestroyableBaseBehavior.instance" in ::jstatic)) {
-            ::jstatic["DestroyableBaseBehavior.instance"] <- null;
-            ::jstatic["DestroyableBaseBehavior.instance"] <- ::DestroyableBaseBehavior().jinit_DestroyableBaseBehavior_0();
+        if (::DestroyableBaseBehavior.jclinitstate[0] != 3) {
+            ::jclinit(::DestroyableBaseBehavior);
+            if (!("DestroyableBaseBehavior.instance" in ::jstatic)) {
+                ::jstatic["DestroyableBaseBehavior.instance"] <- null;
+                ::jstatic["DestroyableBaseBehavior.instance"] <- ::DestroyableBaseBehavior().jinit_DestroyableBaseBehavior_0();
+            }
         }
         return ::jstatic["DestroyableBaseBehavior.instance"];
     }
     function staticSet_instance(value) {
+        if (::DestroyableBaseBehavior.jclinitstate[0] != 3) ::jclinit(::DestroyableBaseBehavior);
         ::jstatic["DestroyableBaseBehavior.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DestroyableBaseBehavior, ["instance"]);
+    }
     
 
     function getInstance_0() {

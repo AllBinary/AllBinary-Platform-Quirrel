@@ -19,26 +19,36 @@
     static jclassname = "ImageCacheFactory";
     static jpackage = "org.allbinary.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageCacheFactory"];
 
     function initFields_ImageCacheFactory() {
     }
 
     function jinit_ImageCacheFactory_0() {
+        if (::ImageCacheFactory.jclinitstate[0] != 3) ::jclinit(::ImageCacheFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageCacheFactory();
         return this;
     }
     function staticGet_IMAGE_CACHE() {
-        if (!("ImageCacheFactory.IMAGE_CACHE" in ::jstatic)) {
-            ::jstatic["ImageCacheFactory.IMAGE_CACHE"] <- null;
-            ::jstatic["ImageCacheFactory.IMAGE_CACHE"] <- ::ImageCache().jinit_ImageCache_0();
+        if (::ImageCacheFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ImageCacheFactory);
+            if (!("ImageCacheFactory.IMAGE_CACHE" in ::jstatic)) {
+                ::jstatic["ImageCacheFactory.IMAGE_CACHE"] <- null;
+                ::jstatic["ImageCacheFactory.IMAGE_CACHE"] <- ::ImageCache().jinit_ImageCache_0();
+            }
         }
         return ::jstatic["ImageCacheFactory.IMAGE_CACHE"];
     }
     function staticSet_IMAGE_CACHE(value) {
+        if (::ImageCacheFactory.jclinitstate[0] != 3) ::jclinit(::ImageCacheFactory);
         ::jstatic["ImageCacheFactory.IMAGE_CACHE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageCacheFactory, ["IMAGE_CACHE"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +57,7 @@
     
 
     function init_0() {
+        if (::ImageCacheFactory.jclinitstate[0] != 3) ::jclinit(::ImageCacheFactory);
     }
 }
 

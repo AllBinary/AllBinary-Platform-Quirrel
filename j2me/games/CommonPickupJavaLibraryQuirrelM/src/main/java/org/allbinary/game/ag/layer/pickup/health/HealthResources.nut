@@ -19,25 +19,35 @@
     static jclassname = "HealthResources";
     static jpackage = "org.allbinary.game.ag.layer.pickup.health";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HealthResources"];
     RESOURCE = null;
 
     function initFields_HealthResources() {
         this.RESOURCE = "health_drop_20_by_20.png";
     }
     function staticGet_SINGLETON() {
-        if (!("HealthResources.SINGLETON" in ::jstatic)) {
-            ::jstatic["HealthResources.SINGLETON"] <- null;
-            ::jstatic["HealthResources.SINGLETON"] <- ::HealthResources().jinit_HealthResources_0();
+        if (::HealthResources.jclinitstate[0] != 3) {
+            ::jclinit(::HealthResources);
+            if (!("HealthResources.SINGLETON" in ::jstatic)) {
+                ::jstatic["HealthResources.SINGLETON"] <- null;
+                ::jstatic["HealthResources.SINGLETON"] <- ::HealthResources().jinit_HealthResources_0();
+            }
         }
         return ::jstatic["HealthResources.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::HealthResources.jclinitstate[0] != 3) ::jclinit(::HealthResources);
         ::jstatic["HealthResources.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HealthResources, ["SINGLETON"]);
+    }
     
 
     function jinit_HealthResources_0() {
+        if (::HealthResources.jclinitstate[0] != 3) ::jclinit(::HealthResources);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HealthResources();
         return this;

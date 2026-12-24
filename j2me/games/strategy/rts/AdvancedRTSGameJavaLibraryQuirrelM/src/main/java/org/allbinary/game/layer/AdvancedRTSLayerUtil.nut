@@ -18,26 +18,36 @@
     static jclassname = "AdvancedRTSLayerUtil";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AdvancedRTSLayerUtil"];
 
     function initFields_AdvancedRTSLayerUtil() {
     }
 
     function jinit_AdvancedRTSLayerUtil_0() {
+        if (::AdvancedRTSLayerUtil.jclinitstate[0] != 3) ::jclinit(::AdvancedRTSLayerUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AdvancedRTSLayerUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("AdvancedRTSLayerUtil.instance" in ::jstatic)) {
-            ::jstatic["AdvancedRTSLayerUtil.instance"] <- null;
-            ::jstatic["AdvancedRTSLayerUtil.instance"] <- ::AdvancedRTSLayerUtil().jinit_AdvancedRTSLayerUtil_0();
+        if (::AdvancedRTSLayerUtil.jclinitstate[0] != 3) {
+            ::jclinit(::AdvancedRTSLayerUtil);
+            if (!("AdvancedRTSLayerUtil.instance" in ::jstatic)) {
+                ::jstatic["AdvancedRTSLayerUtil.instance"] <- null;
+                ::jstatic["AdvancedRTSLayerUtil.instance"] <- ::AdvancedRTSLayerUtil().jinit_AdvancedRTSLayerUtil_0();
+            }
         }
         return ::jstatic["AdvancedRTSLayerUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AdvancedRTSLayerUtil.jclinitstate[0] != 3) ::jclinit(::AdvancedRTSLayerUtil);
         ::jstatic["AdvancedRTSLayerUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AdvancedRTSLayerUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

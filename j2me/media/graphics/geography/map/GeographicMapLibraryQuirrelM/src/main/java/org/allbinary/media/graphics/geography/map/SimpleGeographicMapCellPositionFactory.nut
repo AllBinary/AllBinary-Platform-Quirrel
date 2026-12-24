@@ -19,26 +19,36 @@
     static jclassname = "SimpleGeographicMapCellPositionFactory";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " GeographicMapCellPositionFactoryInterface ";
+    static jclinitstate = [0, "SimpleGeographicMapCellPositionFactory"];
 
     function initFields_SimpleGeographicMapCellPositionFactory() {
     }
 
     function jinit_SimpleGeographicMapCellPositionFactory_0() {
+        if (::SimpleGeographicMapCellPositionFactory.jclinitstate[0] != 3) ::jclinit(::SimpleGeographicMapCellPositionFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SimpleGeographicMapCellPositionFactory();
         return this;
     }
     function staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION() {
-        if (!("SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION" in ::jstatic)) {
-            ::jstatic["SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION"] <- null;
-            ::jstatic["SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION"] <- ::GeographicMapCellPosition().jinit_GeographicMapCellPosition_6(::jint(-1), ::jint(-1), ::jint(-1), ::jint(-1), ::jint(-1), ::jint(-1));
+        if (::SimpleGeographicMapCellPositionFactory.jclinitstate[0] != 3) {
+            ::jclinit(::SimpleGeographicMapCellPositionFactory);
+            if (!("SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION" in ::jstatic)) {
+                ::jstatic["SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION"] <- null;
+                ::jstatic["SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION"] <- ::GeographicMapCellPosition().jinit_GeographicMapCellPosition_6(::jint(-1), ::jint(-1), ::jint(-1), ::jint(-1), ::jint(-1), ::jint(-1));
+            }
         }
         return ::jstatic["SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION"];
     }
     function staticSet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(value) {
+        if (::SimpleGeographicMapCellPositionFactory.jclinitstate[0] != 3) ::jclinit(::SimpleGeographicMapCellPositionFactory);
         ::jstatic["SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SimpleGeographicMapCellPositionFactory, ["NULL_GEOGRAPHIC_MAP_CELL_POSITION"]);
+    }
     
 
     function getInstance_7(geographicMapInterface, i_column, i_row, columns, rows, width, height) {

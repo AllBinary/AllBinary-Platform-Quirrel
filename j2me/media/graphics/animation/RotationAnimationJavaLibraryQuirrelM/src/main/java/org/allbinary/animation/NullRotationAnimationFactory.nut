@@ -19,6 +19,7 @@
     static jclassname = "NullRotationAnimationFactory";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface ";
+    static jclinitstate = [0, "NullRotationAnimationFactory"];
     NULL_ROTATION_ANIMATION_ARRAY = null;
     NULL_ANIMATION = null;
 
@@ -27,19 +28,28 @@
         this.NULL_ANIMATION = ::NullRotationAnimation2().jinit_NullRotationAnimation2_0();
     }
     function staticGet_NULL_ROTATION_ANIMATION_FACTORY() {
-        if (!("NullRotationAnimationFactory.NULL_ROTATION_ANIMATION_FACTORY" in ::jstatic)) {
-            ::jstatic["NullRotationAnimationFactory.NULL_ROTATION_ANIMATION_FACTORY"] <- null;
-            ::jstatic["NullRotationAnimationFactory.NULL_ROTATION_ANIMATION_FACTORY"] <- ::NullRotationAnimationFactory().jinit_NullRotationAnimationFactory_0();
+        if (::NullRotationAnimationFactory.jclinitstate[0] != 3) {
+            ::jclinit(::NullRotationAnimationFactory);
+            if (!("NullRotationAnimationFactory.NULL_ROTATION_ANIMATION_FACTORY" in ::jstatic)) {
+                ::jstatic["NullRotationAnimationFactory.NULL_ROTATION_ANIMATION_FACTORY"] <- null;
+                ::jstatic["NullRotationAnimationFactory.NULL_ROTATION_ANIMATION_FACTORY"] <- ::NullRotationAnimationFactory().jinit_NullRotationAnimationFactory_0();
+            }
         }
         return ::jstatic["NullRotationAnimationFactory.NULL_ROTATION_ANIMATION_FACTORY"];
     }
     function staticSet_NULL_ROTATION_ANIMATION_FACTORY(value) {
+        if (::NullRotationAnimationFactory.jclinitstate[0] != 3) ::jclinit(::NullRotationAnimationFactory);
         ::jstatic["NullRotationAnimationFactory.NULL_ROTATION_ANIMATION_FACTORY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullRotationAnimationFactory, ["NULL_ROTATION_ANIMATION_FACTORY"]);
+    }
     
 
     function jinit_NullRotationAnimationFactory_0() {
+        if (::NullRotationAnimationFactory.jclinitstate[0] != 3) ::jclinit(::NullRotationAnimationFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullRotationAnimationFactory();
         return this;

@@ -19,6 +19,7 @@
     static jclassname = "FeatureResourceInitializationUtil";
     static jpackage = "org.allbinary.game.resource";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FeatureResourceInitializationUtil"];
     logUtil = null;
 
     function initFields_FeatureResourceInitializationUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_FeatureResourceInitializationUtil_0() {
+        if (::FeatureResourceInitializationUtil.jclinitstate[0] != 3) ::jclinit(::FeatureResourceInitializationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FeatureResourceInitializationUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("FeatureResourceInitializationUtil.instance" in ::jstatic)) {
-            ::jstatic["FeatureResourceInitializationUtil.instance"] <- null;
-            ::jstatic["FeatureResourceInitializationUtil.instance"] <- ::FeatureResourceInitializationUtil().jinit_FeatureResourceInitializationUtil_0();
+        if (::FeatureResourceInitializationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::FeatureResourceInitializationUtil);
+            if (!("FeatureResourceInitializationUtil.instance" in ::jstatic)) {
+                ::jstatic["FeatureResourceInitializationUtil.instance"] <- null;
+                ::jstatic["FeatureResourceInitializationUtil.instance"] <- ::FeatureResourceInitializationUtil().jinit_FeatureResourceInitializationUtil_0();
+            }
         }
         return ::jstatic["FeatureResourceInitializationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::FeatureResourceInitializationUtil.jclinitstate[0] != 3) ::jclinit(::FeatureResourceInitializationUtil);
         ::jstatic["FeatureResourceInitializationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FeatureResourceInitializationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

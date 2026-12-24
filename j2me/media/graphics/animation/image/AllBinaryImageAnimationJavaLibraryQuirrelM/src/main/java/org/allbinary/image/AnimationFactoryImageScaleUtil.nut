@@ -19,6 +19,7 @@
     static jclassname = "AnimationFactoryImageScaleUtil";
     static jpackage = "org.allbinary.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AnimationFactoryImageScaleUtil"];
     imageScaleUtil = null;
 
     function initFields_AnimationFactoryImageScaleUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_AnimationFactoryImageScaleUtil_0() {
+        if (::AnimationFactoryImageScaleUtil.jclinitstate[0] != 3) ::jclinit(::AnimationFactoryImageScaleUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AnimationFactoryImageScaleUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("AnimationFactoryImageScaleUtil.instance" in ::jstatic)) {
-            ::jstatic["AnimationFactoryImageScaleUtil.instance"] <- null;
-            ::jstatic["AnimationFactoryImageScaleUtil.instance"] <- ::AnimationFactoryImageScaleUtil().jinit_AnimationFactoryImageScaleUtil_0();
+        if (::AnimationFactoryImageScaleUtil.jclinitstate[0] != 3) {
+            ::jclinit(::AnimationFactoryImageScaleUtil);
+            if (!("AnimationFactoryImageScaleUtil.instance" in ::jstatic)) {
+                ::jstatic["AnimationFactoryImageScaleUtil.instance"] <- null;
+                ::jstatic["AnimationFactoryImageScaleUtil.instance"] <- ::AnimationFactoryImageScaleUtil().jinit_AnimationFactoryImageScaleUtil_0();
+            }
         }
         return ::jstatic["AnimationFactoryImageScaleUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AnimationFactoryImageScaleUtil.jclinitstate[0] != 3) ::jclinit(::AnimationFactoryImageScaleUtil);
         ::jstatic["AnimationFactoryImageScaleUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AnimationFactoryImageScaleUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

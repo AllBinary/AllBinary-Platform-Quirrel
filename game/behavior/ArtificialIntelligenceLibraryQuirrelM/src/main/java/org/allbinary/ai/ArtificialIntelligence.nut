@@ -19,31 +19,38 @@
     static jclassname = "ArtificialIntelligence";
     static jpackage = "org.allbinary.ai";
     static jinterfaces = " ArtificialIntelligenceInterface ";
+    static jclinitstate = [0, "ArtificialIntelligence"];
 
     function initFields_ArtificialIntelligence() {
     }
     function staticGet_AI_ID() {
-        if (!("ArtificialIntelligence.AI_ID" in ::jstatic)) {
-            ::jstatic["ArtificialIntelligence.AI_ID"] <- 0;
-            ::jstatic["ArtificialIntelligence.AI_ID"] <- 2;
-        }
+        if (!("ArtificialIntelligence.AI_ID" in ::jstatic)) ::jstatic["ArtificialIntelligence.AI_ID"] <- 2;
         return ::jstatic["ArtificialIntelligence.AI_ID"];
     }
     function staticSet_AI_ID(value) {
+        if (::ArtificialIntelligence.jclinitstate[0] != 3) ::jclinit(::ArtificialIntelligence);
         ::jstatic["ArtificialIntelligence.AI_ID"] <- value;
         return value;
     };
     function staticGet_instance() {
-        if (!("ArtificialIntelligence.instance" in ::jstatic)) {
-            ::jstatic["ArtificialIntelligence.instance"] <- null;
-            ::jstatic["ArtificialIntelligence.instance"] <- ::ArtificialIntelligence().jinit_ArtificialIntelligence_0();
+        if (::ArtificialIntelligence.jclinitstate[0] != 3) {
+            ::jclinit(::ArtificialIntelligence);
+            if (!("ArtificialIntelligence.instance" in ::jstatic)) {
+                ::jstatic["ArtificialIntelligence.instance"] <- null;
+                ::jstatic["ArtificialIntelligence.instance"] <- ::ArtificialIntelligence().jinit_ArtificialIntelligence_0();
+            }
         }
         return ::jstatic["ArtificialIntelligence.instance"];
     }
     function staticSet_instance(value) {
+        if (::ArtificialIntelligence.jclinitstate[0] != 3) ::jclinit(::ArtificialIntelligence);
         ::jstatic["ArtificialIntelligence.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ArtificialIntelligence, ["AI_ID", "instance"]);
+    }
     
 
     function getInstance_0() {
@@ -52,6 +59,7 @@
     
 
     function jinit_ArtificialIntelligence_0() {
+        if (::ArtificialIntelligence.jclinitstate[0] != 3) ::jclinit(::ArtificialIntelligence);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ArtificialIntelligence();
         return this;

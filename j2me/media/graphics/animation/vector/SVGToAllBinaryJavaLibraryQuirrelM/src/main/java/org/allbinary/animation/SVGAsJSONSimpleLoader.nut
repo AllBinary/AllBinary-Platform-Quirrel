@@ -19,6 +19,7 @@
     static jclassname = "SVGAsJSONSimpleLoader";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SVGAsJSONSimpleLoader"];
     graphicsStrings = null;
     shapeTypeFactory = null;
     KEY_SVG = null;
@@ -62,21 +63,30 @@
     }
 
     function jinit_SVGAsJSONSimpleLoader_0() {
+        if (::SVGAsJSONSimpleLoader.jclinitstate[0] != 3) ::jclinit(::SVGAsJSONSimpleLoader);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SVGAsJSONSimpleLoader();
         return this;
     }
     function staticGet_instance() {
-        if (!("SVGAsJSONSimpleLoader.instance" in ::jstatic)) {
-            ::jstatic["SVGAsJSONSimpleLoader.instance"] <- null;
-            ::jstatic["SVGAsJSONSimpleLoader.instance"] <- ::SVGAsJSONSimpleLoader().jinit_SVGAsJSONSimpleLoader_0();
+        if (::SVGAsJSONSimpleLoader.jclinitstate[0] != 3) {
+            ::jclinit(::SVGAsJSONSimpleLoader);
+            if (!("SVGAsJSONSimpleLoader.instance" in ::jstatic)) {
+                ::jstatic["SVGAsJSONSimpleLoader.instance"] <- null;
+                ::jstatic["SVGAsJSONSimpleLoader.instance"] <- ::SVGAsJSONSimpleLoader().jinit_SVGAsJSONSimpleLoader_0();
+            }
         }
         return ::jstatic["SVGAsJSONSimpleLoader.instance"];
     }
     function staticSet_instance(value) {
+        if (::SVGAsJSONSimpleLoader.jclinitstate[0] != 3) ::jclinit(::SVGAsJSONSimpleLoader);
         ::jstatic["SVGAsJSONSimpleLoader.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SVGAsJSONSimpleLoader, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -250,6 +260,7 @@
     
 
     function main_1(args) {
+        if (::SVGAsJSONSimpleLoader.jclinitstate[0] != 3) ::jclinit(::SVGAsJSONSimpleLoader);
         local svgAsJson = ((((((((("{\"svg\": {\n" + "    \"rect\": {\n") + "        \"width\": 20,\n") + "        \"fill\": \"#008c00\",\n") + "        \"height\": 20\n") + "    },\n") + "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n") + "    \"width\": 20,\n") + "    \"height\": 20\n") + "}}\n");
         local points = ::SVGAsJSONSimpleLoader.getInstance_0().load_1(svgAsJson);
         local stringBuilder = ::StringMaker().jinit_StringMaker_0();
@@ -257,7 +268,7 @@
         for (local index = 0; (index < size); index++) {
             local size2 = points[index].len();
             for (local index2 = 0; (index2 < size2); index2++) {
-                stringBuilder.appendint_1(::jint(points[index][index2]));
+                stringBuilder.appendint_1(points[index][index2]);
                 stringBuilder.append_1(::CommonSeps.getInstance_0().COMMA);
             }
         }

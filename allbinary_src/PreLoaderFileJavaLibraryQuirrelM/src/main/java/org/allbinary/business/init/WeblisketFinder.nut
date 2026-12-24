@@ -19,6 +19,7 @@
     static jclassname = "WeblisketFinder";
     static jpackage = "org.allbinary.business.init";
     static jinterfaces = " ";
+    static jclinitstate = [0, "WeblisketFinder"];
     logUtil = null;
     commonStrings = null;
     subDirectory = null;
@@ -29,27 +30,33 @@
         this.subDirectory = ::SubDirectory.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("WeblisketFinder.instance" in ::jstatic)) {
-            ::jstatic["WeblisketFinder.instance"] <- null;
-            ::jstatic["WeblisketFinder.instance"] <- ::WeblisketFinder().jinit_WeblisketFinder_0();
+        if (::WeblisketFinder.jclinitstate[0] != 3) {
+            ::jclinit(::WeblisketFinder);
+            if (!("WeblisketFinder.instance" in ::jstatic)) {
+                ::jstatic["WeblisketFinder.instance"] <- null;
+                ::jstatic["WeblisketFinder.instance"] <- ::WeblisketFinder().jinit_WeblisketFinder_0();
+            }
         }
         return ::jstatic["WeblisketFinder.instance"];
     }
     function staticSet_instance(value) {
+        if (::WeblisketFinder.jclinitstate[0] != 3) ::jclinit(::WeblisketFinder);
         ::jstatic["WeblisketFinder.instance"] <- value;
         return value;
     };
     function staticGet_KEY() {
-        if (!("WeblisketFinder.KEY" in ::jstatic)) {
-            ::jstatic["WeblisketFinder.KEY"] <- null;
-            ::jstatic["WeblisketFinder.KEY"] <- "installerdata.dat";
-        }
+        if (!("WeblisketFinder.KEY" in ::jstatic)) ::jstatic["WeblisketFinder.KEY"] <- "installerdata.dat";
         return ::jstatic["WeblisketFinder.KEY"];
     }
     function staticSet_KEY(value) {
+        if (::WeblisketFinder.jclinitstate[0] != 3) ::jclinit(::WeblisketFinder);
         ::jstatic["WeblisketFinder.KEY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::WeblisketFinder, ["instance", "KEY"]);
+    }
     
 
     function getInstance_0() {
@@ -58,6 +65,7 @@
     
 
     function jinit_WeblisketFinder_0() {
+        if (::WeblisketFinder.jclinitstate[0] != 3) ::jclinit(::WeblisketFinder);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_WeblisketFinder();
         return this;
@@ -108,6 +116,7 @@
     
 
     function main_1(args) {
+        if (::WeblisketFinder.jclinitstate[0] != 3) ::jclinit(::WeblisketFinder);
         local stringUtil = ::StringUtil.getInstance_0();
         local vector = ::WeblisketFinder.getInstance_0().findAll_1(stringUtil.EMPTY_STRING);
         ::System.staticGet_out().println_1(vector.size_0());

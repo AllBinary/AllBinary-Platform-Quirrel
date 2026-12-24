@@ -19,6 +19,7 @@
     static jclassname = "MediaData";
     static jpackage = "org.allbinary.logic.visual.media";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MediaData"];
     name = null;
     type_ = null;
     extension = null;
@@ -29,19 +30,28 @@
         ;
     }
     function staticGet_hashMap() {
-        if (!("MediaData.hashMap" in ::jstatic)) {
-            ::jstatic["MediaData.hashMap"] <- null;
-            ::jstatic["MediaData.hashMap"] <- ::StdUtil.getInstance_0().createHashMap_0();
+        if (::MediaData.jclinitstate[0] != 3) {
+            ::jclinit(::MediaData);
+            if (!("MediaData.hashMap" in ::jstatic)) {
+                ::jstatic["MediaData.hashMap"] <- null;
+                ::jstatic["MediaData.hashMap"] <- ::StdUtil.getInstance_0().createHashMap_0();
+            }
         }
         return ::jstatic["MediaData.hashMap"];
     }
     function staticSet_hashMap(value) {
+        if (::MediaData.jclinitstate[0] != 3) ::jclinit(::MediaData);
         ::jstatic["MediaData.hashMap"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MediaData, ["hashMap"]);
+    }
     
 
     function jinit_MediaData_1(a_Name) {
+        if (::MediaData.jclinitstate[0] != 3) ::jclinit(::MediaData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MediaData();
         this.name = a_Name;
@@ -81,6 +91,7 @@
     
 
     function get_1(a_Name) {
+        if (::MediaData.jclinitstate[0] != 3) ::jclinit(::MediaData);
         local mediaData = ::MediaData.staticGet_hashMap().get_1(a_Name);
         if ((mediaData != null)) {
             return mediaData;
@@ -91,6 +102,7 @@
     
 
     function getDefault_0() {
+        if (::MediaData.jclinitstate[0] != 3) ::jclinit(::MediaData);
         return ::MediaDataFactory.getInstance_0().JPG;
     }
     

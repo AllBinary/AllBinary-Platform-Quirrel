@@ -19,6 +19,7 @@
     static jclassname = "HtmlMetaData";
     static jpackage = "org.allbinary.logic.visual.dhtml.html.head.meta";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HtmlMetaData"];
     NAME = null;
     LABEL = null;
     VALUE = null;
@@ -29,19 +30,28 @@
         this.VALUE = "meta";
     }
     function staticGet_instance() {
-        if (!("HtmlMetaData.instance" in ::jstatic)) {
-            ::jstatic["HtmlMetaData.instance"] <- null;
-            ::jstatic["HtmlMetaData.instance"] <- ::HtmlMetaData().jinit_HtmlMetaData_0();
+        if (::HtmlMetaData.jclinitstate[0] != 3) {
+            ::jclinit(::HtmlMetaData);
+            if (!("HtmlMetaData.instance" in ::jstatic)) {
+                ::jstatic["HtmlMetaData.instance"] <- null;
+                ::jstatic["HtmlMetaData.instance"] <- ::HtmlMetaData().jinit_HtmlMetaData_0();
+            }
         }
         return ::jstatic["HtmlMetaData.instance"];
     }
     function staticSet_instance(value) {
+        if (::HtmlMetaData.jclinitstate[0] != 3) ::jclinit(::HtmlMetaData);
         ::jstatic["HtmlMetaData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HtmlMetaData, ["instance"]);
+    }
     
 
     function jinit_HtmlMetaData_0() {
+        if (::HtmlMetaData.jclinitstate[0] != 3) ::jclinit(::HtmlMetaData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HtmlMetaData();
         return this;

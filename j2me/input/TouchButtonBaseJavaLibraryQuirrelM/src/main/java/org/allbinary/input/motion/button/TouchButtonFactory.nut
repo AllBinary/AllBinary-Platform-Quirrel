@@ -19,6 +19,7 @@
     static jclassname = "TouchButtonFactory";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TouchButtonFactory"];
     LIST = null;
     list = null;
     savedList = null;
@@ -31,16 +32,24 @@
         this.saved = false;
     }
     function staticGet_SINGLETON() {
-        if (!("TouchButtonFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["TouchButtonFactory.SINGLETON"] <- null;
-            ::jstatic["TouchButtonFactory.SINGLETON"] <- ::TouchButtonFactory().jinit_TouchButtonFactory_0();
+        if (::TouchButtonFactory.jclinitstate[0] != 3) {
+            ::jclinit(::TouchButtonFactory);
+            if (!("TouchButtonFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["TouchButtonFactory.SINGLETON"] <- null;
+                ::jstatic["TouchButtonFactory.SINGLETON"] <- ::TouchButtonFactory().jinit_TouchButtonFactory_0();
+            }
         }
         return ::jstatic["TouchButtonFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::TouchButtonFactory.jclinitstate[0] != 3) ::jclinit(::TouchButtonFactory);
         ::jstatic["TouchButtonFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TouchButtonFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_TouchButtonFactory_0() {
+        if (::TouchButtonFactory.jclinitstate[0] != 3) ::jclinit(::TouchButtonFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TouchButtonFactory();
         return this;

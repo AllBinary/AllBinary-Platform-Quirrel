@@ -19,26 +19,36 @@
     static jclassname = "DisplaysUtil";
     static jpackage = "org.allbinary.media";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DisplaysUtil"];
 
     function initFields_DisplaysUtil() {
     }
 
     function jinit_DisplaysUtil_0() {
+        if (::DisplaysUtil.jclinitstate[0] != 3) ::jclinit(::DisplaysUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DisplaysUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("DisplaysUtil.instance" in ::jstatic)) {
-            ::jstatic["DisplaysUtil.instance"] <- null;
-            ::jstatic["DisplaysUtil.instance"] <- ::DisplaysUtil().jinit_DisplaysUtil_0();
+        if (::DisplaysUtil.jclinitstate[0] != 3) {
+            ::jclinit(::DisplaysUtil);
+            if (!("DisplaysUtil.instance" in ::jstatic)) {
+                ::jstatic["DisplaysUtil.instance"] <- null;
+                ::jstatic["DisplaysUtil.instance"] <- ::DisplaysUtil().jinit_DisplaysUtil_0();
+            }
         }
         return ::jstatic["DisplaysUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::DisplaysUtil.jclinitstate[0] != 3) ::jclinit(::DisplaysUtil);
         ::jstatic["DisplaysUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DisplaysUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

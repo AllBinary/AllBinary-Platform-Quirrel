@@ -19,26 +19,36 @@
     static jclassname = "RTSLayer2LogHelper";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RTSLayer2LogHelper"];
 
     function initFields_RTSLayer2LogHelper() {
     }
 
     function jinit_RTSLayer2LogHelper_0() {
+        if (::RTSLayer2LogHelper.jclinitstate[0] != 3) ::jclinit(::RTSLayer2LogHelper);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RTSLayer2LogHelper();
         return this;
     }
     function staticGet_instance() {
-        if (!("RTSLayer2LogHelper.instance" in ::jstatic)) {
-            ::jstatic["RTSLayer2LogHelper.instance"] <- null;
-            ::jstatic["RTSLayer2LogHelper.instance"] <- ::RTSLayer2LogHelper().jinit_RTSLayer2LogHelper_0();
+        if (::RTSLayer2LogHelper.jclinitstate[0] != 3) {
+            ::jclinit(::RTSLayer2LogHelper);
+            if (!("RTSLayer2LogHelper.instance" in ::jstatic)) {
+                ::jstatic["RTSLayer2LogHelper.instance"] <- null;
+                ::jstatic["RTSLayer2LogHelper.instance"] <- ::RTSLayer2LogHelper().jinit_RTSLayer2LogHelper_0();
+            }
         }
         return ::jstatic["RTSLayer2LogHelper.instance"];
     }
     function staticSet_instance(value) {
+        if (::RTSLayer2LogHelper.jclinitstate[0] != 3) ::jclinit(::RTSLayer2LogHelper);
         ::jstatic["RTSLayer2LogHelper.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RTSLayer2LogHelper, ["instance"]);
+    }
     
 
     function getInstance_0() {

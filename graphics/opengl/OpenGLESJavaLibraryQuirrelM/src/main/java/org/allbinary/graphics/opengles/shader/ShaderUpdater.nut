@@ -19,6 +19,7 @@
     static jclassname = "ShaderUpdater";
     static jpackage = "org.allbinary.graphics.opengles.shader";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ShaderUpdater"];
     commonStrings = null;
     rendererStrings = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_ShaderUpdater_0() {
+        if (::ShaderUpdater.jclinitstate[0] != 3) ::jclinit(::ShaderUpdater);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ShaderUpdater();
         return this;
     }
     function staticGet_instance() {
-        if (!("ShaderUpdater.instance" in ::jstatic)) {
-            ::jstatic["ShaderUpdater.instance"] <- null;
-            ::jstatic["ShaderUpdater.instance"] <- ::ShaderUpdater().jinit_ShaderUpdater_0();
+        if (::ShaderUpdater.jclinitstate[0] != 3) {
+            ::jclinit(::ShaderUpdater);
+            if (!("ShaderUpdater.instance" in ::jstatic)) {
+                ::jstatic["ShaderUpdater.instance"] <- null;
+                ::jstatic["ShaderUpdater.instance"] <- ::ShaderUpdater().jinit_ShaderUpdater_0();
+            }
         }
         return ::jstatic["ShaderUpdater.instance"];
     }
     function staticSet_instance(value) {
+        if (::ShaderUpdater.jclinitstate[0] != 3) ::jclinit(::ShaderUpdater);
         ::jstatic["ShaderUpdater.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ShaderUpdater, ["instance"]);
+    }
     
 
     function getInstance_0() {

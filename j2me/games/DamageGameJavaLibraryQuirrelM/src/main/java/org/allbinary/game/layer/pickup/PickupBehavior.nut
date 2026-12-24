@@ -19,6 +19,7 @@
     static jclassname = "PickupBehavior";
     static jpackage = "org.allbinary.game.layer.pickup";
     static jinterfaces = " PickupBehaviorInterface ";
+    static jclinitstate = [0, "PickupBehavior"];
     logUtil = null;
     countedIndex = 0;
     ownerLayerInterface = null;
@@ -29,19 +30,28 @@
         ;
     }
     function staticGet_NULL_PICKUP_BEHAVIOR() {
-        if (!("PickupBehavior.NULL_PICKUP_BEHAVIOR" in ::jstatic)) {
-            ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"] <- null;
-            ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::PickupBehavior.jclinitstate[0] != 3) {
+            ::jclinit(::PickupBehavior);
+            if (!("PickupBehavior.NULL_PICKUP_BEHAVIOR" in ::jstatic)) {
+                ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"] <- null;
+                ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"];
     }
     function staticSet_NULL_PICKUP_BEHAVIOR(value) {
+        if (::PickupBehavior.jclinitstate[0] != 3) ::jclinit(::PickupBehavior);
         ::jstatic["PickupBehavior.NULL_PICKUP_BEHAVIOR"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PickupBehavior, ["NULL_PICKUP_BEHAVIOR"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::PickupBehavior.jclinitstate[0] != 3) ::jclinit(::PickupBehavior);
         if ((::PickupBehavior.staticGet_NULL_PICKUP_BEHAVIOR() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::PickupBehavior.staticSet_NULL_PICKUP_BEHAVIOR(::PickupBehavior().jinit_PickupBehavior_2(::CollidableCompositeLayer.getNullInstance_0(), 0));
         }
@@ -50,6 +60,7 @@
     
 
     function jinit_PickupBehavior_2(ownerLayerInterface, countedIndex) {
+        if (::PickupBehavior.jclinitstate[0] != 3) ::jclinit(::PickupBehavior);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PickupBehavior();
         this.ownerLayerInterface = ownerLayerInterface;

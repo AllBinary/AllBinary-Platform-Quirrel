@@ -19,6 +19,7 @@
     static jclassname = "TextNotificationUtil";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TextNotificationUtil"];
     TWO = null;
     FALSE = null;
     gameNotificationEventHandler = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_TextNotificationUtil_0() {
+        if (::TextNotificationUtil.jclinitstate[0] != 3) ::jclinit(::TextNotificationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TextNotificationUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("TextNotificationUtil.instance" in ::jstatic)) {
-            ::jstatic["TextNotificationUtil.instance"] <- null;
-            ::jstatic["TextNotificationUtil.instance"] <- ::TextNotificationUtil().jinit_TextNotificationUtil_0();
+        if (::TextNotificationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::TextNotificationUtil);
+            if (!("TextNotificationUtil.instance" in ::jstatic)) {
+                ::jstatic["TextNotificationUtil.instance"] <- null;
+                ::jstatic["TextNotificationUtil.instance"] <- ::TextNotificationUtil().jinit_TextNotificationUtil_0();
+            }
         }
         return ::jstatic["TextNotificationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::TextNotificationUtil.jclinitstate[0] != 3) ::jclinit(::TextNotificationUtil);
         ::jstatic["TextNotificationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TextNotificationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

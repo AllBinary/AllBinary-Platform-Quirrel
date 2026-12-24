@@ -19,6 +19,7 @@
     static jclassname = "AllBinaryOrientationSensor";
     static jpackage = "org.allbinary.input.gyro";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AllBinaryOrientationSensor"];
     sensorDataFloatArray = null;
     listener = null;
 
@@ -27,16 +28,24 @@
         this.listener = ::NoCompleteMotionGestureInputEventListener.getInstance_0();
     }
     function staticGet_NULL_ALLBINARY_ORIENTATION_SENSOR() {
-        if (!("AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR" in ::jstatic)) {
-            ::jstatic["AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR"] <- null;
-            ::jstatic["AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR"] <- ::AllBinaryOrientationSensor().jinit_AllBinaryOrientationSensor_0();
+        if (::AllBinaryOrientationSensor.jclinitstate[0] != 3) {
+            ::jclinit(::AllBinaryOrientationSensor);
+            if (!("AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR" in ::jstatic)) {
+                ::jstatic["AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR"] <- null;
+                ::jstatic["AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR"] <- ::AllBinaryOrientationSensor().jinit_AllBinaryOrientationSensor_0();
+            }
         }
         return ::jstatic["AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR"];
     }
     function staticSet_NULL_ALLBINARY_ORIENTATION_SENSOR(value) {
+        if (::AllBinaryOrientationSensor.jclinitstate[0] != 3) ::jclinit(::AllBinaryOrientationSensor);
         ::jstatic["AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AllBinaryOrientationSensor, ["NULL_ALLBINARY_ORIENTATION_SENSOR"]);
+    }
     
 
     function setCompleteMotionGestureInputEventListener_1(completeMotionGestureInputEventListenerInterface) {
@@ -45,6 +54,7 @@
     
 
     function jinit_AllBinaryOrientationSensor_0() {
+        if (::AllBinaryOrientationSensor.jclinitstate[0] != 3) ::jclinit(::AllBinaryOrientationSensor);
         ::AllBinarySensor.jinit_AllBinarySensor_0.call(this);
         this.initFields_AllBinaryOrientationSensor();
         return this;

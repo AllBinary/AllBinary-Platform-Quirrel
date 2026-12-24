@@ -19,22 +19,31 @@
     static jclassname = "GeographicMapCellPositionEventHandler";
     static jpackage = "org.allbinary.media.graphics.geography.map.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GeographicMapCellPositionEventHandler"];
     list = null;
 
     function initFields_GeographicMapCellPositionEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("GeographicMapCellPositionEventHandler.instance" in ::jstatic)) {
-            ::jstatic["GeographicMapCellPositionEventHandler.instance"] <- null;
-            ::jstatic["GeographicMapCellPositionEventHandler.instance"] <- ::GeographicMapCellPositionEventHandler().jinit_GeographicMapCellPositionEventHandler_0();
+        if (::GeographicMapCellPositionEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::GeographicMapCellPositionEventHandler);
+            if (!("GeographicMapCellPositionEventHandler.instance" in ::jstatic)) {
+                ::jstatic["GeographicMapCellPositionEventHandler.instance"] <- null;
+                ::jstatic["GeographicMapCellPositionEventHandler.instance"] <- ::GeographicMapCellPositionEventHandler().jinit_GeographicMapCellPositionEventHandler_0();
+            }
         }
         return ::jstatic["GeographicMapCellPositionEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::GeographicMapCellPositionEventHandler.jclinitstate[0] != 3) ::jclinit(::GeographicMapCellPositionEventHandler);
         ::jstatic["GeographicMapCellPositionEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GeographicMapCellPositionEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_GeographicMapCellPositionEventHandler_0() {
+        if (::GeographicMapCellPositionEventHandler.jclinitstate[0] != 3) ::jclinit(::GeographicMapCellPositionEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_GeographicMapCellPositionEventHandler();
         return this;

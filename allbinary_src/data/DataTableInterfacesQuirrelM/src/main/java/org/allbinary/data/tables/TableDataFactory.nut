@@ -19,6 +19,7 @@
     static jclassname = "TableDataFactory";
     static jpackage = "org.allbinary.data.tables";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TableDataFactory"];
     INTEGER_MAX_VALUE_STRING = null;
     ZERO_STRING = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_TableDataFactory_0() {
+        if (::TableDataFactory.jclinitstate[0] != 3) ::jclinit(::TableDataFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TableDataFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("TableDataFactory.instance" in ::jstatic)) {
-            ::jstatic["TableDataFactory.instance"] <- null;
-            ::jstatic["TableDataFactory.instance"] <- ::TableDataFactory().jinit_TableDataFactory_0();
+        if (::TableDataFactory.jclinitstate[0] != 3) {
+            ::jclinit(::TableDataFactory);
+            if (!("TableDataFactory.instance" in ::jstatic)) {
+                ::jstatic["TableDataFactory.instance"] <- null;
+                ::jstatic["TableDataFactory.instance"] <- ::TableDataFactory().jinit_TableDataFactory_0();
+            }
         }
         return ::jstatic["TableDataFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TableDataFactory.jclinitstate[0] != 3) ::jclinit(::TableDataFactory);
         ::jstatic["TableDataFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TableDataFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

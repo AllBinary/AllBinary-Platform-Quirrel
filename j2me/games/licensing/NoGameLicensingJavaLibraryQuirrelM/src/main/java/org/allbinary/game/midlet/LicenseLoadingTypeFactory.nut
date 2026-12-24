@@ -19,6 +19,7 @@
     static jclassname = "LicenseLoadingTypeFactory";
     static jpackage = "org.allbinary.game.midlet";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LicenseLoadingTypeFactory"];
     INITIAL_LOADING = null;
     GAME_START = null;
     LOGIN = null;
@@ -32,21 +33,30 @@
     }
 
     function jinit_LicenseLoadingTypeFactory_0() {
+        if (::LicenseLoadingTypeFactory.jclinitstate[0] != 3) ::jclinit(::LicenseLoadingTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LicenseLoadingTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("LicenseLoadingTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["LicenseLoadingTypeFactory.instance"] <- null;
-            ::jstatic["LicenseLoadingTypeFactory.instance"] <- ::LicenseLoadingTypeFactory().jinit_LicenseLoadingTypeFactory_0();
+        if (::LicenseLoadingTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::LicenseLoadingTypeFactory);
+            if (!("LicenseLoadingTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["LicenseLoadingTypeFactory.instance"] <- null;
+                ::jstatic["LicenseLoadingTypeFactory.instance"] <- ::LicenseLoadingTypeFactory().jinit_LicenseLoadingTypeFactory_0();
+            }
         }
         return ::jstatic["LicenseLoadingTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::LicenseLoadingTypeFactory.jclinitstate[0] != 3) ::jclinit(::LicenseLoadingTypeFactory);
         ::jstatic["LicenseLoadingTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LicenseLoadingTypeFactory, ["instance"]);
+    }
     
 
     function getIntance_0() {

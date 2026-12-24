@@ -19,6 +19,7 @@
     static jclassname = "GravityUtil";
     static jpackage = "org.allbinary.game.physics.acceleration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GravityUtil"];
     GAME_GRAVITY_VELOCITY = 0;
     MAX_GAME_VELOCITY = 0;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_GravityUtil_0() {
+        if (::GravityUtil.jclinitstate[0] != 3) ::jclinit(::GravityUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GravityUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("GravityUtil.instance" in ::jstatic)) {
-            ::jstatic["GravityUtil.instance"] <- null;
-            ::jstatic["GravityUtil.instance"] <- ::GravityUtil().jinit_GravityUtil_0();
+        if (::GravityUtil.jclinitstate[0] != 3) {
+            ::jclinit(::GravityUtil);
+            if (!("GravityUtil.instance" in ::jstatic)) {
+                ::jstatic["GravityUtil.instance"] <- null;
+                ::jstatic["GravityUtil.instance"] <- ::GravityUtil().jinit_GravityUtil_0();
+            }
         }
         return ::jstatic["GravityUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::GravityUtil.jclinitstate[0] != 3) ::jclinit(::GravityUtil);
         ::jstatic["GravityUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GravityUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

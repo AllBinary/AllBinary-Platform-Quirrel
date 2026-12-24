@@ -19,22 +19,31 @@
     static jclassname = "DestroyedEventHandler";
     static jpackage = "org.allbinary.game.combat.destroy.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DestroyedEventHandler"];
     list = null;
 
     function initFields_DestroyedEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("DestroyedEventHandler.instance" in ::jstatic)) {
-            ::jstatic["DestroyedEventHandler.instance"] <- null;
-            ::jstatic["DestroyedEventHandler.instance"] <- ::DestroyedEventHandler().jinit_DestroyedEventHandler_0();
+        if (::DestroyedEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::DestroyedEventHandler);
+            if (!("DestroyedEventHandler.instance" in ::jstatic)) {
+                ::jstatic["DestroyedEventHandler.instance"] <- null;
+                ::jstatic["DestroyedEventHandler.instance"] <- ::DestroyedEventHandler().jinit_DestroyedEventHandler_0();
+            }
         }
         return ::jstatic["DestroyedEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::DestroyedEventHandler.jclinitstate[0] != 3) ::jclinit(::DestroyedEventHandler);
         ::jstatic["DestroyedEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DestroyedEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_DestroyedEventHandler_0() {
+        if (::DestroyedEventHandler.jclinitstate[0] != 3) ::jclinit(::DestroyedEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_DestroyedEventHandler();
         return this;

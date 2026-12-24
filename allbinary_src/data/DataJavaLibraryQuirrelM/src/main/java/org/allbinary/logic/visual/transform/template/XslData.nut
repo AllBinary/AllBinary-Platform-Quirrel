@@ -19,6 +19,7 @@
     static jclassname = "XslData";
     static jpackage = "org.allbinary.logic.visual.transform.template";
     static jinterfaces = " ";
+    static jclinitstate = [0, "XslData"];
     NAME = null;
     ROOT_IMPORT_URI = null;
 
@@ -27,16 +28,24 @@
         this.ROOT_IMPORT_URI = "ROOT_IMPORT_URI";
     }
     function staticGet_instance() {
-        if (!("XslData.instance" in ::jstatic)) {
-            ::jstatic["XslData.instance"] <- null;
-            ::jstatic["XslData.instance"] <- ::XslData().jinit_XslData_0();
+        if (::XslData.jclinitstate[0] != 3) {
+            ::jclinit(::XslData);
+            if (!("XslData.instance" in ::jstatic)) {
+                ::jstatic["XslData.instance"] <- null;
+                ::jstatic["XslData.instance"] <- ::XslData().jinit_XslData_0();
+            }
         }
         return ::jstatic["XslData.instance"];
     }
     function staticSet_instance(value) {
+        if (::XslData.jclinitstate[0] != 3) ::jclinit(::XslData);
         ::jstatic["XslData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::XslData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_XslData_0() {
+        if (::XslData.jclinitstate[0] != 3) ::jclinit(::XslData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_XslData();
         return this;

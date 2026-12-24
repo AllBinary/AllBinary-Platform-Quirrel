@@ -19,6 +19,7 @@
     static jclassname = "HttpData";
     static jpackage = "org.allbinary.logic.communication.http";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HttpData"];
     EQUALS = null;
     PARAM_SEP = null;
     URL_PARAM_SEP = null;
@@ -31,16 +32,24 @@
         this.URL_LABEL = "Url: ";
     }
     function staticGet_instance() {
-        if (!("HttpData.instance" in ::jstatic)) {
-            ::jstatic["HttpData.instance"] <- null;
-            ::jstatic["HttpData.instance"] <- ::HttpData().jinit_HttpData_0();
+        if (::HttpData.jclinitstate[0] != 3) {
+            ::jclinit(::HttpData);
+            if (!("HttpData.instance" in ::jstatic)) {
+                ::jstatic["HttpData.instance"] <- null;
+                ::jstatic["HttpData.instance"] <- ::HttpData().jinit_HttpData_0();
+            }
         }
         return ::jstatic["HttpData.instance"];
     }
     function staticSet_instance(value) {
+        if (::HttpData.jclinitstate[0] != 3) ::jclinit(::HttpData);
         ::jstatic["HttpData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HttpData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_HttpData_0() {
+        if (::HttpData.jclinitstate[0] != 3) ::jclinit(::HttpData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HttpData();
         local commonSeps = ::CommonSeps.getInstance_0();

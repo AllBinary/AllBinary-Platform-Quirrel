@@ -19,25 +19,35 @@
     static jclassname = "UpdateFileValidationView";
     static jpackage = "views.admin.inventory";
     static jinterfaces = " ValidationComponentInterface ";
+    static jclinitstate = [0, "UpdateFileValidationView"];
     logUtil = null;
 
     function initFields_UpdateFileValidationView() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_UPDATEPRODUCT() {
-        if (!("UpdateFileValidationView.UPDATEPRODUCT" in ::jstatic)) {
-            ::jstatic["UpdateFileValidationView.UPDATEPRODUCT"] <- null;
-            ::jstatic["UpdateFileValidationView.UPDATEPRODUCT"] <- ::CommonStrings.getInstance_0().UPDATE;
+        if (::UpdateFileValidationView.jclinitstate[0] != 3) {
+            ::jclinit(::UpdateFileValidationView);
+            if (!("UpdateFileValidationView.UPDATEPRODUCT" in ::jstatic)) {
+                ::jstatic["UpdateFileValidationView.UPDATEPRODUCT"] <- null;
+                ::jstatic["UpdateFileValidationView.UPDATEPRODUCT"] <- ::CommonStrings.getInstance_0().UPDATE;
+            }
         }
         return ::jstatic["UpdateFileValidationView.UPDATEPRODUCT"];
     }
     function staticSet_UPDATEPRODUCT(value) {
+        if (::UpdateFileValidationView.jclinitstate[0] != 3) ::jclinit(::UpdateFileValidationView);
         ::jstatic["UpdateFileValidationView.UPDATEPRODUCT"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UpdateFileValidationView, ["UPDATEPRODUCT"]);
+    }
     
 
     function jinit_UpdateFileValidationView_1(transformInfoInterface) {
+        if (::UpdateFileValidationView.jclinitstate[0] != 3) ::jclinit(::UpdateFileValidationView);
         ::InventoryItemView.jinit_InventoryItemView_1.call(this, transformInfoInterface);
         this.initFields_UpdateFileValidationView();
         return this;

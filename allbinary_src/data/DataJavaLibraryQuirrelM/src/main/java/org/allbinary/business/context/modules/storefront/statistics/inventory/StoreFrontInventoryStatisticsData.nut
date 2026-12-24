@@ -19,6 +19,7 @@
     static jclassname = "StoreFrontInventoryStatisticsData";
     static jpackage = "org.allbinary.business.context.modules.storefront.statistics.inventory";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StoreFrontInventoryStatisticsData"];
     NAME = null;
     NUMBEROFITEMS = null;
     TOTALVALUE = null;
@@ -29,16 +30,24 @@
         this.TOTALVALUE = "STOREFRONT_INVENTORY_STATISTICS_TOTAL_VALUE";
     }
     function staticGet_instance() {
-        if (!("StoreFrontInventoryStatisticsData.instance" in ::jstatic)) {
-            ::jstatic["StoreFrontInventoryStatisticsData.instance"] <- null;
-            ::jstatic["StoreFrontInventoryStatisticsData.instance"] <- ::StoreFrontInventoryStatisticsData().jinit_StoreFrontInventoryStatisticsData_0();
+        if (::StoreFrontInventoryStatisticsData.jclinitstate[0] != 3) {
+            ::jclinit(::StoreFrontInventoryStatisticsData);
+            if (!("StoreFrontInventoryStatisticsData.instance" in ::jstatic)) {
+                ::jstatic["StoreFrontInventoryStatisticsData.instance"] <- null;
+                ::jstatic["StoreFrontInventoryStatisticsData.instance"] <- ::StoreFrontInventoryStatisticsData().jinit_StoreFrontInventoryStatisticsData_0();
+            }
         }
         return ::jstatic["StoreFrontInventoryStatisticsData.instance"];
     }
     function staticSet_instance(value) {
+        if (::StoreFrontInventoryStatisticsData.jclinitstate[0] != 3) ::jclinit(::StoreFrontInventoryStatisticsData);
         ::jstatic["StoreFrontInventoryStatisticsData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StoreFrontInventoryStatisticsData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_StoreFrontInventoryStatisticsData_0() {
+        if (::StoreFrontInventoryStatisticsData.jclinitstate[0] != 3) ::jclinit(::StoreFrontInventoryStatisticsData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StoreFrontInventoryStatisticsData();
         return this;

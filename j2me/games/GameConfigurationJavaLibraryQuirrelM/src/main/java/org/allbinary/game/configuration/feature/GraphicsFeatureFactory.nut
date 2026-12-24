@@ -19,6 +19,7 @@
     static jclassname = "GraphicsFeatureFactory";
     static jpackage = "org.allbinary.game.configuration.feature";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GraphicsFeatureFactory"];
     NONE = null;
     TRANSPARENT_IMAGE_CREATION = null;
     IMAGE_GRAPHICS = null;
@@ -41,16 +42,24 @@
         this.VECTOR_TO_IMAGE_GRAPHICS = ::GraphicsFeature().jinit_GraphicsFeature_1("BasicArrayList To Image Graphics");
     }
     function staticGet_instance() {
-        if (!("GraphicsFeatureFactory.instance" in ::jstatic)) {
-            ::jstatic["GraphicsFeatureFactory.instance"] <- null;
-            ::jstatic["GraphicsFeatureFactory.instance"] <- ::GraphicsFeatureFactory().jinit_GraphicsFeatureFactory_0();
+        if (::GraphicsFeatureFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GraphicsFeatureFactory);
+            if (!("GraphicsFeatureFactory.instance" in ::jstatic)) {
+                ::jstatic["GraphicsFeatureFactory.instance"] <- null;
+                ::jstatic["GraphicsFeatureFactory.instance"] <- ::GraphicsFeatureFactory().jinit_GraphicsFeatureFactory_0();
+            }
         }
         return ::jstatic["GraphicsFeatureFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GraphicsFeatureFactory.jclinitstate[0] != 3) ::jclinit(::GraphicsFeatureFactory);
         ::jstatic["GraphicsFeatureFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GraphicsFeatureFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -59,6 +68,7 @@
     
 
     function jinit_GraphicsFeatureFactory_0() {
+        if (::GraphicsFeatureFactory.jclinitstate[0] != 3) ::jclinit(::GraphicsFeatureFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GraphicsFeatureFactory();
         return this;

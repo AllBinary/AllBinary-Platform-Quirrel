@@ -19,20 +19,29 @@
     static jclassname = "VertexAttributePointerOpenGLProcessor";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "VertexAttributePointerOpenGLProcessor"];
 
     function initFields_VertexAttributePointerOpenGLProcessor() {
     }
     function staticGet_instance() {
-        if (!("VertexAttributePointerOpenGLProcessor.instance" in ::jstatic)) {
-            ::jstatic["VertexAttributePointerOpenGLProcessor.instance"] <- null;
-            ::jstatic["VertexAttributePointerOpenGLProcessor.instance"] <- ::VertexAttributePointerOpenGLProcessor().jinit_VertexAttributePointerOpenGLProcessor_0();
+        if (::VertexAttributePointerOpenGLProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::VertexAttributePointerOpenGLProcessor);
+            if (!("VertexAttributePointerOpenGLProcessor.instance" in ::jstatic)) {
+                ::jstatic["VertexAttributePointerOpenGLProcessor.instance"] <- null;
+                ::jstatic["VertexAttributePointerOpenGLProcessor.instance"] <- ::VertexAttributePointerOpenGLProcessor().jinit_VertexAttributePointerOpenGLProcessor_0();
+            }
         }
         return ::jstatic["VertexAttributePointerOpenGLProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::VertexAttributePointerOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::VertexAttributePointerOpenGLProcessor);
         ::jstatic["VertexAttributePointerOpenGLProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VertexAttributePointerOpenGLProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_VertexAttributePointerOpenGLProcessor_0() {
+        if (::VertexAttributePointerOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::VertexAttributePointerOpenGLProcessor);
         ::ObjectThreedOpenGLProcessor.jinit_ObjectThreedOpenGLProcessor_0.call(this);
         this.initFields_VertexAttributePointerOpenGLProcessor();
         return this;

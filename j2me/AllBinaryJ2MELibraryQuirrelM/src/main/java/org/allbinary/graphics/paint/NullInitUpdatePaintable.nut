@@ -19,23 +19,33 @@
     static jclassname = "NullInitUpdatePaintable";
     static jpackage = "org.allbinary.graphics.paint";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullInitUpdatePaintable"];
 
     function initFields_NullInitUpdatePaintable() {
     }
     function staticGet_SINGLETON() {
-        if (!("NullInitUpdatePaintable.SINGLETON" in ::jstatic)) {
-            ::jstatic["NullInitUpdatePaintable.SINGLETON"] <- null;
-            ::jstatic["NullInitUpdatePaintable.SINGLETON"] <- ::NullInitUpdatePaintable().jinit_NullInitUpdatePaintable_0();
+        if (::NullInitUpdatePaintable.jclinitstate[0] != 3) {
+            ::jclinit(::NullInitUpdatePaintable);
+            if (!("NullInitUpdatePaintable.SINGLETON" in ::jstatic)) {
+                ::jstatic["NullInitUpdatePaintable.SINGLETON"] <- null;
+                ::jstatic["NullInitUpdatePaintable.SINGLETON"] <- ::NullInitUpdatePaintable().jinit_NullInitUpdatePaintable_0();
+            }
         }
         return ::jstatic["NullInitUpdatePaintable.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::NullInitUpdatePaintable.jclinitstate[0] != 3) ::jclinit(::NullInitUpdatePaintable);
         ::jstatic["NullInitUpdatePaintable.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullInitUpdatePaintable, ["SINGLETON"]);
+    }
     
 
     function jinit_NullInitUpdatePaintable_0() {
+        if (::NullInitUpdatePaintable.jclinitstate[0] != 3) ::jclinit(::NullInitUpdatePaintable);
         ::InitUpdatePaintable.jinit_InitUpdatePaintable_0.call(this);
         this.initFields_NullInitUpdatePaintable();
         return this;

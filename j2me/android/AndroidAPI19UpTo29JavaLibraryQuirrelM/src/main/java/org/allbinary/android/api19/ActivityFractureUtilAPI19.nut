@@ -19,26 +19,36 @@
     static jclassname = "ActivityFractureUtilAPI19";
     static jpackage = "org.allbinary.android.api19";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ActivityFractureUtilAPI19"];
 
     function initFields_ActivityFractureUtilAPI19() {
     }
 
     function jinit_ActivityFractureUtilAPI19_0() {
+        if (::ActivityFractureUtilAPI19.jclinitstate[0] != 3) ::jclinit(::ActivityFractureUtilAPI19);
         ::ActivityFractureUtilAPI5.jinit_ActivityFractureUtilAPI5_0.call(this);
         this.initFields_ActivityFractureUtilAPI19();
         return this;
     }
     function staticGet_instance19() {
-        if (!("ActivityFractureUtilAPI19.instance19" in ::jstatic)) {
-            ::jstatic["ActivityFractureUtilAPI19.instance19"] <- null;
-            ::jstatic["ActivityFractureUtilAPI19.instance19"] <- ::ActivityFractureUtilAPI19().jinit_ActivityFractureUtilAPI19_0();
+        if (::ActivityFractureUtilAPI19.jclinitstate[0] != 3) {
+            ::jclinit(::ActivityFractureUtilAPI19);
+            if (!("ActivityFractureUtilAPI19.instance19" in ::jstatic)) {
+                ::jstatic["ActivityFractureUtilAPI19.instance19"] <- null;
+                ::jstatic["ActivityFractureUtilAPI19.instance19"] <- ::ActivityFractureUtilAPI19().jinit_ActivityFractureUtilAPI19_0();
+            }
         }
         return ::jstatic["ActivityFractureUtilAPI19.instance19"];
     }
     function staticSet_instance19(value) {
+        if (::ActivityFractureUtilAPI19.jclinitstate[0] != 3) ::jclinit(::ActivityFractureUtilAPI19);
         ::jstatic["ActivityFractureUtilAPI19.instance19"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ActivityFractureUtilAPI19, ["instance19"]);
+    }
     
 
     function getInstance_0() {

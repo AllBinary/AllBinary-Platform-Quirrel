@@ -20,26 +20,36 @@
     static jclassname = "PostLoadPlatformImage";
     static jpackage = "javax.microedition.lcdui";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PostLoadPlatformImage"];
 
     function initFields_PostLoadPlatformImage() {
     }
 
     function jinit_PostLoadPlatformImage_0() {
+        if (::PostLoadPlatformImage.jclinitstate[0] != 3) ::jclinit(::PostLoadPlatformImage);
         ::PlatformImage.jinit_PlatformImage_0.call(this);
         this.initFields_PostLoadPlatformImage();
         return this;
     }
     function staticGet_instance() {
-        if (!("PostLoadPlatformImage.instance" in ::jstatic)) {
-            ::jstatic["PostLoadPlatformImage.instance"] <- null;
-            ::jstatic["PostLoadPlatformImage.instance"] <- ::PostLoadPlatformImage().jinit_PostLoadPlatformImage_0();
+        if (::PostLoadPlatformImage.jclinitstate[0] != 3) {
+            ::jclinit(::PostLoadPlatformImage);
+            if (!("PostLoadPlatformImage.instance" in ::jstatic)) {
+                ::jstatic["PostLoadPlatformImage.instance"] <- null;
+                ::jstatic["PostLoadPlatformImage.instance"] <- ::PostLoadPlatformImage().jinit_PostLoadPlatformImage_0();
+            }
         }
         return ::jstatic["PostLoadPlatformImage.instance"];
     }
     function staticSet_instance(value) {
+        if (::PostLoadPlatformImage.jclinitstate[0] != 3) ::jclinit(::PostLoadPlatformImage);
         ::jstatic["PostLoadPlatformImage.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PostLoadPlatformImage, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "WeaponLayerArrayLayerCircularStaticPool";
     static jpackage = "org.allbinary.game.layer.weapon";
     static jinterfaces = " ";
+    static jclinitstate = [0, "WeaponLayerArrayLayerCircularStaticPool"];
     MAX = 0;
     circularIndexUtil = null;
     WEAPONLAYER_ARRAY = null;
@@ -34,21 +35,30 @@
     }
 
     function jinit_WeaponLayerArrayLayerCircularStaticPool_0() {
+        if (::WeaponLayerArrayLayerCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::WeaponLayerArrayLayerCircularStaticPool);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_WeaponLayerArrayLayerCircularStaticPool();
         return this;
     }
     function staticGet_instance() {
-        if (!("WeaponLayerArrayLayerCircularStaticPool.instance" in ::jstatic)) {
-            ::jstatic["WeaponLayerArrayLayerCircularStaticPool.instance"] <- null;
-            ::jstatic["WeaponLayerArrayLayerCircularStaticPool.instance"] <- ::WeaponLayerArrayLayerCircularStaticPool().jinit_WeaponLayerArrayLayerCircularStaticPool_0();
+        if (::WeaponLayerArrayLayerCircularStaticPool.jclinitstate[0] != 3) {
+            ::jclinit(::WeaponLayerArrayLayerCircularStaticPool);
+            if (!("WeaponLayerArrayLayerCircularStaticPool.instance" in ::jstatic)) {
+                ::jstatic["WeaponLayerArrayLayerCircularStaticPool.instance"] <- null;
+                ::jstatic["WeaponLayerArrayLayerCircularStaticPool.instance"] <- ::WeaponLayerArrayLayerCircularStaticPool().jinit_WeaponLayerArrayLayerCircularStaticPool_0();
+            }
         }
         return ::jstatic["WeaponLayerArrayLayerCircularStaticPool.instance"];
     }
     function staticSet_instance(value) {
+        if (::WeaponLayerArrayLayerCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::WeaponLayerArrayLayerCircularStaticPool);
         ::jstatic["WeaponLayerArrayLayerCircularStaticPool.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::WeaponLayerArrayLayerCircularStaticPool, ["instance"]);
+    }
     
 
     function getInstance_0() {

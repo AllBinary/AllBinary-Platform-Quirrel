@@ -19,22 +19,31 @@
     static jclassname = "DomHelper";
     static jpackage = "org.allbinary.dom";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DomHelper"];
     logUtil = null;
 
     function initFields_DomHelper() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("DomHelper.instance" in ::jstatic)) {
-            ::jstatic["DomHelper.instance"] <- null;
-            ::jstatic["DomHelper.instance"] <- ::DomHelper().jinit_DomHelper_0();
+        if (::DomHelper.jclinitstate[0] != 3) {
+            ::jclinit(::DomHelper);
+            if (!("DomHelper.instance" in ::jstatic)) {
+                ::jstatic["DomHelper.instance"] <- null;
+                ::jstatic["DomHelper.instance"] <- ::DomHelper().jinit_DomHelper_0();
+            }
         }
         return ::jstatic["DomHelper.instance"];
     }
     function staticSet_instance(value) {
+        if (::DomHelper.jclinitstate[0] != 3) ::jclinit(::DomHelper);
         ::jstatic["DomHelper.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DomHelper, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_DomHelper_0() {
+        if (::DomHelper.jclinitstate[0] != 3) ::jclinit(::DomHelper);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DomHelper();
         return this;

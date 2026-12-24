@@ -19,6 +19,7 @@
     static jclassname = "FileListFetcher";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileListFetcher"];
     subDirectory = null;
 
     function initFields_FileListFetcher() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_FileListFetcher_0() {
+        if (::FileListFetcher.jclinitstate[0] != 3) ::jclinit(::FileListFetcher);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileListFetcher();
         return this;
     }
     function staticGet_instance() {
-        if (!("FileListFetcher.instance" in ::jstatic)) {
-            ::jstatic["FileListFetcher.instance"] <- null;
-            ::jstatic["FileListFetcher.instance"] <- ::FileListFetcher().jinit_FileListFetcher_0();
+        if (::FileListFetcher.jclinitstate[0] != 3) {
+            ::jclinit(::FileListFetcher);
+            if (!("FileListFetcher.instance" in ::jstatic)) {
+                ::jstatic["FileListFetcher.instance"] <- null;
+                ::jstatic["FileListFetcher.instance"] <- ::FileListFetcher().jinit_FileListFetcher_0();
+            }
         }
         return ::jstatic["FileListFetcher.instance"];
     }
     function staticSet_instance(value) {
+        if (::FileListFetcher.jclinitstate[0] != 3) ::jclinit(::FileListFetcher);
         ::jstatic["FileListFetcher.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileListFetcher, ["instance"]);
+    }
     
 
     function getInstance_0() {

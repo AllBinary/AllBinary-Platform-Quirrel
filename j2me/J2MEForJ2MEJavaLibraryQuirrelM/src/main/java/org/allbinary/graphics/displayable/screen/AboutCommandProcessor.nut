@@ -19,26 +19,36 @@
     static jclassname = "AboutCommandProcessor";
     static jpackage = "org.allbinary.graphics.displayable.screen";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AboutCommandProcessor"];
 
     function initFields_AboutCommandProcessor() {
     }
 
     function jinit_AboutCommandProcessor_0() {
+        if (::AboutCommandProcessor.jclinitstate[0] != 3) ::jclinit(::AboutCommandProcessor);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AboutCommandProcessor();
         return this;
     }
     function staticGet_instance() {
-        if (!("AboutCommandProcessor.instance" in ::jstatic)) {
-            ::jstatic["AboutCommandProcessor.instance"] <- null;
-            ::jstatic["AboutCommandProcessor.instance"] <- ::AboutCommandProcessor().jinit_AboutCommandProcessor_0();
+        if (::AboutCommandProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::AboutCommandProcessor);
+            if (!("AboutCommandProcessor.instance" in ::jstatic)) {
+                ::jstatic["AboutCommandProcessor.instance"] <- null;
+                ::jstatic["AboutCommandProcessor.instance"] <- ::AboutCommandProcessor().jinit_AboutCommandProcessor_0();
+            }
         }
         return ::jstatic["AboutCommandProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::AboutCommandProcessor.jclinitstate[0] != 3) ::jclinit(::AboutCommandProcessor);
         ::jstatic["AboutCommandProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AboutCommandProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {

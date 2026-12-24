@@ -19,26 +19,36 @@
     static jclassname = "NullRTSFormInputFactory";
     static jpackage = "org.allbinary.game.input.form";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullRTSFormInputFactory"];
 
     function initFields_NullRTSFormInputFactory() {
     }
 
     function jinit_NullRTSFormInputFactory_0() {
+        if (::NullRTSFormInputFactory.jclinitstate[0] != 3) ::jclinit(::NullRTSFormInputFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullRTSFormInputFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("NullRTSFormInputFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["NullRTSFormInputFactory.SINGLETON"] <- null;
-            ::jstatic["NullRTSFormInputFactory.SINGLETON"] <- ::RTSFormInput().jinit_RTSFormInput_1(::BasicGroupFactory.getInstance_0().NONE_ARRAY);
+        if (::NullRTSFormInputFactory.jclinitstate[0] != 3) {
+            ::jclinit(::NullRTSFormInputFactory);
+            if (!("NullRTSFormInputFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["NullRTSFormInputFactory.SINGLETON"] <- null;
+                ::jstatic["NullRTSFormInputFactory.SINGLETON"] <- ::RTSFormInput().jinit_RTSFormInput_1(::BasicGroupFactory.getInstance_0().NONE_ARRAY);
+            }
         }
         return ::jstatic["NullRTSFormInputFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::NullRTSFormInputFactory.jclinitstate[0] != 3) ::jclinit(::NullRTSFormInputFactory);
         ::jstatic["NullRTSFormInputFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullRTSFormInputFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

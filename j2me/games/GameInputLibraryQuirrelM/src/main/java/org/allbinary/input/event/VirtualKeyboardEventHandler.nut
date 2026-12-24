@@ -19,6 +19,7 @@
     static jclassname = "VirtualKeyboardEventHandler";
     static jpackage = "org.allbinary.input.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "VirtualKeyboardEventHandler"];
     SHOW_EVENT = null;
     HIDE_EVENT = null;
 
@@ -27,19 +28,28 @@
         this.HIDE_EVENT = ::VirtualKeyboardEvent().jinit_VirtualKeyboardEvent_1(::BooleanFactory.getInstance_0().FALSE);
     }
     function staticGet_gameKeyEventHandler() {
-        if (!("VirtualKeyboardEventHandler.gameKeyEventHandler" in ::jstatic)) {
-            ::jstatic["VirtualKeyboardEventHandler.gameKeyEventHandler"] <- null;
-            ::jstatic["VirtualKeyboardEventHandler.gameKeyEventHandler"] <- ::VirtualKeyboardEventHandler().jinit_VirtualKeyboardEventHandler_0();
+        if (::VirtualKeyboardEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::VirtualKeyboardEventHandler);
+            if (!("VirtualKeyboardEventHandler.gameKeyEventHandler" in ::jstatic)) {
+                ::jstatic["VirtualKeyboardEventHandler.gameKeyEventHandler"] <- null;
+                ::jstatic["VirtualKeyboardEventHandler.gameKeyEventHandler"] <- ::VirtualKeyboardEventHandler().jinit_VirtualKeyboardEventHandler_0();
+            }
         }
         return ::jstatic["VirtualKeyboardEventHandler.gameKeyEventHandler"];
     }
     function staticSet_gameKeyEventHandler(value) {
+        if (::VirtualKeyboardEventHandler.jclinitstate[0] != 3) ::jclinit(::VirtualKeyboardEventHandler);
         ::jstatic["VirtualKeyboardEventHandler.gameKeyEventHandler"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VirtualKeyboardEventHandler, ["gameKeyEventHandler"]);
+    }
     
 
     function jinit_VirtualKeyboardEventHandler_0() {
+        if (::VirtualKeyboardEventHandler.jclinitstate[0] != 3) ::jclinit(::VirtualKeyboardEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_VirtualKeyboardEventHandler();
         return this;

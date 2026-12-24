@@ -5,26 +5,36 @@
     static jclassname = "PGUtil";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PGUtil"];
 
     function initFields_PGUtil() {
     }
 
     function jinit_PGUtil_0() {
+        if (::PGUtil.jclinitstate[0] != 3) ::jclinit(::PGUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PGUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("PGUtil.instance" in ::jstatic)) {
-            ::jstatic["PGUtil.instance"] <- null;
-            ::jstatic["PGUtil.instance"] <- ::PGUtil().jinit_PGUtil_0();
+        if (::PGUtil.jclinitstate[0] != 3) {
+            ::jclinit(::PGUtil);
+            if (!("PGUtil.instance" in ::jstatic)) {
+                ::jstatic["PGUtil.instance"] <- null;
+                ::jstatic["PGUtil.instance"] <- ::PGUtil().jinit_PGUtil_0();
+            }
         }
         return ::jstatic["PGUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::PGUtil.jclinitstate[0] != 3) ::jclinit(::PGUtil);
         ::jstatic["PGUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PGUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

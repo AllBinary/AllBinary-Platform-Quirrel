@@ -19,6 +19,7 @@
     static jclassname = "Driver";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "Driver"];
     turnSpeed = null;
     trackPathSelectionSkill = null;
     aggression = null;
@@ -29,19 +30,28 @@
         ;
     }
     function staticGet_NULL_DRIVER() {
-        if (!("Driver.NULL_DRIVER" in ::jstatic)) {
-            ::jstatic["Driver.NULL_DRIVER"] <- null;
-            ::jstatic["Driver.NULL_DRIVER"] <- ::Driver().jinit_Driver_3(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), ::Aggression().jinit_Aggression_3(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0)));
+        if (::Driver.jclinitstate[0] != 3) {
+            ::jclinit(::Driver);
+            if (!("Driver.NULL_DRIVER" in ::jstatic)) {
+                ::jstatic["Driver.NULL_DRIVER"] <- null;
+                ::jstatic["Driver.NULL_DRIVER"] <- ::Driver().jinit_Driver_3(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), ::Aggression().jinit_Aggression_3(::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(0)));
+            }
         }
         return ::jstatic["Driver.NULL_DRIVER"];
     }
     function staticSet_NULL_DRIVER(value) {
+        if (::Driver.jclinitstate[0] != 3) ::jclinit(::Driver);
         ::jstatic["Driver.NULL_DRIVER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Driver, ["NULL_DRIVER"]);
+    }
     
 
     function jinit_Driver_3(turnSpeed, trackPathSelectionSkill, aggression) {
+        if (::Driver.jclinitstate[0] != 3) ::jclinit(::Driver);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Driver();
         this.setTurnSpeed_1(turnSpeed);

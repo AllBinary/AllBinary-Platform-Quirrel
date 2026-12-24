@@ -19,6 +19,7 @@
     static jclassname = "InputAutomationServiceFactory";
     static jpackage = "org.allbinary.input.automation.osgi";
     static jinterfaces = " ServiceFactory ";
+    static jclinitstate = [0, "InputAutomationServiceFactory"];
     logUtil = null;
     commonStrings = null;
 
@@ -27,19 +28,28 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
     }
     function staticGet_inputAutomationServiceFactory() {
-        if (!("InputAutomationServiceFactory.inputAutomationServiceFactory" in ::jstatic)) {
-            ::jstatic["InputAutomationServiceFactory.inputAutomationServiceFactory"] <- null;
-            ::jstatic["InputAutomationServiceFactory.inputAutomationServiceFactory"] <- ::InputAutomationServiceFactory().jinit_InputAutomationServiceFactory_0();
+        if (::InputAutomationServiceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::InputAutomationServiceFactory);
+            if (!("InputAutomationServiceFactory.inputAutomationServiceFactory" in ::jstatic)) {
+                ::jstatic["InputAutomationServiceFactory.inputAutomationServiceFactory"] <- null;
+                ::jstatic["InputAutomationServiceFactory.inputAutomationServiceFactory"] <- ::InputAutomationServiceFactory().jinit_InputAutomationServiceFactory_0();
+            }
         }
         return ::jstatic["InputAutomationServiceFactory.inputAutomationServiceFactory"];
     }
     function staticSet_inputAutomationServiceFactory(value) {
+        if (::InputAutomationServiceFactory.jclinitstate[0] != 3) ::jclinit(::InputAutomationServiceFactory);
         ::jstatic["InputAutomationServiceFactory.inputAutomationServiceFactory"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InputAutomationServiceFactory, ["inputAutomationServiceFactory"]);
+    }
     
 
     function jinit_InputAutomationServiceFactory_0() {
+        if (::InputAutomationServiceFactory.jclinitstate[0] != 3) ::jclinit(::InputAutomationServiceFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InputAutomationServiceFactory();
         return this;

@@ -19,26 +19,36 @@
     static jclassname = "AlphaProcessor";
     static jpackage = "org.allbinary.animation.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AlphaProcessor"];
 
     function initFields_AlphaProcessor() {
     }
 
     function jinit_AlphaProcessor_0() {
+        if (::AlphaProcessor.jclinitstate[0] != 3) ::jclinit(::AlphaProcessor);
         ::ModifierBaseProcessor.jinit_ModifierBaseProcessor_0.call(this);
         this.initFields_AlphaProcessor();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("AlphaProcessor.instanceC" in ::jstatic)) {
-            ::jstatic["AlphaProcessor.instanceC"] <- null;
-            ::jstatic["AlphaProcessor.instanceC"] <- ::AlphaProcessor().jinit_AlphaProcessor_0();
+        if (::AlphaProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::AlphaProcessor);
+            if (!("AlphaProcessor.instanceC" in ::jstatic)) {
+                ::jstatic["AlphaProcessor.instanceC"] <- null;
+                ::jstatic["AlphaProcessor.instanceC"] <- ::AlphaProcessor().jinit_AlphaProcessor_0();
+            }
         }
         return ::jstatic["AlphaProcessor.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::AlphaProcessor.jclinitstate[0] != 3) ::jclinit(::AlphaProcessor);
         ::jstatic["AlphaProcessor.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AlphaProcessor, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

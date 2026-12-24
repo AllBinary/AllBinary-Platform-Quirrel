@@ -19,6 +19,7 @@
     static jclassname = "WebCommandProcessor";
     static jpackage = "org.allbinary.graphics.displayable.screen";
     static jinterfaces = " ";
+    static jclinitstate = [0, "WebCommandProcessor"];
     logUtil = null;
     aboutCommandProcessor = null;
     WEB_VIEW_ACTIVITY = null;
@@ -32,21 +33,30 @@
     }
 
     function jinit_WebCommandProcessor_0() {
+        if (::WebCommandProcessor.jclinitstate[0] != 3) ::jclinit(::WebCommandProcessor);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_WebCommandProcessor();
         return this;
     }
     function staticGet_instance() {
-        if (!("WebCommandProcessor.instance" in ::jstatic)) {
-            ::jstatic["WebCommandProcessor.instance"] <- null;
-            ::jstatic["WebCommandProcessor.instance"] <- ::WebCommandProcessor().jinit_WebCommandProcessor_0();
+        if (::WebCommandProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::WebCommandProcessor);
+            if (!("WebCommandProcessor.instance" in ::jstatic)) {
+                ::jstatic["WebCommandProcessor.instance"] <- null;
+                ::jstatic["WebCommandProcessor.instance"] <- ::WebCommandProcessor().jinit_WebCommandProcessor_0();
+            }
         }
         return ::jstatic["WebCommandProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::WebCommandProcessor.jclinitstate[0] != 3) ::jclinit(::WebCommandProcessor);
         ::jstatic["WebCommandProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::WebCommandProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {

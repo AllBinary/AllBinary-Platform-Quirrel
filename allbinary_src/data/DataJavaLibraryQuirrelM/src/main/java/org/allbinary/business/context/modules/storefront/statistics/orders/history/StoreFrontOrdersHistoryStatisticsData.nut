@@ -19,6 +19,7 @@
     static jclassname = "StoreFrontOrdersHistoryStatisticsData";
     static jpackage = "org.allbinary.business.context.modules.storefront.statistics.orders.history";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StoreFrontOrdersHistoryStatisticsData"];
     NAME = null;
     NUMBEROFORDERS = null;
     SUBTOTAL = null;
@@ -35,16 +36,24 @@
         this.TOTAL = "STOREFRONT_ORDERS_HISTORY_STATISTICS_TOTAL";
     }
     function staticGet_instance() {
-        if (!("StoreFrontOrdersHistoryStatisticsData.instance" in ::jstatic)) {
-            ::jstatic["StoreFrontOrdersHistoryStatisticsData.instance"] <- null;
-            ::jstatic["StoreFrontOrdersHistoryStatisticsData.instance"] <- ::StoreFrontOrdersHistoryStatisticsData().jinit_StoreFrontOrdersHistoryStatisticsData_0();
+        if (::StoreFrontOrdersHistoryStatisticsData.jclinitstate[0] != 3) {
+            ::jclinit(::StoreFrontOrdersHistoryStatisticsData);
+            if (!("StoreFrontOrdersHistoryStatisticsData.instance" in ::jstatic)) {
+                ::jstatic["StoreFrontOrdersHistoryStatisticsData.instance"] <- null;
+                ::jstatic["StoreFrontOrdersHistoryStatisticsData.instance"] <- ::StoreFrontOrdersHistoryStatisticsData().jinit_StoreFrontOrdersHistoryStatisticsData_0();
+            }
         }
         return ::jstatic["StoreFrontOrdersHistoryStatisticsData.instance"];
     }
     function staticSet_instance(value) {
+        if (::StoreFrontOrdersHistoryStatisticsData.jclinitstate[0] != 3) ::jclinit(::StoreFrontOrdersHistoryStatisticsData);
         ::jstatic["StoreFrontOrdersHistoryStatisticsData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StoreFrontOrdersHistoryStatisticsData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@
     
 
     function jinit_StoreFrontOrdersHistoryStatisticsData_0() {
+        if (::StoreFrontOrdersHistoryStatisticsData.jclinitstate[0] != 3) ::jclinit(::StoreFrontOrdersHistoryStatisticsData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StoreFrontOrdersHistoryStatisticsData();
         return this;

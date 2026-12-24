@@ -19,6 +19,7 @@
     static jclassname = "InventoryColumnUtil";
     static jpackage = "views.generic.inventory";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InventoryColumnUtil"];
     logUtil = null;
     basicItemData = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_InventoryColumnUtil_0() {
+        if (::InventoryColumnUtil.jclinitstate[0] != 3) ::jclinit(::InventoryColumnUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InventoryColumnUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("InventoryColumnUtil.instance" in ::jstatic)) {
-            ::jstatic["InventoryColumnUtil.instance"] <- null;
-            ::jstatic["InventoryColumnUtil.instance"] <- ::InventoryColumnUtil().jinit_InventoryColumnUtil_0();
+        if (::InventoryColumnUtil.jclinitstate[0] != 3) {
+            ::jclinit(::InventoryColumnUtil);
+            if (!("InventoryColumnUtil.instance" in ::jstatic)) {
+                ::jstatic["InventoryColumnUtil.instance"] <- null;
+                ::jstatic["InventoryColumnUtil.instance"] <- ::InventoryColumnUtil().jinit_InventoryColumnUtil_0();
+            }
         }
         return ::jstatic["InventoryColumnUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::InventoryColumnUtil.jclinitstate[0] != 3) ::jclinit(::InventoryColumnUtil);
         ::jstatic["InventoryColumnUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InventoryColumnUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

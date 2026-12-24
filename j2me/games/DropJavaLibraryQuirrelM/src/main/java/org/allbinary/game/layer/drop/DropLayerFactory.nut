@@ -19,6 +19,7 @@
     static jclassname = "DropLayerFactory";
     static jpackage = "org.allbinary.game.layer.drop";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DropLayerFactory"];
     list = null;
     basicArrayListUtil = null;
 
@@ -27,19 +28,28 @@
         this.basicArrayListUtil = ::BasicArrayListUtil.getInstance_0();
     }
     function staticGet_DROP_LAYER_FACTORY() {
-        if (!("DropLayerFactory.DROP_LAYER_FACTORY" in ::jstatic)) {
-            ::jstatic["DropLayerFactory.DROP_LAYER_FACTORY"] <- null;
-            ::jstatic["DropLayerFactory.DROP_LAYER_FACTORY"] <- ::DropLayerFactory().jinit_DropLayerFactory_0();
+        if (::DropLayerFactory.jclinitstate[0] != 3) {
+            ::jclinit(::DropLayerFactory);
+            if (!("DropLayerFactory.DROP_LAYER_FACTORY" in ::jstatic)) {
+                ::jstatic["DropLayerFactory.DROP_LAYER_FACTORY"] <- null;
+                ::jstatic["DropLayerFactory.DROP_LAYER_FACTORY"] <- ::DropLayerFactory().jinit_DropLayerFactory_0();
+            }
         }
         return ::jstatic["DropLayerFactory.DROP_LAYER_FACTORY"];
     }
     function staticSet_DROP_LAYER_FACTORY(value) {
+        if (::DropLayerFactory.jclinitstate[0] != 3) ::jclinit(::DropLayerFactory);
         ::jstatic["DropLayerFactory.DROP_LAYER_FACTORY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DropLayerFactory, ["DROP_LAYER_FACTORY"]);
+    }
     
 
     function jinit_DropLayerFactory_0() {
+        if (::DropLayerFactory.jclinitstate[0] != 3) ::jclinit(::DropLayerFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DropLayerFactory();
         return this;

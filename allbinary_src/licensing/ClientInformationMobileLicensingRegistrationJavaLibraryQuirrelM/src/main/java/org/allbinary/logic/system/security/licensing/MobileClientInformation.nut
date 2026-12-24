@@ -19,34 +19,42 @@
     static jclassname = "MobileClientInformation";
     static jpackage = "org.allbinary.logic.system.security.licensing";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MobileClientInformation"];
 
     function initFields_MobileClientInformation() {
     }
     function staticGet_DESC() {
-        if (!("MobileClientInformation.DESC" in ::jstatic)) {
-            ::jstatic["MobileClientInformation.DESC"] <- null;
-            ::jstatic["MobileClientInformation.DESC"] <- "Mobile";
-        }
+        if (!("MobileClientInformation.DESC" in ::jstatic)) ::jstatic["MobileClientInformation.DESC"] <- "Mobile";
         return ::jstatic["MobileClientInformation.DESC"];
     }
     function staticSet_DESC(value) {
+        if (::MobileClientInformation.jclinitstate[0] != 3) ::jclinit(::MobileClientInformation);
         ::jstatic["MobileClientInformation.DESC"] <- value;
         return value;
     };
     function staticGet_ANDROID_DESC() {
-        if (!("MobileClientInformation.ANDROID_DESC" in ::jstatic)) {
-            ::jstatic["MobileClientInformation.ANDROID_DESC"] <- null;
-            ::jstatic["MobileClientInformation.ANDROID_DESC"] <- ("Android" + ::MobileClientInformation.staticGet_DESC());
+        if (::MobileClientInformation.jclinitstate[0] != 3) {
+            ::jclinit(::MobileClientInformation);
+            if (!("MobileClientInformation.ANDROID_DESC" in ::jstatic)) {
+                ::jstatic["MobileClientInformation.ANDROID_DESC"] <- null;
+                ::jstatic["MobileClientInformation.ANDROID_DESC"] <- ("Android" + ::MobileClientInformation.staticGet_DESC());
+            }
         }
         return ::jstatic["MobileClientInformation.ANDROID_DESC"];
     }
     function staticSet_ANDROID_DESC(value) {
+        if (::MobileClientInformation.jclinitstate[0] != 3) ::jclinit(::MobileClientInformation);
         ::jstatic["MobileClientInformation.ANDROID_DESC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MobileClientInformation, ["DESC", "ANDROID_DESC"]);
+    }
     
 
     function jinit_MobileClientInformation_4(name, version, specialName, shortName) {
+        if (::MobileClientInformation.jclinitstate[0] != 3) ::jclinit(::MobileClientInformation);
         ::AbeClientInformation.jinit_AbeClientInformation_4.call(this, name, version, ::jcall(::StringMaker().jinit_StringMaker_0().append_1(specialName).append_1(::CommonSeps.getInstance_0().SPACE).append_1(::PartnerIdentifierFileUtil.getInstance_0().get_0()), "toString_0"), shortName);
         this.initFields_MobileClientInformation();
         local string = this.getSpecialName_0();

@@ -19,22 +19,31 @@
     static jclassname = "StreamUtil";
     static jpackage = "org.allbinary.logic.io";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StreamUtil"];
     logUtil = null;
 
     function initFields_StreamUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("StreamUtil.instance" in ::jstatic)) {
-            ::jstatic["StreamUtil.instance"] <- null;
-            ::jstatic["StreamUtil.instance"] <- ::StreamUtil().jinit_StreamUtil_0();
+        if (::StreamUtil.jclinitstate[0] != 3) {
+            ::jclinit(::StreamUtil);
+            if (!("StreamUtil.instance" in ::jstatic)) {
+                ::jstatic["StreamUtil.instance"] <- null;
+                ::jstatic["StreamUtil.instance"] <- ::StreamUtil().jinit_StreamUtil_0();
+            }
         }
         return ::jstatic["StreamUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::StreamUtil.jclinitstate[0] != 3) ::jclinit(::StreamUtil);
         ::jstatic["StreamUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StreamUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_StreamUtil_0() {
+        if (::StreamUtil.jclinitstate[0] != 3) ::jclinit(::StreamUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StreamUtil();
         return this;

@@ -19,6 +19,7 @@
     static jclassname = "UserEmailEventHandlerSingletons";
     static jpackage = "org.allbinary.logic.communication.smtp.event.handler.factory";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UserEmailEventHandlerSingletons"];
     logUtil = null;
     commonStrings = null;
     userEmailEventHandlerHashMap = null;
@@ -29,16 +30,24 @@
         this.userEmailEventHandlerHashMap = ::StdUtil.getInstance_0().createHashMap_0();
     }
     function staticGet_instance() {
-        if (!("UserEmailEventHandlerSingletons.instance" in ::jstatic)) {
-            ::jstatic["UserEmailEventHandlerSingletons.instance"] <- null;
-            ::jstatic["UserEmailEventHandlerSingletons.instance"] <- ::UserEmailEventHandlerSingletons().jinit_UserEmailEventHandlerSingletons_0();
+        if (::UserEmailEventHandlerSingletons.jclinitstate[0] != 3) {
+            ::jclinit(::UserEmailEventHandlerSingletons);
+            if (!("UserEmailEventHandlerSingletons.instance" in ::jstatic)) {
+                ::jstatic["UserEmailEventHandlerSingletons.instance"] <- null;
+                ::jstatic["UserEmailEventHandlerSingletons.instance"] <- ::UserEmailEventHandlerSingletons().jinit_UserEmailEventHandlerSingletons_0();
+            }
         }
         return ::jstatic["UserEmailEventHandlerSingletons.instance"];
     }
     function staticSet_instance(value) {
+        if (::UserEmailEventHandlerSingletons.jclinitstate[0] != 3) ::jclinit(::UserEmailEventHandlerSingletons);
         ::jstatic["UserEmailEventHandlerSingletons.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UserEmailEventHandlerSingletons, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_UserEmailEventHandlerSingletons_0() {
+        if (::UserEmailEventHandlerSingletons.jclinitstate[0] != 3) ::jclinit(::UserEmailEventHandlerSingletons);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_UserEmailEventHandlerSingletons();
         if (::jcall(::LogConfigTypes.staticGet_LOGGING(), "contains_1", ::LogConfigTypeFactory.getInstance_0().EMAILLOGGING)) {

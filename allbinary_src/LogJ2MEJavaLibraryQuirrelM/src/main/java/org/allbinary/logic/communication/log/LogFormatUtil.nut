@@ -20,6 +20,7 @@
     static jclassname = "LogFormatUtil";
     static jpackage = "org.allbinary.logic.communication.log";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LogFormatUtil"];
     timeStampUtil = null;
     commonSeps = null;
     NONE = null;
@@ -50,16 +51,24 @@
         this.nullUtil = ::NullUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("LogFormatUtil.instance" in ::jstatic)) {
-            ::jstatic["LogFormatUtil.instance"] <- null;
-            ::jstatic["LogFormatUtil.instance"] <- ::LogFormatUtil().jinit_LogFormatUtil_0();
+        if (::LogFormatUtil.jclinitstate[0] != 3) {
+            ::jclinit(::LogFormatUtil);
+            if (!("LogFormatUtil.instance" in ::jstatic)) {
+                ::jstatic["LogFormatUtil.instance"] <- null;
+                ::jstatic["LogFormatUtil.instance"] <- ::LogFormatUtil().jinit_LogFormatUtil_0();
+            }
         }
         return ::jstatic["LogFormatUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LogFormatUtil.jclinitstate[0] != 3) ::jclinit(::LogFormatUtil);
         ::jstatic["LogFormatUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LogFormatUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -68,6 +77,7 @@
     
 
     function jinit_LogFormatUtil_0() {
+        if (::LogFormatUtil.jclinitstate[0] != 3) ::jclinit(::LogFormatUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LogFormatUtil();
         return this;

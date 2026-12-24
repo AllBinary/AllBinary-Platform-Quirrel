@@ -19,6 +19,7 @@
     static jclassname = "TrackedStrings";
     static jpackage = "org.allbinary.logic.io.file.directory";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TrackedStrings"];
     TARGET_PATH_WINDOWS = null;
     TARGET_PATH_UNIX = null;
     HTML_TEMP = null;
@@ -46,21 +47,30 @@
     }
 
     function jinit_TrackedStrings_0() {
+        if (::TrackedStrings.jclinitstate[0] != 3) ::jclinit(::TrackedStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TrackedStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("TrackedStrings.instance" in ::jstatic)) {
-            ::jstatic["TrackedStrings.instance"] <- null;
-            ::jstatic["TrackedStrings.instance"] <- ::TrackedStrings().jinit_TrackedStrings_0();
+        if (::TrackedStrings.jclinitstate[0] != 3) {
+            ::jclinit(::TrackedStrings);
+            if (!("TrackedStrings.instance" in ::jstatic)) {
+                ::jstatic["TrackedStrings.instance"] <- null;
+                ::jstatic["TrackedStrings.instance"] <- ::TrackedStrings().jinit_TrackedStrings_0();
+            }
         }
         return ::jstatic["TrackedStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::TrackedStrings.jclinitstate[0] != 3) ::jclinit(::TrackedStrings);
         ::jstatic["TrackedStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TrackedStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

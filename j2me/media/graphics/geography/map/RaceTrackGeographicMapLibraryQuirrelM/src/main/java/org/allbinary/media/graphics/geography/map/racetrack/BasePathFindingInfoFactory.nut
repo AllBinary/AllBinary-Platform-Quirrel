@@ -33,7 +33,7 @@
     
 
     function init_3(geographicMapInterface, pathFindingInfo, mapArray) {
-        ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor <- class(::JObject) {
+        local jlocalouter_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor = this; ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor <- class(::JObject) {
     static jclassname = "BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack";
     static jinterfaces = " GeographicMapCellPositionFactoryInitVisitorInterface ";

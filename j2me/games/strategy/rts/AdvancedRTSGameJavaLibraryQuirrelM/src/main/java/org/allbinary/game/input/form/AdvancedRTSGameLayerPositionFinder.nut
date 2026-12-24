@@ -19,20 +19,29 @@
     static jclassname = "AdvancedRTSGameLayerPositionFinder";
     static jpackage = "org.allbinary.game.input.form";
     static jinterfaces = " LayerPositionFinderInterface ";
+    static jclinitstate = [0, "AdvancedRTSGameLayerPositionFinder"];
 
     function initFields_AdvancedRTSGameLayerPositionFinder() {
     }
     function staticGet_instance() {
-        if (!("AdvancedRTSGameLayerPositionFinder.instance" in ::jstatic)) {
-            ::jstatic["AdvancedRTSGameLayerPositionFinder.instance"] <- null;
-            ::jstatic["AdvancedRTSGameLayerPositionFinder.instance"] <- ::AdvancedRTSGameLayerPositionFinder().jinit_AdvancedRTSGameLayerPositionFinder_0();
+        if (::AdvancedRTSGameLayerPositionFinder.jclinitstate[0] != 3) {
+            ::jclinit(::AdvancedRTSGameLayerPositionFinder);
+            if (!("AdvancedRTSGameLayerPositionFinder.instance" in ::jstatic)) {
+                ::jstatic["AdvancedRTSGameLayerPositionFinder.instance"] <- null;
+                ::jstatic["AdvancedRTSGameLayerPositionFinder.instance"] <- ::AdvancedRTSGameLayerPositionFinder().jinit_AdvancedRTSGameLayerPositionFinder_0();
+            }
         }
         return ::jstatic["AdvancedRTSGameLayerPositionFinder.instance"];
     }
     function staticSet_instance(value) {
+        if (::AdvancedRTSGameLayerPositionFinder.jclinitstate[0] != 3) ::jclinit(::AdvancedRTSGameLayerPositionFinder);
         ::jstatic["AdvancedRTSGameLayerPositionFinder.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AdvancedRTSGameLayerPositionFinder, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_AdvancedRTSGameLayerPositionFinder_0() {
+        if (::AdvancedRTSGameLayerPositionFinder.jclinitstate[0] != 3) ::jclinit(::AdvancedRTSGameLayerPositionFinder);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AdvancedRTSGameLayerPositionFinder();
         return this;

@@ -19,23 +19,33 @@
     static jclassname = "BoundsChangeEventHandler";
     static jpackage = "org.allbinary.bounds.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BoundsChangeEventHandler"];
 
     function initFields_BoundsChangeEventHandler() {
     }
     function staticGet_SINGLETON() {
-        if (!("BoundsChangeEventHandler.SINGLETON" in ::jstatic)) {
-            ::jstatic["BoundsChangeEventHandler.SINGLETON"] <- null;
-            ::jstatic["BoundsChangeEventHandler.SINGLETON"] <- ::BoundsChangeEventHandler().jinit_BoundsChangeEventHandler_0();
+        if (::BoundsChangeEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::BoundsChangeEventHandler);
+            if (!("BoundsChangeEventHandler.SINGLETON" in ::jstatic)) {
+                ::jstatic["BoundsChangeEventHandler.SINGLETON"] <- null;
+                ::jstatic["BoundsChangeEventHandler.SINGLETON"] <- ::BoundsChangeEventHandler().jinit_BoundsChangeEventHandler_0();
+            }
         }
         return ::jstatic["BoundsChangeEventHandler.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::BoundsChangeEventHandler.jclinitstate[0] != 3) ::jclinit(::BoundsChangeEventHandler);
         ::jstatic["BoundsChangeEventHandler.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BoundsChangeEventHandler, ["SINGLETON"]);
+    }
     
 
     function jinit_BoundsChangeEventHandler_0() {
+        if (::BoundsChangeEventHandler.jclinitstate[0] != 3) ::jclinit(::BoundsChangeEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_BoundsChangeEventHandler();
         return this;

@@ -19,22 +19,31 @@
     static jclassname = "AbFileUploadFactory";
     static jpackage = "org.allbinary.logic.communication.http.file.upload";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbFileUploadFactory"];
     logUtil = null;
 
     function initFields_AbFileUploadFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("AbFileUploadFactory.instance" in ::jstatic)) {
-            ::jstatic["AbFileUploadFactory.instance"] <- null;
-            ::jstatic["AbFileUploadFactory.instance"] <- ::AbFileUploadFactory().jinit_AbFileUploadFactory_0();
+        if (::AbFileUploadFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AbFileUploadFactory);
+            if (!("AbFileUploadFactory.instance" in ::jstatic)) {
+                ::jstatic["AbFileUploadFactory.instance"] <- null;
+                ::jstatic["AbFileUploadFactory.instance"] <- ::AbFileUploadFactory().jinit_AbFileUploadFactory_0();
+            }
         }
         return ::jstatic["AbFileUploadFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbFileUploadFactory.jclinitstate[0] != 3) ::jclinit(::AbFileUploadFactory);
         ::jstatic["AbFileUploadFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbFileUploadFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_AbFileUploadFactory_0() {
+        if (::AbFileUploadFactory.jclinitstate[0] != 3) ::jclinit(::AbFileUploadFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbFileUploadFactory();
         return this;

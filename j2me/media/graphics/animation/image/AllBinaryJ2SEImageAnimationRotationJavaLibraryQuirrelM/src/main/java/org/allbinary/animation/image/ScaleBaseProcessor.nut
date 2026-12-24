@@ -19,26 +19,36 @@
     static jclassname = "ScaleBaseProcessor";
     static jpackage = "org.allbinary.animation.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ScaleBaseProcessor"];
 
     function initFields_ScaleBaseProcessor() {
     }
 
     function jinit_ScaleBaseProcessor_0() {
+        if (::ScaleBaseProcessor.jclinitstate[0] != 3) ::jclinit(::ScaleBaseProcessor);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ScaleBaseProcessor();
         return this;
     }
     function staticGet_instance() {
-        if (!("ScaleBaseProcessor.instance" in ::jstatic)) {
-            ::jstatic["ScaleBaseProcessor.instance"] <- null;
-            ::jstatic["ScaleBaseProcessor.instance"] <- ::ScaleBaseProcessor().jinit_ScaleBaseProcessor_0();
+        if (::ScaleBaseProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::ScaleBaseProcessor);
+            if (!("ScaleBaseProcessor.instance" in ::jstatic)) {
+                ::jstatic["ScaleBaseProcessor.instance"] <- null;
+                ::jstatic["ScaleBaseProcessor.instance"] <- ::ScaleBaseProcessor().jinit_ScaleBaseProcessor_0();
+            }
         }
         return ::jstatic["ScaleBaseProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::ScaleBaseProcessor.jclinitstate[0] != 3) ::jclinit(::ScaleBaseProcessor);
         ::jstatic["ScaleBaseProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ScaleBaseProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {

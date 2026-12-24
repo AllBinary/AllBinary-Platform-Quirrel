@@ -19,6 +19,7 @@
     static jclassname = "LayerManagerLogging";
     static jpackage = "org.allbinary.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerManagerLogging"];
     logUtil = null;
     stringBuilder = null;
     APPEND = null;
@@ -44,32 +45,45 @@
     }
 
     function jinit_LayerManagerLogging_0() {
+        if (::LayerManagerLogging.jclinitstate[0] != 3) ::jclinit(::LayerManagerLogging);
         ::LayerManagerLoggingBase.jinit_LayerManagerLoggingBase_0.call(this);
         this.initFields_LayerManagerLogging();
         return this;
     }
     function staticGet_instance() {
-        if (!("LayerManagerLogging.instance" in ::jstatic)) {
-            ::jstatic["LayerManagerLogging.instance"] <- null;
-            ::jstatic["LayerManagerLogging.instance"] <- ::LayerManagerLogging().jinit_LayerManagerLogging_0();
+        if (::LayerManagerLogging.jclinitstate[0] != 3) {
+            ::jclinit(::LayerManagerLogging);
+            if (!("LayerManagerLogging.instance" in ::jstatic)) {
+                ::jstatic["LayerManagerLogging.instance"] <- null;
+                ::jstatic["LayerManagerLogging.instance"] <- ::LayerManagerLogging().jinit_LayerManagerLogging_0();
+            }
         }
         return ::jstatic["LayerManagerLogging.instance"];
     }
     function staticSet_instance(value) {
+        if (::LayerManagerLogging.jclinitstate[0] != 3) ::jclinit(::LayerManagerLogging);
         ::jstatic["LayerManagerLogging.instance"] <- value;
         return value;
     };
     function staticGet_removeFailed() {
-        if (!("LayerManagerLogging.removeFailed" in ::jstatic)) {
-            ::jstatic["LayerManagerLogging.removeFailed"] <- false;
-            ::jstatic["LayerManagerLogging.removeFailed"] <- false;
+        if (::LayerManagerLogging.jclinitstate[0] != 3) {
+            ::jclinit(::LayerManagerLogging);
+            if (!("LayerManagerLogging.removeFailed" in ::jstatic)) {
+                ::jstatic["LayerManagerLogging.removeFailed"] <- false;
+                ::jstatic["LayerManagerLogging.removeFailed"] <- false;
+            }
         }
         return ::jstatic["LayerManagerLogging.removeFailed"];
     }
     function staticSet_removeFailed(value) {
+        if (::LayerManagerLogging.jclinitstate[0] != 3) ::jclinit(::LayerManagerLogging);
         ::jstatic["LayerManagerLogging.removeFailed"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LayerManagerLogging, ["instance", "removeFailed"]);
+    }
     
 
     function getInstance_0() {

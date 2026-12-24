@@ -19,6 +19,7 @@
     static jclassname = "NoMovementFactory";
     static jpackage = "org.allbinary.physics.movement";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NoMovementFactory"];
     movement = null;
 
     function initFields_NoMovementFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_NoMovementFactory_0() {
+        if (::NoMovementFactory.jclinitstate[0] != 3) ::jclinit(::NoMovementFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NoMovementFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("NoMovementFactory.instance" in ::jstatic)) {
-            ::jstatic["NoMovementFactory.instance"] <- null;
-            ::jstatic["NoMovementFactory.instance"] <- ::NoMovementFactory().jinit_NoMovementFactory_0();
+        if (::NoMovementFactory.jclinitstate[0] != 3) {
+            ::jclinit(::NoMovementFactory);
+            if (!("NoMovementFactory.instance" in ::jstatic)) {
+                ::jstatic["NoMovementFactory.instance"] <- null;
+                ::jstatic["NoMovementFactory.instance"] <- ::NoMovementFactory().jinit_NoMovementFactory_0();
+            }
         }
         return ::jstatic["NoMovementFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::NoMovementFactory.jclinitstate[0] != 3) ::jclinit(::NoMovementFactory);
         ::jstatic["NoMovementFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoMovementFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

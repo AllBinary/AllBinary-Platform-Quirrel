@@ -19,6 +19,7 @@
     static jclassname = "SensorActionFactory";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SensorActionFactory"];
     ATTACK = null;
     EVADE = null;
 
@@ -27,16 +28,24 @@
         this.EVADE = ::SensorAction().jinit_SensorAction_1("Evade");
     }
     function staticGet_instance() {
-        if (!("SensorActionFactory.instance" in ::jstatic)) {
-            ::jstatic["SensorActionFactory.instance"] <- null;
-            ::jstatic["SensorActionFactory.instance"] <- ::SensorActionFactory().jinit_SensorActionFactory_0();
+        if (::SensorActionFactory.jclinitstate[0] != 3) {
+            ::jclinit(::SensorActionFactory);
+            if (!("SensorActionFactory.instance" in ::jstatic)) {
+                ::jstatic["SensorActionFactory.instance"] <- null;
+                ::jstatic["SensorActionFactory.instance"] <- ::SensorActionFactory().jinit_SensorActionFactory_0();
+            }
         }
         return ::jstatic["SensorActionFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::SensorActionFactory.jclinitstate[0] != 3) ::jclinit(::SensorActionFactory);
         ::jstatic["SensorActionFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SensorActionFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_SensorActionFactory_0() {
+        if (::SensorActionFactory.jclinitstate[0] != 3) ::jclinit(::SensorActionFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SensorActionFactory();
         return this;

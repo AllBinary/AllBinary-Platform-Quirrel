@@ -19,6 +19,7 @@
     static jclassname = "BasicAI";
     static jpackage = "org.allbinary.game.ai";
     static jinterfaces = " GameKeyEventSourceInterface ";
+    static jclinitstate = [0, "BasicAI"];
     logUtil = null;
     commonStrings = null;
     gameKeyEventFactory = null;
@@ -35,30 +36,43 @@
         this.lastKey = ::jint(-1);
     }
     function staticGet_AI_VISITOR() {
-        if (!("BasicAI.AI_VISITOR" in ::jstatic)) {
-            ::jstatic["BasicAI.AI_VISITOR"] <- null;
-            ::jstatic["BasicAI.AI_VISITOR"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(2);
+        if (::BasicAI.jclinitstate[0] != 3) {
+            ::jclinit(::BasicAI);
+            if (!("BasicAI.AI_VISITOR" in ::jstatic)) {
+                ::jstatic["BasicAI.AI_VISITOR"] <- null;
+                ::jstatic["BasicAI.AI_VISITOR"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(2);
+            }
         }
         return ::jstatic["BasicAI.AI_VISITOR"];
     }
     function staticSet_AI_VISITOR(value) {
+        if (::BasicAI.jclinitstate[0] != 3) ::jclinit(::BasicAI);
         ::jstatic["BasicAI.AI_VISITOR"] <- value;
         return value;
     };
     function staticGet_ID() {
-        if (!("BasicAI.ID" in ::jstatic)) {
-            ::jstatic["BasicAI.ID"] <- null;
-            ::jstatic["BasicAI.ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(1);
+        if (::BasicAI.jclinitstate[0] != 3) {
+            ::jclinit(::BasicAI);
+            if (!("BasicAI.ID" in ::jstatic)) {
+                ::jstatic["BasicAI.ID"] <- null;
+                ::jstatic["BasicAI.ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(1);
+            }
         }
         return ::jstatic["BasicAI.ID"];
     }
     function staticSet_ID(value) {
+        if (::BasicAI.jclinitstate[0] != 3) ::jclinit(::BasicAI);
         ::jstatic["BasicAI.ID"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicAI, ["AI_VISITOR", "ID"]);
+    }
     
 
     function jinit_BasicAI_2(ownerLayerInterface, gameInput) {
+        if (::BasicAI.jclinitstate[0] != 3) ::jclinit(::BasicAI);
         ::ArtificialIntelligence.jinit_ArtificialIntelligence_0.call(this);
         this.initFields_BasicAI();
         this.ownerLayerInterface = ownerLayerInterface;

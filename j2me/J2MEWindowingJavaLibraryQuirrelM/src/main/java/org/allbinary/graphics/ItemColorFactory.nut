@@ -19,6 +19,7 @@
     static jclassname = "ItemColorFactory";
     static jpackage = "org.allbinary.graphics";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ItemColorFactory"];
     INVERT_PAINT = 0;
     PAINT = 0;
     TEXT_FIELD_NO_FOCUS = 0;
@@ -30,21 +31,30 @@
     }
 
     function jinit_ItemColorFactory_0() {
+        if (::ItemColorFactory.jclinitstate[0] != 3) ::jclinit(::ItemColorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ItemColorFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ItemColorFactory.instance" in ::jstatic)) {
-            ::jstatic["ItemColorFactory.instance"] <- null;
-            ::jstatic["ItemColorFactory.instance"] <- ::ItemColorFactory().jinit_ItemColorFactory_0();
+        if (::ItemColorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ItemColorFactory);
+            if (!("ItemColorFactory.instance" in ::jstatic)) {
+                ::jstatic["ItemColorFactory.instance"] <- null;
+                ::jstatic["ItemColorFactory.instance"] <- ::ItemColorFactory().jinit_ItemColorFactory_0();
+            }
         }
         return ::jstatic["ItemColorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ItemColorFactory.jclinitstate[0] != 3) ::jclinit(::ItemColorFactory);
         ::jstatic["ItemColorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ItemColorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,22 +19,31 @@
     static jclassname = "EmailEventHandlerUtil";
     static jpackage = "org.allbinary.logic.communication.smtp.event.handler";
     static jinterfaces = " ";
+    static jclinitstate = [0, "EmailEventHandlerUtil"];
     logUtil = null;
 
     function initFields_EmailEventHandlerUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("EmailEventHandlerUtil.instance" in ::jstatic)) {
-            ::jstatic["EmailEventHandlerUtil.instance"] <- null;
-            ::jstatic["EmailEventHandlerUtil.instance"] <- ::EmailEventHandlerUtil().jinit_EmailEventHandlerUtil_0();
+        if (::EmailEventHandlerUtil.jclinitstate[0] != 3) {
+            ::jclinit(::EmailEventHandlerUtil);
+            if (!("EmailEventHandlerUtil.instance" in ::jstatic)) {
+                ::jstatic["EmailEventHandlerUtil.instance"] <- null;
+                ::jstatic["EmailEventHandlerUtil.instance"] <- ::EmailEventHandlerUtil().jinit_EmailEventHandlerUtil_0();
+            }
         }
         return ::jstatic["EmailEventHandlerUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::EmailEventHandlerUtil.jclinitstate[0] != 3) ::jclinit(::EmailEventHandlerUtil);
         ::jstatic["EmailEventHandlerUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::EmailEventHandlerUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_EmailEventHandlerUtil_0() {
+        if (::EmailEventHandlerUtil.jclinitstate[0] != 3) ::jclinit(::EmailEventHandlerUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_EmailEventHandlerUtil();
         return this;
@@ -70,6 +80,7 @@
     
 
     function getUserEmailEventListenerVector_3(abeClientInformation, userEmailEventNameData, userInterface) {
+        if (::EmailEventHandlerUtil.jclinitstate[0] != 3) ::jclinit(::EmailEventHandlerUtil);
         local userConfigurationInterface = userInterface.getUserConfigurationInterface_0();
         local userEmailConfigurationInterface = userConfigurationInterface.getUserEmailConfigurationInterface_0();
         local userEmailEventsConfigurationInterface = userEmailConfigurationInterface.getUserEmailEventsConfigurationInterface_0();

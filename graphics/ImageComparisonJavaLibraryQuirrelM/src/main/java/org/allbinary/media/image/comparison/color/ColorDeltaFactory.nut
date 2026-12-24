@@ -19,27 +19,30 @@
     static jclassname = "ColorDeltaFactory";
     static jpackage = "org.allbinary.media.image.comparison.color";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ColorDeltaFactory"];
     logUtil = null;
 
     function initFields_ColorDeltaFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_cacheInterface() {
-        ::jclinit(::ColorDeltaFactory);
-        if (!("ColorDeltaFactory.cacheInterface" in ::jstatic)) {
-            ::jstatic["ColorDeltaFactory.cacheInterface"] <- null;
-            ::jstatic["ColorDeltaFactory.cacheInterface"] <- null;
+        if (::ColorDeltaFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ColorDeltaFactory);
+            if (!("ColorDeltaFactory.cacheInterface" in ::jstatic)) {
+                ::jstatic["ColorDeltaFactory.cacheInterface"] <- null;
+                ::jstatic["ColorDeltaFactory.cacheInterface"] <- null;
+            }
         }
         return ::jstatic["ColorDeltaFactory.cacheInterface"];
     }
     function staticSet_cacheInterface(value) {
-        ::jclinit(::ColorDeltaFactory);
+        if (::ColorDeltaFactory.jclinitstate[0] != 3) ::jclinit(::ColorDeltaFactory);
         ::jstatic["ColorDeltaFactory.cacheInterface"] <- value;
         return value;
     };
-    
 
     function jstaticinit() {
+        ::jstaticfields(::ColorDeltaFactory, ["cacheInterface"]);
         {
         local logUtil = ::LogUtil.getInstance_0();
         local commonStrings = ::CommonStrings.getInstance_0();
@@ -61,8 +64,10 @@
         }
     }
     
+    
 
     function jinit_ColorDeltaFactory_0() {
+        if (::ColorDeltaFactory.jclinitstate[0] != 3) ::jclinit(::ColorDeltaFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ColorDeltaFactory();
         return this;
@@ -70,6 +75,7 @@
     
 
     function getInstance_2(rgb1, rgb2) {
+        if (::ColorDeltaFactory.jclinitstate[0] != 3) ::jclinit(::ColorDeltaFactory);
         local colorDelta = ::ColorDeltaFactory.staticGet_cacheInterface().get_1(::ColorDelta.getKey_2(rgb1, rgb2));
         if ((colorDelta == null)) {
             colorDelta = ::ColorDelta().jinit_ColorDelta_2(rgb1, rgb2);

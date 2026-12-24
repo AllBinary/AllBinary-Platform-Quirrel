@@ -19,6 +19,7 @@
     static jclassname = "CanvasTrimUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CanvasTrimUtil"];
     logUtil = null;
     stringUtil = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_CanvasTrimUtil_0() {
+        if (::CanvasTrimUtil.jclinitstate[0] != 3) ::jclinit(::CanvasTrimUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CanvasTrimUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("CanvasTrimUtil.instance" in ::jstatic)) {
-            ::jstatic["CanvasTrimUtil.instance"] <- null;
-            ::jstatic["CanvasTrimUtil.instance"] <- ::CanvasTrimUtil().jinit_CanvasTrimUtil_0();
+        if (::CanvasTrimUtil.jclinitstate[0] != 3) {
+            ::jclinit(::CanvasTrimUtil);
+            if (!("CanvasTrimUtil.instance" in ::jstatic)) {
+                ::jstatic["CanvasTrimUtil.instance"] <- null;
+                ::jstatic["CanvasTrimUtil.instance"] <- ::CanvasTrimUtil().jinit_CanvasTrimUtil_0();
+            }
         }
         return ::jstatic["CanvasTrimUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::CanvasTrimUtil.jclinitstate[0] != 3) ::jclinit(::CanvasTrimUtil);
         ::jstatic["CanvasTrimUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CanvasTrimUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "GameConfigurationUtil";
     static jpackage = "org.allbinary.game.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameConfigurationUtil"];
     logUtil = null;
     commonStrings = null;
     GAUGE_UPDATE = null;
@@ -36,21 +37,30 @@
     }
 
     function jinit_GameConfigurationUtil_0() {
+        if (::GameConfigurationUtil.jclinitstate[0] != 3) ::jclinit(::GameConfigurationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameConfigurationUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameConfigurationUtil.instance" in ::jstatic)) {
-            ::jstatic["GameConfigurationUtil.instance"] <- null;
-            ::jstatic["GameConfigurationUtil.instance"] <- ::GameConfigurationUtil().jinit_GameConfigurationUtil_0();
+        if (::GameConfigurationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::GameConfigurationUtil);
+            if (!("GameConfigurationUtil.instance" in ::jstatic)) {
+                ::jstatic["GameConfigurationUtil.instance"] <- null;
+                ::jstatic["GameConfigurationUtil.instance"] <- ::GameConfigurationUtil().jinit_GameConfigurationUtil_0();
+            }
         }
         return ::jstatic["GameConfigurationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameConfigurationUtil.jclinitstate[0] != 3) ::jclinit(::GameConfigurationUtil);
         ::jstatic["GameConfigurationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameConfigurationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

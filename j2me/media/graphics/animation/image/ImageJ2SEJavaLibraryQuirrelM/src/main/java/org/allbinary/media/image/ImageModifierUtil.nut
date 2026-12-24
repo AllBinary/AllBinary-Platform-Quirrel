@@ -19,6 +19,7 @@
     static jclassname = "ImageModifierUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageModifierUtil"];
     imageUtil = null;
     colorArray = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_ImageModifierUtil_0() {
+        if (::ImageModifierUtil.jclinitstate[0] != 3) ::jclinit(::ImageModifierUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageModifierUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ImageModifierUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageModifierUtil.instance"] <- null;
-            ::jstatic["ImageModifierUtil.instance"] <- ::ImageModifierUtil().jinit_ImageModifierUtil_0();
+        if (::ImageModifierUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImageModifierUtil);
+            if (!("ImageModifierUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageModifierUtil.instance"] <- null;
+                ::jstatic["ImageModifierUtil.instance"] <- ::ImageModifierUtil().jinit_ImageModifierUtil_0();
+            }
         }
         return ::jstatic["ImageModifierUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageModifierUtil.jclinitstate[0] != 3) ::jclinit(::ImageModifierUtil);
         ::jstatic["ImageModifierUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageModifierUtil, ["instance"]);
+    }
     
 
     function getInstanceOrCreate_0() {

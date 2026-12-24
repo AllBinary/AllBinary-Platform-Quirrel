@@ -19,6 +19,7 @@
     static jclassname = "GameInputMappingInstructionsCanvas";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameInputMappingInstructionsCanvas"];
     drawStringUtil = null;
     TITLE = null;
     instructions = null;
@@ -33,41 +34,52 @@
         this.anchor = ::Anchor.staticGet_TOP_LEFT();
     }
     function staticGet_DISPLAY() {
-        if (!("GameInputMappingInstructionsCanvas.DISPLAY" in ::jstatic)) {
-            ::jstatic["GameInputMappingInstructionsCanvas.DISPLAY"] <- null;
-            ::jstatic["GameInputMappingInstructionsCanvas.DISPLAY"] <- ::Command().jinit_Command_4("Help", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 1);
+        if (::GameInputMappingInstructionsCanvas.jclinitstate[0] != 3) {
+            ::jclinit(::GameInputMappingInstructionsCanvas);
+            if (!("GameInputMappingInstructionsCanvas.DISPLAY" in ::jstatic)) {
+                ::jstatic["GameInputMappingInstructionsCanvas.DISPLAY"] <- null;
+                ::jstatic["GameInputMappingInstructionsCanvas.DISPLAY"] <- ::Command().jinit_Command_4("Help", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 1);
+            }
         }
         return ::jstatic["GameInputMappingInstructionsCanvas.DISPLAY"];
     }
     function staticSet_DISPLAY(value) {
+        if (::GameInputMappingInstructionsCanvas.jclinitstate[0] != 3) ::jclinit(::GameInputMappingInstructionsCanvas);
         ::jstatic["GameInputMappingInstructionsCanvas.DISPLAY"] <- value;
         return value;
     };
     function staticGet_CLOSE() {
-        if (!("GameInputMappingInstructionsCanvas.CLOSE" in ::jstatic)) {
-            ::jstatic["GameInputMappingInstructionsCanvas.CLOSE"] <- null;
-            ::jstatic["GameInputMappingInstructionsCanvas.CLOSE"] <- ::Command().jinit_Command_4("Close", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 1);
+        if (::GameInputMappingInstructionsCanvas.jclinitstate[0] != 3) {
+            ::jclinit(::GameInputMappingInstructionsCanvas);
+            if (!("GameInputMappingInstructionsCanvas.CLOSE" in ::jstatic)) {
+                ::jstatic["GameInputMappingInstructionsCanvas.CLOSE"] <- null;
+                ::jstatic["GameInputMappingInstructionsCanvas.CLOSE"] <- ::Command().jinit_Command_4("Close", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 1);
+            }
         }
         return ::jstatic["GameInputMappingInstructionsCanvas.CLOSE"];
     }
     function staticSet_CLOSE(value) {
+        if (::GameInputMappingInstructionsCanvas.jclinitstate[0] != 3) ::jclinit(::GameInputMappingInstructionsCanvas);
         ::jstatic["GameInputMappingInstructionsCanvas.CLOSE"] <- value;
         return value;
     };
     function staticGet_NAME() {
-        if (!("GameInputMappingInstructionsCanvas.NAME" in ::jstatic)) {
-            ::jstatic["GameInputMappingInstructionsCanvas.NAME"] <- null;
-            ::jstatic["GameInputMappingInstructionsCanvas.NAME"] <- "GameInputMappingInstructionsCanvas";
-        }
+        if (!("GameInputMappingInstructionsCanvas.NAME" in ::jstatic)) ::jstatic["GameInputMappingInstructionsCanvas.NAME"] <- "GameInputMappingInstructionsCanvas";
         return ::jstatic["GameInputMappingInstructionsCanvas.NAME"];
     }
     function staticSet_NAME(value) {
+        if (::GameInputMappingInstructionsCanvas.jclinitstate[0] != 3) ::jclinit(::GameInputMappingInstructionsCanvas);
         ::jstatic["GameInputMappingInstructionsCanvas.NAME"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameInputMappingInstructionsCanvas, ["DISPLAY", "CLOSE", "NAME"]);
+    }
     
 
     function jinit_GameInputMappingInstructionsCanvas_2(commandListener, allBinaryGameLayerManager) {
+        if (::GameInputMappingInstructionsCanvas.jclinitstate[0] != 3) ::jclinit(::GameInputMappingInstructionsCanvas);
         ::GameCommandCanvas.jinit_GameCommandCanvas_4.call(this, commandListener, ::GameInputMappingInstructionsCanvas.staticGet_NAME(), allBinaryGameLayerManager.getBackgroundBasicColor_0(), allBinaryGameLayerManager.getForegroundBasicColor_0());
         this.initFields_GameInputMappingInstructionsCanvas();
         this.logUtil.putF_3(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);

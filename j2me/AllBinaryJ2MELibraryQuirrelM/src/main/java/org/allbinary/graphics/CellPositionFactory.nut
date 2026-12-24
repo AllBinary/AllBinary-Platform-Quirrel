@@ -19,6 +19,7 @@
     static jclassname = "CellPositionFactory";
     static jpackage = "org.allbinary.graphics";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CellPositionFactory"];
     logUtil = null;
     NONE = null;
     cellPositionArray = null;
@@ -33,16 +34,24 @@
         ;
     }
     function staticGet_SINGLETON() {
-        if (!("CellPositionFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["CellPositionFactory.SINGLETON"] <- null;
-            ::jstatic["CellPositionFactory.SINGLETON"] <- ::CellPositionFactory().jinit_CellPositionFactory_0();
+        if (::CellPositionFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CellPositionFactory);
+            if (!("CellPositionFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["CellPositionFactory.SINGLETON"] <- null;
+                ::jstatic["CellPositionFactory.SINGLETON"] <- ::CellPositionFactory().jinit_CellPositionFactory_0();
+            }
         }
         return ::jstatic["CellPositionFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::CellPositionFactory.jclinitstate[0] != 3) ::jclinit(::CellPositionFactory);
         ::jstatic["CellPositionFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CellPositionFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@
     
 
     function jinit_CellPositionFactory_0() {
+        if (::CellPositionFactory.jclinitstate[0] != 3) ::jclinit(::CellPositionFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CellPositionFactory();
         return this;

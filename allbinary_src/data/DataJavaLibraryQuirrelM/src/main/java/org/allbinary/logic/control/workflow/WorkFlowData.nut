@@ -19,6 +19,7 @@
     static jclassname = "WorkFlowData";
     static jpackage = "org.allbinary.logic.control.workflow";
     static jinterfaces = " ";
+    static jclinitstate = [0, "WorkFlowData"];
     WORKFLOWS = null;
     WORKFLOW = null;
     NAME = null;
@@ -31,16 +32,24 @@
         this.DATA = "WORKFLOW_DATA";
     }
     function staticGet_instance() {
-        if (!("WorkFlowData.instance" in ::jstatic)) {
-            ::jstatic["WorkFlowData.instance"] <- null;
-            ::jstatic["WorkFlowData.instance"] <- ::WorkFlowData().jinit_WorkFlowData_0();
+        if (::WorkFlowData.jclinitstate[0] != 3) {
+            ::jclinit(::WorkFlowData);
+            if (!("WorkFlowData.instance" in ::jstatic)) {
+                ::jstatic["WorkFlowData.instance"] <- null;
+                ::jstatic["WorkFlowData.instance"] <- ::WorkFlowData().jinit_WorkFlowData_0();
+            }
         }
         return ::jstatic["WorkFlowData.instance"];
     }
     function staticSet_instance(value) {
+        if (::WorkFlowData.jclinitstate[0] != 3) ::jclinit(::WorkFlowData);
         ::jstatic["WorkFlowData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::WorkFlowData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_WorkFlowData_0() {
+        if (::WorkFlowData.jclinitstate[0] != 3) ::jclinit(::WorkFlowData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_WorkFlowData();
         return this;

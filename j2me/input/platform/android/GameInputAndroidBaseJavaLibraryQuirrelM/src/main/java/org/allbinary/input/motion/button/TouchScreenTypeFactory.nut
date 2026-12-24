@@ -19,26 +19,36 @@
     static jclassname = "TouchScreenTypeFactory";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TouchScreenTypeFactory"];
 
     function initFields_TouchScreenTypeFactory() {
     }
 
     function jinit_TouchScreenTypeFactory_0() {
+        if (::TouchScreenTypeFactory.jclinitstate[0] != 3) ::jclinit(::TouchScreenTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TouchScreenTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("TouchScreenTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["TouchScreenTypeFactory.instance"] <- null;
-            ::jstatic["TouchScreenTypeFactory.instance"] <- ::TouchScreenTypeFactory().jinit_TouchScreenTypeFactory_0();
+        if (::TouchScreenTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::TouchScreenTypeFactory);
+            if (!("TouchScreenTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["TouchScreenTypeFactory.instance"] <- null;
+                ::jstatic["TouchScreenTypeFactory.instance"] <- ::TouchScreenTypeFactory().jinit_TouchScreenTypeFactory_0();
+            }
         }
         return ::jstatic["TouchScreenTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TouchScreenTypeFactory.jclinitstate[0] != 3) ::jclinit(::TouchScreenTypeFactory);
         ::jstatic["TouchScreenTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TouchScreenTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

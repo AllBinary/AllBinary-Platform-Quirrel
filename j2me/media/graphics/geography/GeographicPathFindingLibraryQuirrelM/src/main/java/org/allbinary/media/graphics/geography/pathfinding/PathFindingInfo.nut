@@ -19,6 +19,7 @@
     static jclassname = "PathFindingInfo";
     static jpackage = "org.allbinary.media.graphics.geography.pathfinding";
     static jinterfaces = " PathFindingInfoInterface ";
+    static jclinitstate = [0, "PathFindingInfo"];
     pathFinder = null;
     startPathFindingNodeList = null;
     endPathFindingNodeList = null;
@@ -31,19 +32,28 @@
         ;
     }
     function staticGet_NULL_PATH_FINDING_INFO() {
-        if (!("PathFindingInfo.NULL_PATH_FINDING_INFO" in ::jstatic)) {
-            ::jstatic["PathFindingInfo.NULL_PATH_FINDING_INFO"] <- null;
-            ::jstatic["PathFindingInfo.NULL_PATH_FINDING_INFO"] <- ::PathFindingInfo().jinit_PathFindingInfo_3(::PathFindingNodeCostInfoFactoryBase.staticGet_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), ::BasicArrayListUtil.getInstance_0().getImmutableInstance_0(), ::BasicArrayListUtil.getInstance_0().getImmutableInstance_0());
+        if (::PathFindingInfo.jclinitstate[0] != 3) {
+            ::jclinit(::PathFindingInfo);
+            if (!("PathFindingInfo.NULL_PATH_FINDING_INFO" in ::jstatic)) {
+                ::jstatic["PathFindingInfo.NULL_PATH_FINDING_INFO"] <- null;
+                ::jstatic["PathFindingInfo.NULL_PATH_FINDING_INFO"] <- ::PathFindingInfo().jinit_PathFindingInfo_3(::PathFindingNodeCostInfoFactoryBase.staticGet_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), ::BasicArrayListUtil.getInstance_0().getImmutableInstance_0(), ::BasicArrayListUtil.getInstance_0().getImmutableInstance_0());
+            }
         }
         return ::jstatic["PathFindingInfo.NULL_PATH_FINDING_INFO"];
     }
     function staticSet_NULL_PATH_FINDING_INFO(value) {
+        if (::PathFindingInfo.jclinitstate[0] != 3) ::jclinit(::PathFindingInfo);
         ::jstatic["PathFindingInfo.NULL_PATH_FINDING_INFO"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PathFindingInfo, ["NULL_PATH_FINDING_INFO"]);
+    }
     
 
     function jinit_PathFindingInfo_3(pathFindingNodeCostInfoFactoryInterface, startPathFindingNodeList, endPathFindingNodeList) {
+        if (::PathFindingInfo.jclinitstate[0] != 3) ::jclinit(::PathFindingInfo);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PathFindingInfo();
         this.pathFindingNodeCostInfoFactoryInterface = pathFindingNodeCostInfoFactoryInterface;

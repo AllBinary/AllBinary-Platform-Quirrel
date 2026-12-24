@@ -19,6 +19,7 @@
     static jclassname = "FileExtensionData";
     static jpackage = "org.allbinary.logic.java";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileExtensionData"];
     DOT_JAVA_SOURCE = null;
     JAVA_SOURCE = null;
 
@@ -27,16 +28,24 @@
         this.JAVA_SOURCE = "java";
     }
     function staticGet_instance() {
-        if (!("FileExtensionData.instance" in ::jstatic)) {
-            ::jstatic["FileExtensionData.instance"] <- null;
-            ::jstatic["FileExtensionData.instance"] <- ::FileExtensionData().jinit_FileExtensionData_0();
+        if (::FileExtensionData.jclinitstate[0] != 3) {
+            ::jclinit(::FileExtensionData);
+            if (!("FileExtensionData.instance" in ::jstatic)) {
+                ::jstatic["FileExtensionData.instance"] <- null;
+                ::jstatic["FileExtensionData.instance"] <- ::FileExtensionData().jinit_FileExtensionData_0();
+            }
         }
         return ::jstatic["FileExtensionData.instance"];
     }
     function staticSet_instance(value) {
+        if (::FileExtensionData.jclinitstate[0] != 3) ::jclinit(::FileExtensionData);
         ::jstatic["FileExtensionData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileExtensionData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_FileExtensionData_0() {
+        if (::FileExtensionData.jclinitstate[0] != 3) ::jclinit(::FileExtensionData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileExtensionData();
         return this;

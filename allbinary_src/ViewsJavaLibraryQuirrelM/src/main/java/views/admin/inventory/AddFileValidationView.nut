@@ -19,6 +19,7 @@
     static jclassname = "AddFileValidationView";
     static jpackage = "views.admin.inventory";
     static jinterfaces = " ValidationComponentInterface ";
+    static jclinitstate = [0, "AddFileValidationView"];
     logUtil = null;
     basicItemData = null;
 
@@ -27,30 +28,37 @@
         this.basicItemData = ::BasicItemData.getInstance_0();
     }
     function staticGet_ADDPRODUCT() {
-        if (!("AddFileValidationView.ADDPRODUCT" in ::jstatic)) {
-            ::jstatic["AddFileValidationView.ADDPRODUCT"] <- null;
-            ::jstatic["AddFileValidationView.ADDPRODUCT"] <- "Add Product";
-        }
+        if (!("AddFileValidationView.ADDPRODUCT" in ::jstatic)) ::jstatic["AddFileValidationView.ADDPRODUCT"] <- "Add Product";
         return ::jstatic["AddFileValidationView.ADDPRODUCT"];
     }
     function staticSet_ADDPRODUCT(value) {
+        if (::AddFileValidationView.jclinitstate[0] != 3) ::jclinit(::AddFileValidationView);
         ::jstatic["AddFileValidationView.ADDPRODUCT"] <- value;
         return value;
     };
     function staticGet_NEXTSTEP() {
-        if (!("AddFileValidationView.NEXTSTEP" in ::jstatic)) {
-            ::jstatic["AddFileValidationView.NEXTSTEP"] <- null;
-            ::jstatic["AddFileValidationView.NEXTSTEP"] <- (::CommonLabels.getInstance_0().NEXT + " Step");
+        if (::AddFileValidationView.jclinitstate[0] != 3) {
+            ::jclinit(::AddFileValidationView);
+            if (!("AddFileValidationView.NEXTSTEP" in ::jstatic)) {
+                ::jstatic["AddFileValidationView.NEXTSTEP"] <- null;
+                ::jstatic["AddFileValidationView.NEXTSTEP"] <- (::CommonLabels.getInstance_0().NEXT + " Step");
+            }
         }
         return ::jstatic["AddFileValidationView.NEXTSTEP"];
     }
     function staticSet_NEXTSTEP(value) {
+        if (::AddFileValidationView.jclinitstate[0] != 3) ::jclinit(::AddFileValidationView);
         ::jstatic["AddFileValidationView.NEXTSTEP"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AddFileValidationView, ["ADDPRODUCT", "NEXTSTEP"]);
+    }
     
 
     function jinit_AddFileValidationView_1(transformInfoInterface) {
+        if (::AddFileValidationView.jclinitstate[0] != 3) ::jclinit(::AddFileValidationView);
         ::InventoryItemView.jinit_InventoryItemView_1.call(this, transformInfoInterface);
         this.initFields_AddFileValidationView();
         return this;

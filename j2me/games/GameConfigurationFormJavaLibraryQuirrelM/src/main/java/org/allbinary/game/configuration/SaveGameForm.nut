@@ -19,25 +19,35 @@
     static jclassname = "SaveGameForm";
     static jpackage = "org.allbinary.game.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SaveGameForm"];
     meUtil = null;
 
     function initFields_SaveGameForm() {
         this.meUtil = ::MIDPUtil.getInstance_0();
     }
     function staticGet_FORM() {
-        if (!("SaveGameForm.FORM" in ::jstatic)) {
-            ::jstatic["SaveGameForm.FORM"] <- null;
-            ::jstatic["SaveGameForm.FORM"] <- ::CommandForm.getNullCommandForm_0();
+        if (::SaveGameForm.jclinitstate[0] != 3) {
+            ::jclinit(::SaveGameForm);
+            if (!("SaveGameForm.FORM" in ::jstatic)) {
+                ::jstatic["SaveGameForm.FORM"] <- null;
+                ::jstatic["SaveGameForm.FORM"] <- ::CommandForm.getNullCommandForm_0();
+            }
         }
         return ::jstatic["SaveGameForm.FORM"];
     }
     function staticSet_FORM(value) {
+        if (::SaveGameForm.jclinitstate[0] != 3) ::jclinit(::SaveGameForm);
         ::jstatic["SaveGameForm.FORM"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SaveGameForm, ["FORM"]);
+    }
     
 
     function createForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor) {
+        if (::SaveGameForm.jclinitstate[0] != 3) ::jclinit(::SaveGameForm);
         ::SaveGameForm.staticSet_FORM(::SaveGameForm().jinit_SaveGameForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor));
         return ::SaveGameForm.staticGet_FORM();
     }
@@ -49,6 +59,7 @@
     
 
     function jinit_SaveGameForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor) {
+        if (::SaveGameForm.jclinitstate[0] != 3) ::jclinit(::SaveGameForm);
         ::CommandForm.jinit_CommandForm_4.call(this, commandListener, title, backgrounBasicColor, foregroundBasicColor);
         this.initFields_SaveGameForm();
         this.logUtil.putF_3(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);

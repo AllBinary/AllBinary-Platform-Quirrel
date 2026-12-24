@@ -19,34 +19,46 @@
     static jclassname = "MyFontProcessor";
     static jpackage = "org.allbinary.graphics.font";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MyFontProcessor"];
 
     function initFields_MyFontProcessor() {
     }
 
     function jinit_MyFontProcessor_0() {
+        if (::MyFontProcessor.jclinitstate[0] != 3) ::jclinit(::MyFontProcessor);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MyFontProcessor();
         return this;
     }
     function staticGet_instance() {
-        if (!("MyFontProcessor.instance" in ::jstatic)) {
-            ::jstatic["MyFontProcessor.instance"] <- null;
-            ::jstatic["MyFontProcessor.instance"] <- ::MyFontProcessor().jinit_MyFontProcessor_0();
+        if (::MyFontProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::MyFontProcessor);
+            if (!("MyFontProcessor.instance" in ::jstatic)) {
+                ::jstatic["MyFontProcessor.instance"] <- null;
+                ::jstatic["MyFontProcessor.instance"] <- ::MyFontProcessor().jinit_MyFontProcessor_0();
+            }
         }
         return ::jstatic["MyFontProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::MyFontProcessor.jclinitstate[0] != 3) ::jclinit(::MyFontProcessor);
         ::jstatic["MyFontProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MyFontProcessor, ["instance"]);
+    }
     
 
     function defaultCharWidth_1(font) {
+        if (::MyFontProcessor.jclinitstate[0] != 3) ::jclinit(::MyFontProcessor);
         return font.charWidth_1('C');
     }
     
 
     function defaultStringWidth_2(font, size) {
+        if (::MyFontProcessor.jclinitstate[0] != 3) ::jclinit(::MyFontProcessor);
         return (::MyFontProcessor.defaultCharWidth_1(font) * size);
     }
     

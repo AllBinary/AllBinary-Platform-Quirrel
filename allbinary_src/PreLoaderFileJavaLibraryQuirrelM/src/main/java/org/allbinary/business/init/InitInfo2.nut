@@ -19,6 +19,7 @@
     static jclassname = "InitInfo2";
     static jpackage = "org.allbinary.business.init";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InitInfo2"];
     directory = null;
 
     function initFields_InitInfo2() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_InitInfo2_0() {
+        if (::InitInfo2.jclinitstate[0] != 3) ::jclinit(::InitInfo2);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InitInfo2();
         return this;
     }
     function staticGet_instance() {
-        if (!("InitInfo2.instance" in ::jstatic)) {
-            ::jstatic["InitInfo2.instance"] <- null;
-            ::jstatic["InitInfo2.instance"] <- ::InitInfo2().jinit_InitInfo2_0();
+        if (::InitInfo2.jclinitstate[0] != 3) {
+            ::jclinit(::InitInfo2);
+            if (!("InitInfo2.instance" in ::jstatic)) {
+                ::jstatic["InitInfo2.instance"] <- null;
+                ::jstatic["InitInfo2.instance"] <- ::InitInfo2().jinit_InitInfo2_0();
+            }
         }
         return ::jstatic["InitInfo2.instance"];
     }
     function staticSet_instance(value) {
+        if (::InitInfo2.jclinitstate[0] != 3) ::jclinit(::InitInfo2);
         ::jstatic["InitInfo2.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InitInfo2, ["instance"]);
+    }
     
 
     function getInstance_0() {

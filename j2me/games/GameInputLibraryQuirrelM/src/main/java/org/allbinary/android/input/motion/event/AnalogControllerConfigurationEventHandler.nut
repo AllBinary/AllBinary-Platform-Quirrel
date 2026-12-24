@@ -19,22 +19,31 @@
     static jclassname = "AnalogControllerConfigurationEventHandler";
     static jpackage = "org.allbinary.android.input.motion.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AnalogControllerConfigurationEventHandler"];
     list = null;
 
     function initFields_AnalogControllerConfigurationEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("AnalogControllerConfigurationEventHandler.instance" in ::jstatic)) {
-            ::jstatic["AnalogControllerConfigurationEventHandler.instance"] <- null;
-            ::jstatic["AnalogControllerConfigurationEventHandler.instance"] <- ::AnalogControllerConfigurationEventHandler().jinit_AnalogControllerConfigurationEventHandler_0();
+        if (::AnalogControllerConfigurationEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::AnalogControllerConfigurationEventHandler);
+            if (!("AnalogControllerConfigurationEventHandler.instance" in ::jstatic)) {
+                ::jstatic["AnalogControllerConfigurationEventHandler.instance"] <- null;
+                ::jstatic["AnalogControllerConfigurationEventHandler.instance"] <- ::AnalogControllerConfigurationEventHandler().jinit_AnalogControllerConfigurationEventHandler_0();
+            }
         }
         return ::jstatic["AnalogControllerConfigurationEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::AnalogControllerConfigurationEventHandler.jclinitstate[0] != 3) ::jclinit(::AnalogControllerConfigurationEventHandler);
         ::jstatic["AnalogControllerConfigurationEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AnalogControllerConfigurationEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_AnalogControllerConfigurationEventHandler_0() {
+        if (::AnalogControllerConfigurationEventHandler.jclinitstate[0] != 3) ::jclinit(::AnalogControllerConfigurationEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_AnalogControllerConfigurationEventHandler();
         return this;

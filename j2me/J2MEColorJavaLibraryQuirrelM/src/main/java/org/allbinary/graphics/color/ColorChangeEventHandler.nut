@@ -19,23 +19,33 @@
     static jclassname = "ColorChangeEventHandler";
     static jpackage = "org.allbinary.graphics.color";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ColorChangeEventHandler"];
 
     function initFields_ColorChangeEventHandler() {
     }
     function staticGet_eventHandler() {
-        if (!("ColorChangeEventHandler.eventHandler" in ::jstatic)) {
-            ::jstatic["ColorChangeEventHandler.eventHandler"] <- null;
-            ::jstatic["ColorChangeEventHandler.eventHandler"] <- ::ColorChangeEventHandler().jinit_ColorChangeEventHandler_0();
+        if (::ColorChangeEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::ColorChangeEventHandler);
+            if (!("ColorChangeEventHandler.eventHandler" in ::jstatic)) {
+                ::jstatic["ColorChangeEventHandler.eventHandler"] <- null;
+                ::jstatic["ColorChangeEventHandler.eventHandler"] <- ::ColorChangeEventHandler().jinit_ColorChangeEventHandler_0();
+            }
         }
         return ::jstatic["ColorChangeEventHandler.eventHandler"];
     }
     function staticSet_eventHandler(value) {
+        if (::ColorChangeEventHandler.jclinitstate[0] != 3) ::jclinit(::ColorChangeEventHandler);
         ::jstatic["ColorChangeEventHandler.eventHandler"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ColorChangeEventHandler, ["eventHandler"]);
+    }
     
 
     function jinit_ColorChangeEventHandler_0() {
+        if (::ColorChangeEventHandler.jclinitstate[0] != 3) ::jclinit(::ColorChangeEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_ColorChangeEventHandler();
         return this;

@@ -19,22 +19,31 @@
     static jclassname = "PaymentEntityFactory";
     static jpackage = "org.allbinary.data.tables.user.commerce.money.payment";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PaymentEntityFactory"];
     logUtil = null;
 
     function initFields_PaymentEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("PaymentEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["PaymentEntityFactory.instance"] <- null;
-            ::jstatic["PaymentEntityFactory.instance"] <- ::PaymentEntityFactory().jinit_PaymentEntityFactory_0();
+        if (::PaymentEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PaymentEntityFactory);
+            if (!("PaymentEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["PaymentEntityFactory.instance"] <- null;
+                ::jstatic["PaymentEntityFactory.instance"] <- ::PaymentEntityFactory().jinit_PaymentEntityFactory_0();
+            }
         }
         return ::jstatic["PaymentEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PaymentEntityFactory.jclinitstate[0] != 3) ::jclinit(::PaymentEntityFactory);
         ::jstatic["PaymentEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PaymentEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_PaymentEntityFactory_0() {
+        if (::PaymentEntityFactory.jclinitstate[0] != 3) ::jclinit(::PaymentEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PaymentEntityFactory();
         return this;

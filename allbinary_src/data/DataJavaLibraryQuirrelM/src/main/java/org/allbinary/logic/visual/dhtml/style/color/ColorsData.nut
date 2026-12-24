@@ -19,22 +19,31 @@
     static jclassname = "ColorsData";
     static jpackage = "org.allbinary.logic.visual.dhtml.style.color";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ColorsData"];
     NAME = null;
 
     function initFields_ColorsData() {
         this.NAME = "COLORS_NAME";
     }
     function staticGet_instance() {
-        if (!("ColorsData.instance" in ::jstatic)) {
-            ::jstatic["ColorsData.instance"] <- null;
-            ::jstatic["ColorsData.instance"] <- ::ColorsData().jinit_ColorsData_0();
+        if (::ColorsData.jclinitstate[0] != 3) {
+            ::jclinit(::ColorsData);
+            if (!("ColorsData.instance" in ::jstatic)) {
+                ::jstatic["ColorsData.instance"] <- null;
+                ::jstatic["ColorsData.instance"] <- ::ColorsData().jinit_ColorsData_0();
+            }
         }
         return ::jstatic["ColorsData.instance"];
     }
     function staticSet_instance(value) {
+        if (::ColorsData.jclinitstate[0] != 3) ::jclinit(::ColorsData);
         ::jstatic["ColorsData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ColorsData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_ColorsData_0() {
+        if (::ColorsData.jclinitstate[0] != 3) ::jclinit(::ColorsData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ColorsData();
         return this;

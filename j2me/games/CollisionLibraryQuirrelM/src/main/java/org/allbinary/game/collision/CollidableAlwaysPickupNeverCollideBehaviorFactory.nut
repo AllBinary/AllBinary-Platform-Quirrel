@@ -19,6 +19,7 @@
     static jclassname = "CollidableAlwaysPickupNeverCollideBehaviorFactory";
     static jpackage = "org.allbinary.game.collision";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CollidableAlwaysPickupNeverCollideBehaviorFactory"];
     instance = null;
 
     function initFields_CollidableAlwaysPickupNeverCollideBehaviorFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_CollidableAlwaysPickupNeverCollideBehaviorFactory_0() {
+        if (::CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinitstate[0] != 3) ::jclinit(::CollidableAlwaysPickupNeverCollideBehaviorFactory);
         ::CollidableBaseBehaviorFactory.jinit_CollidableBaseBehaviorFactory_0.call(this);
         this.initFields_CollidableAlwaysPickupNeverCollideBehaviorFactory();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC" in ::jstatic)) {
-            ::jstatic["CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC"] <- null;
-            ::jstatic["CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC"] <- ::CollidableAlwaysPickupNeverCollideBehaviorFactory().jinit_CollidableAlwaysPickupNeverCollideBehaviorFactory_0();
+        if (::CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CollidableAlwaysPickupNeverCollideBehaviorFactory);
+            if (!("CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC" in ::jstatic)) {
+                ::jstatic["CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC"] <- null;
+                ::jstatic["CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC"] <- ::CollidableAlwaysPickupNeverCollideBehaviorFactory().jinit_CollidableAlwaysPickupNeverCollideBehaviorFactory_0();
+            }
         }
         return ::jstatic["CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinitstate[0] != 3) ::jclinit(::CollidableAlwaysPickupNeverCollideBehaviorFactory);
         ::jstatic["CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CollidableAlwaysPickupNeverCollideBehaviorFactory, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

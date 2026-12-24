@@ -19,6 +19,7 @@
     static jclassname = "AngleFactory";
     static jpackage = "org.allbinary.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AngleFactory"];
     logUtil = null;
     TOTAL_ANGLE = 0;
     QUARTER_TOTAL_ANGLE = 0;
@@ -45,16 +46,24 @@
         this.frameUtil = ::FrameUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("AngleFactory.instance" in ::jstatic)) {
-            ::jstatic["AngleFactory.instance"] <- null;
-            ::jstatic["AngleFactory.instance"] <- ::AngleFactory().jinit_AngleFactory_0();
+        if (::AngleFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AngleFactory);
+            if (!("AngleFactory.instance" in ::jstatic)) {
+                ::jstatic["AngleFactory.instance"] <- null;
+                ::jstatic["AngleFactory.instance"] <- ::AngleFactory().jinit_AngleFactory_0();
+            }
         }
         return ::jstatic["AngleFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AngleFactory.jclinitstate[0] != 3) ::jclinit(::AngleFactory);
         ::jstatic["AngleFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AngleFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -63,6 +72,7 @@
     
 
     function jinit_AngleFactory_0() {
+        if (::AngleFactory.jclinitstate[0] != 3) ::jclinit(::AngleFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AngleFactory();
         local commonPhoneStrings = ::CommonPhoneStrings.getInstance_0();
@@ -117,6 +127,7 @@
     
 
     function main_1(args) {
+        if (::AngleFactory.jclinitstate[0] != 3) ::jclinit(::AngleFactory);
         local stringMaker = ::StringMaker().jinit_StringMaker_0();
         local angleFactory = ::AngleFactory.getInstance_0();
         for (local index = 0; (index < 360); index++) {

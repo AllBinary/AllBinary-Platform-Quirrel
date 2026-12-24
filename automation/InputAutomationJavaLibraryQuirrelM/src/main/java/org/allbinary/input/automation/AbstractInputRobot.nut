@@ -49,7 +49,7 @@
 
     function mouseMoveToTarget_3(rectangle, x, y) {
         local point = ::PointHelper.getCenterPoint_1(rectangle);
-        this.mouseMove_2((point.x + x), (point.y + y));
+        this.mouseMove_2(::jint(point.x + x), ::jint(point.y + y));
         this.logUtil.putF_3(((((("Moved Mouse To: x: " + ::jstr(point.x)) + " y: ") + ::jstr(point.y)) + " in the middle of: ") + ::jstr(rectangle)), this, "moveMouseToTarget");
     }
     

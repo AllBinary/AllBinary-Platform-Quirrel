@@ -19,23 +19,33 @@
     static jclassname = "NoCompleteMotionGestureInputEventListener";
     static jpackage = "org.allbinary.game.input.motion.action";
     static jinterfaces = " CompleteMotionGestureInputEventListenerInterface ";
+    static jclinitstate = [0, "NoCompleteMotionGestureInputEventListener"];
 
     function initFields_NoCompleteMotionGestureInputEventListener() {
     }
     function staticGet_instance() {
-        if (!("NoCompleteMotionGestureInputEventListener.instance" in ::jstatic)) {
-            ::jstatic["NoCompleteMotionGestureInputEventListener.instance"] <- null;
-            ::jstatic["NoCompleteMotionGestureInputEventListener.instance"] <- ::NoCompleteMotionGestureInputEventListener().jinit_NoCompleteMotionGestureInputEventListener_0();
+        if (::NoCompleteMotionGestureInputEventListener.jclinitstate[0] != 3) {
+            ::jclinit(::NoCompleteMotionGestureInputEventListener);
+            if (!("NoCompleteMotionGestureInputEventListener.instance" in ::jstatic)) {
+                ::jstatic["NoCompleteMotionGestureInputEventListener.instance"] <- null;
+                ::jstatic["NoCompleteMotionGestureInputEventListener.instance"] <- ::NoCompleteMotionGestureInputEventListener().jinit_NoCompleteMotionGestureInputEventListener_0();
+            }
         }
         return ::jstatic["NoCompleteMotionGestureInputEventListener.instance"];
     }
     function staticSet_instance(value) {
+        if (::NoCompleteMotionGestureInputEventListener.jclinitstate[0] != 3) ::jclinit(::NoCompleteMotionGestureInputEventListener);
         ::jstatic["NoCompleteMotionGestureInputEventListener.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoCompleteMotionGestureInputEventListener, ["instance"]);
+    }
     
 
     function jinit_NoCompleteMotionGestureInputEventListener_0() {
+        if (::NoCompleteMotionGestureInputEventListener.jclinitstate[0] != 3) ::jclinit(::NoCompleteMotionGestureInputEventListener);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NoCompleteMotionGestureInputEventListener();
         return this;

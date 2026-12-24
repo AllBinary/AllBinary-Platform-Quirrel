@@ -19,6 +19,7 @@
     static jclassname = "StringValidationUtil";
     static jpackage = "org.allbinary.logic.string";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StringValidationUtil"];
     stringUtil = null;
     tsUtil = null;
 
@@ -27,16 +28,24 @@
         this.tsUtil = ::TsUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("StringValidationUtil.instance" in ::jstatic)) {
-            ::jstatic["StringValidationUtil.instance"] <- null;
-            ::jstatic["StringValidationUtil.instance"] <- ::StringValidationUtil().jinit_StringValidationUtil_0();
+        if (::StringValidationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::StringValidationUtil);
+            if (!("StringValidationUtil.instance" in ::jstatic)) {
+                ::jstatic["StringValidationUtil.instance"] <- null;
+                ::jstatic["StringValidationUtil.instance"] <- ::StringValidationUtil().jinit_StringValidationUtil_0();
+            }
         }
         return ::jstatic["StringValidationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::StringValidationUtil.jclinitstate[0] != 3) ::jclinit(::StringValidationUtil);
         ::jstatic["StringValidationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StringValidationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_StringValidationUtil_0() {
+        if (::StringValidationUtil.jclinitstate[0] != 3) ::jclinit(::StringValidationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StringValidationUtil();
         return this;

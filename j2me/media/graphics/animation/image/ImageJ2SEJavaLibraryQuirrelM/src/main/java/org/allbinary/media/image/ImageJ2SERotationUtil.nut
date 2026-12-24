@@ -19,6 +19,7 @@
     static jclassname = "ImageJ2SERotationUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageJ2SERotationUtil"];
     imageUtil = null;
     imageJ2SEUtil = null;
     TWO_PIE = 0.0;
@@ -29,16 +30,24 @@
         this.TWO_PIE = (2.0 * ::Math.staticGet_PI());
     }
     function staticGet_instance() {
-        if (!("ImageJ2SERotationUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageJ2SERotationUtil.instance"] <- null;
-            ::jstatic["ImageJ2SERotationUtil.instance"] <- ::ImageJ2SERotationUtil().jinit_ImageJ2SERotationUtil_0();
+        if (::ImageJ2SERotationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImageJ2SERotationUtil);
+            if (!("ImageJ2SERotationUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageJ2SERotationUtil.instance"] <- null;
+                ::jstatic["ImageJ2SERotationUtil.instance"] <- ::ImageJ2SERotationUtil().jinit_ImageJ2SERotationUtil_0();
+            }
         }
         return ::jstatic["ImageJ2SERotationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageJ2SERotationUtil.jclinitstate[0] != 3) ::jclinit(::ImageJ2SERotationUtil);
         ::jstatic["ImageJ2SERotationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageJ2SERotationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_ImageJ2SERotationUtil_0() {
+        if (::ImageJ2SERotationUtil.jclinitstate[0] != 3) ::jclinit(::ImageJ2SERotationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageJ2SERotationUtil();
         return this;

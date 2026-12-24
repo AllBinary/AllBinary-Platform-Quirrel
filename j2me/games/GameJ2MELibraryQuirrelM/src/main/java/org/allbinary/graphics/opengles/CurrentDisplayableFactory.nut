@@ -19,6 +19,7 @@
     static jclassname = "CurrentDisplayableFactory";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CurrentDisplayableFactory"];
     commonStrings = null;
     canvasStrings = null;
     stringUtil = null;
@@ -51,16 +52,24 @@
         this.usedRunnable = ::NullWaitGameRunnable.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("CurrentDisplayableFactory.instance" in ::jstatic)) {
-            ::jstatic["CurrentDisplayableFactory.instance"] <- null;
-            ::jstatic["CurrentDisplayableFactory.instance"] <- ::CurrentDisplayableFactory().jinit_CurrentDisplayableFactory_0();
+        if (::CurrentDisplayableFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CurrentDisplayableFactory);
+            if (!("CurrentDisplayableFactory.instance" in ::jstatic)) {
+                ::jstatic["CurrentDisplayableFactory.instance"] <- null;
+                ::jstatic["CurrentDisplayableFactory.instance"] <- ::CurrentDisplayableFactory().jinit_CurrentDisplayableFactory_0();
+            }
         }
         return ::jstatic["CurrentDisplayableFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::CurrentDisplayableFactory.jclinitstate[0] != 3) ::jclinit(::CurrentDisplayableFactory);
         ::jstatic["CurrentDisplayableFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CurrentDisplayableFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -69,6 +78,7 @@
     
 
     function jinit_CurrentDisplayableFactory_0() {
+        if (::CurrentDisplayableFactory.jclinitstate[0] != 3) ::jclinit(::CurrentDisplayableFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CurrentDisplayableFactory();
         this.DEFAULT_CHILD_NAME_LIST.add_1(this.canvasStrings.ABOUT);

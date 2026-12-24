@@ -19,6 +19,7 @@
     static jclassname = "ScaleProperties";
     static jpackage = "org.allbinary.media";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ScaleProperties"];
     scaleX = 0.0;
     scaleY = 0.0;
     scaleWidth = 0;
@@ -34,21 +35,30 @@
     }
 
     function jinit_ScaleProperties_0() {
+        if (::ScaleProperties.jclinitstate[0] != 3) ::jclinit(::ScaleProperties);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ScaleProperties();
         return this;
     }
     function staticGet_instance() {
-        if (!("ScaleProperties.instance" in ::jstatic)) {
-            ::jstatic["ScaleProperties.instance"] <- null;
-            ::jstatic["ScaleProperties.instance"] <- ::ScaleProperties().jinit_ScaleProperties_0();
+        if (::ScaleProperties.jclinitstate[0] != 3) {
+            ::jclinit(::ScaleProperties);
+            if (!("ScaleProperties.instance" in ::jstatic)) {
+                ::jstatic["ScaleProperties.instance"] <- null;
+                ::jstatic["ScaleProperties.instance"] <- ::ScaleProperties().jinit_ScaleProperties_0();
+            }
         }
         return ::jstatic["ScaleProperties.instance"];
     }
     function staticSet_instance(value) {
+        if (::ScaleProperties.jclinitstate[0] != 3) ::jclinit(::ScaleProperties);
         ::jstatic["ScaleProperties.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ScaleProperties, ["instance"]);
+    }
     
 
     function toString_0() {

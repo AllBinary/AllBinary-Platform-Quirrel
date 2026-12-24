@@ -19,26 +19,36 @@
     static jclassname = "CaptionAnimationHelperBase";
     static jpackage = "org.allbinary.animation.caption";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CaptionAnimationHelperBase"];
 
     function initFields_CaptionAnimationHelperBase() {
     }
 
     function jinit_CaptionAnimationHelperBase_0() {
+        if (::CaptionAnimationHelperBase.jclinitstate[0] != 3) ::jclinit(::CaptionAnimationHelperBase);
         ::Animation.jinit_Animation_0.call(this);
         this.initFields_CaptionAnimationHelperBase();
         return this;
     }
     function staticGet_INSTANCE() {
-        if (!("CaptionAnimationHelperBase.INSTANCE" in ::jstatic)) {
-            ::jstatic["CaptionAnimationHelperBase.INSTANCE"] <- null;
-            ::jstatic["CaptionAnimationHelperBase.INSTANCE"] <- ::CaptionAnimationHelperBase().jinit_CaptionAnimationHelperBase_0();
+        if (::CaptionAnimationHelperBase.jclinitstate[0] != 3) {
+            ::jclinit(::CaptionAnimationHelperBase);
+            if (!("CaptionAnimationHelperBase.INSTANCE" in ::jstatic)) {
+                ::jstatic["CaptionAnimationHelperBase.INSTANCE"] <- null;
+                ::jstatic["CaptionAnimationHelperBase.INSTANCE"] <- ::CaptionAnimationHelperBase().jinit_CaptionAnimationHelperBase_0();
+            }
         }
         return ::jstatic["CaptionAnimationHelperBase.INSTANCE"];
     }
     function staticSet_INSTANCE(value) {
+        if (::CaptionAnimationHelperBase.jclinitstate[0] != 3) ::jclinit(::CaptionAnimationHelperBase);
         ::jstatic["CaptionAnimationHelperBase.INSTANCE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CaptionAnimationHelperBase, ["INSTANCE"]);
+    }
     
 
     function isShowing_0() {

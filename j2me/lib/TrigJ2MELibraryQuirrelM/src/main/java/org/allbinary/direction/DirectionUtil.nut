@@ -19,6 +19,7 @@
     static jclassname = "DirectionUtil";
     static jpackage = "org.allbinary.direction";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DirectionUtil"];
     directionArray = null;
     directionArray2 = null;
 
@@ -27,16 +28,24 @@
         this.directionArray2 = ::jnewarray(10, null);
     }
     function staticGet_instance() {
-        if (!("DirectionUtil.instance" in ::jstatic)) {
-            ::jstatic["DirectionUtil.instance"] <- null;
-            ::jstatic["DirectionUtil.instance"] <- ::DirectionUtil().jinit_DirectionUtil_0();
+        if (::DirectionUtil.jclinitstate[0] != 3) {
+            ::jclinit(::DirectionUtil);
+            if (!("DirectionUtil.instance" in ::jstatic)) {
+                ::jstatic["DirectionUtil.instance"] <- null;
+                ::jstatic["DirectionUtil.instance"] <- ::DirectionUtil().jinit_DirectionUtil_0();
+            }
         }
         return ::jstatic["DirectionUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::DirectionUtil.jclinitstate[0] != 3) ::jclinit(::DirectionUtil);
         ::jstatic["DirectionUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DirectionUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_DirectionUtil_0() {
+        if (::DirectionUtil.jclinitstate[0] != 3) ::jclinit(::DirectionUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DirectionUtil();
         local angleFactory = ::AngleFactory.getInstance_0();

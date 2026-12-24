@@ -940,7 +940,7 @@
     }
     
 
-    function draw_1(graphics) {
+    function draw_1_jGraphics_(graphics) {
         this.colorFillPaintable.paint_1(graphics);
         this.basicSetColorUtil.setBasicColorP_2(graphics, this.gameLayerManager.getForegroundBasicColor_0());
         this.gameSpecificPaintable.paint_1(graphics);
@@ -955,7 +955,7 @@
     function paint_1(graphics) {
         this.myFontProcessor.process_1(graphics);
         this.baseGameStatistics.nextRefresh_0();
-        this.draw_1(graphics);
+        this.draw_1_jGraphics_(graphics);
         this.menuPaintable.paint_1(graphics);
         this.progressPaintable.paint_1(graphics);
     }

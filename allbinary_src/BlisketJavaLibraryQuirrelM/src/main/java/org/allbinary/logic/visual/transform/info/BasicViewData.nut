@@ -19,6 +19,7 @@
     static jclassname = "BasicViewData";
     static jpackage = "org.allbinary.logic.visual.transform.info";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicViewData"];
     GENERICDIR = null;
     USERDIR = null;
     ADDRESSDIR = null;
@@ -107,16 +108,24 @@
         this.MAKEPAYMENTVIEWXSL = ((this.PAYMENTDIR + "invoice/") + "makePayment.xsl");
     }
     function staticGet_instance() {
-        if (!("BasicViewData.instance" in ::jstatic)) {
-            ::jstatic["BasicViewData.instance"] <- null;
-            ::jstatic["BasicViewData.instance"] <- ::BasicViewData().jinit_BasicViewData_0();
+        if (::BasicViewData.jclinitstate[0] != 3) {
+            ::jclinit(::BasicViewData);
+            if (!("BasicViewData.instance" in ::jstatic)) {
+                ::jstatic["BasicViewData.instance"] <- null;
+                ::jstatic["BasicViewData.instance"] <- ::BasicViewData().jinit_BasicViewData_0();
+            }
         }
         return ::jstatic["BasicViewData.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicViewData.jclinitstate[0] != 3) ::jclinit(::BasicViewData);
         ::jstatic["BasicViewData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicViewData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -125,6 +134,7 @@
     
 
     function jinit_BasicViewData_0() {
+        if (::BasicViewData.jclinitstate[0] != 3) ::jclinit(::BasicViewData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicViewData();
         return this;

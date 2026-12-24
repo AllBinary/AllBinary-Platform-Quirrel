@@ -19,26 +19,36 @@
     static jclassname = "BaseMenuBehavior";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BaseMenuBehavior"];
 
     function initFields_BaseMenuBehavior() {
     }
 
     function jinit_BaseMenuBehavior_0() {
+        if (::BaseMenuBehavior.jclinitstate[0] != 3) ::jclinit(::BaseMenuBehavior);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BaseMenuBehavior();
         return this;
     }
     function staticGet_instance() {
-        if (!("BaseMenuBehavior.instance" in ::jstatic)) {
-            ::jstatic["BaseMenuBehavior.instance"] <- null;
-            ::jstatic["BaseMenuBehavior.instance"] <- ::BaseMenuBehavior().jinit_BaseMenuBehavior_0();
+        if (::BaseMenuBehavior.jclinitstate[0] != 3) {
+            ::jclinit(::BaseMenuBehavior);
+            if (!("BaseMenuBehavior.instance" in ::jstatic)) {
+                ::jstatic["BaseMenuBehavior.instance"] <- null;
+                ::jstatic["BaseMenuBehavior.instance"] <- ::BaseMenuBehavior().jinit_BaseMenuBehavior_0();
+            }
         }
         return ::jstatic["BaseMenuBehavior.instance"];
     }
     function staticSet_instance(value) {
+        if (::BaseMenuBehavior.jclinitstate[0] != 3) ::jclinit(::BaseMenuBehavior);
         ::jstatic["BaseMenuBehavior.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BaseMenuBehavior, ["instance"]);
+    }
     
 
     function getInstance_0() {

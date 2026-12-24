@@ -19,6 +19,7 @@
     static jclassname = "MouseStrings";
     static jpackage = "org.allbinary.graphics.j2me.workarea.tools";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MouseStrings"];
     MOUSE_PRESSED = null;
     MOUSE_RELEASED = null;
     MOUSE_CLICKED = null;
@@ -44,21 +45,30 @@
     }
 
     function jinit_MouseStrings_0() {
+        if (::MouseStrings.jclinitstate[0] != 3) ::jclinit(::MouseStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MouseStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("MouseStrings.instance" in ::jstatic)) {
-            ::jstatic["MouseStrings.instance"] <- null;
-            ::jstatic["MouseStrings.instance"] <- ::MouseStrings().jinit_MouseStrings_0();
+        if (::MouseStrings.jclinitstate[0] != 3) {
+            ::jclinit(::MouseStrings);
+            if (!("MouseStrings.instance" in ::jstatic)) {
+                ::jstatic["MouseStrings.instance"] <- null;
+                ::jstatic["MouseStrings.instance"] <- ::MouseStrings().jinit_MouseStrings_0();
+            }
         }
         return ::jstatic["MouseStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::MouseStrings.jclinitstate[0] != 3) ::jclinit(::MouseStrings);
         ::jstatic["MouseStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MouseStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

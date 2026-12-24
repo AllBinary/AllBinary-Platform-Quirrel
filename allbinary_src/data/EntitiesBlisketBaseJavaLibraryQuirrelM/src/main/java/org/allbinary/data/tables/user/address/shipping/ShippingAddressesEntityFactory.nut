@@ -19,22 +19,31 @@
     static jclassname = "ShippingAddressesEntityFactory";
     static jpackage = "org.allbinary.data.tables.user.address.shipping";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ShippingAddressesEntityFactory"];
     logUtil = null;
 
     function initFields_ShippingAddressesEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("ShippingAddressesEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["ShippingAddressesEntityFactory.instance"] <- null;
-            ::jstatic["ShippingAddressesEntityFactory.instance"] <- ::ShippingAddressesEntityFactory().jinit_ShippingAddressesEntityFactory_0();
+        if (::ShippingAddressesEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ShippingAddressesEntityFactory);
+            if (!("ShippingAddressesEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["ShippingAddressesEntityFactory.instance"] <- null;
+                ::jstatic["ShippingAddressesEntityFactory.instance"] <- ::ShippingAddressesEntityFactory().jinit_ShippingAddressesEntityFactory_0();
+            }
         }
         return ::jstatic["ShippingAddressesEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ShippingAddressesEntityFactory.jclinitstate[0] != 3) ::jclinit(::ShippingAddressesEntityFactory);
         ::jstatic["ShippingAddressesEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ShippingAddressesEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_ShippingAddressesEntityFactory_0() {
+        if (::ShippingAddressesEntityFactory.jclinitstate[0] != 3) ::jclinit(::ShippingAddressesEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ShippingAddressesEntityFactory();
         return this;

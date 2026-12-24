@@ -20,33 +20,46 @@
     static jclassname = "ResourceUtil";
     static jpackage = "org.allbinary.data.resource";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ResourceUtil"];
     logUtil = null;
 
     function initFields_ResourceUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_classLoader() {
-        if (!("ResourceUtil.classLoader" in ::jstatic)) {
-            ::jstatic["ResourceUtil.classLoader"] <- null;
-            ::jstatic["ResourceUtil.classLoader"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::ResourceUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ResourceUtil);
+            if (!("ResourceUtil.classLoader" in ::jstatic)) {
+                ::jstatic["ResourceUtil.classLoader"] <- null;
+                ::jstatic["ResourceUtil.classLoader"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["ResourceUtil.classLoader"];
     }
     function staticSet_classLoader(value) {
+        if (::ResourceUtil.jclinitstate[0] != 3) ::jclinit(::ResourceUtil);
         ::jstatic["ResourceUtil.classLoader"] <- value;
         return value;
     };
     function staticGet_instance() {
-        if (!("ResourceUtil.instance" in ::jstatic)) {
-            ::jstatic["ResourceUtil.instance"] <- null;
-            ::jstatic["ResourceUtil.instance"] <- ::ResourceUtil().jinit_ResourceUtil_0();
+        if (::ResourceUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ResourceUtil);
+            if (!("ResourceUtil.instance" in ::jstatic)) {
+                ::jstatic["ResourceUtil.instance"] <- null;
+                ::jstatic["ResourceUtil.instance"] <- ::ResourceUtil().jinit_ResourceUtil_0();
+            }
         }
         return ::jstatic["ResourceUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ResourceUtil.jclinitstate[0] != 3) ::jclinit(::ResourceUtil);
         ::jstatic["ResourceUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ResourceUtil, ["classLoader", "instance"]);
+    }
     
 
     function getInstance_0() {
@@ -55,6 +68,7 @@
     
 
     function jinit_ResourceUtil_0() {
+        if (::ResourceUtil.jclinitstate[0] != 3) ::jclinit(::ResourceUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ResourceUtil();
         return this;

@@ -19,6 +19,7 @@
     static jclassname = "TaxFactory";
     static jpackage = "org.allbinary.business.user.commerce.money.tax";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TaxFactory"];
     logUtil = null;
     commonStrings = null;
     TAXATIONFILENAME = null;
@@ -29,16 +30,24 @@
         this.TAXATIONFILENAME = "taxationMethod.xml";
     }
     function staticGet_instance() {
-        if (!("TaxFactory.instance" in ::jstatic)) {
-            ::jstatic["TaxFactory.instance"] <- null;
-            ::jstatic["TaxFactory.instance"] <- ::TaxFactory().jinit_TaxFactory_0();
+        if (::TaxFactory.jclinitstate[0] != 3) {
+            ::jclinit(::TaxFactory);
+            if (!("TaxFactory.instance" in ::jstatic)) {
+                ::jstatic["TaxFactory.instance"] <- null;
+                ::jstatic["TaxFactory.instance"] <- ::TaxFactory().jinit_TaxFactory_0();
+            }
         }
         return ::jstatic["TaxFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TaxFactory.jclinitstate[0] != 3) ::jclinit(::TaxFactory);
         ::jstatic["TaxFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TaxFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_TaxFactory_0() {
+        if (::TaxFactory.jclinitstate[0] != 3) ::jclinit(::TaxFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TaxFactory();
         return this;

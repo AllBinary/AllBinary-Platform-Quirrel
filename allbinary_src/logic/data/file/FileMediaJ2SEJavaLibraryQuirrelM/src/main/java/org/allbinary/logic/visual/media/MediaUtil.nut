@@ -6,22 +6,31 @@
     static jclassname = "MediaUtil";
     static jpackage = "org.allbinary.logic.visual.media";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MediaUtil"];
     logUtil = null;
 
     function initFields_MediaUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("MediaUtil.instance" in ::jstatic)) {
-            ::jstatic["MediaUtil.instance"] <- null;
-            ::jstatic["MediaUtil.instance"] <- ::MediaUtil().jinit_MediaUtil_0();
+        if (::MediaUtil.jclinitstate[0] != 3) {
+            ::jclinit(::MediaUtil);
+            if (!("MediaUtil.instance" in ::jstatic)) {
+                ::jstatic["MediaUtil.instance"] <- null;
+                ::jstatic["MediaUtil.instance"] <- ::MediaUtil().jinit_MediaUtil_0();
+            }
         }
         return ::jstatic["MediaUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::MediaUtil.jclinitstate[0] != 3) ::jclinit(::MediaUtil);
         ::jstatic["MediaUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MediaUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -30,6 +39,7 @@
     
 
     function jinit_MediaUtil_0() {
+        if (::MediaUtil.jclinitstate[0] != 3) ::jclinit(::MediaUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MediaUtil();
         return this;
@@ -81,6 +91,7 @@
     
 
     function getImageBufferPropertyHashMap_1(bufferedImage) {
+        if (::MediaUtil.jclinitstate[0] != 3) ::jclinit(::MediaUtil);
         local hashMap = ::StdUtil.getInstance_0().createHashMap_0();
         local propertyStringArray = bufferedImage.getPropertyNames_0();
         if ((propertyStringArray != null)) {

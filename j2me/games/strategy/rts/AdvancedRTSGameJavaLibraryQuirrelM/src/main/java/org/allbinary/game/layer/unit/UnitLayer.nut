@@ -19,6 +19,7 @@
     static jclassname = "UnitLayer";
     static jpackage = "org.allbinary.game.layer.unit";
     static jinterfaces = " BuildingEventListenerInterface TrackingEventListenerInterface ";
+    static jclinitstate = [0, "UnitLayer"];
     basicColorFactory = null;
     groupCommonFactory = null;
     layerPartialCellPositionsUtil = null;
@@ -83,41 +84,46 @@
         this.CAPITAL_EVENT = ::CapitalEvent().jinit_CapitalEvent_1(this);
     }
     function staticGet_partialPositionList() {
-        if (!("UnitLayer.partialPositionList" in ::jstatic)) {
-            ::jstatic["UnitLayer.partialPositionList"] <- null;
-            ::jstatic["UnitLayer.partialPositionList"] <- ::BasicArrayListS().jinit_BasicArrayListS_1(4);
+        if (::UnitLayer.jclinitstate[0] != 3) {
+            ::jclinit(::UnitLayer);
+            if (!("UnitLayer.partialPositionList" in ::jstatic)) {
+                ::jstatic["UnitLayer.partialPositionList"] <- null;
+                ::jstatic["UnitLayer.partialPositionList"] <- ::BasicArrayListS().jinit_BasicArrayListS_1(4);
+            }
         }
         return ::jstatic["UnitLayer.partialPositionList"];
     }
     function staticSet_partialPositionList(value) {
+        if (::UnitLayer.jclinitstate[0] != 3) ::jclinit(::UnitLayer);
         ::jstatic["UnitLayer.partialPositionList"] <- value;
         return value;
     };
     function staticGet_SENSOR_RANGE_MULTIPLIER() {
-        if (!("UnitLayer.SENSOR_RANGE_MULTIPLIER" in ::jstatic)) {
-            ::jstatic["UnitLayer.SENSOR_RANGE_MULTIPLIER"] <- 0;
-            ::jstatic["UnitLayer.SENSOR_RANGE_MULTIPLIER"] <- 6;
-        }
+        if (!("UnitLayer.SENSOR_RANGE_MULTIPLIER" in ::jstatic)) ::jstatic["UnitLayer.SENSOR_RANGE_MULTIPLIER"] <- 6;
         return ::jstatic["UnitLayer.SENSOR_RANGE_MULTIPLIER"];
     }
     function staticSet_SENSOR_RANGE_MULTIPLIER(value) {
+        if (::UnitLayer.jclinitstate[0] != 3) ::jclinit(::UnitLayer);
         ::jstatic["UnitLayer.SENSOR_RANGE_MULTIPLIER"] <- value;
         return value;
     };
     function staticGet_MOVE() {
-        if (!("UnitLayer.MOVE" in ::jstatic)) {
-            ::jstatic["UnitLayer.MOVE"] <- null;
-            ::jstatic["UnitLayer.MOVE"] <- "Moving";
-        }
+        if (!("UnitLayer.MOVE" in ::jstatic)) ::jstatic["UnitLayer.MOVE"] <- "Moving";
         return ::jstatic["UnitLayer.MOVE"];
     }
     function staticSet_MOVE(value) {
+        if (::UnitLayer.jclinitstate[0] != 3) ::jclinit(::UnitLayer);
         ::jstatic["UnitLayer.MOVE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UnitLayer, ["partialPositionList", "SENSOR_RANGE_MULTIPLIER", "MOVE"]);
+    }
     
 
     function jinit_UnitLayer_25(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, vehicleProperties, healthInterface, maxResourceLoad, moveSoundInterface, waypointLayerInterfaceFactoryInterface, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, decalAnimationInterfaceFactoryInterface, resourceAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, direction, x, y, z, viewPosition) {
+        if (::UnitLayer.jclinitstate[0] != 3) ::jclinit(::UnitLayer);
         ::AdvancedRTSGameLayer.jinit_AdvancedRTSGameLayer_18.call(this, remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, ::WaypointRTSFormInput().jinit_WaypointRTSFormInput_2(groupInterface, true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
         this.initFields_UnitLayer();
         this.setCollidableInferface_1(::CollidableUnitBehavior().jinit_CollidableUnitBehavior_1(true));
@@ -788,6 +794,7 @@
     
 
     function getStaticType_0() {
+        if (::UnitLayer.jclinitstate[0] != 3) ::jclinit(::UnitLayer);
         return 1;
     }
     

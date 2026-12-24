@@ -19,6 +19,7 @@
     static jclassname = "AbeHttpRequestInfoData";
     static jpackage = "org.allbinary.logic.communication.http.request";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbeHttpRequestInfoData"];
     HTTP_USER_AGENT = null;
     REMOTE_ADDRESS = null;
     REMOTE_HOST = null;
@@ -35,16 +36,24 @@
         this.REQUEST_FILE_PATH = "REQUEST_FILE_PATH";
     }
     function staticGet_instance() {
-        if (!("AbeHttpRequestInfoData.instance" in ::jstatic)) {
-            ::jstatic["AbeHttpRequestInfoData.instance"] <- null;
-            ::jstatic["AbeHttpRequestInfoData.instance"] <- ::AbeHttpRequestInfoData().jinit_AbeHttpRequestInfoData_0();
+        if (::AbeHttpRequestInfoData.jclinitstate[0] != 3) {
+            ::jclinit(::AbeHttpRequestInfoData);
+            if (!("AbeHttpRequestInfoData.instance" in ::jstatic)) {
+                ::jstatic["AbeHttpRequestInfoData.instance"] <- null;
+                ::jstatic["AbeHttpRequestInfoData.instance"] <- ::AbeHttpRequestInfoData().jinit_AbeHttpRequestInfoData_0();
+            }
         }
         return ::jstatic["AbeHttpRequestInfoData.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbeHttpRequestInfoData.jclinitstate[0] != 3) ::jclinit(::AbeHttpRequestInfoData);
         ::jstatic["AbeHttpRequestInfoData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbeHttpRequestInfoData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@
     
 
     function jinit_AbeHttpRequestInfoData_0() {
+        if (::AbeHttpRequestInfoData.jclinitstate[0] != 3) ::jclinit(::AbeHttpRequestInfoData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbeHttpRequestInfoData();
         return this;

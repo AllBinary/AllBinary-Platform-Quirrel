@@ -19,6 +19,7 @@
     static jclassname = "MainFeatureFactory";
     static jpackage = "org.allbinary.game.configuration.feature";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MainFeatureFactory"];
     FULL_SCREEN = null;
     TITLE_BAR = null;
     STATIC = null;
@@ -34,21 +35,30 @@
     }
 
     function jinit_MainFeatureFactory_0() {
+        if (::MainFeatureFactory.jclinitstate[0] != 3) ::jclinit(::MainFeatureFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MainFeatureFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("MainFeatureFactory.instance" in ::jstatic)) {
-            ::jstatic["MainFeatureFactory.instance"] <- null;
-            ::jstatic["MainFeatureFactory.instance"] <- ::MainFeatureFactory().jinit_MainFeatureFactory_0();
+        if (::MainFeatureFactory.jclinitstate[0] != 3) {
+            ::jclinit(::MainFeatureFactory);
+            if (!("MainFeatureFactory.instance" in ::jstatic)) {
+                ::jstatic["MainFeatureFactory.instance"] <- null;
+                ::jstatic["MainFeatureFactory.instance"] <- ::MainFeatureFactory().jinit_MainFeatureFactory_0();
+            }
         }
         return ::jstatic["MainFeatureFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::MainFeatureFactory.jclinitstate[0] != 3) ::jclinit(::MainFeatureFactory);
         ::jstatic["MainFeatureFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MainFeatureFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

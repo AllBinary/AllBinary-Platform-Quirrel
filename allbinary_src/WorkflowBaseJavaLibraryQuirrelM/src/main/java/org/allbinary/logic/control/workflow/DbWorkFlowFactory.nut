@@ -19,22 +19,31 @@
     static jclassname = "DbWorkFlowFactory";
     static jpackage = "org.allbinary.logic.control.workflow";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DbWorkFlowFactory"];
     logUtil = null;
 
     function initFields_DbWorkFlowFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("DbWorkFlowFactory.instance" in ::jstatic)) {
-            ::jstatic["DbWorkFlowFactory.instance"] <- null;
-            ::jstatic["DbWorkFlowFactory.instance"] <- ::DbWorkFlowFactory().jinit_DbWorkFlowFactory_0();
+        if (::DbWorkFlowFactory.jclinitstate[0] != 3) {
+            ::jclinit(::DbWorkFlowFactory);
+            if (!("DbWorkFlowFactory.instance" in ::jstatic)) {
+                ::jstatic["DbWorkFlowFactory.instance"] <- null;
+                ::jstatic["DbWorkFlowFactory.instance"] <- ::DbWorkFlowFactory().jinit_DbWorkFlowFactory_0();
+            }
         }
         return ::jstatic["DbWorkFlowFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::DbWorkFlowFactory.jclinitstate[0] != 3) ::jclinit(::DbWorkFlowFactory);
         ::jstatic["DbWorkFlowFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DbWorkFlowFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_DbWorkFlowFactory_0() {
+        if (::DbWorkFlowFactory.jclinitstate[0] != 3) ::jclinit(::DbWorkFlowFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DbWorkFlowFactory();
         return this;

@@ -5,6 +5,7 @@
     static jclassname = "ThreadObjectUtil";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ThreadObjectUtil"];
     NULL_PRIORITY_RUNNABLE = null;
 
     function initFields_ThreadObjectUtil() {
@@ -12,21 +13,30 @@
     }
 
     function jinit_ThreadObjectUtil_0() {
+        if (::ThreadObjectUtil.jclinitstate[0] != 3) ::jclinit(::ThreadObjectUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ThreadObjectUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ThreadObjectUtil.instance" in ::jstatic)) {
-            ::jstatic["ThreadObjectUtil.instance"] <- null;
-            ::jstatic["ThreadObjectUtil.instance"] <- ::ThreadObjectUtil().jinit_ThreadObjectUtil_0();
+        if (::ThreadObjectUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ThreadObjectUtil);
+            if (!("ThreadObjectUtil.instance" in ::jstatic)) {
+                ::jstatic["ThreadObjectUtil.instance"] <- null;
+                ::jstatic["ThreadObjectUtil.instance"] <- ::ThreadObjectUtil().jinit_ThreadObjectUtil_0();
+            }
         }
         return ::jstatic["ThreadObjectUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ThreadObjectUtil.jclinitstate[0] != 3) ::jclinit(::ThreadObjectUtil);
         ::jstatic["ThreadObjectUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ThreadObjectUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -51,7 +51,7 @@
         this.setMinX_1(minX);
         this.setMaxX_1(maxX);
         this.setY_1(y);
-        this.setSize_1((maxX - minX));
+        this.setSize_1(::jint(maxX - minX));
         for (local index = 0; (index < bufferedImage.len()); index++) {
             local nominator = ::GraphicsAnalysisUtil.getNominator_4(bufferedImage[index], this.getMinX_0(), this.getMaxX_0(), this.getY_0());
             this.getRatios_0()[index] = ::jfdiv(nominator, this.getSize_0());

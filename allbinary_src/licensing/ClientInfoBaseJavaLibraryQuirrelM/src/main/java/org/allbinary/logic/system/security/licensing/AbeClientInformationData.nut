@@ -19,6 +19,7 @@
     static jclassname = "AbeClientInformationData";
     static jpackage = "org.allbinary.logic.system.security.licensing";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbeClientInformationData"];
     KEY = null;
     NAME = null;
     VERSION = null;
@@ -55,16 +56,24 @@
         this.SPECIAL = "SPECIAL";
     }
     function staticGet_instance() {
-        if (!("AbeClientInformationData.instance" in ::jstatic)) {
-            ::jstatic["AbeClientInformationData.instance"] <- null;
-            ::jstatic["AbeClientInformationData.instance"] <- ::AbeClientInformationData().jinit_AbeClientInformationData_0();
+        if (::AbeClientInformationData.jclinitstate[0] != 3) {
+            ::jclinit(::AbeClientInformationData);
+            if (!("AbeClientInformationData.instance" in ::jstatic)) {
+                ::jstatic["AbeClientInformationData.instance"] <- null;
+                ::jstatic["AbeClientInformationData.instance"] <- ::AbeClientInformationData().jinit_AbeClientInformationData_0();
+            }
         }
         return ::jstatic["AbeClientInformationData.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbeClientInformationData.jclinitstate[0] != 3) ::jclinit(::AbeClientInformationData);
         ::jstatic["AbeClientInformationData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbeClientInformationData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -73,6 +82,7 @@
     
 
     function jinit_AbeClientInformationData_0() {
+        if (::AbeClientInformationData.jclinitstate[0] != 3) ::jclinit(::AbeClientInformationData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbeClientInformationData();
         return this;

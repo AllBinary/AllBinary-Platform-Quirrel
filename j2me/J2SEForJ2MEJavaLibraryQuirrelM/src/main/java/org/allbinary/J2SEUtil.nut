@@ -20,26 +20,36 @@
     static jclassname = "J2SEUtil";
     static jpackage = "org.allbinary";
     static jinterfaces = " ";
+    static jclinitstate = [0, "J2SEUtil"];
 
     function initFields_J2SEUtil() {
     }
 
     function jinit_J2SEUtil_0() {
+        if (::J2SEUtil.jclinitstate[0] != 3) ::jclinit(::J2SEUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_J2SEUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("J2SEUtil.instance" in ::jstatic)) {
-            ::jstatic["J2SEUtil.instance"] <- null;
-            ::jstatic["J2SEUtil.instance"] <- ::J2SEUtil().jinit_J2SEUtil_0();
+        if (::J2SEUtil.jclinitstate[0] != 3) {
+            ::jclinit(::J2SEUtil);
+            if (!("J2SEUtil.instance" in ::jstatic)) {
+                ::jstatic["J2SEUtil.instance"] <- null;
+                ::jstatic["J2SEUtil.instance"] <- ::J2SEUtil().jinit_J2SEUtil_0();
+            }
         }
         return ::jstatic["J2SEUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::J2SEUtil.jclinitstate[0] != 3) ::jclinit(::J2SEUtil);
         ::jstatic["J2SEUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::J2SEUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

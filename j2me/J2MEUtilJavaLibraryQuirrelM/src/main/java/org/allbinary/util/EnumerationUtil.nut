@@ -20,26 +20,36 @@
     static jclassname = "EnumerationUtil";
     static jpackage = "org.allbinary.util";
     static jinterfaces = " ";
+    static jclinitstate = [0, "EnumerationUtil"];
 
     function initFields_EnumerationUtil() {
     }
 
     function jinit_EnumerationUtil_0() {
+        if (::EnumerationUtil.jclinitstate[0] != 3) ::jclinit(::EnumerationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_EnumerationUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("EnumerationUtil.instance" in ::jstatic)) {
-            ::jstatic["EnumerationUtil.instance"] <- null;
-            ::jstatic["EnumerationUtil.instance"] <- ::EnumerationUtil().jinit_EnumerationUtil_0();
+        if (::EnumerationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::EnumerationUtil);
+            if (!("EnumerationUtil.instance" in ::jstatic)) {
+                ::jstatic["EnumerationUtil.instance"] <- null;
+                ::jstatic["EnumerationUtil.instance"] <- ::EnumerationUtil().jinit_EnumerationUtil_0();
+            }
         }
         return ::jstatic["EnumerationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::EnumerationUtil.jclinitstate[0] != 3) ::jclinit(::EnumerationUtil);
         ::jstatic["EnumerationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::EnumerationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "ProfilingRefreshHelper";
     static jpackage = "org.allbinary.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ProfilingRefreshHelper"];
     firstTime = false;
     bestFrameProcessingTime = 0;
     worstFrameProcessingTime = 0;
@@ -31,16 +32,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("ProfilingRefreshHelper.instance" in ::jstatic)) {
-            ::jstatic["ProfilingRefreshHelper.instance"] <- null;
-            ::jstatic["ProfilingRefreshHelper.instance"] <- ::ProfilingRefreshHelper().jinit_ProfilingRefreshHelper_0();
+        if (::ProfilingRefreshHelper.jclinitstate[0] != 3) {
+            ::jclinit(::ProfilingRefreshHelper);
+            if (!("ProfilingRefreshHelper.instance" in ::jstatic)) {
+                ::jstatic["ProfilingRefreshHelper.instance"] <- null;
+                ::jstatic["ProfilingRefreshHelper.instance"] <- ::ProfilingRefreshHelper().jinit_ProfilingRefreshHelper_0();
+            }
         }
         return ::jstatic["ProfilingRefreshHelper.instance"];
     }
     function staticSet_instance(value) {
+        if (::ProfilingRefreshHelper.jclinitstate[0] != 3) ::jclinit(::ProfilingRefreshHelper);
         ::jstatic["ProfilingRefreshHelper.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ProfilingRefreshHelper, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_ProfilingRefreshHelper_0() {
+        if (::ProfilingRefreshHelper.jclinitstate[0] != 3) ::jclinit(::ProfilingRefreshHelper);
         ::AndroidGameStatistics.jinit_AndroidGameStatistics_0.call(this);
         this.initFields_ProfilingRefreshHelper();
         return this;

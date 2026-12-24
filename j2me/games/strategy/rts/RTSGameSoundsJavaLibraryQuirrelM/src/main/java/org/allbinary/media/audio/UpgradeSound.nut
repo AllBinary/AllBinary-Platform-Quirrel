@@ -18,23 +18,33 @@
     static jclassname = "UpgradeSound";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UpgradeSound"];
 
     function initFields_UpgradeSound() {
     }
     function staticGet_soundInterface() {
-        if (!("UpgradeSound.soundInterface" in ::jstatic)) {
-            ::jstatic["UpgradeSound.soundInterface"] <- null;
-            ::jstatic["UpgradeSound.soundInterface"] <- ::UpgradeSound().jinit_UpgradeSound_0();
+        if (::UpgradeSound.jclinitstate[0] != 3) {
+            ::jclinit(::UpgradeSound);
+            if (!("UpgradeSound.soundInterface" in ::jstatic)) {
+                ::jstatic["UpgradeSound.soundInterface"] <- null;
+                ::jstatic["UpgradeSound.soundInterface"] <- ::UpgradeSound().jinit_UpgradeSound_0();
+            }
         }
         return ::jstatic["UpgradeSound.soundInterface"];
     }
     function staticSet_soundInterface(value) {
+        if (::UpgradeSound.jclinitstate[0] != 3) ::jclinit(::UpgradeSound);
         ::jstatic["UpgradeSound.soundInterface"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UpgradeSound, ["soundInterface"]);
+    }
     
 
     function jinit_UpgradeSound_0() {
+        if (::UpgradeSound.jclinitstate[0] != 3) ::jclinit(::UpgradeSound);
         ::CompositeSound.jinit_CompositeSound_1.call(this, "resource:/wav/upgrade.wav");
         this.initFields_UpgradeSound();
         return this;

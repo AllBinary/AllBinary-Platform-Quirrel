@@ -19,26 +19,36 @@
     static jclassname = "AllBinaryRenderer";
     static jpackage = "org.allbinary.android.view";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AllBinaryRenderer"];
 
     function initFields_AllBinaryRenderer() {
     }
 
     function jinit_AllBinaryRenderer_0() {
+        if (::AllBinaryRenderer.jclinitstate[0] != 3) ::jclinit(::AllBinaryRenderer);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AllBinaryRenderer();
         return this;
     }
     function staticGet_instance() {
-        if (!("AllBinaryRenderer.instance" in ::jstatic)) {
-            ::jstatic["AllBinaryRenderer.instance"] <- null;
-            ::jstatic["AllBinaryRenderer.instance"] <- ::AllBinaryRenderer().jinit_AllBinaryRenderer_0();
+        if (::AllBinaryRenderer.jclinitstate[0] != 3) {
+            ::jclinit(::AllBinaryRenderer);
+            if (!("AllBinaryRenderer.instance" in ::jstatic)) {
+                ::jstatic["AllBinaryRenderer.instance"] <- null;
+                ::jstatic["AllBinaryRenderer.instance"] <- ::AllBinaryRenderer().jinit_AllBinaryRenderer_0();
+            }
         }
         return ::jstatic["AllBinaryRenderer.instance"];
     }
     function staticSet_instance(value) {
+        if (::AllBinaryRenderer.jclinitstate[0] != 3) ::jclinit(::AllBinaryRenderer);
         ::jstatic["AllBinaryRenderer.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AllBinaryRenderer, ["instance"]);
+    }
     
 
     function getInstance_0() {

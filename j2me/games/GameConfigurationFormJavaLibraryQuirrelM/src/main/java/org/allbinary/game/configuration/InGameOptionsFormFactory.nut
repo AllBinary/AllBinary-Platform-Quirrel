@@ -19,6 +19,7 @@
     static jclassname = "InGameOptionsFormFactory";
     static jpackage = "org.allbinary.game.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InGameOptionsFormFactory"];
     logUtil = null;
     SINGLETON = null;
 
@@ -28,24 +29,34 @@
     }
 
     function jinit_InGameOptionsFormFactory_0() {
+        if (::InGameOptionsFormFactory.jclinitstate[0] != 3) ::jclinit(::InGameOptionsFormFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InGameOptionsFormFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("InGameOptionsFormFactory.instance" in ::jstatic)) {
-            ::jstatic["InGameOptionsFormFactory.instance"] <- null;
-            ::jstatic["InGameOptionsFormFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::InGameOptionsFormFactory.jclinitstate[0] != 3) {
+            ::jclinit(::InGameOptionsFormFactory);
+            if (!("InGameOptionsFormFactory.instance" in ::jstatic)) {
+                ::jstatic["InGameOptionsFormFactory.instance"] <- null;
+                ::jstatic["InGameOptionsFormFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["InGameOptionsFormFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::InGameOptionsFormFactory.jclinitstate[0] != 3) ::jclinit(::InGameOptionsFormFactory);
         ::jstatic["InGameOptionsFormFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InGameOptionsFormFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::InGameOptionsFormFactory.jclinitstate[0] != 3) ::jclinit(::InGameOptionsFormFactory);
         if ((::InGameOptionsFormFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::InGameOptionsFormFactory.staticSet_instance(::InGameOptionsFormFactory().jinit_InGameOptionsFormFactory_0());
         }

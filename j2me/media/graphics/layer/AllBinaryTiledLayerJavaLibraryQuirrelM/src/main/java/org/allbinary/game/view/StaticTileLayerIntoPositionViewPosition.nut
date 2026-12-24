@@ -19,34 +19,48 @@
     static jclassname = "StaticTileLayerIntoPositionViewPosition";
     static jpackage = "org.allbinary.game.view";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StaticTileLayerIntoPositionViewPosition"];
 
     function initFields_StaticTileLayerIntoPositionViewPosition() {
     }
     function staticGet_tiledLayer() {
-        if (!("StaticTileLayerIntoPositionViewPosition.tiledLayer" in ::jstatic)) {
-            ::jstatic["StaticTileLayerIntoPositionViewPosition.tiledLayer"] <- null;
-            ::jstatic["StaticTileLayerIntoPositionViewPosition.tiledLayer"] <- ::NullLayer.getInstance_0();
+        if (::StaticTileLayerIntoPositionViewPosition.jclinitstate[0] != 3) {
+            ::jclinit(::StaticTileLayerIntoPositionViewPosition);
+            if (!("StaticTileLayerIntoPositionViewPosition.tiledLayer" in ::jstatic)) {
+                ::jstatic["StaticTileLayerIntoPositionViewPosition.tiledLayer"] <- null;
+                ::jstatic["StaticTileLayerIntoPositionViewPosition.tiledLayer"] <- ::NullLayer.getInstance_0();
+            }
         }
         return ::jstatic["StaticTileLayerIntoPositionViewPosition.tiledLayer"];
     }
     function staticSet_tiledLayer(value) {
+        if (::StaticTileLayerIntoPositionViewPosition.jclinitstate[0] != 3) ::jclinit(::StaticTileLayerIntoPositionViewPosition);
         ::jstatic["StaticTileLayerIntoPositionViewPosition.tiledLayer"] <- value;
         return value;
     };
     function staticGet_layer() {
-        if (!("StaticTileLayerIntoPositionViewPosition.layer" in ::jstatic)) {
-            ::jstatic["StaticTileLayerIntoPositionViewPosition.layer"] <- null;
-            ::jstatic["StaticTileLayerIntoPositionViewPosition.layer"] <- ::AllBinaryLayer.staticGet_NULL_ALLBINARY_LAYER();
+        if (::StaticTileLayerIntoPositionViewPosition.jclinitstate[0] != 3) {
+            ::jclinit(::StaticTileLayerIntoPositionViewPosition);
+            if (!("StaticTileLayerIntoPositionViewPosition.layer" in ::jstatic)) {
+                ::jstatic["StaticTileLayerIntoPositionViewPosition.layer"] <- null;
+                ::jstatic["StaticTileLayerIntoPositionViewPosition.layer"] <- ::AllBinaryLayer.staticGet_NULL_ALLBINARY_LAYER();
+            }
         }
         return ::jstatic["StaticTileLayerIntoPositionViewPosition.layer"];
     }
     function staticSet_layer(value) {
+        if (::StaticTileLayerIntoPositionViewPosition.jclinitstate[0] != 3) ::jclinit(::StaticTileLayerIntoPositionViewPosition);
         ::jstatic["StaticTileLayerIntoPositionViewPosition.layer"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StaticTileLayerIntoPositionViewPosition, ["tiledLayer", "layer"]);
+    }
     
 
     function jinit_StaticTileLayerIntoPositionViewPosition_0() {
+        if (::StaticTileLayerIntoPositionViewPosition.jclinitstate[0] != 3) ::jclinit(::StaticTileLayerIntoPositionViewPosition);
         ::ViewPosition.jinit_ViewPosition_3.call(this, 0, 0, 0);
         this.initFields_StaticTileLayerIntoPositionViewPosition();
         return this;
@@ -69,6 +83,7 @@
     
 
     function setTiledLayer_1(tiledLayer) {
+        if (::StaticTileLayerIntoPositionViewPosition.jclinitstate[0] != 3) ::jclinit(::StaticTileLayerIntoPositionViewPosition);
         ::StaticTileLayerIntoPositionViewPosition.staticSet_tiledLayer(tiledLayer);
     }
 }

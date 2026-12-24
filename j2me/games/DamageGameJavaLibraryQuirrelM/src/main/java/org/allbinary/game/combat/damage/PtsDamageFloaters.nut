@@ -19,6 +19,7 @@
     static jclassname = "PtsDamageFloaters";
     static jpackage = "org.allbinary.game.combat.damage";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PtsDamageFloaters"];
     basicSetColorUtil = null;
     layerInterface = null;
     lastDamage = null;
@@ -39,19 +40,28 @@
         this.myRandomFactory = ::MyRandomFactory.getInstance_0();
     }
     function staticGet_basicColorArrayIndexer() {
-        if (!("PtsDamageFloaters.basicColorArrayIndexer" in ::jstatic)) {
-            ::jstatic["PtsDamageFloaters.basicColorArrayIndexer"] <- null;
-            ::jstatic["PtsDamageFloaters.basicColorArrayIndexer"] <- ::BasicColorArrayIndexer().jinit_BasicColorArrayIndexer_1([::BasicColorFactory.getInstance_0().WHITE, ::BasicColorFactory.getInstance_0().RED, ::BasicColorFactory.getInstance_0().YELLOW, ::BasicColorFactory.getInstance_0().BLUE]);
+        if (::PtsDamageFloaters.jclinitstate[0] != 3) {
+            ::jclinit(::PtsDamageFloaters);
+            if (!("PtsDamageFloaters.basicColorArrayIndexer" in ::jstatic)) {
+                ::jstatic["PtsDamageFloaters.basicColorArrayIndexer"] <- null;
+                ::jstatic["PtsDamageFloaters.basicColorArrayIndexer"] <- ::BasicColorArrayIndexer().jinit_BasicColorArrayIndexer_1([::BasicColorFactory.getInstance_0().WHITE, ::BasicColorFactory.getInstance_0().RED, ::BasicColorFactory.getInstance_0().YELLOW, ::BasicColorFactory.getInstance_0().BLUE]);
+            }
         }
         return ::jstatic["PtsDamageFloaters.basicColorArrayIndexer"];
     }
     function staticSet_basicColorArrayIndexer(value) {
+        if (::PtsDamageFloaters.jclinitstate[0] != 3) ::jclinit(::PtsDamageFloaters);
         ::jstatic["PtsDamageFloaters.basicColorArrayIndexer"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PtsDamageFloaters, ["basicColorArrayIndexer"]);
+    }
     
 
     function jinit_PtsDamageFloaters_1(layerInterface) {
+        if (::PtsDamageFloaters.jclinitstate[0] != 3) ::jclinit(::PtsDamageFloaters);
         ::DamageFloaters.jinit_DamageFloaters_0.call(this);
         this.initFields_PtsDamageFloaters();
         this.primitiveLongUtil = ::PrimitiveLongUtil.createPowerOfTen_1(100000);

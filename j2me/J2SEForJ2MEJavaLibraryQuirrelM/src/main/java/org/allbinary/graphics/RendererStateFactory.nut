@@ -19,6 +19,7 @@
     static jclassname = "RendererStateFactory";
     static jpackage = "org.allbinary.graphics";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RendererStateFactory"];
     loaded = false;
     surfaceChanged = false;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_RendererStateFactory_0() {
+        if (::RendererStateFactory.jclinitstate[0] != 3) ::jclinit(::RendererStateFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RendererStateFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("RendererStateFactory.instance" in ::jstatic)) {
-            ::jstatic["RendererStateFactory.instance"] <- null;
-            ::jstatic["RendererStateFactory.instance"] <- ::RendererStateFactory().jinit_RendererStateFactory_0();
+        if (::RendererStateFactory.jclinitstate[0] != 3) {
+            ::jclinit(::RendererStateFactory);
+            if (!("RendererStateFactory.instance" in ::jstatic)) {
+                ::jstatic["RendererStateFactory.instance"] <- null;
+                ::jstatic["RendererStateFactory.instance"] <- ::RendererStateFactory().jinit_RendererStateFactory_0();
+            }
         }
         return ::jstatic["RendererStateFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::RendererStateFactory.jclinitstate[0] != 3) ::jclinit(::RendererStateFactory);
         ::jstatic["RendererStateFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RendererStateFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

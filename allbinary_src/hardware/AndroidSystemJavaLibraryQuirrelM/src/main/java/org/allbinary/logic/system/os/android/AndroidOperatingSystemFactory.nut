@@ -19,6 +19,7 @@
     static jclassname = "AndroidOperatingSystemFactory";
     static jpackage = "org.allbinary.logic.system.os.android";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AndroidOperatingSystemFactory"];
     logUtil = null;
     tsUtil = null;
 
@@ -27,16 +28,24 @@
         this.tsUtil = ::TsUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("AndroidOperatingSystemFactory.instance" in ::jstatic)) {
-            ::jstatic["AndroidOperatingSystemFactory.instance"] <- null;
-            ::jstatic["AndroidOperatingSystemFactory.instance"] <- ::AndroidOperatingSystemFactory().jinit_AndroidOperatingSystemFactory_0();
+        if (::AndroidOperatingSystemFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AndroidOperatingSystemFactory);
+            if (!("AndroidOperatingSystemFactory.instance" in ::jstatic)) {
+                ::jstatic["AndroidOperatingSystemFactory.instance"] <- null;
+                ::jstatic["AndroidOperatingSystemFactory.instance"] <- ::AndroidOperatingSystemFactory().jinit_AndroidOperatingSystemFactory_0();
+            }
         }
         return ::jstatic["AndroidOperatingSystemFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AndroidOperatingSystemFactory.jclinitstate[0] != 3) ::jclinit(::AndroidOperatingSystemFactory);
         ::jstatic["AndroidOperatingSystemFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AndroidOperatingSystemFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_AndroidOperatingSystemFactory_0() {
+        if (::AndroidOperatingSystemFactory.jclinitstate[0] != 3) ::jclinit(::AndroidOperatingSystemFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AndroidOperatingSystemFactory();
         return this;

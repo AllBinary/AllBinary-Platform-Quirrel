@@ -19,6 +19,7 @@
     static jclassname = "CircularIndexUtil";
     static jpackage = "org.allbinary.util";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CircularIndexUtil"];
     index = 0;
     lastIndex = 0;
     size = 0;
@@ -29,19 +30,28 @@
         this.size = 0;
     }
     function staticGet_NULL_CIRCULAR_INDEX_UTIL() {
-        if (!("CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL" in ::jstatic)) {
-            ::jstatic["CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL"] <- null;
-            ::jstatic["CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL"] <- ::CircularIndexUtil().jinit_CircularIndexUtil_2(0, 0);
+        if (::CircularIndexUtil.jclinitstate[0] != 3) {
+            ::jclinit(::CircularIndexUtil);
+            if (!("CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL" in ::jstatic)) {
+                ::jstatic["CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL"] <- null;
+                ::jstatic["CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL"] <- ::CircularIndexUtil().jinit_CircularIndexUtil_2(0, 0);
+            }
         }
         return ::jstatic["CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL"];
     }
     function staticSet_NULL_CIRCULAR_INDEX_UTIL(value) {
+        if (::CircularIndexUtil.jclinitstate[0] != 3) ::jclinit(::CircularIndexUtil);
         ::jstatic["CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CircularIndexUtil, ["NULL_CIRCULAR_INDEX_UTIL"]);
+    }
     
 
     function jinit_CircularIndexUtil_2(index, size) {
+        if (::CircularIndexUtil.jclinitstate[0] != 3) ::jclinit(::CircularIndexUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CircularIndexUtil();
         this.setSize_1(size);
@@ -84,11 +94,13 @@
     
 
     function createInstance_1(max) {
+        if (::CircularIndexUtil.jclinitstate[0] != 3) ::jclinit(::CircularIndexUtil);
         return ::CircularIndexUtil().jinit_CircularIndexUtil_2(0, max);
     }
     
 
     function createInstanceAt_2(index, max) {
+        if (::CircularIndexUtil.jclinitstate[0] != 3) ::jclinit(::CircularIndexUtil);
         return ::CircularIndexUtil().jinit_CircularIndexUtil_2(index, max);
     }
     

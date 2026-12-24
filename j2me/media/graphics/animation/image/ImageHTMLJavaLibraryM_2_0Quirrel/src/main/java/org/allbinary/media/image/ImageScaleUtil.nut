@@ -19,22 +19,31 @@
     static jclassname = "ImageScaleUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageScaleUtil"];
     playnUtil = null;
 
     function initFields_ImageScaleUtil() {
         this.playnUtil = ::HTMLPlaynUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("ImageScaleUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageScaleUtil.instance"] <- null;
-            ::jstatic["ImageScaleUtil.instance"] <- ::ImageScaleUtil().jinit_ImageScaleUtil_0();
+        if (::ImageScaleUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImageScaleUtil);
+            if (!("ImageScaleUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageScaleUtil.instance"] <- null;
+                ::jstatic["ImageScaleUtil.instance"] <- ::ImageScaleUtil().jinit_ImageScaleUtil_0();
+            }
         }
         return ::jstatic["ImageScaleUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageScaleUtil.jclinitstate[0] != 3) ::jclinit(::ImageScaleUtil);
         ::jstatic["ImageScaleUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageScaleUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_ImageScaleUtil_0() {
+        if (::ImageScaleUtil.jclinitstate[0] != 3) ::jclinit(::ImageScaleUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageScaleUtil();
         return this;

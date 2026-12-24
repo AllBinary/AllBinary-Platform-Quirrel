@@ -19,26 +19,36 @@
     static jclassname = "NullVehicleLayer";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " VehicleLayerInterface ";
+    static jclinitstate = [0, "NullVehicleLayer"];
 
     function initFields_NullVehicleLayer() {
     }
 
     function jinit_NullVehicleLayer_0() {
+        if (::NullVehicleLayer.jclinitstate[0] != 3) ::jclinit(::NullVehicleLayer);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullVehicleLayer();
         return this;
     }
     function staticGet_NULL_VEHICLE_LAYER() {
-        if (!("NullVehicleLayer.NULL_VEHICLE_LAYER" in ::jstatic)) {
-            ::jstatic["NullVehicleLayer.NULL_VEHICLE_LAYER"] <- null;
-            ::jstatic["NullVehicleLayer.NULL_VEHICLE_LAYER"] <- ::NullVehicleLayer().jinit_NullVehicleLayer_0();
+        if (::NullVehicleLayer.jclinitstate[0] != 3) {
+            ::jclinit(::NullVehicleLayer);
+            if (!("NullVehicleLayer.NULL_VEHICLE_LAYER" in ::jstatic)) {
+                ::jstatic["NullVehicleLayer.NULL_VEHICLE_LAYER"] <- null;
+                ::jstatic["NullVehicleLayer.NULL_VEHICLE_LAYER"] <- ::NullVehicleLayer().jinit_NullVehicleLayer_0();
+            }
         }
         return ::jstatic["NullVehicleLayer.NULL_VEHICLE_LAYER"];
     }
     function staticSet_NULL_VEHICLE_LAYER(value) {
+        if (::NullVehicleLayer.jclinitstate[0] != 3) ::jclinit(::NullVehicleLayer);
         ::jstatic["NullVehicleLayer.NULL_VEHICLE_LAYER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullVehicleLayer, ["NULL_VEHICLE_LAYER"]);
+    }
     
 
     function getName_0() {

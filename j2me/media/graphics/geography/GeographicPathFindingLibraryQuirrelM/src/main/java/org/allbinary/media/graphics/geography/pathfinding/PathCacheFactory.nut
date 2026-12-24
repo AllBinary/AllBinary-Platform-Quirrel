@@ -19,6 +19,7 @@
     static jclassname = "PathCacheFactory";
     static jpackage = "org.allbinary.media.graphics.geography.pathfinding";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PathCacheFactory"];
     basicArrayListUtil = null;
     hashtable = null;
 
@@ -27,19 +28,28 @@
         this.hashtable = ::StdUtil.getInstance_0().createHashtable_0();
     }
     function staticGet_pathFactory() {
-        if (!("PathCacheFactory.pathFactory" in ::jstatic)) {
-            ::jstatic["PathCacheFactory.pathFactory"] <- null;
-            ::jstatic["PathCacheFactory.pathFactory"] <- ::PathCacheFactory().jinit_PathCacheFactory_0();
+        if (::PathCacheFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PathCacheFactory);
+            if (!("PathCacheFactory.pathFactory" in ::jstatic)) {
+                ::jstatic["PathCacheFactory.pathFactory"] <- null;
+                ::jstatic["PathCacheFactory.pathFactory"] <- ::PathCacheFactory().jinit_PathCacheFactory_0();
+            }
         }
         return ::jstatic["PathCacheFactory.pathFactory"];
     }
     function staticSet_pathFactory(value) {
+        if (::PathCacheFactory.jclinitstate[0] != 3) ::jclinit(::PathCacheFactory);
         ::jstatic["PathCacheFactory.pathFactory"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PathCacheFactory, ["pathFactory"]);
+    }
     
 
     function jinit_PathCacheFactory_0() {
+        if (::PathCacheFactory.jclinitstate[0] != 3) ::jclinit(::PathCacheFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PathCacheFactory();
         return this;

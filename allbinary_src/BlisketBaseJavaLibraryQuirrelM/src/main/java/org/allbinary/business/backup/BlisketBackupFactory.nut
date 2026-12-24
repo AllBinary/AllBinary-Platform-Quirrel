@@ -19,6 +19,7 @@
     static jclassname = "BlisketBackupFactory";
     static jpackage = "org.allbinary.business.backup";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BlisketBackupFactory"];
     logUtil = null;
     stringUtil = null;
     commonStrings = null;
@@ -32,21 +33,30 @@
     }
 
     function jinit_BlisketBackupFactory_0() {
+        if (::BlisketBackupFactory.jclinitstate[0] != 3) ::jclinit(::BlisketBackupFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BlisketBackupFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("BlisketBackupFactory.instance" in ::jstatic)) {
-            ::jstatic["BlisketBackupFactory.instance"] <- null;
-            ::jstatic["BlisketBackupFactory.instance"] <- ::BlisketBackupFactory().jinit_BlisketBackupFactory_0();
+        if (::BlisketBackupFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BlisketBackupFactory);
+            if (!("BlisketBackupFactory.instance" in ::jstatic)) {
+                ::jstatic["BlisketBackupFactory.instance"] <- null;
+                ::jstatic["BlisketBackupFactory.instance"] <- ::BlisketBackupFactory().jinit_BlisketBackupFactory_0();
+            }
         }
         return ::jstatic["BlisketBackupFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BlisketBackupFactory.jclinitstate[0] != 3) ::jclinit(::BlisketBackupFactory);
         ::jstatic["BlisketBackupFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BlisketBackupFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

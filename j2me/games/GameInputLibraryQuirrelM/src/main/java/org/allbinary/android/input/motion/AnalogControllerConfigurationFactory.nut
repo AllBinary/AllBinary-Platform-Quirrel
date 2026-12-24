@@ -19,6 +19,7 @@
     static jclassname = "AnalogControllerConfigurationFactory";
     static jpackage = "org.allbinary.android.input.motion";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AnalogControllerConfigurationFactory"];
     SCALE_FACTOR = 0;
     SCALE_VALUE = 0;
     available = false;
@@ -31,16 +32,24 @@
         this.analogControllerConfigurationEvent = ::AnalogControllerConfigurationEvent().jinit_AnalogControllerConfigurationEvent_1(this);
     }
     function staticGet_instance() {
-        if (!("AnalogControllerConfigurationFactory.instance" in ::jstatic)) {
-            ::jstatic["AnalogControllerConfigurationFactory.instance"] <- null;
-            ::jstatic["AnalogControllerConfigurationFactory.instance"] <- ::AnalogControllerConfigurationFactory().jinit_AnalogControllerConfigurationFactory_0();
+        if (::AnalogControllerConfigurationFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AnalogControllerConfigurationFactory);
+            if (!("AnalogControllerConfigurationFactory.instance" in ::jstatic)) {
+                ::jstatic["AnalogControllerConfigurationFactory.instance"] <- null;
+                ::jstatic["AnalogControllerConfigurationFactory.instance"] <- ::AnalogControllerConfigurationFactory().jinit_AnalogControllerConfigurationFactory_0();
+            }
         }
         return ::jstatic["AnalogControllerConfigurationFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AnalogControllerConfigurationFactory.jclinitstate[0] != 3) ::jclinit(::AnalogControllerConfigurationFactory);
         ::jstatic["AnalogControllerConfigurationFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AnalogControllerConfigurationFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_AnalogControllerConfigurationFactory_0() {
+        if (::AnalogControllerConfigurationFactory.jclinitstate[0] != 3) ::jclinit(::AnalogControllerConfigurationFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AnalogControllerConfigurationFactory();
         return this;

@@ -19,23 +19,33 @@
     static jclassname = "NullSpecialAnimationFactory";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface ";
+    static jclinitstate = [0, "NullSpecialAnimationFactory"];
 
     function initFields_NullSpecialAnimationFactory() {
     }
     function staticGet_NULL_SPECIAL_ANIMATION_FACTORY() {
-        if (!("NullSpecialAnimationFactory.NULL_SPECIAL_ANIMATION_FACTORY" in ::jstatic)) {
-            ::jstatic["NullSpecialAnimationFactory.NULL_SPECIAL_ANIMATION_FACTORY"] <- null;
-            ::jstatic["NullSpecialAnimationFactory.NULL_SPECIAL_ANIMATION_FACTORY"] <- ::NullSpecialAnimationFactory().jinit_NullSpecialAnimationFactory_0();
+        if (::NullSpecialAnimationFactory.jclinitstate[0] != 3) {
+            ::jclinit(::NullSpecialAnimationFactory);
+            if (!("NullSpecialAnimationFactory.NULL_SPECIAL_ANIMATION_FACTORY" in ::jstatic)) {
+                ::jstatic["NullSpecialAnimationFactory.NULL_SPECIAL_ANIMATION_FACTORY"] <- null;
+                ::jstatic["NullSpecialAnimationFactory.NULL_SPECIAL_ANIMATION_FACTORY"] <- ::NullSpecialAnimationFactory().jinit_NullSpecialAnimationFactory_0();
+            }
         }
         return ::jstatic["NullSpecialAnimationFactory.NULL_SPECIAL_ANIMATION_FACTORY"];
     }
     function staticSet_NULL_SPECIAL_ANIMATION_FACTORY(value) {
+        if (::NullSpecialAnimationFactory.jclinitstate[0] != 3) ::jclinit(::NullSpecialAnimationFactory);
         ::jstatic["NullSpecialAnimationFactory.NULL_SPECIAL_ANIMATION_FACTORY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullSpecialAnimationFactory, ["NULL_SPECIAL_ANIMATION_FACTORY"]);
+    }
     
 
     function jinit_NullSpecialAnimationFactory_0() {
+        if (::NullSpecialAnimationFactory.jclinitstate[0] != 3) ::jclinit(::NullSpecialAnimationFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullSpecialAnimationFactory();
         return this;

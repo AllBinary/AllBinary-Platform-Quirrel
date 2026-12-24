@@ -19,26 +19,36 @@
     static jclassname = "NullReader";
     static jpackage = "org.allbinary.logic.io";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullReader"];
 
     function initFields_NullReader() {
     }
 
     function jinit_NullReader_0() {
+        if (::NullReader.jclinitstate[0] != 3) ::jclinit(::NullReader);
         ::Reader.jinit_Reader_0.call(this);
         this.initFields_NullReader();
         return this;
     }
     function staticGet_NULL_READER() {
-        if (!("NullReader.NULL_READER" in ::jstatic)) {
-            ::jstatic["NullReader.NULL_READER"] <- null;
-            ::jstatic["NullReader.NULL_READER"] <- ::NullReader().jinit_NullReader_0();
+        if (::NullReader.jclinitstate[0] != 3) {
+            ::jclinit(::NullReader);
+            if (!("NullReader.NULL_READER" in ::jstatic)) {
+                ::jstatic["NullReader.NULL_READER"] <- null;
+                ::jstatic["NullReader.NULL_READER"] <- ::NullReader().jinit_NullReader_0();
+            }
         }
         return ::jstatic["NullReader.NULL_READER"];
     }
     function staticSet_NULL_READER(value) {
+        if (::NullReader.jclinitstate[0] != 3) ::jclinit(::NullReader);
         ::jstatic["NullReader.NULL_READER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullReader, ["NULL_READER"]);
+    }
     
 
     function read_0() {

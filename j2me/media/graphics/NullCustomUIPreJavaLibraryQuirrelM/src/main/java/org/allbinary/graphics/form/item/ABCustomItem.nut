@@ -5,23 +5,33 @@
     static jclassname = "ABCustomItem";
     static jpackage = "org.allbinary.graphics.form.item";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ABCustomItem"];
 
     function initFields_ABCustomItem() {
     }
     function staticGet_NULL_CUSTOM_ITEM() {
-        if (!("ABCustomItem.NULL_CUSTOM_ITEM" in ::jstatic)) {
-            ::jstatic["ABCustomItem.NULL_CUSTOM_ITEM"] <- null;
-            ::jstatic["ABCustomItem.NULL_CUSTOM_ITEM"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::ABCustomItem.jclinitstate[0] != 3) {
+            ::jclinit(::ABCustomItem);
+            if (!("ABCustomItem.NULL_CUSTOM_ITEM" in ::jstatic)) {
+                ::jstatic["ABCustomItem.NULL_CUSTOM_ITEM"] <- null;
+                ::jstatic["ABCustomItem.NULL_CUSTOM_ITEM"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["ABCustomItem.NULL_CUSTOM_ITEM"];
     }
     function staticSet_NULL_CUSTOM_ITEM(value) {
+        if (::ABCustomItem.jclinitstate[0] != 3) ::jclinit(::ABCustomItem);
         ::jstatic["ABCustomItem.NULL_CUSTOM_ITEM"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ABCustomItem, ["NULL_CUSTOM_ITEM"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::ABCustomItem.jclinitstate[0] != 3) ::jclinit(::ABCustomItem);
         if ((::ABCustomItem.staticGet_NULL_CUSTOM_ITEM() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::ABCustomItem.staticSet_NULL_CUSTOM_ITEM(::ABCustomItem().jinit_ABCustomItem_3(::StringUtil.getInstance_0().EMPTY_STRING, ::BasicColorFactory.getInstance_0().BLACK, ::BasicColorFactory.getInstance_0().WHITE));
         }
@@ -30,6 +40,7 @@
     
 
     function jinit_ABCustomItem_3(label, backgroundBasicColor, foregroundBasicColor) {
+        if (::ABCustomItem.jclinitstate[0] != 3) ::jclinit(::ABCustomItem);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ABCustomItem();
         return this;

@@ -19,6 +19,7 @@
     static jclassname = "LayerDistanceUtil";
     static jpackage = "org.allbinary.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerDistanceUtil"];
     mathUtil = null;
 
     function initFields_LayerDistanceUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_LayerDistanceUtil_0() {
+        if (::LayerDistanceUtil.jclinitstate[0] != 3) ::jclinit(::LayerDistanceUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LayerDistanceUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("LayerDistanceUtil.instance" in ::jstatic)) {
-            ::jstatic["LayerDistanceUtil.instance"] <- null;
-            ::jstatic["LayerDistanceUtil.instance"] <- ::LayerDistanceUtil().jinit_LayerDistanceUtil_0();
+        if (::LayerDistanceUtil.jclinitstate[0] != 3) {
+            ::jclinit(::LayerDistanceUtil);
+            if (!("LayerDistanceUtil.instance" in ::jstatic)) {
+                ::jstatic["LayerDistanceUtil.instance"] <- null;
+                ::jstatic["LayerDistanceUtil.instance"] <- ::LayerDistanceUtil().jinit_LayerDistanceUtil_0();
+            }
         }
         return ::jstatic["LayerDistanceUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LayerDistanceUtil.jclinitstate[0] != 3) ::jclinit(::LayerDistanceUtil);
         ::jstatic["LayerDistanceUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LayerDistanceUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

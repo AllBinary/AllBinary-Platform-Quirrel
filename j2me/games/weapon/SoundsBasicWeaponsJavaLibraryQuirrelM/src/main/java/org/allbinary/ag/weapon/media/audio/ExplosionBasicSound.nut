@@ -19,23 +19,33 @@
     static jclassname = "ExplosionBasicSound";
     static jpackage = "org.allbinary.ag.weapon.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ExplosionBasicSound"];
 
     function initFields_ExplosionBasicSound() {
     }
     function staticGet_soundInterface() {
-        if (!("ExplosionBasicSound.soundInterface" in ::jstatic)) {
-            ::jstatic["ExplosionBasicSound.soundInterface"] <- null;
-            ::jstatic["ExplosionBasicSound.soundInterface"] <- ::ExplosionBasicSound().jinit_ExplosionBasicSound_0();
+        if (::ExplosionBasicSound.jclinitstate[0] != 3) {
+            ::jclinit(::ExplosionBasicSound);
+            if (!("ExplosionBasicSound.soundInterface" in ::jstatic)) {
+                ::jstatic["ExplosionBasicSound.soundInterface"] <- null;
+                ::jstatic["ExplosionBasicSound.soundInterface"] <- ::ExplosionBasicSound().jinit_ExplosionBasicSound_0();
+            }
         }
         return ::jstatic["ExplosionBasicSound.soundInterface"];
     }
     function staticSet_soundInterface(value) {
+        if (::ExplosionBasicSound.jclinitstate[0] != 3) ::jclinit(::ExplosionBasicSound);
         ::jstatic["ExplosionBasicSound.soundInterface"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ExplosionBasicSound, ["soundInterface"]);
+    }
     
 
     function jinit_ExplosionBasicSound_0() {
+        if (::ExplosionBasicSound.jclinitstate[0] != 3) ::jclinit(::ExplosionBasicSound);
         ::CompositeSound.jinit_CompositeSound_1.call(this, "resource:/wav/explosion.wav");
         this.initFields_ExplosionBasicSound();
         return this;

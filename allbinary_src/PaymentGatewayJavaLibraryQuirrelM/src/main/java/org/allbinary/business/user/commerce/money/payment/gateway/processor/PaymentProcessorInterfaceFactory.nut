@@ -19,22 +19,31 @@
     static jclassname = "PaymentProcessorInterfaceFactory";
     static jpackage = "org.allbinary.business.user.commerce.money.payment.gateway.processor";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PaymentProcessorInterfaceFactory"];
     logUtil = null;
 
     function initFields_PaymentProcessorInterfaceFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("PaymentProcessorInterfaceFactory.instance" in ::jstatic)) {
-            ::jstatic["PaymentProcessorInterfaceFactory.instance"] <- null;
-            ::jstatic["PaymentProcessorInterfaceFactory.instance"] <- ::PaymentProcessorInterfaceFactory().jinit_PaymentProcessorInterfaceFactory_0();
+        if (::PaymentProcessorInterfaceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PaymentProcessorInterfaceFactory);
+            if (!("PaymentProcessorInterfaceFactory.instance" in ::jstatic)) {
+                ::jstatic["PaymentProcessorInterfaceFactory.instance"] <- null;
+                ::jstatic["PaymentProcessorInterfaceFactory.instance"] <- ::PaymentProcessorInterfaceFactory().jinit_PaymentProcessorInterfaceFactory_0();
+            }
         }
         return ::jstatic["PaymentProcessorInterfaceFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PaymentProcessorInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::PaymentProcessorInterfaceFactory);
         ::jstatic["PaymentProcessorInterfaceFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PaymentProcessorInterfaceFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_PaymentProcessorInterfaceFactory_0() {
+        if (::PaymentProcessorInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::PaymentProcessorInterfaceFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PaymentProcessorInterfaceFactory();
         return this;

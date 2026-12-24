@@ -19,6 +19,7 @@
     static jclassname = "ThreadFactoryUtil";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ThreadFactoryUtil"];
     logUtil = null;
 
     function initFields_ThreadFactoryUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_ThreadFactoryUtil_0() {
+        if (::ThreadFactoryUtil.jclinitstate[0] != 3) ::jclinit(::ThreadFactoryUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ThreadFactoryUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ThreadFactoryUtil.instance" in ::jstatic)) {
-            ::jstatic["ThreadFactoryUtil.instance"] <- null;
-            ::jstatic["ThreadFactoryUtil.instance"] <- ::ThreadFactoryUtil().jinit_ThreadFactoryUtil_0();
+        if (::ThreadFactoryUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ThreadFactoryUtil);
+            if (!("ThreadFactoryUtil.instance" in ::jstatic)) {
+                ::jstatic["ThreadFactoryUtil.instance"] <- null;
+                ::jstatic["ThreadFactoryUtil.instance"] <- ::ThreadFactoryUtil().jinit_ThreadFactoryUtil_0();
+            }
         }
         return ::jstatic["ThreadFactoryUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ThreadFactoryUtil.jclinitstate[0] != 3) ::jclinit(::ThreadFactoryUtil);
         ::jstatic["ThreadFactoryUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ThreadFactoryUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

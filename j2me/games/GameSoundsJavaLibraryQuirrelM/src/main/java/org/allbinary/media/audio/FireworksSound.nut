@@ -20,23 +20,33 @@
     static jclassname = "FireworksSound";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FireworksSound"];
 
     function initFields_FireworksSound() {
     }
     function staticGet_soundInterface() {
-        if (!("FireworksSound.soundInterface" in ::jstatic)) {
-            ::jstatic["FireworksSound.soundInterface"] <- null;
-            ::jstatic["FireworksSound.soundInterface"] <- ::FireworksSound().jinit_FireworksSound_0();
+        if (::FireworksSound.jclinitstate[0] != 3) {
+            ::jclinit(::FireworksSound);
+            if (!("FireworksSound.soundInterface" in ::jstatic)) {
+                ::jstatic["FireworksSound.soundInterface"] <- null;
+                ::jstatic["FireworksSound.soundInterface"] <- ::FireworksSound().jinit_FireworksSound_0();
+            }
         }
         return ::jstatic["FireworksSound.soundInterface"];
     }
     function staticSet_soundInterface(value) {
+        if (::FireworksSound.jclinitstate[0] != 3) ::jclinit(::FireworksSound);
         ::jstatic["FireworksSound.soundInterface"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FireworksSound, ["soundInterface"]);
+    }
     
 
     function jinit_FireworksSound_0() {
+        if (::FireworksSound.jclinitstate[0] != 3) ::jclinit(::FireworksSound);
         ::CompositeSound.jinit_CompositeSound_1.call(this, "resource:/wav/fireworks.wav");
         this.initFields_FireworksSound();
         return this;

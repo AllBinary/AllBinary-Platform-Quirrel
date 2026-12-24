@@ -19,25 +19,28 @@
     static jclassname = "ColorCacheFactory";
     static jpackage = "org.allbinary.graphics.color";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ColorCacheFactory"];
 
     function initFields_ColorCacheFactory() {
     }
     function staticGet_cacheInterface() {
-        ::jclinit(::ColorCacheFactory);
-        if (!("ColorCacheFactory.cacheInterface" in ::jstatic)) {
-            ::jstatic["ColorCacheFactory.cacheInterface"] <- null;
-            ::jstatic["ColorCacheFactory.cacheInterface"] <- null;
+        if (::ColorCacheFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ColorCacheFactory);
+            if (!("ColorCacheFactory.cacheInterface" in ::jstatic)) {
+                ::jstatic["ColorCacheFactory.cacheInterface"] <- null;
+                ::jstatic["ColorCacheFactory.cacheInterface"] <- null;
+            }
         }
         return ::jstatic["ColorCacheFactory.cacheInterface"];
     }
     function staticSet_cacheInterface(value) {
-        ::jclinit(::ColorCacheFactory);
+        if (::ColorCacheFactory.jclinitstate[0] != 3) ::jclinit(::ColorCacheFactory);
         ::jstatic["ColorCacheFactory.cacheInterface"] <- value;
         return value;
     };
-    
 
     function jstaticinit() {
+        ::jstaticfields(::ColorCacheFactory, ["cacheInterface"]);
         {
         local logUtil = ::LogUtil.getInstance_0();
         local commonStrings = ::CommonStrings.getInstance_0();
@@ -58,8 +61,10 @@
         }
     }
     
+    
 
     function jinit_ColorCacheFactory_0() {
+        if (::ColorCacheFactory.jclinitstate[0] != 3) ::jclinit(::ColorCacheFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ColorCacheFactory();
         return this;

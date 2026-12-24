@@ -19,26 +19,36 @@
     static jclassname = "NullEmulatorView";
     static jpackage = "org.allbinary.view";
     static jinterfaces = " EmulatorViewInterface ";
+    static jclinitstate = [0, "NullEmulatorView"];
 
     function initFields_NullEmulatorView() {
     }
 
     function jinit_NullEmulatorView_0() {
+        if (::NullEmulatorView.jclinitstate[0] != 3) ::jclinit(::NullEmulatorView);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullEmulatorView();
         return this;
     }
     function staticGet_NULL_EMULATOR_VIEW() {
-        if (!("NullEmulatorView.NULL_EMULATOR_VIEW" in ::jstatic)) {
-            ::jstatic["NullEmulatorView.NULL_EMULATOR_VIEW"] <- null;
-            ::jstatic["NullEmulatorView.NULL_EMULATOR_VIEW"] <- ::NullEmulatorView().jinit_NullEmulatorView_0();
+        if (::NullEmulatorView.jclinitstate[0] != 3) {
+            ::jclinit(::NullEmulatorView);
+            if (!("NullEmulatorView.NULL_EMULATOR_VIEW" in ::jstatic)) {
+                ::jstatic["NullEmulatorView.NULL_EMULATOR_VIEW"] <- null;
+                ::jstatic["NullEmulatorView.NULL_EMULATOR_VIEW"] <- ::NullEmulatorView().jinit_NullEmulatorView_0();
+            }
         }
         return ::jstatic["NullEmulatorView.NULL_EMULATOR_VIEW"];
     }
     function staticSet_NULL_EMULATOR_VIEW(value) {
+        if (::NullEmulatorView.jclinitstate[0] != 3) ::jclinit(::NullEmulatorView);
         ::jstatic["NullEmulatorView.NULL_EMULATOR_VIEW"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullEmulatorView, ["NULL_EMULATOR_VIEW"]);
+    }
     
 
     function setMidlet_1(midlet) {

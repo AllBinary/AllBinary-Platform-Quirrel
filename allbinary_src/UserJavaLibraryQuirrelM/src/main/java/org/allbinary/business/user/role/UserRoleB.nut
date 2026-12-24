@@ -19,23 +19,33 @@
     static jclassname = "UserRoleB";
     static jpackage = "org.allbinary.business.user.role";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UserRoleB"];
 
     function initFields_UserRoleB() {
     }
     function staticGet_roleVector() {
-        if (!("UserRoleB.roleVector" in ::jstatic)) {
-            ::jstatic["UserRoleB.roleVector"] <- null;
-            ::jstatic["UserRoleB.roleVector"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+        if (::UserRoleB.jclinitstate[0] != 3) {
+            ::jclinit(::UserRoleB);
+            if (!("UserRoleB.roleVector" in ::jstatic)) {
+                ::jstatic["UserRoleB.roleVector"] <- null;
+                ::jstatic["UserRoleB.roleVector"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+            }
         }
         return ::jstatic["UserRoleB.roleVector"];
     }
     function staticSet_roleVector(value) {
+        if (::UserRoleB.jclinitstate[0] != 3) ::jclinit(::UserRoleB);
         ::jstatic["UserRoleB.roleVector"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UserRoleB, ["roleVector"]);
+    }
     
 
     function jinit_UserRoleB_2(aBasicUserRole, aUserFactoryInterface) {
+        if (::UserRoleB.jclinitstate[0] != 3) ::jclinit(::UserRoleB);
         ::UserRole.jinit_UserRole_2.call(this, aBasicUserRole, aUserFactoryInterface);
         this.initFields_UserRoleB();
         ::UserRoleB.staticGet_roleVector().add_1(this);
@@ -44,6 +54,7 @@
     
 
     function getRole_1(role) {
+        if (::UserRoleB.jclinitstate[0] != 3) ::jclinit(::UserRoleB);
         ::UserRoleFactory.getInstance_0();
         if (!::jcall(::StringValidationUtil.getInstance_0(), "isEmpty_1", role)) {
             local roleVector = ::UserRoleB.getAll_0();
@@ -60,6 +71,7 @@
     
 
     function getAll_0() {
+        if (::UserRoleB.jclinitstate[0] != 3) ::jclinit(::UserRoleB);
         ::UserRoleFactory.getInstance_0();
         return ::UserRoleB.staticGet_roleVector();
     }

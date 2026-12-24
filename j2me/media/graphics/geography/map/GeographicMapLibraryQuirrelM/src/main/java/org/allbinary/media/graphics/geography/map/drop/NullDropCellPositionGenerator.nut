@@ -19,26 +19,36 @@
     static jclassname = "NullDropCellPositionGenerator";
     static jpackage = "org.allbinary.media.graphics.geography.map.drop";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullDropCellPositionGenerator"];
 
     function initFields_NullDropCellPositionGenerator() {
     }
 
     function jinit_NullDropCellPositionGenerator_0() {
+        if (::NullDropCellPositionGenerator.jclinitstate[0] != 3) ::jclinit(::NullDropCellPositionGenerator);
         ::BaseDropCellPositionGenerator.jinit_BaseDropCellPositionGenerator_0.call(this);
         this.initFields_NullDropCellPositionGenerator();
         return this;
     }
     function staticGet_instance() {
-        if (!("NullDropCellPositionGenerator.instance" in ::jstatic)) {
-            ::jstatic["NullDropCellPositionGenerator.instance"] <- null;
-            ::jstatic["NullDropCellPositionGenerator.instance"] <- ::NullDropCellPositionGenerator().jinit_NullDropCellPositionGenerator_0();
+        if (::NullDropCellPositionGenerator.jclinitstate[0] != 3) {
+            ::jclinit(::NullDropCellPositionGenerator);
+            if (!("NullDropCellPositionGenerator.instance" in ::jstatic)) {
+                ::jstatic["NullDropCellPositionGenerator.instance"] <- null;
+                ::jstatic["NullDropCellPositionGenerator.instance"] <- ::NullDropCellPositionGenerator().jinit_NullDropCellPositionGenerator_0();
+            }
         }
         return ::jstatic["NullDropCellPositionGenerator.instance"];
     }
     function staticSet_instance(value) {
+        if (::NullDropCellPositionGenerator.jclinitstate[0] != 3) ::jclinit(::NullDropCellPositionGenerator);
         ::jstatic["NullDropCellPositionGenerator.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullDropCellPositionGenerator, ["instance"]);
+    }
     
 
     function getInstance_0() {

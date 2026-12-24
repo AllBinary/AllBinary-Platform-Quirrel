@@ -19,26 +19,36 @@
     static jclassname = "BaseImageLoadingProcessor";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BaseImageLoadingProcessor"];
 
     function initFields_BaseImageLoadingProcessor() {
     }
 
     function jinit_BaseImageLoadingProcessor_0() {
+        if (::BaseImageLoadingProcessor.jclinitstate[0] != 3) ::jclinit(::BaseImageLoadingProcessor);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BaseImageLoadingProcessor();
         return this;
     }
     function staticGet_instance() {
-        if (!("BaseImageLoadingProcessor.instance" in ::jstatic)) {
-            ::jstatic["BaseImageLoadingProcessor.instance"] <- null;
-            ::jstatic["BaseImageLoadingProcessor.instance"] <- ::BaseImageLoadingProcessor().jinit_BaseImageLoadingProcessor_0();
+        if (::BaseImageLoadingProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::BaseImageLoadingProcessor);
+            if (!("BaseImageLoadingProcessor.instance" in ::jstatic)) {
+                ::jstatic["BaseImageLoadingProcessor.instance"] <- null;
+                ::jstatic["BaseImageLoadingProcessor.instance"] <- ::BaseImageLoadingProcessor().jinit_BaseImageLoadingProcessor_0();
+            }
         }
         return ::jstatic["BaseImageLoadingProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::BaseImageLoadingProcessor.jclinitstate[0] != 3) ::jclinit(::BaseImageLoadingProcessor);
         ::jstatic["BaseImageLoadingProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BaseImageLoadingProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {

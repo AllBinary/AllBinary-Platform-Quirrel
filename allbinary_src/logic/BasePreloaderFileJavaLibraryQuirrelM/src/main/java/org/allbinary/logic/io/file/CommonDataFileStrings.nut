@@ -19,6 +19,7 @@
     static jclassname = "CommonDataFileStrings";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CommonDataFileStrings"];
     XML = null;
     _XML = null;
     JSON = null;
@@ -402,21 +403,30 @@
     }
 
     function jinit_CommonDataFileStrings_0() {
+        if (::CommonDataFileStrings.jclinitstate[0] != 3) ::jclinit(::CommonDataFileStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CommonDataFileStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("CommonDataFileStrings.instance" in ::jstatic)) {
-            ::jstatic["CommonDataFileStrings.instance"] <- null;
-            ::jstatic["CommonDataFileStrings.instance"] <- ::CommonDataFileStrings().jinit_CommonDataFileStrings_0();
+        if (::CommonDataFileStrings.jclinitstate[0] != 3) {
+            ::jclinit(::CommonDataFileStrings);
+            if (!("CommonDataFileStrings.instance" in ::jstatic)) {
+                ::jstatic["CommonDataFileStrings.instance"] <- null;
+                ::jstatic["CommonDataFileStrings.instance"] <- ::CommonDataFileStrings().jinit_CommonDataFileStrings_0();
+            }
         }
         return ::jstatic["CommonDataFileStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::CommonDataFileStrings.jclinitstate[0] != 3) ::jclinit(::CommonDataFileStrings);
         ::jstatic["CommonDataFileStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CommonDataFileStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

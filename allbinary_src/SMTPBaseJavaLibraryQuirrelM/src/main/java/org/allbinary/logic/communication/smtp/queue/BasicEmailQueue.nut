@@ -19,36 +19,50 @@
     static jclassname = "BasicEmailQueue";
     static jpackage = "org.allbinary.logic.communication.smtp.queue";
     static jinterfaces = " EmailQueueInterface ";
+    static jclinitstate = [0, "BasicEmailQueue"];
     logUtil = null;
 
     function initFields_BasicEmailQueue() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("BasicEmailQueue.instance" in ::jstatic)) {
-            ::jstatic["BasicEmailQueue.instance"] <- null;
-            ::jstatic["BasicEmailQueue.instance"] <- ::BasicEmailQueue().jinit_BasicEmailQueue_0();
+        if (::BasicEmailQueue.jclinitstate[0] != 3) {
+            ::jclinit(::BasicEmailQueue);
+            if (!("BasicEmailQueue.instance" in ::jstatic)) {
+                ::jstatic["BasicEmailQueue.instance"] <- null;
+                ::jstatic["BasicEmailQueue.instance"] <- ::BasicEmailQueue().jinit_BasicEmailQueue_0();
+            }
         }
         return ::jstatic["BasicEmailQueue.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicEmailQueue.jclinitstate[0] != 3) ::jclinit(::BasicEmailQueue);
         ::jstatic["BasicEmailQueue.instance"] <- value;
         return value;
     };
     function staticGet_basicEmailQueue() {
-        if (!("BasicEmailQueue.basicEmailQueue" in ::jstatic)) {
-            ::jstatic["BasicEmailQueue.basicEmailQueue"] <- null;
-            ::jstatic["BasicEmailQueue.basicEmailQueue"] <- null;
+        if (::BasicEmailQueue.jclinitstate[0] != 3) {
+            ::jclinit(::BasicEmailQueue);
+            if (!("BasicEmailQueue.basicEmailQueue" in ::jstatic)) {
+                ::jstatic["BasicEmailQueue.basicEmailQueue"] <- null;
+                ::jstatic["BasicEmailQueue.basicEmailQueue"] <- null;
+            }
         }
         return ::jstatic["BasicEmailQueue.basicEmailQueue"];
     }
     function staticSet_basicEmailQueue(value) {
+        if (::BasicEmailQueue.jclinitstate[0] != 3) ::jclinit(::BasicEmailQueue);
         ::jstatic["BasicEmailQueue.basicEmailQueue"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicEmailQueue, ["instance", "basicEmailQueue"]);
+    }
     
 
     function jinit_BasicEmailQueue_0() {
+        if (::BasicEmailQueue.jclinitstate[0] != 3) ::jclinit(::BasicEmailQueue);
         ::BasicQueue.jinit_BasicQueue_0.call(this);
         this.initFields_BasicEmailQueue();
         return this;
@@ -56,6 +70,7 @@
     
 
     function getInstance_0() {
+        if (::BasicEmailQueue.jclinitstate[0] != 3) ::jclinit(::BasicEmailQueue);
         if ((::BasicEmailQueue.staticGet_basicEmailQueue() == null)) {
             ::BasicEmailQueue.staticSet_basicEmailQueue(::BasicEmailQueue().jinit_BasicEmailQueue_0());
         }
@@ -71,8 +86,7 @@
     }
     
 
-    function remove_1(emailInterface) {
-        if (emailInterface != null && !::jinstanceof(emailInterface, "EmailInterface")) return ::BasicQueue.remove_1.call(this, emailInterface);
+    function remove_1_jEmailInterface_(emailInterface) {
         this.remove_1(emailInterface);
     }
     
@@ -84,7 +98,7 @@
 
     function post_1(emailInterface) {
         if (this.send_1(emailInterface)) {
-            this.remove_1(emailInterface);
+            this.remove_1_jEmailInterface_(emailInterface);
             this.processAllUnsent_0();
         }
     }
@@ -95,7 +109,7 @@
         for (local index = 0; (index < size); index++) {
             local emailInterface = this.queueVector.get_1(index);
             if (this.send_1(emailInterface)) {
-                this.remove_1(emailInterface);
+                this.remove_1_jEmailInterface_(emailInterface);
                 this.processAllUnsent_0();
             }
         }

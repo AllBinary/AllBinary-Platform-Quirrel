@@ -19,22 +19,31 @@
     static jclassname = "HttpFileUploadUtil";
     static jpackage = "org.allbinary.logic.communication.http.file.upload";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HttpFileUploadUtil"];
     logUtil = null;
 
     function initFields_HttpFileUploadUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("HttpFileUploadUtil.instance" in ::jstatic)) {
-            ::jstatic["HttpFileUploadUtil.instance"] <- null;
-            ::jstatic["HttpFileUploadUtil.instance"] <- ::HttpFileUploadUtil().jinit_HttpFileUploadUtil_0();
+        if (::HttpFileUploadUtil.jclinitstate[0] != 3) {
+            ::jclinit(::HttpFileUploadUtil);
+            if (!("HttpFileUploadUtil.instance" in ::jstatic)) {
+                ::jstatic["HttpFileUploadUtil.instance"] <- null;
+                ::jstatic["HttpFileUploadUtil.instance"] <- ::HttpFileUploadUtil().jinit_HttpFileUploadUtil_0();
+            }
         }
         return ::jstatic["HttpFileUploadUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::HttpFileUploadUtil.jclinitstate[0] != 3) ::jclinit(::HttpFileUploadUtil);
         ::jstatic["HttpFileUploadUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HttpFileUploadUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_HttpFileUploadUtil_0() {
+        if (::HttpFileUploadUtil.jclinitstate[0] != 3) ::jclinit(::HttpFileUploadUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HttpFileUploadUtil();
         return this;
@@ -63,6 +73,7 @@
 
     // jquirrel overload: FileItemStream
     function log_1_jo1(fileItem) {
+        if (::HttpFileUploadUtil.jclinitstate[0] != 3) ::jclinit(::HttpFileUploadUtil);
         local logUtil = ::LogUtil.getInstance_0();
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();
         local commonSeps = ::CommonSeps.getInstance_0();
@@ -87,6 +98,7 @@
 
     // jquirrel overload: FileItem
     function log_1_jo2(fileItem) {
+        if (::HttpFileUploadUtil.jclinitstate[0] != 3) ::jclinit(::HttpFileUploadUtil);
         local logUtil = ::LogUtil.getInstance_0();
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();
         local commonSeps = ::CommonSeps.getInstance_0();

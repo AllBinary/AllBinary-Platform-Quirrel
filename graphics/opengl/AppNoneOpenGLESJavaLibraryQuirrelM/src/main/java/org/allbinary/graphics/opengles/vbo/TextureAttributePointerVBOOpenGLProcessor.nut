@@ -19,20 +19,29 @@
     static jclassname = "TextureAttributePointerVBOOpenGLProcessor";
     static jpackage = "org.allbinary.graphics.opengles.vbo";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TextureAttributePointerVBOOpenGLProcessor"];
 
     function initFields_TextureAttributePointerVBOOpenGLProcessor() {
     }
     function staticGet_instance() {
-        if (!("TextureAttributePointerVBOOpenGLProcessor.instance" in ::jstatic)) {
-            ::jstatic["TextureAttributePointerVBOOpenGLProcessor.instance"] <- null;
-            ::jstatic["TextureAttributePointerVBOOpenGLProcessor.instance"] <- ::TextureAttributePointerVBOOpenGLProcessor().jinit_TextureAttributePointerVBOOpenGLProcessor_0();
+        if (::TextureAttributePointerVBOOpenGLProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::TextureAttributePointerVBOOpenGLProcessor);
+            if (!("TextureAttributePointerVBOOpenGLProcessor.instance" in ::jstatic)) {
+                ::jstatic["TextureAttributePointerVBOOpenGLProcessor.instance"] <- null;
+                ::jstatic["TextureAttributePointerVBOOpenGLProcessor.instance"] <- ::TextureAttributePointerVBOOpenGLProcessor().jinit_TextureAttributePointerVBOOpenGLProcessor_0();
+            }
         }
         return ::jstatic["TextureAttributePointerVBOOpenGLProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::TextureAttributePointerVBOOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::TextureAttributePointerVBOOpenGLProcessor);
         ::jstatic["TextureAttributePointerVBOOpenGLProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TextureAttributePointerVBOOpenGLProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_TextureAttributePointerVBOOpenGLProcessor_0() {
+        if (::TextureAttributePointerVBOOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::TextureAttributePointerVBOOpenGLProcessor);
         ::ObjectThreedOpenGLProcessor.jinit_ObjectThreedOpenGLProcessor_0.call(this);
         this.initFields_TextureAttributePointerVBOOpenGLProcessor();
         return this;

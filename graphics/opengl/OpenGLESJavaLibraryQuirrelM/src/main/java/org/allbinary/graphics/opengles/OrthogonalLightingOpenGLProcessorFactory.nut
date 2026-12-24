@@ -19,6 +19,7 @@
     static jclassname = "OrthogonalLightingOpenGLProcessorFactory";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OrthogonalLightingOpenGLProcessorFactory"];
     sceneLightingOrthogonalModeOpenGLProcessor = null;
     sceneLightsOrthogonalModeOpenGLProcessor = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_OrthogonalLightingOpenGLProcessorFactory_0() {
+        if (::OrthogonalLightingOpenGLProcessorFactory.jclinitstate[0] != 3) ::jclinit(::OrthogonalLightingOpenGLProcessorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OrthogonalLightingOpenGLProcessorFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("OrthogonalLightingOpenGLProcessorFactory.instance" in ::jstatic)) {
-            ::jstatic["OrthogonalLightingOpenGLProcessorFactory.instance"] <- null;
-            ::jstatic["OrthogonalLightingOpenGLProcessorFactory.instance"] <- ::OrthogonalLightingOpenGLProcessorFactory().jinit_OrthogonalLightingOpenGLProcessorFactory_0();
+        if (::OrthogonalLightingOpenGLProcessorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::OrthogonalLightingOpenGLProcessorFactory);
+            if (!("OrthogonalLightingOpenGLProcessorFactory.instance" in ::jstatic)) {
+                ::jstatic["OrthogonalLightingOpenGLProcessorFactory.instance"] <- null;
+                ::jstatic["OrthogonalLightingOpenGLProcessorFactory.instance"] <- ::OrthogonalLightingOpenGLProcessorFactory().jinit_OrthogonalLightingOpenGLProcessorFactory_0();
+            }
         }
         return ::jstatic["OrthogonalLightingOpenGLProcessorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::OrthogonalLightingOpenGLProcessorFactory.jclinitstate[0] != 3) ::jclinit(::OrthogonalLightingOpenGLProcessorFactory);
         ::jstatic["OrthogonalLightingOpenGLProcessorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OrthogonalLightingOpenGLProcessorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

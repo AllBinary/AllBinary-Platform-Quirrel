@@ -19,6 +19,7 @@
     static jclassname = "AbPathData";
     static jpackage = "org.allbinary.logic.io.path";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbPathData"];
     EXTENSION_SEP = null;
     SEPARATORCHAR = 0;
     SEPARATOR = null;
@@ -29,16 +30,24 @@
         this.SEPARATOR = ::CommonSeps.getInstance_0().FORWARD_SLASH;
     }
     function staticGet_instance() {
-        if (!("AbPathData.instance" in ::jstatic)) {
-            ::jstatic["AbPathData.instance"] <- null;
-            ::jstatic["AbPathData.instance"] <- ::AbPathData().jinit_AbPathData_0();
+        if (::AbPathData.jclinitstate[0] != 3) {
+            ::jclinit(::AbPathData);
+            if (!("AbPathData.instance" in ::jstatic)) {
+                ::jstatic["AbPathData.instance"] <- null;
+                ::jstatic["AbPathData.instance"] <- ::AbPathData().jinit_AbPathData_0();
+            }
         }
         return ::jstatic["AbPathData.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbPathData.jclinitstate[0] != 3) ::jclinit(::AbPathData);
         ::jstatic["AbPathData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbPathData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_AbPathData_0() {
+        if (::AbPathData.jclinitstate[0] != 3) ::jclinit(::AbPathData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbPathData();
         return this;

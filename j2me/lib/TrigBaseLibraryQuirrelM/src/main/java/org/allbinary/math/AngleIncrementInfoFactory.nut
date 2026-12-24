@@ -19,6 +19,7 @@
     static jclassname = "AngleIncrementInfoFactory";
     static jpackage = "org.allbinary.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AngleIncrementInfoFactory"];
     angleIncrementInfo = null;
 
     function initFields_AngleIncrementInfoFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_AngleIncrementInfoFactory_0() {
+        if (::AngleIncrementInfoFactory.jclinitstate[0] != 3) ::jclinit(::AngleIncrementInfoFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AngleIncrementInfoFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("AngleIncrementInfoFactory.instance" in ::jstatic)) {
-            ::jstatic["AngleIncrementInfoFactory.instance"] <- null;
-            ::jstatic["AngleIncrementInfoFactory.instance"] <- ::AngleIncrementInfoFactory().jinit_AngleIncrementInfoFactory_0();
+        if (::AngleIncrementInfoFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AngleIncrementInfoFactory);
+            if (!("AngleIncrementInfoFactory.instance" in ::jstatic)) {
+                ::jstatic["AngleIncrementInfoFactory.instance"] <- null;
+                ::jstatic["AngleIncrementInfoFactory.instance"] <- ::AngleIncrementInfoFactory().jinit_AngleIncrementInfoFactory_0();
+            }
         }
         return ::jstatic["AngleIncrementInfoFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AngleIncrementInfoFactory.jclinitstate[0] != 3) ::jclinit(::AngleIncrementInfoFactory);
         ::jstatic["AngleIncrementInfoFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AngleIncrementInfoFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

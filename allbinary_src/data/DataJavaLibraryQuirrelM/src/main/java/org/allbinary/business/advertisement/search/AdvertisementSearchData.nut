@@ -19,6 +19,7 @@
     static jclassname = "AdvertisementSearchData";
     static jpackage = "org.allbinary.business.advertisement.search";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AdvertisementSearchData"];
     TITLE = null;
     PRICE = null;
     RELEVANCY = null;
@@ -31,16 +32,24 @@
         this.POPULARITY = "AFFILIATE_POPULARITY";
     }
     function staticGet_instance() {
-        if (!("AdvertisementSearchData.instance" in ::jstatic)) {
-            ::jstatic["AdvertisementSearchData.instance"] <- null;
-            ::jstatic["AdvertisementSearchData.instance"] <- ::AdvertisementSearchData().jinit_AdvertisementSearchData_0();
+        if (::AdvertisementSearchData.jclinitstate[0] != 3) {
+            ::jclinit(::AdvertisementSearchData);
+            if (!("AdvertisementSearchData.instance" in ::jstatic)) {
+                ::jstatic["AdvertisementSearchData.instance"] <- null;
+                ::jstatic["AdvertisementSearchData.instance"] <- ::AdvertisementSearchData().jinit_AdvertisementSearchData_0();
+            }
         }
         return ::jstatic["AdvertisementSearchData.instance"];
     }
     function staticSet_instance(value) {
+        if (::AdvertisementSearchData.jclinitstate[0] != 3) ::jclinit(::AdvertisementSearchData);
         ::jstatic["AdvertisementSearchData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AdvertisementSearchData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_AdvertisementSearchData_0() {
+        if (::AdvertisementSearchData.jclinitstate[0] != 3) ::jclinit(::AdvertisementSearchData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AdvertisementSearchData();
         return this;

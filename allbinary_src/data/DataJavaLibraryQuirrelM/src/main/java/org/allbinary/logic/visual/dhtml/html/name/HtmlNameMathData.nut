@@ -19,6 +19,7 @@
     static jclassname = "HtmlNameMathData";
     static jpackage = "org.allbinary.logic.visual.dhtml.html.name";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HtmlNameMathData"];
     EQUALS = null;
     PLUS = null;
     MINUS = null;
@@ -33,16 +34,24 @@
         this.MULTIPLY = "_MULTIPLY_";
     }
     function staticGet_instance() {
-        if (!("HtmlNameMathData.instance" in ::jstatic)) {
-            ::jstatic["HtmlNameMathData.instance"] <- null;
-            ::jstatic["HtmlNameMathData.instance"] <- ::HtmlNameMathData().jinit_HtmlNameMathData_0();
+        if (::HtmlNameMathData.jclinitstate[0] != 3) {
+            ::jclinit(::HtmlNameMathData);
+            if (!("HtmlNameMathData.instance" in ::jstatic)) {
+                ::jstatic["HtmlNameMathData.instance"] <- null;
+                ::jstatic["HtmlNameMathData.instance"] <- ::HtmlNameMathData().jinit_HtmlNameMathData_0();
+            }
         }
         return ::jstatic["HtmlNameMathData.instance"];
     }
     function staticSet_instance(value) {
+        if (::HtmlNameMathData.jclinitstate[0] != 3) ::jclinit(::HtmlNameMathData);
         ::jstatic["HtmlNameMathData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HtmlNameMathData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@
     
 
     function jinit_HtmlNameMathData_0() {
+        if (::HtmlNameMathData.jclinitstate[0] != 3) ::jclinit(::HtmlNameMathData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HtmlNameMathData();
         return this;

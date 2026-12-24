@@ -19,26 +19,36 @@
     static jclassname = "WaypointInfoHudPaintableSingleton";
     static jpackage = "org.allbinary.game.layer.waypoint";
     static jinterfaces = " ";
+    static jclinitstate = [0, "WaypointInfoHudPaintableSingleton"];
 
     function initFields_WaypointInfoHudPaintableSingleton() {
     }
 
     function jinit_WaypointInfoHudPaintableSingleton_0() {
+        if (::WaypointInfoHudPaintableSingleton.jclinitstate[0] != 3) ::jclinit(::WaypointInfoHudPaintableSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_WaypointInfoHudPaintableSingleton();
         return this;
     }
     function staticGet_instance() {
-        if (!("WaypointInfoHudPaintableSingleton.instance" in ::jstatic)) {
-            ::jstatic["WaypointInfoHudPaintableSingleton.instance"] <- null;
-            ::jstatic["WaypointInfoHudPaintableSingleton.instance"] <- ::WaypointInfoHudPaintable().jinit_WaypointInfoHudPaintable_0();
+        if (::WaypointInfoHudPaintableSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::WaypointInfoHudPaintableSingleton);
+            if (!("WaypointInfoHudPaintableSingleton.instance" in ::jstatic)) {
+                ::jstatic["WaypointInfoHudPaintableSingleton.instance"] <- null;
+                ::jstatic["WaypointInfoHudPaintableSingleton.instance"] <- ::WaypointInfoHudPaintable().jinit_WaypointInfoHudPaintable_0();
+            }
         }
         return ::jstatic["WaypointInfoHudPaintableSingleton.instance"];
     }
     function staticSet_instance(value) {
+        if (::WaypointInfoHudPaintableSingleton.jclinitstate[0] != 3) ::jclinit(::WaypointInfoHudPaintableSingleton);
         ::jstatic["WaypointInfoHudPaintableSingleton.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::WaypointInfoHudPaintableSingleton, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,26 +19,36 @@
     static jclassname = "NoDebug";
     static jpackage = "org.allbinary.debug";
     static jinterfaces = " DebugInterface ";
+    static jclinitstate = [0, "NoDebug"];
 
     function initFields_NoDebug() {
     }
 
     function jinit_NoDebug_0() {
+        if (::NoDebug.jclinitstate[0] != 3) ::jclinit(::NoDebug);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NoDebug();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("NoDebug.SINGLETON" in ::jstatic)) {
-            ::jstatic["NoDebug.SINGLETON"] <- null;
-            ::jstatic["NoDebug.SINGLETON"] <- ::NoDebug().jinit_NoDebug_0();
+        if (::NoDebug.jclinitstate[0] != 3) {
+            ::jclinit(::NoDebug);
+            if (!("NoDebug.SINGLETON" in ::jstatic)) {
+                ::jstatic["NoDebug.SINGLETON"] <- null;
+                ::jstatic["NoDebug.SINGLETON"] <- ::NoDebug().jinit_NoDebug_0();
+            }
         }
         return ::jstatic["NoDebug.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::NoDebug.jclinitstate[0] != 3) ::jclinit(::NoDebug);
         ::jstatic["NoDebug.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoDebug, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

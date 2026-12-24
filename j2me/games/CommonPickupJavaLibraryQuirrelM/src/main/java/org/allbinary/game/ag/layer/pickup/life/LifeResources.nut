@@ -19,25 +19,35 @@
     static jclassname = "LifeResources";
     static jpackage = "org.allbinary.game.ag.layer.pickup.life";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LifeResources"];
     RESOURCE = null;
 
     function initFields_LifeResources() {
         this.RESOURCE = "life_drop_20_by_20.png";
     }
     function staticGet_SINGLETON() {
-        if (!("LifeResources.SINGLETON" in ::jstatic)) {
-            ::jstatic["LifeResources.SINGLETON"] <- null;
-            ::jstatic["LifeResources.SINGLETON"] <- ::LifeResources().jinit_LifeResources_0();
+        if (::LifeResources.jclinitstate[0] != 3) {
+            ::jclinit(::LifeResources);
+            if (!("LifeResources.SINGLETON" in ::jstatic)) {
+                ::jstatic["LifeResources.SINGLETON"] <- null;
+                ::jstatic["LifeResources.SINGLETON"] <- ::LifeResources().jinit_LifeResources_0();
+            }
         }
         return ::jstatic["LifeResources.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::LifeResources.jclinitstate[0] != 3) ::jclinit(::LifeResources);
         ::jstatic["LifeResources.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LifeResources, ["SINGLETON"]);
+    }
     
 
     function jinit_LifeResources_0() {
+        if (::LifeResources.jclinitstate[0] != 3) ::jclinit(::LifeResources);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LifeResources();
         return this;

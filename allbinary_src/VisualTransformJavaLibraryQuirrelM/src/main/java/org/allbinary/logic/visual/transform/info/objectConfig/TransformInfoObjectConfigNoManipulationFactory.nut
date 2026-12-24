@@ -19,22 +19,31 @@
     static jclassname = "TransformInfoObjectConfigNoManipulationFactory";
     static jpackage = "org.allbinary.logic.visual.transform.info.objectConfig";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TransformInfoObjectConfigNoManipulationFactory"];
     logUtil = null;
 
     function initFields_TransformInfoObjectConfigNoManipulationFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("TransformInfoObjectConfigNoManipulationFactory.instance" in ::jstatic)) {
-            ::jstatic["TransformInfoObjectConfigNoManipulationFactory.instance"] <- null;
-            ::jstatic["TransformInfoObjectConfigNoManipulationFactory.instance"] <- ::TransformInfoObjectConfigNoManipulationFactory().jinit_TransformInfoObjectConfigNoManipulationFactory_0();
+        if (::TransformInfoObjectConfigNoManipulationFactory.jclinitstate[0] != 3) {
+            ::jclinit(::TransformInfoObjectConfigNoManipulationFactory);
+            if (!("TransformInfoObjectConfigNoManipulationFactory.instance" in ::jstatic)) {
+                ::jstatic["TransformInfoObjectConfigNoManipulationFactory.instance"] <- null;
+                ::jstatic["TransformInfoObjectConfigNoManipulationFactory.instance"] <- ::TransformInfoObjectConfigNoManipulationFactory().jinit_TransformInfoObjectConfigNoManipulationFactory_0();
+            }
         }
         return ::jstatic["TransformInfoObjectConfigNoManipulationFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TransformInfoObjectConfigNoManipulationFactory.jclinitstate[0] != 3) ::jclinit(::TransformInfoObjectConfigNoManipulationFactory);
         ::jstatic["TransformInfoObjectConfigNoManipulationFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TransformInfoObjectConfigNoManipulationFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_TransformInfoObjectConfigNoManipulationFactory_0() {
+        if (::TransformInfoObjectConfigNoManipulationFactory.jclinitstate[0] != 3) ::jclinit(::TransformInfoObjectConfigNoManipulationFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformInfoObjectConfigNoManipulationFactory();
         return this;

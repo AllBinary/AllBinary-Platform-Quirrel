@@ -19,6 +19,7 @@
     static jclassname = "RTSLayerHudPaintable";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " UpdateMyFontInterface ";
+    static jclinitstate = [0, "RTSLayerHudPaintable"];
     weaponProperties = null;
     rtsLayer = null;
     costY = 0;
@@ -33,16 +34,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("RTSLayerHudPaintable.instance" in ::jstatic)) {
-            ::jstatic["RTSLayerHudPaintable.instance"] <- null;
-            ::jstatic["RTSLayerHudPaintable.instance"] <- ::RTSLayerHudPaintable().jinit_RTSLayerHudPaintable_0();
+        if (::RTSLayerHudPaintable.jclinitstate[0] != 3) {
+            ::jclinit(::RTSLayerHudPaintable);
+            if (!("RTSLayerHudPaintable.instance" in ::jstatic)) {
+                ::jstatic["RTSLayerHudPaintable.instance"] <- null;
+                ::jstatic["RTSLayerHudPaintable.instance"] <- ::RTSLayerHudPaintable().jinit_RTSLayerHudPaintable_0();
+            }
         }
         return ::jstatic["RTSLayerHudPaintable.instance"];
     }
     function staticSet_instance(value) {
+        if (::RTSLayerHudPaintable.jclinitstate[0] != 3) ::jclinit(::RTSLayerHudPaintable);
         ::jstatic["RTSLayerHudPaintable.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RTSLayerHudPaintable, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@
     
 
     function jinit_RTSLayerHudPaintable_0() {
+        if (::RTSLayerHudPaintable.jclinitstate[0] != 3) ::jclinit(::RTSLayerHudPaintable);
         ::SelectionHudPaintable.jinit_SelectionHudPaintable_0.call(this);
         this.initFields_RTSLayerHudPaintable();
         return this;

@@ -5,6 +5,7 @@
     static jclassname = "CacheTypeFactory";
     static jpackage = "org.allbinary.logic.util.cache";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CacheTypeFactory"];
     NO_CACHE = null;
     CACHE = null;
     SET = null;
@@ -18,21 +19,30 @@
     }
 
     function jinit_CacheTypeFactory_0() {
+        if (::CacheTypeFactory.jclinitstate[0] != 3) ::jclinit(::CacheTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CacheTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("CacheTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["CacheTypeFactory.instance"] <- null;
-            ::jstatic["CacheTypeFactory.instance"] <- ::CacheTypeFactory().jinit_CacheTypeFactory_0();
+        if (::CacheTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CacheTypeFactory);
+            if (!("CacheTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["CacheTypeFactory.instance"] <- null;
+                ::jstatic["CacheTypeFactory.instance"] <- ::CacheTypeFactory().jinit_CacheTypeFactory_0();
+            }
         }
         return ::jstatic["CacheTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::CacheTypeFactory.jclinitstate[0] != 3) ::jclinit(::CacheTypeFactory);
         ::jstatic["CacheTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CacheTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

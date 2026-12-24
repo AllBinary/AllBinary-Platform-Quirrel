@@ -81,7 +81,7 @@
         local list = ::BasicArrayListD().jinit_BasicArrayListD_0();
         list.add_1(commonFileStrings.JAVA);
         local filePath = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java";
-        local result = ::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor().jinit_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_1(list).visit_1(::AbFile.createAbFileFromRawPath_1(filePath));
+        local result = ::junbox(::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor().jinit_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_1(list).visit_1(::AbFile.createAbFileFromRawPath_1(filePath)));
         ::System.staticGet_out().println_1(((filePath + " is Tracked: ") + ::jstr(result)));
     }
 }

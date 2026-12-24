@@ -19,26 +19,36 @@
     static jclassname = "DecalAnimationInterfaceFactory";
     static jpackage = "org.allbinary.game.layer.unit";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DecalAnimationInterfaceFactory"];
 
     function initFields_DecalAnimationInterfaceFactory() {
     }
 
     function jinit_DecalAnimationInterfaceFactory_0() {
+        if (::DecalAnimationInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::DecalAnimationInterfaceFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DecalAnimationInterfaceFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("DecalAnimationInterfaceFactory.instance" in ::jstatic)) {
-            ::jstatic["DecalAnimationInterfaceFactory.instance"] <- null;
-            ::jstatic["DecalAnimationInterfaceFactory.instance"] <- ::DecalAnimationInterfaceFactory().jinit_DecalAnimationInterfaceFactory_0();
+        if (::DecalAnimationInterfaceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::DecalAnimationInterfaceFactory);
+            if (!("DecalAnimationInterfaceFactory.instance" in ::jstatic)) {
+                ::jstatic["DecalAnimationInterfaceFactory.instance"] <- null;
+                ::jstatic["DecalAnimationInterfaceFactory.instance"] <- ::DecalAnimationInterfaceFactory().jinit_DecalAnimationInterfaceFactory_0();
+            }
         }
         return ::jstatic["DecalAnimationInterfaceFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::DecalAnimationInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::DecalAnimationInterfaceFactory);
         ::jstatic["DecalAnimationInterfaceFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DecalAnimationInterfaceFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

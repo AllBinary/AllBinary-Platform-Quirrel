@@ -19,6 +19,7 @@
     static jclassname = "CompleteMotionGestureInputToGameMotionGestureInput";
     static jpackage = "org.allbinary.input.motion";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CompleteMotionGestureInputToGameMotionGestureInput"];
     logUtil = null;
 
     function initFields_CompleteMotionGestureInputToGameMotionGestureInput() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_CompleteMotionGestureInputToGameMotionGestureInput_0() {
+        if (::CompleteMotionGestureInputToGameMotionGestureInput.jclinitstate[0] != 3) ::jclinit(::CompleteMotionGestureInputToGameMotionGestureInput);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CompleteMotionGestureInputToGameMotionGestureInput();
         return this;
     }
     function staticGet_instance() {
-        if (!("CompleteMotionGestureInputToGameMotionGestureInput.instance" in ::jstatic)) {
-            ::jstatic["CompleteMotionGestureInputToGameMotionGestureInput.instance"] <- null;
-            ::jstatic["CompleteMotionGestureInputToGameMotionGestureInput.instance"] <- ::CompleteMotionGestureInputToGameMotionGestureInput().jinit_CompleteMotionGestureInputToGameMotionGestureInput_0();
+        if (::CompleteMotionGestureInputToGameMotionGestureInput.jclinitstate[0] != 3) {
+            ::jclinit(::CompleteMotionGestureInputToGameMotionGestureInput);
+            if (!("CompleteMotionGestureInputToGameMotionGestureInput.instance" in ::jstatic)) {
+                ::jstatic["CompleteMotionGestureInputToGameMotionGestureInput.instance"] <- null;
+                ::jstatic["CompleteMotionGestureInputToGameMotionGestureInput.instance"] <- ::CompleteMotionGestureInputToGameMotionGestureInput().jinit_CompleteMotionGestureInputToGameMotionGestureInput_0();
+            }
         }
         return ::jstatic["CompleteMotionGestureInputToGameMotionGestureInput.instance"];
     }
     function staticSet_instance(value) {
+        if (::CompleteMotionGestureInputToGameMotionGestureInput.jclinitstate[0] != 3) ::jclinit(::CompleteMotionGestureInputToGameMotionGestureInput);
         ::jstatic["CompleteMotionGestureInputToGameMotionGestureInput.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CompleteMotionGestureInputToGameMotionGestureInput, ["instance"]);
+    }
     
 
     function getInstance_0() {

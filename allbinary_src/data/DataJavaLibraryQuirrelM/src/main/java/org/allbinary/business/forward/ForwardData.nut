@@ -19,6 +19,7 @@
     static jclassname = "ForwardData";
     static jpackage = "org.allbinary.business.forward";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ForwardData"];
     PAGE = null;
     NAME = null;
     VALUE = null;
@@ -29,19 +30,28 @@
         this.VALUE = "FORWARD_VALUE";
     }
     function staticGet_instance() {
-        if (!("ForwardData.instance" in ::jstatic)) {
-            ::jstatic["ForwardData.instance"] <- null;
-            ::jstatic["ForwardData.instance"] <- ::ForwardData().jinit_ForwardData_0();
+        if (::ForwardData.jclinitstate[0] != 3) {
+            ::jclinit(::ForwardData);
+            if (!("ForwardData.instance" in ::jstatic)) {
+                ::jstatic["ForwardData.instance"] <- null;
+                ::jstatic["ForwardData.instance"] <- ::ForwardData().jinit_ForwardData_0();
+            }
         }
         return ::jstatic["ForwardData.instance"];
     }
     function staticSet_instance(value) {
+        if (::ForwardData.jclinitstate[0] != 3) ::jclinit(::ForwardData);
         ::jstatic["ForwardData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ForwardData, ["instance"]);
+    }
     
 
     function jinit_ForwardData_0() {
+        if (::ForwardData.jclinitstate[0] != 3) ::jclinit(::ForwardData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ForwardData();
         return this;

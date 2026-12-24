@@ -19,25 +19,35 @@
     static jclassname = "OutputTypeData";
     static jpackage = "org.allbinary.logic.io";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OutputTypeData"];
     NAME = null;
 
     function initFields_OutputTypeData() {
         this.NAME = "OUTPUT_TYPE_NAME";
     }
     function staticGet_instance() {
-        if (!("OutputTypeData.instance" in ::jstatic)) {
-            ::jstatic["OutputTypeData.instance"] <- null;
-            ::jstatic["OutputTypeData.instance"] <- ::OutputTypeData().jinit_OutputTypeData_0();
+        if (::OutputTypeData.jclinitstate[0] != 3) {
+            ::jclinit(::OutputTypeData);
+            if (!("OutputTypeData.instance" in ::jstatic)) {
+                ::jstatic["OutputTypeData.instance"] <- null;
+                ::jstatic["OutputTypeData.instance"] <- ::OutputTypeData().jinit_OutputTypeData_0();
+            }
         }
         return ::jstatic["OutputTypeData.instance"];
     }
     function staticSet_instance(value) {
+        if (::OutputTypeData.jclinitstate[0] != 3) ::jclinit(::OutputTypeData);
         ::jstatic["OutputTypeData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OutputTypeData, ["instance"]);
+    }
     
 
     function jinit_OutputTypeData_0() {
+        if (::OutputTypeData.jclinitstate[0] != 3) ::jclinit(::OutputTypeData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OutputTypeData();
         return this;

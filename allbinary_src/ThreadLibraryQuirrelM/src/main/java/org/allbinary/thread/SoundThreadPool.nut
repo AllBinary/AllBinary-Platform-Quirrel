@@ -19,26 +19,36 @@
     static jclassname = "SoundThreadPool";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SoundThreadPool"];
 
     function initFields_SoundThreadPool() {
     }
 
     function jinit_SoundThreadPool_0() {
+        if (::SoundThreadPool.jclinitstate[0] != 3) ::jclinit(::SoundThreadPool);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SoundThreadPool();
         return this;
     }
     function staticGet_instance() {
-        if (!("SoundThreadPool.instance" in ::jstatic)) {
-            ::jstatic["SoundThreadPool.instance"] <- null;
-            ::jstatic["SoundThreadPool.instance"] <- ::ThreadPool().jinit_ThreadPool_3("Sound", 1, ::ThreadPool.staticGet_NORMAL_PRIORITY());
+        if (::SoundThreadPool.jclinitstate[0] != 3) {
+            ::jclinit(::SoundThreadPool);
+            if (!("SoundThreadPool.instance" in ::jstatic)) {
+                ::jstatic["SoundThreadPool.instance"] <- null;
+                ::jstatic["SoundThreadPool.instance"] <- ::ThreadPool().jinit_ThreadPool_3("Sound", 1, ::ThreadPool.staticGet_NORMAL_PRIORITY());
+            }
         }
         return ::jstatic["SoundThreadPool.instance"];
     }
     function staticSet_instance(value) {
+        if (::SoundThreadPool.jclinitstate[0] != 3) ::jclinit(::SoundThreadPool);
         ::jstatic["SoundThreadPool.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SoundThreadPool, ["instance"]);
+    }
     
 
     function getInstance_0() {

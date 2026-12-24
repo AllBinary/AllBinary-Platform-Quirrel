@@ -19,6 +19,7 @@
     static jclassname = "PaymentTransactionKeysFactory";
     static jpackage = "org.allbinary.business.user.commerce.money.payment.gateway.transaction";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PaymentTransactionKeysFactory"];
     TRXTYPE = null;
     TENDER = null;
     ACCT = null;
@@ -186,21 +187,30 @@
     }
 
     function jinit_PaymentTransactionKeysFactory_0() {
+        if (::PaymentTransactionKeysFactory.jclinitstate[0] != 3) ::jclinit(::PaymentTransactionKeysFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PaymentTransactionKeysFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("PaymentTransactionKeysFactory.instance" in ::jstatic)) {
-            ::jstatic["PaymentTransactionKeysFactory.instance"] <- null;
-            ::jstatic["PaymentTransactionKeysFactory.instance"] <- ::PaymentTransactionKeysFactory().jinit_PaymentTransactionKeysFactory_0();
+        if (::PaymentTransactionKeysFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PaymentTransactionKeysFactory);
+            if (!("PaymentTransactionKeysFactory.instance" in ::jstatic)) {
+                ::jstatic["PaymentTransactionKeysFactory.instance"] <- null;
+                ::jstatic["PaymentTransactionKeysFactory.instance"] <- ::PaymentTransactionKeysFactory().jinit_PaymentTransactionKeysFactory_0();
+            }
         }
         return ::jstatic["PaymentTransactionKeysFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PaymentTransactionKeysFactory.jclinitstate[0] != 3) ::jclinit(::PaymentTransactionKeysFactory);
         ::jstatic["PaymentTransactionKeysFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PaymentTransactionKeysFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

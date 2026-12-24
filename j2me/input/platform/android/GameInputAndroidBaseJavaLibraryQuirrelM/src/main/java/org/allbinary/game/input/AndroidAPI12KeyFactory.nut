@@ -5,23 +5,33 @@
     static jclassname = "AndroidAPI12KeyFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AndroidAPI12KeyFactory"];
 
     function initFields_AndroidAPI12KeyFactory() {
     }
     function staticGet_instance12() {
-        if (!("AndroidAPI12KeyFactory.instance12" in ::jstatic)) {
-            ::jstatic["AndroidAPI12KeyFactory.instance12"] <- null;
-            ::jstatic["AndroidAPI12KeyFactory.instance12"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::AndroidAPI12KeyFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AndroidAPI12KeyFactory);
+            if (!("AndroidAPI12KeyFactory.instance12" in ::jstatic)) {
+                ::jstatic["AndroidAPI12KeyFactory.instance12"] <- null;
+                ::jstatic["AndroidAPI12KeyFactory.instance12"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["AndroidAPI12KeyFactory.instance12"];
     }
     function staticSet_instance12(value) {
+        if (::AndroidAPI12KeyFactory.jclinitstate[0] != 3) ::jclinit(::AndroidAPI12KeyFactory);
         ::jstatic["AndroidAPI12KeyFactory.instance12"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AndroidAPI12KeyFactory, ["instance12"]);
+    }
     
 
     function getAPI12Instance_0() {
+        if (::AndroidAPI12KeyFactory.jclinitstate[0] != 3) ::jclinit(::AndroidAPI12KeyFactory);
         if ((::AndroidAPI12KeyFactory.staticGet_instance12() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::AndroidAPI12KeyFactory.staticSet_instance12(::AndroidAPI12KeyFactory().jinit_AndroidAPI12KeyFactory_0());
         }
@@ -30,6 +40,7 @@
     
 
     function jinit_AndroidAPI12KeyFactory_0() {
+        if (::AndroidAPI12KeyFactory.jclinitstate[0] != 3) ::jclinit(::AndroidAPI12KeyFactory);
         ::AndroidAPI9KeyFactory.jinit_AndroidAPI9KeyFactory_0.call(this);
         this.initFields_AndroidAPI12KeyFactory();
         this.KEYCODE_BUTTON_1 = ::AndroidGameKey().jinit_AndroidGameKey_2(::KeyEvent.staticGet_KEYCODE_BUTTON_1(), "BUTTON 1");

@@ -19,22 +19,31 @@
     static jclassname = "TransformsGeneratorUtil";
     static jpackage = "org.allbinary.logic.visual.transform.generator";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TransformsGeneratorUtil"];
     logUtil = null;
 
     function initFields_TransformsGeneratorUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("TransformsGeneratorUtil.instance" in ::jstatic)) {
-            ::jstatic["TransformsGeneratorUtil.instance"] <- null;
-            ::jstatic["TransformsGeneratorUtil.instance"] <- ::TransformsGeneratorUtil().jinit_TransformsGeneratorUtil_0();
+        if (::TransformsGeneratorUtil.jclinitstate[0] != 3) {
+            ::jclinit(::TransformsGeneratorUtil);
+            if (!("TransformsGeneratorUtil.instance" in ::jstatic)) {
+                ::jstatic["TransformsGeneratorUtil.instance"] <- null;
+                ::jstatic["TransformsGeneratorUtil.instance"] <- ::TransformsGeneratorUtil().jinit_TransformsGeneratorUtil_0();
+            }
         }
         return ::jstatic["TransformsGeneratorUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::TransformsGeneratorUtil.jclinitstate[0] != 3) ::jclinit(::TransformsGeneratorUtil);
         ::jstatic["TransformsGeneratorUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TransformsGeneratorUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_TransformsGeneratorUtil_0() {
+        if (::TransformsGeneratorUtil.jclinitstate[0] != 3) ::jclinit(::TransformsGeneratorUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformsGeneratorUtil();
         return this;

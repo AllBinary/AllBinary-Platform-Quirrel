@@ -19,20 +19,29 @@
     static jclassname = "PathGenerator";
     static jpackage = "org.allbinary.media.graphics.geography.pathfinding";
     static jinterfaces = " PathGeneratorInterface ";
+    static jclinitstate = [0, "PathGenerator"];
 
     function initFields_PathGenerator() {
     }
     function staticGet_SINGLETON() {
-        if (!("PathGenerator.SINGLETON" in ::jstatic)) {
-            ::jstatic["PathGenerator.SINGLETON"] <- null;
-            ::jstatic["PathGenerator.SINGLETON"] <- ::PathGenerator().jinit_PathGenerator_0();
+        if (::PathGenerator.jclinitstate[0] != 3) {
+            ::jclinit(::PathGenerator);
+            if (!("PathGenerator.SINGLETON" in ::jstatic)) {
+                ::jstatic["PathGenerator.SINGLETON"] <- null;
+                ::jstatic["PathGenerator.SINGLETON"] <- ::PathGenerator().jinit_PathGenerator_0();
+            }
         }
         return ::jstatic["PathGenerator.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::PathGenerator.jclinitstate[0] != 3) ::jclinit(::PathGenerator);
         ::jstatic["PathGenerator.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PathGenerator, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_PathGenerator_0() {
+        if (::PathGenerator.jclinitstate[0] != 3) ::jclinit(::PathGenerator);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PathGenerator();
         return this;

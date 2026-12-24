@@ -19,6 +19,7 @@
     static jclassname = "CustomItemUtil";
     static jpackage = "org.allbinary.graphics.form.item";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CustomItemUtil"];
     CUSTOM_ITEM_ARRAY = null;
 
     function initFields_CustomItemUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_CustomItemUtil_0() {
+        if (::CustomItemUtil.jclinitstate[0] != 3) ::jclinit(::CustomItemUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CustomItemUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("CustomItemUtil.instance" in ::jstatic)) {
-            ::jstatic["CustomItemUtil.instance"] <- null;
-            ::jstatic["CustomItemUtil.instance"] <- ::CustomItemUtil().jinit_CustomItemUtil_0();
+        if (::CustomItemUtil.jclinitstate[0] != 3) {
+            ::jclinit(::CustomItemUtil);
+            if (!("CustomItemUtil.instance" in ::jstatic)) {
+                ::jstatic["CustomItemUtil.instance"] <- null;
+                ::jstatic["CustomItemUtil.instance"] <- ::CustomItemUtil().jinit_CustomItemUtil_0();
+            }
         }
         return ::jstatic["CustomItemUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::CustomItemUtil.jclinitstate[0] != 3) ::jclinit(::CustomItemUtil);
         ::jstatic["CustomItemUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CustomItemUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

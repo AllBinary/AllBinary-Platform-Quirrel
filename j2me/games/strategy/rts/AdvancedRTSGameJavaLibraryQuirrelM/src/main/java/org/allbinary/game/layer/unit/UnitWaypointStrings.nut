@@ -19,6 +19,7 @@
     static jclassname = "UnitWaypointStrings";
     static jpackage = "org.allbinary.game.layer.unit";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UnitWaypointStrings"];
     PATHING = null;
     WANDERING = null;
     THINKING = null;
@@ -60,21 +61,30 @@
     }
 
     function jinit_UnitWaypointStrings_0() {
+        if (::UnitWaypointStrings.jclinitstate[0] != 3) ::jclinit(::UnitWaypointStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_UnitWaypointStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("UnitWaypointStrings.instance" in ::jstatic)) {
-            ::jstatic["UnitWaypointStrings.instance"] <- null;
-            ::jstatic["UnitWaypointStrings.instance"] <- ::UnitWaypointStrings().jinit_UnitWaypointStrings_0();
+        if (::UnitWaypointStrings.jclinitstate[0] != 3) {
+            ::jclinit(::UnitWaypointStrings);
+            if (!("UnitWaypointStrings.instance" in ::jstatic)) {
+                ::jstatic["UnitWaypointStrings.instance"] <- null;
+                ::jstatic["UnitWaypointStrings.instance"] <- ::UnitWaypointStrings().jinit_UnitWaypointStrings_0();
+            }
         }
         return ::jstatic["UnitWaypointStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::UnitWaypointStrings.jclinitstate[0] != 3) ::jclinit(::UnitWaypointStrings);
         ::jstatic["UnitWaypointStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UnitWaypointStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

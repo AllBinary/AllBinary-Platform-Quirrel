@@ -19,6 +19,7 @@
     static jclassname = "GenericProfiles";
     static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile";
     static jinterfaces = " DomNodeInterface DomDocumentMappingInterface ";
+    static jclinitstate = [0, "GenericProfiles"];
     logUtil = null;
     hashMap = null;
     profilesDefaultListModelHelper = null;
@@ -31,41 +32,52 @@
         ;
     }
     function staticGet_DEFAULT_PROFILES_PATH() {
-        if (!("GenericProfiles.DEFAULT_PROFILES_PATH" in ::jstatic)) {
-            ::jstatic["GenericProfiles.DEFAULT_PROFILES_PATH"] <- null;
-            ::jstatic["GenericProfiles.DEFAULT_PROFILES_PATH"] <- "./modules/configs/profiles/";
-        }
+        if (!("GenericProfiles.DEFAULT_PROFILES_PATH" in ::jstatic)) ::jstatic["GenericProfiles.DEFAULT_PROFILES_PATH"] <- "./modules/configs/profiles/";
         return ::jstatic["GenericProfiles.DEFAULT_PROFILES_PATH"];
     }
     function staticSet_DEFAULT_PROFILES_PATH(value) {
+        if (::GenericProfiles.jclinitstate[0] != 3) ::jclinit(::GenericProfiles);
         ::jstatic["GenericProfiles.DEFAULT_PROFILES_PATH"] <- value;
         return value;
     };
     function staticGet_DEFAULT_PROFILE_ACTIONS_PATH() {
-        if (!("GenericProfiles.DEFAULT_PROFILE_ACTIONS_PATH" in ::jstatic)) {
-            ::jstatic["GenericProfiles.DEFAULT_PROFILE_ACTIONS_PATH"] <- null;
-            ::jstatic["GenericProfiles.DEFAULT_PROFILE_ACTIONS_PATH"] <- (::GenericProfiles.staticGet_DEFAULT_PROFILES_PATH() + "actions/");
+        if (::GenericProfiles.jclinitstate[0] != 3) {
+            ::jclinit(::GenericProfiles);
+            if (!("GenericProfiles.DEFAULT_PROFILE_ACTIONS_PATH" in ::jstatic)) {
+                ::jstatic["GenericProfiles.DEFAULT_PROFILE_ACTIONS_PATH"] <- null;
+                ::jstatic["GenericProfiles.DEFAULT_PROFILE_ACTIONS_PATH"] <- (::GenericProfiles.staticGet_DEFAULT_PROFILES_PATH() + "actions/");
+            }
         }
         return ::jstatic["GenericProfiles.DEFAULT_PROFILE_ACTIONS_PATH"];
     }
     function staticSet_DEFAULT_PROFILE_ACTIONS_PATH(value) {
+        if (::GenericProfiles.jclinitstate[0] != 3) ::jclinit(::GenericProfiles);
         ::jstatic["GenericProfiles.DEFAULT_PROFILE_ACTIONS_PATH"] <- value;
         return value;
     };
     function staticGet_DEFAULT_FILE() {
-        if (!("GenericProfiles.DEFAULT_FILE" in ::jstatic)) {
-            ::jstatic["GenericProfiles.DEFAULT_FILE"] <- null;
-            ::jstatic["GenericProfiles.DEFAULT_FILE"] <- (::GenericProfiles.staticGet_DEFAULT_PROFILES_PATH() + "profiles.xml");
+        if (::GenericProfiles.jclinitstate[0] != 3) {
+            ::jclinit(::GenericProfiles);
+            if (!("GenericProfiles.DEFAULT_FILE" in ::jstatic)) {
+                ::jstatic["GenericProfiles.DEFAULT_FILE"] <- null;
+                ::jstatic["GenericProfiles.DEFAULT_FILE"] <- (::GenericProfiles.staticGet_DEFAULT_PROFILES_PATH() + "profiles.xml");
+            }
         }
         return ::jstatic["GenericProfiles.DEFAULT_FILE"];
     }
     function staticSet_DEFAULT_FILE(value) {
+        if (::GenericProfiles.jclinitstate[0] != 3) ::jclinit(::GenericProfiles);
         ::jstatic["GenericProfiles.DEFAULT_FILE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GenericProfiles, ["DEFAULT_PROFILES_PATH", "DEFAULT_PROFILE_ACTIONS_PATH", "DEFAULT_FILE"]);
+    }
     
 
     function jinit_GenericProfiles_1(fileName) {
+        if (::GenericProfiles.jclinitstate[0] != 3) ::jclinit(::GenericProfiles);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GenericProfiles();
         this.fileName = fileName;

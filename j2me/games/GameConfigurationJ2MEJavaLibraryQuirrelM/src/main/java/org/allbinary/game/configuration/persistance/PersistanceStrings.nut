@@ -19,6 +19,7 @@
     static jclassname = "PersistanceStrings";
     static jpackage = "org.allbinary.game.configuration.persistance";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PersistanceStrings"];
     SAVING = null;
     NUMBER_OF_RECORDS = null;
     LOADING_ID = null;
@@ -46,21 +47,30 @@
     }
 
     function jinit_PersistanceStrings_0() {
+        if (::PersistanceStrings.jclinitstate[0] != 3) ::jclinit(::PersistanceStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PersistanceStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("PersistanceStrings.instance" in ::jstatic)) {
-            ::jstatic["PersistanceStrings.instance"] <- null;
-            ::jstatic["PersistanceStrings.instance"] <- ::PersistanceStrings().jinit_PersistanceStrings_0();
+        if (::PersistanceStrings.jclinitstate[0] != 3) {
+            ::jclinit(::PersistanceStrings);
+            if (!("PersistanceStrings.instance" in ::jstatic)) {
+                ::jstatic["PersistanceStrings.instance"] <- null;
+                ::jstatic["PersistanceStrings.instance"] <- ::PersistanceStrings().jinit_PersistanceStrings_0();
+            }
         }
         return ::jstatic["PersistanceStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::PersistanceStrings.jclinitstate[0] != 3) ::jclinit(::PersistanceStrings);
         ::jstatic["PersistanceStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PersistanceStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

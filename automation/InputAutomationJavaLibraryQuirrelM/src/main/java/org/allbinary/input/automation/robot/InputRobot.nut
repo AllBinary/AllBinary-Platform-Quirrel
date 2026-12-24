@@ -65,7 +65,7 @@
 
     function mouseMoveToTarget_3(rectangle, x, y) {
         local point = ::PointHelper.getCenterPoint_1(rectangle);
-        this.robot.mouseMove_2((point.x + x), (point.y + y));
+        this.robot.mouseMove_2(::jint(point.x + x), ::jint(point.y + y));
         local message = ::jcall(::StringMaker().jinit_StringMaker_0().append_1("Moved Mouse To: x: ").appendint_1(point.x).append_1(" y: ").appendint_1(point.y).append_1(" in the middle of: ").append_1(::jcall(::StringUtil.getInstance_0(), "toString_1", rectangle)), "toString_0");
         this.logUtil.putF_3(message, this, "moveMouseToTarget");
     }

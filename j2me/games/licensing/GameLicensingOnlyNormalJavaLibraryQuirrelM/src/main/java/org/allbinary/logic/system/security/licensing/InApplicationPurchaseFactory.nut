@@ -11,20 +11,29 @@
     static jclassname = "InApplicationPurchaseFactory";
     static jpackage = "org.allbinary.logic.system.security.licensing";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InApplicationPurchaseFactory"];
 
     function initFields_InApplicationPurchaseFactory() {
     }
     function staticGet_instance() {
-        if (!("InApplicationPurchaseFactory.instance" in ::jstatic)) {
-            ::jstatic["InApplicationPurchaseFactory.instance"] <- null;
-            ::jstatic["InApplicationPurchaseFactory.instance"] <- ::InApplicationPurchaseFactory().jinit_InApplicationPurchaseFactory_0();
+        if (::InApplicationPurchaseFactory.jclinitstate[0] != 3) {
+            ::jclinit(::InApplicationPurchaseFactory);
+            if (!("InApplicationPurchaseFactory.instance" in ::jstatic)) {
+                ::jstatic["InApplicationPurchaseFactory.instance"] <- null;
+                ::jstatic["InApplicationPurchaseFactory.instance"] <- ::InApplicationPurchaseFactory().jinit_InApplicationPurchaseFactory_0();
+            }
         }
         return ::jstatic["InApplicationPurchaseFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::InApplicationPurchaseFactory.jclinitstate[0] != 3) ::jclinit(::InApplicationPurchaseFactory);
         ::jstatic["InApplicationPurchaseFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InApplicationPurchaseFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -33,6 +42,7 @@
     
 
     function jinit_InApplicationPurchaseFactory_0() {
+        if (::InApplicationPurchaseFactory.jclinitstate[0] != 3) ::jclinit(::InApplicationPurchaseFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InApplicationPurchaseFactory();
         return this;

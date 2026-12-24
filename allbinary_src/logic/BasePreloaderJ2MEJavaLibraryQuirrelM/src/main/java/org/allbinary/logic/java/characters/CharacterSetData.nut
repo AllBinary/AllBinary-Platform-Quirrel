@@ -19,6 +19,7 @@
     static jclassname = "CharacterSetData";
     static jpackage = "org.allbinary.logic.java.characters";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CharacterSetData"];
     US_ASCII = null;
     ISO_8859_1 = null;
     UTF_8 = null;
@@ -35,16 +36,24 @@
         this.UTF_16LE = "UTF-16LE";
     }
     function staticGet_instance() {
-        if (!("CharacterSetData.instance" in ::jstatic)) {
-            ::jstatic["CharacterSetData.instance"] <- null;
-            ::jstatic["CharacterSetData.instance"] <- ::CharacterSetData().jinit_CharacterSetData_0();
+        if (::CharacterSetData.jclinitstate[0] != 3) {
+            ::jclinit(::CharacterSetData);
+            if (!("CharacterSetData.instance" in ::jstatic)) {
+                ::jstatic["CharacterSetData.instance"] <- null;
+                ::jstatic["CharacterSetData.instance"] <- ::CharacterSetData().jinit_CharacterSetData_0();
+            }
         }
         return ::jstatic["CharacterSetData.instance"];
     }
     function staticSet_instance(value) {
+        if (::CharacterSetData.jclinitstate[0] != 3) ::jclinit(::CharacterSetData);
         ::jstatic["CharacterSetData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CharacterSetData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@
     
 
     function jinit_CharacterSetData_0() {
+        if (::CharacterSetData.jclinitstate[0] != 3) ::jclinit(::CharacterSetData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CharacterSetData();
         return this;

@@ -19,20 +19,29 @@
     static jclassname = "VectorAnimationUtil";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "VectorAnimationUtil"];
 
     function initFields_VectorAnimationUtil() {
     }
     function staticGet_instance() {
-        if (!("VectorAnimationUtil.instance" in ::jstatic)) {
-            ::jstatic["VectorAnimationUtil.instance"] <- null;
-            ::jstatic["VectorAnimationUtil.instance"] <- ::VectorAnimationUtil().jinit_VectorAnimationUtil_0();
+        if (::VectorAnimationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::VectorAnimationUtil);
+            if (!("VectorAnimationUtil.instance" in ::jstatic)) {
+                ::jstatic["VectorAnimationUtil.instance"] <- null;
+                ::jstatic["VectorAnimationUtil.instance"] <- ::VectorAnimationUtil().jinit_VectorAnimationUtil_0();
+            }
         }
         return ::jstatic["VectorAnimationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::VectorAnimationUtil.jclinitstate[0] != 3) ::jclinit(::VectorAnimationUtil);
         ::jstatic["VectorAnimationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VectorAnimationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_VectorAnimationUtil_0() {
+        if (::VectorAnimationUtil.jclinitstate[0] != 3) ::jclinit(::VectorAnimationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_VectorAnimationUtil();
         return this;

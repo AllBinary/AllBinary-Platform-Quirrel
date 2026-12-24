@@ -19,6 +19,7 @@
     static jclassname = "LocalPlayerInputIdFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LocalPlayerInputIdFactory"];
     logUtil = null;
     MAX_NUMBER_OF_PLAYERS = 0;
     MAX_FAST_DEVICEID = 0;
@@ -37,19 +38,28 @@
         this.totalDevicesMapped = 0;
     }
     function staticGet_instance() {
-        if (!("LocalPlayerInputIdFactory.instance" in ::jstatic)) {
-            ::jstatic["LocalPlayerInputIdFactory.instance"] <- null;
-            ::jstatic["LocalPlayerInputIdFactory.instance"] <- ::LocalPlayerInputIdFactory().jinit_LocalPlayerInputIdFactory_0();
+        if (::LocalPlayerInputIdFactory.jclinitstate[0] != 3) {
+            ::jclinit(::LocalPlayerInputIdFactory);
+            if (!("LocalPlayerInputIdFactory.instance" in ::jstatic)) {
+                ::jstatic["LocalPlayerInputIdFactory.instance"] <- null;
+                ::jstatic["LocalPlayerInputIdFactory.instance"] <- ::LocalPlayerInputIdFactory().jinit_LocalPlayerInputIdFactory_0();
+            }
         }
         return ::jstatic["LocalPlayerInputIdFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::LocalPlayerInputIdFactory.jclinitstate[0] != 3) ::jclinit(::LocalPlayerInputIdFactory);
         ::jstatic["LocalPlayerInputIdFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LocalPlayerInputIdFactory, ["instance"]);
+    }
     
 
     function jinit_LocalPlayerInputIdFactory_0() {
+        if (::LocalPlayerInputIdFactory.jclinitstate[0] != 3) ::jclinit(::LocalPlayerInputIdFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LocalPlayerInputIdFactory();
         for (local index = ::jint(this.deviceIdToplayerId.len() - 1); (index >= 0); index--) {

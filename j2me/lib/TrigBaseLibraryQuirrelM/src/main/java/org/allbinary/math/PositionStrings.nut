@@ -19,6 +19,7 @@
     static jclassname = "PositionStrings";
     static jpackage = "org.allbinary.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PositionStrings"];
     X = null;
     Y = null;
     X_LABEL = null;
@@ -40,21 +41,30 @@
     }
 
     function jinit_PositionStrings_0() {
+        if (::PositionStrings.jclinitstate[0] != 3) ::jclinit(::PositionStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PositionStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("PositionStrings.instance" in ::jstatic)) {
-            ::jstatic["PositionStrings.instance"] <- null;
-            ::jstatic["PositionStrings.instance"] <- ::PositionStrings().jinit_PositionStrings_0();
+        if (::PositionStrings.jclinitstate[0] != 3) {
+            ::jclinit(::PositionStrings);
+            if (!("PositionStrings.instance" in ::jstatic)) {
+                ::jstatic["PositionStrings.instance"] <- null;
+                ::jstatic["PositionStrings.instance"] <- ::PositionStrings().jinit_PositionStrings_0();
+            }
         }
         return ::jstatic["PositionStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::PositionStrings.jclinitstate[0] != 3) ::jclinit(::PositionStrings);
         ::jstatic["PositionStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PositionStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

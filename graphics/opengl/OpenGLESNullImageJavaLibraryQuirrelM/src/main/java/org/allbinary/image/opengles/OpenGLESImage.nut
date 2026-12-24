@@ -20,6 +20,7 @@
     static jclassname = "OpenGLESImage";
     static jpackage = "org.allbinary.image.opengles";
     static jinterfaces = " OpenGLSurfaceChangedInterface ";
+    static jclinitstate = [0, "OpenGLESImage"];
     commonStrings = null;
     textureFactory = null;
     openGLBitmap = null;
@@ -36,41 +37,52 @@
         this.openGLESImageTranslate = ::OpenGLESImageTranslate.getInstance_0();
     }
     function staticGet_NULL_OPENGL_IMAGE() {
-        if (!("OpenGLESImage.NULL_OPENGL_IMAGE" in ::jstatic)) {
-            ::jstatic["OpenGLESImage.NULL_OPENGL_IMAGE"] <- null;
-            ::jstatic["OpenGLESImage.NULL_OPENGL_IMAGE"] <- ::OpenGLESImage().jinit_OpenGLESImage_3(::NullImage.staticGet_NULL_IMAGE(), ::PlatformBitmapBaseFactory.staticGet_NULL_PLATFORM_BITMAP_BASE_FACTORY(), ::PlatformTextureBaseFactory.staticGet_NULL_PLATFORM_TEXTURE_BASE_FACTORY());
+        if (::OpenGLESImage.jclinitstate[0] != 3) {
+            ::jclinit(::OpenGLESImage);
+            if (!("OpenGLESImage.NULL_OPENGL_IMAGE" in ::jstatic)) {
+                ::jstatic["OpenGLESImage.NULL_OPENGL_IMAGE"] <- null;
+                ::jstatic["OpenGLESImage.NULL_OPENGL_IMAGE"] <- ::OpenGLESImage().jinit_OpenGLESImage_3(::NullImage.staticGet_NULL_IMAGE(), ::PlatformBitmapBaseFactory.staticGet_NULL_PLATFORM_BITMAP_BASE_FACTORY(), ::PlatformTextureBaseFactory.staticGet_NULL_PLATFORM_TEXTURE_BASE_FACTORY());
+            }
         }
         return ::jstatic["OpenGLESImage.NULL_OPENGL_IMAGE"];
     }
     function staticSet_NULL_OPENGL_IMAGE(value) {
+        if (::OpenGLESImage.jclinitstate[0] != 3) ::jclinit(::OpenGLESImage);
         ::jstatic["OpenGLESImage.NULL_OPENGL_IMAGE"] <- value;
         return value;
     };
     function staticGet_texture2dList() {
-        if (!("OpenGLESImage.texture2dList" in ::jstatic)) {
-            ::jstatic["OpenGLESImage.texture2dList"] <- null;
-            ::jstatic["OpenGLESImage.texture2dList"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+        if (::OpenGLESImage.jclinitstate[0] != 3) {
+            ::jclinit(::OpenGLESImage);
+            if (!("OpenGLESImage.texture2dList" in ::jstatic)) {
+                ::jstatic["OpenGLESImage.texture2dList"] <- null;
+                ::jstatic["OpenGLESImage.texture2dList"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+            }
         }
         return ::jstatic["OpenGLESImage.texture2dList"];
     }
     function staticSet_texture2dList(value) {
+        if (::OpenGLESImage.jclinitstate[0] != 3) ::jclinit(::OpenGLESImage);
         ::jstatic["OpenGLESImage.texture2dList"] <- value;
         return value;
     };
     function staticGet_TYPE() {
-        if (!("OpenGLESImage.TYPE" in ::jstatic)) {
-            ::jstatic["OpenGLESImage.TYPE"] <- 0;
-            ::jstatic["OpenGLESImage.TYPE"] <- 4;
-        }
+        if (!("OpenGLESImage.TYPE" in ::jstatic)) ::jstatic["OpenGLESImage.TYPE"] <- 4;
         return ::jstatic["OpenGLESImage.TYPE"];
     }
     function staticSet_TYPE(value) {
+        if (::OpenGLESImage.jclinitstate[0] != 3) ::jclinit(::OpenGLESImage);
         ::jstatic["OpenGLESImage.TYPE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OpenGLESImage, ["NULL_OPENGL_IMAGE", "texture2dList", "TYPE"]);
+    }
     
 
     function jinit_OpenGLESImage_3(image, bitmapFactory, textureFactory) {
+        if (::OpenGLESImage.jclinitstate[0] != 3) ::jclinit(::OpenGLESImage);
         ::Image.jinit_Image_0.call(this);
         this.initFields_OpenGLESImage();
         this.openGLBitmap = bitmapFactory.createBitmap_1(image);

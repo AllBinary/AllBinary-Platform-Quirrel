@@ -19,20 +19,29 @@
     static jclassname = "TouchButtonDowngradeResource";
     static jpackage = "org.allbinary.game.input.resource";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TouchButtonDowngradeResource"];
 
     function initFields_TouchButtonDowngradeResource() {
     }
     function staticGet_instance() {
-        if (!("TouchButtonDowngradeResource.instance" in ::jstatic)) {
-            ::jstatic["TouchButtonDowngradeResource.instance"] <- null;
-            ::jstatic["TouchButtonDowngradeResource.instance"] <- ::TouchButtonDowngradeResource().jinit_TouchButtonDowngradeResource_0();
+        if (::TouchButtonDowngradeResource.jclinitstate[0] != 3) {
+            ::jclinit(::TouchButtonDowngradeResource);
+            if (!("TouchButtonDowngradeResource.instance" in ::jstatic)) {
+                ::jstatic["TouchButtonDowngradeResource.instance"] <- null;
+                ::jstatic["TouchButtonDowngradeResource.instance"] <- ::TouchButtonDowngradeResource().jinit_TouchButtonDowngradeResource_0();
+            }
         }
         return ::jstatic["TouchButtonDowngradeResource.instance"];
     }
     function staticSet_instance(value) {
+        if (::TouchButtonDowngradeResource.jclinitstate[0] != 3) ::jclinit(::TouchButtonDowngradeResource);
         ::jstatic["TouchButtonDowngradeResource.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TouchButtonDowngradeResource, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_TouchButtonDowngradeResource_0() {
+        if (::TouchButtonDowngradeResource.jclinitstate[0] != 3) ::jclinit(::TouchButtonDowngradeResource);
         ::TouchButtonResource.jinit_TouchButtonResource_2.call(this, "/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png");
         this.initFields_TouchButtonDowngradeResource();
         return this;

@@ -19,6 +19,7 @@
     static jclassname = "CommandForm";
     static jpackage = "org.allbinary.graphics.displayable.screen";
     static jinterfaces = " MyCommandInterface MenuListener ";
+    static jclinitstate = [0, "CommandForm"];
     logUtil = null;
     commonStrings = null;
     repaintProcessor = null;
@@ -31,19 +32,28 @@
         ;
     }
     function staticGet_NULL_COMMAND_FORM() {
-        if (!("CommandForm.NULL_COMMAND_FORM" in ::jstatic)) {
-            ::jstatic["CommandForm.NULL_COMMAND_FORM"] <- null;
-            ::jstatic["CommandForm.NULL_COMMAND_FORM"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::CommandForm.jclinitstate[0] != 3) {
+            ::jclinit(::CommandForm);
+            if (!("CommandForm.NULL_COMMAND_FORM" in ::jstatic)) {
+                ::jstatic["CommandForm.NULL_COMMAND_FORM"] <- null;
+                ::jstatic["CommandForm.NULL_COMMAND_FORM"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["CommandForm.NULL_COMMAND_FORM"];
     }
     function staticSet_NULL_COMMAND_FORM(value) {
+        if (::CommandForm.jclinitstate[0] != 3) ::jclinit(::CommandForm);
         ::jstatic["CommandForm.NULL_COMMAND_FORM"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CommandForm, ["NULL_COMMAND_FORM"]);
+    }
     
 
     function getNullCommandForm_0() {
+        if (::CommandForm.jclinitstate[0] != 3) ::jclinit(::CommandForm);
         if ((::CommandForm.staticGet_NULL_COMMAND_FORM() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::CommandForm.staticSet_NULL_COMMAND_FORM(::CommandForm().jinit_CommandForm_4(::NullCommandListener.staticGet_NULL_COMMAND_LISTENER(), ::StringUtil.getInstance_0().EMPTY_STRING, ::BasicColorFactory.getInstance_0().BLACK, ::BasicColorFactory.getInstance_0().WHITE));
         }
@@ -52,6 +62,7 @@
     
 
     function jinit_CommandForm_4(commandListener, formTitle, backgrounBasicColor, foregroundBasicColor) {
+        if (::CommandForm.jclinitstate[0] != 3) ::jclinit(::CommandForm);
         ::Form.jinit_Form_1.call(this, formTitle);
         this.initFields_CommandForm();
         this.commandStack = ::StdUtil.getInstance_0().createStack_0();

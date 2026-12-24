@@ -19,22 +19,31 @@
     static jclassname = "StylesValidationFactory";
     static jpackage = "org.allbinary.logic.visual.dhtml.style";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StylesValidationFactory"];
     logUtil = null;
 
     function initFields_StylesValidationFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("StylesValidationFactory.instance" in ::jstatic)) {
-            ::jstatic["StylesValidationFactory.instance"] <- null;
-            ::jstatic["StylesValidationFactory.instance"] <- ::StylesValidationFactory().jinit_StylesValidationFactory_0();
+        if (::StylesValidationFactory.jclinitstate[0] != 3) {
+            ::jclinit(::StylesValidationFactory);
+            if (!("StylesValidationFactory.instance" in ::jstatic)) {
+                ::jstatic["StylesValidationFactory.instance"] <- null;
+                ::jstatic["StylesValidationFactory.instance"] <- ::StylesValidationFactory().jinit_StylesValidationFactory_0();
+            }
         }
         return ::jstatic["StylesValidationFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::StylesValidationFactory.jclinitstate[0] != 3) ::jclinit(::StylesValidationFactory);
         ::jstatic["StylesValidationFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StylesValidationFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_StylesValidationFactory_0() {
+        if (::StylesValidationFactory.jclinitstate[0] != 3) ::jclinit(::StylesValidationFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StylesValidationFactory();
         return this;
@@ -83,6 +93,7 @@
 
     // jquirrel overload: HashMap
     function getInstance_1_jo2(hashMap) {
+        if (::StylesValidationFactory.jclinitstate[0] != 3) ::jclinit(::StylesValidationFactory);
         local stylesDocument = hashMap.get_1(::NameSpaceRequestParamData.staticGet_DOCUMENT());
         return ::StylesValidationFactory.getInstance_0().getInstance_1(stylesDocument);
     }

@@ -19,6 +19,7 @@
     static jclassname = "DisplayInfoSingleton";
     static jpackage = "org.allbinary.graphics.displayable";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DisplayInfoSingleton"];
     logUtil = null;
     commonLabels = null;
     commonSeps = null;
@@ -99,16 +100,24 @@
         this.LAST_HALF = "lastHalf";
     }
     function staticGet_SINGLETON() {
-        if (!("DisplayInfoSingleton.SINGLETON" in ::jstatic)) {
-            ::jstatic["DisplayInfoSingleton.SINGLETON"] <- null;
-            ::jstatic["DisplayInfoSingleton.SINGLETON"] <- ::DisplayInfoSingleton().jinit_DisplayInfoSingleton_0();
+        if (::DisplayInfoSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::DisplayInfoSingleton);
+            if (!("DisplayInfoSingleton.SINGLETON" in ::jstatic)) {
+                ::jstatic["DisplayInfoSingleton.SINGLETON"] <- null;
+                ::jstatic["DisplayInfoSingleton.SINGLETON"] <- ::DisplayInfoSingleton().jinit_DisplayInfoSingleton_0();
+            }
         }
         return ::jstatic["DisplayInfoSingleton.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::DisplayInfoSingleton.jclinitstate[0] != 3) ::jclinit(::DisplayInfoSingleton);
         ::jstatic["DisplayInfoSingleton.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DisplayInfoSingleton, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -117,6 +126,7 @@
     
 
     function jinit_DisplayInfoSingleton_0() {
+        if (::DisplayInfoSingleton.jclinitstate[0] != 3) ::jclinit(::DisplayInfoSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DisplayInfoSingleton();
         local size = this.last.len();

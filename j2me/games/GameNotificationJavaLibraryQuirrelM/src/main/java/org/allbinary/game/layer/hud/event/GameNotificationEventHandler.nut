@@ -19,25 +19,35 @@
     static jclassname = "GameNotificationEventHandler";
     static jpackage = "org.allbinary.game.layer.hud.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameNotificationEventHandler"];
     enabled = false;
 
     function initFields_GameNotificationEventHandler() {
         this.enabled = true;
     }
     function staticGet_instance() {
-        if (!("GameNotificationEventHandler.instance" in ::jstatic)) {
-            ::jstatic["GameNotificationEventHandler.instance"] <- null;
-            ::jstatic["GameNotificationEventHandler.instance"] <- ::GameNotificationEventHandler().jinit_GameNotificationEventHandler_0();
+        if (::GameNotificationEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::GameNotificationEventHandler);
+            if (!("GameNotificationEventHandler.instance" in ::jstatic)) {
+                ::jstatic["GameNotificationEventHandler.instance"] <- null;
+                ::jstatic["GameNotificationEventHandler.instance"] <- ::GameNotificationEventHandler().jinit_GameNotificationEventHandler_0();
+            }
         }
         return ::jstatic["GameNotificationEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameNotificationEventHandler.jclinitstate[0] != 3) ::jclinit(::GameNotificationEventHandler);
         ::jstatic["GameNotificationEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameNotificationEventHandler, ["instance"]);
+    }
     
 
     function jinit_GameNotificationEventHandler_0() {
+        if (::GameNotificationEventHandler.jclinitstate[0] != 3) ::jclinit(::GameNotificationEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_GameNotificationEventHandler();
         return this;

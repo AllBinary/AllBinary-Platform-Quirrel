@@ -19,6 +19,7 @@
     static jclassname = "PlatformRecordIdUtil";
     static jpackage = "org.allbinary.persistance";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PlatformRecordIdUtil"];
     PLATFORM_SHORT_NAME = null;
 
     function initFields_PlatformRecordIdUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_PlatformRecordIdUtil_0() {
+        if (::PlatformRecordIdUtil.jclinitstate[0] != 3) ::jclinit(::PlatformRecordIdUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PlatformRecordIdUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("PlatformRecordIdUtil.instance" in ::jstatic)) {
-            ::jstatic["PlatformRecordIdUtil.instance"] <- null;
-            ::jstatic["PlatformRecordIdUtil.instance"] <- ::PlatformRecordIdUtil().jinit_PlatformRecordIdUtil_0();
+        if (::PlatformRecordIdUtil.jclinitstate[0] != 3) {
+            ::jclinit(::PlatformRecordIdUtil);
+            if (!("PlatformRecordIdUtil.instance" in ::jstatic)) {
+                ::jstatic["PlatformRecordIdUtil.instance"] <- null;
+                ::jstatic["PlatformRecordIdUtil.instance"] <- ::PlatformRecordIdUtil().jinit_PlatformRecordIdUtil_0();
+            }
         }
         return ::jstatic["PlatformRecordIdUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::PlatformRecordIdUtil.jclinitstate[0] != 3) ::jclinit(::PlatformRecordIdUtil);
         ::jstatic["PlatformRecordIdUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PlatformRecordIdUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

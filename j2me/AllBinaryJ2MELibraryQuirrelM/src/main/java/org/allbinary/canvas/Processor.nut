@@ -19,26 +19,36 @@
     static jclassname = "Processor";
     static jpackage = "org.allbinary.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "Processor"];
 
     function initFields_Processor() {
     }
 
     function jinit_Processor_0() {
+        if (::Processor.jclinitstate[0] != 3) ::jclinit(::Processor);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Processor();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("Processor.SINGLETON" in ::jstatic)) {
-            ::jstatic["Processor.SINGLETON"] <- null;
-            ::jstatic["Processor.SINGLETON"] <- ::Processor().jinit_Processor_0();
+        if (::Processor.jclinitstate[0] != 3) {
+            ::jclinit(::Processor);
+            if (!("Processor.SINGLETON" in ::jstatic)) {
+                ::jstatic["Processor.SINGLETON"] <- null;
+                ::jstatic["Processor.SINGLETON"] <- ::Processor().jinit_Processor_0();
+            }
         }
         return ::jstatic["Processor.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::Processor.jclinitstate[0] != 3) ::jclinit(::Processor);
         ::jstatic["Processor.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Processor, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

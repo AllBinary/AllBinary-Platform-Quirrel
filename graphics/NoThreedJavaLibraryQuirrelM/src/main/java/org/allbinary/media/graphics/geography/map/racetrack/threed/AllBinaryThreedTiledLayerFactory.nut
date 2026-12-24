@@ -19,26 +19,36 @@
     static jclassname = "AllBinaryThreedTiledLayerFactory";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack.threed";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AllBinaryThreedTiledLayerFactory"];
 
     function initFields_AllBinaryThreedTiledLayerFactory() {
     }
 
     function jinit_AllBinaryThreedTiledLayerFactory_0() {
+        if (::AllBinaryThreedTiledLayerFactory.jclinitstate[0] != 3) ::jclinit(::AllBinaryThreedTiledLayerFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AllBinaryThreedTiledLayerFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("AllBinaryThreedTiledLayerFactory.instance" in ::jstatic)) {
-            ::jstatic["AllBinaryThreedTiledLayerFactory.instance"] <- null;
-            ::jstatic["AllBinaryThreedTiledLayerFactory.instance"] <- ::AllBinaryThreedTiledLayerFactory().jinit_AllBinaryThreedTiledLayerFactory_0();
+        if (::AllBinaryThreedTiledLayerFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AllBinaryThreedTiledLayerFactory);
+            if (!("AllBinaryThreedTiledLayerFactory.instance" in ::jstatic)) {
+                ::jstatic["AllBinaryThreedTiledLayerFactory.instance"] <- null;
+                ::jstatic["AllBinaryThreedTiledLayerFactory.instance"] <- ::AllBinaryThreedTiledLayerFactory().jinit_AllBinaryThreedTiledLayerFactory_0();
+            }
         }
         return ::jstatic["AllBinaryThreedTiledLayerFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AllBinaryThreedTiledLayerFactory.jclinitstate[0] != 3) ::jclinit(::AllBinaryThreedTiledLayerFactory);
         ::jstatic["AllBinaryThreedTiledLayerFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AllBinaryThreedTiledLayerFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

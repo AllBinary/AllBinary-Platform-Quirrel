@@ -20,6 +20,7 @@
     static jclassname = "NullUtil";
     static jpackage = "org.allbinary.logic";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullUtil"];
     NULL_OBJECT = null;
     NULL_CLASS = null;
     NULL_OBJECT_ARRAY = null;
@@ -45,21 +46,30 @@
     }
 
     function jinit_NullUtil_0() {
+        if (::NullUtil.jclinitstate[0] != 3) ::jclinit(::NullUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("NullUtil.instance" in ::jstatic)) {
-            ::jstatic["NullUtil.instance"] <- null;
-            ::jstatic["NullUtil.instance"] <- ::NullUtil().jinit_NullUtil_0();
+        if (::NullUtil.jclinitstate[0] != 3) {
+            ::jclinit(::NullUtil);
+            if (!("NullUtil.instance" in ::jstatic)) {
+                ::jstatic["NullUtil.instance"] <- null;
+                ::jstatic["NullUtil.instance"] <- ::NullUtil().jinit_NullUtil_0();
+            }
         }
         return ::jstatic["NullUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::NullUtil.jclinitstate[0] != 3) ::jclinit(::NullUtil);
         ::jstatic["NullUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

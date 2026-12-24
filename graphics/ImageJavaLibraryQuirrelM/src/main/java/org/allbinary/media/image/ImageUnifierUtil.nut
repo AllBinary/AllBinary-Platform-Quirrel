@@ -19,6 +19,7 @@
     static jclassname = "ImageUnifierUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageUnifierUtil"];
     logUtil = null;
     imageUtil = null;
 
@@ -27,16 +28,24 @@
         this.imageUtil = ::ImageUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("ImageUnifierUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageUnifierUtil.instance"] <- null;
-            ::jstatic["ImageUnifierUtil.instance"] <- ::ImageUnifierUtil().jinit_ImageUnifierUtil_0();
+        if (::ImageUnifierUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImageUnifierUtil);
+            if (!("ImageUnifierUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageUnifierUtil.instance"] <- null;
+                ::jstatic["ImageUnifierUtil.instance"] <- ::ImageUnifierUtil().jinit_ImageUnifierUtil_0();
+            }
         }
         return ::jstatic["ImageUnifierUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageUnifierUtil.jclinitstate[0] != 3) ::jclinit(::ImageUnifierUtil);
         ::jstatic["ImageUnifierUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageUnifierUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_ImageUnifierUtil_0() {
+        if (::ImageUnifierUtil.jclinitstate[0] != 3) ::jclinit(::ImageUnifierUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageUnifierUtil();
         return this;

@@ -19,6 +19,7 @@
     static jclassname = "SWTProcessorUtil";
     static jpackage = "org.allbinary.emulator.swt";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SWTProcessorUtil"];
     swtProcessor = null;
 
     function initFields_SWTProcessorUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_SWTProcessorUtil_0() {
+        if (::SWTProcessorUtil.jclinitstate[0] != 3) ::jclinit(::SWTProcessorUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SWTProcessorUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("SWTProcessorUtil.instance" in ::jstatic)) {
-            ::jstatic["SWTProcessorUtil.instance"] <- null;
-            ::jstatic["SWTProcessorUtil.instance"] <- ::SWTProcessorUtil().jinit_SWTProcessorUtil_0();
+        if (::SWTProcessorUtil.jclinitstate[0] != 3) {
+            ::jclinit(::SWTProcessorUtil);
+            if (!("SWTProcessorUtil.instance" in ::jstatic)) {
+                ::jstatic["SWTProcessorUtil.instance"] <- null;
+                ::jstatic["SWTProcessorUtil.instance"] <- ::SWTProcessorUtil().jinit_SWTProcessorUtil_0();
+            }
         }
         return ::jstatic["SWTProcessorUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::SWTProcessorUtil.jclinitstate[0] != 3) ::jclinit(::SWTProcessorUtil);
         ::jstatic["SWTProcessorUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SWTProcessorUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

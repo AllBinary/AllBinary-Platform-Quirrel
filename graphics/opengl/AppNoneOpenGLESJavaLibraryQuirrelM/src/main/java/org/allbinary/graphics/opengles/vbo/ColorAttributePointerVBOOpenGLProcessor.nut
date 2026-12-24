@@ -19,20 +19,29 @@
     static jclassname = "ColorAttributePointerVBOOpenGLProcessor";
     static jpackage = "org.allbinary.graphics.opengles.vbo";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ColorAttributePointerVBOOpenGLProcessor"];
 
     function initFields_ColorAttributePointerVBOOpenGLProcessor() {
     }
     function staticGet_instance() {
-        if (!("ColorAttributePointerVBOOpenGLProcessor.instance" in ::jstatic)) {
-            ::jstatic["ColorAttributePointerVBOOpenGLProcessor.instance"] <- null;
-            ::jstatic["ColorAttributePointerVBOOpenGLProcessor.instance"] <- ::ColorAttributePointerVBOOpenGLProcessor().jinit_ColorAttributePointerVBOOpenGLProcessor_0();
+        if (::ColorAttributePointerVBOOpenGLProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::ColorAttributePointerVBOOpenGLProcessor);
+            if (!("ColorAttributePointerVBOOpenGLProcessor.instance" in ::jstatic)) {
+                ::jstatic["ColorAttributePointerVBOOpenGLProcessor.instance"] <- null;
+                ::jstatic["ColorAttributePointerVBOOpenGLProcessor.instance"] <- ::ColorAttributePointerVBOOpenGLProcessor().jinit_ColorAttributePointerVBOOpenGLProcessor_0();
+            }
         }
         return ::jstatic["ColorAttributePointerVBOOpenGLProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::ColorAttributePointerVBOOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::ColorAttributePointerVBOOpenGLProcessor);
         ::jstatic["ColorAttributePointerVBOOpenGLProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ColorAttributePointerVBOOpenGLProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_ColorAttributePointerVBOOpenGLProcessor_0() {
+        if (::ColorAttributePointerVBOOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::ColorAttributePointerVBOOpenGLProcessor);
         ::ObjectThreedOpenGLProcessor.jinit_ObjectThreedOpenGLProcessor_0.call(this);
         this.initFields_ColorAttributePointerVBOOpenGLProcessor();
         return this;

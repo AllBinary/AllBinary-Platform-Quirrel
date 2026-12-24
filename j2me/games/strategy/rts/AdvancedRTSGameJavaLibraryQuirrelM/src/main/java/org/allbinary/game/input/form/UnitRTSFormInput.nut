@@ -18,6 +18,7 @@
     static jclassname = "UnitRTSFormInput";
     static jpackage = "org.allbinary.game.input.form";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UnitRTSFormInput"];
     noMoneyGameNotificationEvent = null;
     newUnitGameNotificationEvent = null;
 
@@ -26,19 +27,28 @@
         ;
     }
     function staticGet_DECAL_ID() {
-        if (!("UnitRTSFormInput.DECAL_ID" in ::jstatic)) {
-            ::jstatic["UnitRTSFormInput.DECAL_ID"] <- null;
-            ::jstatic["UnitRTSFormInput.DECAL_ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(23);
+        if (::UnitRTSFormInput.jclinitstate[0] != 3) {
+            ::jclinit(::UnitRTSFormInput);
+            if (!("UnitRTSFormInput.DECAL_ID" in ::jstatic)) {
+                ::jstatic["UnitRTSFormInput.DECAL_ID"] <- null;
+                ::jstatic["UnitRTSFormInput.DECAL_ID"] <- ::SmallIntegerSingletonFactory.getInstance_0().getAt_1(23);
+            }
         }
         return ::jstatic["UnitRTSFormInput.DECAL_ID"];
     }
     function staticSet_DECAL_ID(value) {
+        if (::UnitRTSFormInput.jclinitstate[0] != 3) ::jclinit(::UnitRTSFormInput);
         ::jstatic["UnitRTSFormInput.DECAL_ID"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UnitRTSFormInput, ["DECAL_ID"]);
+    }
     
 
     function jinit_UnitRTSFormInput_1(groupInterface) {
+        if (::UnitRTSFormInput.jclinitstate[0] != 3) ::jclinit(::UnitRTSFormInput);
         ::RTSFormInput.jinit_RTSFormInput_1.call(this, groupInterface);
         this.initFields_UnitRTSFormInput();
         local smallIntegerSingletonFactory = ::SmallIntegerSingletonFactory.getInstance_0();

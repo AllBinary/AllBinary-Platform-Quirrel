@@ -19,6 +19,7 @@
     static jclassname = "StyleData";
     static jpackage = "org.allbinary.logic.visual.dhtml.style";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StyleData"];
     NAME = null;
     NAMEMAXLEN = 0;
 
@@ -27,16 +28,24 @@
         this.NAMEMAXLEN = 255;
     }
     function staticGet_instance() {
-        if (!("StyleData.instance" in ::jstatic)) {
-            ::jstatic["StyleData.instance"] <- null;
-            ::jstatic["StyleData.instance"] <- ::StyleData().jinit_StyleData_0();
+        if (::StyleData.jclinitstate[0] != 3) {
+            ::jclinit(::StyleData);
+            if (!("StyleData.instance" in ::jstatic)) {
+                ::jstatic["StyleData.instance"] <- null;
+                ::jstatic["StyleData.instance"] <- ::StyleData().jinit_StyleData_0();
+            }
         }
         return ::jstatic["StyleData.instance"];
     }
     function staticSet_instance(value) {
+        if (::StyleData.jclinitstate[0] != 3) ::jclinit(::StyleData);
         ::jstatic["StyleData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StyleData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_StyleData_0() {
+        if (::StyleData.jclinitstate[0] != 3) ::jclinit(::StyleData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StyleData();
         return this;

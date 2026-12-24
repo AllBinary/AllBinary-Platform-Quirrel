@@ -19,6 +19,7 @@
     static jclassname = "RawKeyEventHandler";
     static jpackage = "org.allbinary.game.input.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RawKeyEventHandler"];
     logUtil = null;
     eventListenerInterfaceList = null;
 
@@ -27,38 +28,42 @@
         ;
     }
     function staticGet_instance() {
-        if (!("RawKeyEventHandler.instance" in ::jstatic)) {
-            ::jstatic["RawKeyEventHandler.instance"] <- null;
-            ::jstatic["RawKeyEventHandler.instance"] <- ::RawKeyEventHandler().jinit_RawKeyEventHandler_0();
+        if (::RawKeyEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::RawKeyEventHandler);
+            if (!("RawKeyEventHandler.instance" in ::jstatic)) {
+                ::jstatic["RawKeyEventHandler.instance"] <- null;
+                ::jstatic["RawKeyEventHandler.instance"] <- ::RawKeyEventHandler().jinit_RawKeyEventHandler_0();
+            }
         }
         return ::jstatic["RawKeyEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::RawKeyEventHandler.jclinitstate[0] != 3) ::jclinit(::RawKeyEventHandler);
         ::jstatic["RawKeyEventHandler.instance"] <- value;
         return value;
     };
     function staticGet_TOTAL_LISTENERS() {
-        if (!("RawKeyEventHandler.TOTAL_LISTENERS" in ::jstatic)) {
-            ::jstatic["RawKeyEventHandler.TOTAL_LISTENERS"] <- null;
-            ::jstatic["RawKeyEventHandler.TOTAL_LISTENERS"] <- "Total Listeners: ";
-        }
+        if (!("RawKeyEventHandler.TOTAL_LISTENERS" in ::jstatic)) ::jstatic["RawKeyEventHandler.TOTAL_LISTENERS"] <- "Total Listeners: ";
         return ::jstatic["RawKeyEventHandler.TOTAL_LISTENERS"];
     }
     function staticSet_TOTAL_LISTENERS(value) {
+        if (::RawKeyEventHandler.jclinitstate[0] != 3) ::jclinit(::RawKeyEventHandler);
         ::jstatic["RawKeyEventHandler.TOTAL_LISTENERS"] <- value;
         return value;
     };
     function staticGet_LISTENER_LABEL() {
-        if (!("RawKeyEventHandler.LISTENER_LABEL" in ::jstatic)) {
-            ::jstatic["RawKeyEventHandler.LISTENER_LABEL"] <- null;
-            ::jstatic["RawKeyEventHandler.LISTENER_LABEL"] <- " Listener: ";
-        }
+        if (!("RawKeyEventHandler.LISTENER_LABEL" in ::jstatic)) ::jstatic["RawKeyEventHandler.LISTENER_LABEL"] <- " Listener: ";
         return ::jstatic["RawKeyEventHandler.LISTENER_LABEL"];
     }
     function staticSet_LISTENER_LABEL(value) {
+        if (::RawKeyEventHandler.jclinitstate[0] != 3) ::jclinit(::RawKeyEventHandler);
         ::jstatic["RawKeyEventHandler.LISTENER_LABEL"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RawKeyEventHandler, ["instance", "TOTAL_LISTENERS", "LISTENER_LABEL"]);
+    }
     
 
     function getInstance_0() {
@@ -67,6 +72,7 @@
     
 
     function jinit_RawKeyEventHandler_0() {
+        if (::RawKeyEventHandler.jclinitstate[0] != 3) ::jclinit(::RawKeyEventHandler);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RawKeyEventHandler();
         this.eventListenerInterfaceList = ::BasicArrayListD().jinit_BasicArrayListD_0();

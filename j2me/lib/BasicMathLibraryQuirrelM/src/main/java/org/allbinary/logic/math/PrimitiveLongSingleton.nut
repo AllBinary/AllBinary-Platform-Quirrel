@@ -19,6 +19,7 @@
     static jclassname = "PrimitiveLongSingleton";
     static jpackage = "org.allbinary.logic.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PrimitiveLongSingleton"];
     UNK = null;
     NUMBER_ARRAY = null;
     NUMBER_CHAR_ARRAY = null;
@@ -34,21 +35,30 @@
     }
 
     function jinit_PrimitiveLongSingleton_0() {
+        if (::PrimitiveLongSingleton.jclinitstate[0] != 3) ::jclinit(::PrimitiveLongSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PrimitiveLongSingleton();
         return this;
     }
     function staticGet_instance() {
-        if (!("PrimitiveLongSingleton.instance" in ::jstatic)) {
-            ::jstatic["PrimitiveLongSingleton.instance"] <- null;
-            ::jstatic["PrimitiveLongSingleton.instance"] <- ::PrimitiveLongSingleton().jinit_PrimitiveLongSingleton_0();
+        if (::PrimitiveLongSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::PrimitiveLongSingleton);
+            if (!("PrimitiveLongSingleton.instance" in ::jstatic)) {
+                ::jstatic["PrimitiveLongSingleton.instance"] <- null;
+                ::jstatic["PrimitiveLongSingleton.instance"] <- ::PrimitiveLongSingleton().jinit_PrimitiveLongSingleton_0();
+            }
         }
         return ::jstatic["PrimitiveLongSingleton.instance"];
     }
     function staticSet_instance(value) {
+        if (::PrimitiveLongSingleton.jclinitstate[0] != 3) ::jclinit(::PrimitiveLongSingleton);
         ::jstatic["PrimitiveLongSingleton.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PrimitiveLongSingleton, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,25 +19,35 @@
     static jclassname = "CollidableCompositeLayer";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " CollidableInterfaceCompositeInterface ";
+    static jclinitstate = [0, "CollidableCompositeLayer"];
     collidableInferface = null;
 
     function initFields_CollidableCompositeLayer() {
         this.collidableInferface = ::CollidableNeverCollideBehaviorFactory.getInstance_0().createBehavior_0();
     }
     function staticGet_NULL_COLLIDABLE_COMPOSITE_LAYER() {
-        if (!("CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER" in ::jstatic)) {
-            ::jstatic["CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER"] <- null;
-            ::jstatic["CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::CollidableCompositeLayer.jclinitstate[0] != 3) {
+            ::jclinit(::CollidableCompositeLayer);
+            if (!("CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER" in ::jstatic)) {
+                ::jstatic["CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER"] <- null;
+                ::jstatic["CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER"];
     }
     function staticSet_NULL_COLLIDABLE_COMPOSITE_LAYER(value) {
+        if (::CollidableCompositeLayer.jclinitstate[0] != 3) ::jclinit(::CollidableCompositeLayer);
         ::jstatic["CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CollidableCompositeLayer, ["NULL_COLLIDABLE_COMPOSITE_LAYER"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::CollidableCompositeLayer.jclinitstate[0] != 3) ::jclinit(::CollidableCompositeLayer);
         if ((::CollidableCompositeLayer.staticGet_NULL_COLLIDABLE_COMPOSITE_LAYER() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::CollidableCompositeLayer.staticSet_NULL_COLLIDABLE_COMPOSITE_LAYER(::CollidableCompositeLayer().jinit_CollidableCompositeLayer_4(::StringUtil.getInstance_0().EMPTY_STRING, ::RectangleFactory.staticGet_SINGLETON(), ::ViewPositionBase.staticGet_NULL_VIEW_POSITION(), ::CollidableNeverCollideBehaviorFactory.getInstance_0()));
         }
@@ -46,6 +56,7 @@
     
 
     function jinit_CollidableCompositeLayer_4(name, layerInfo, viewPosition, collidableBaseBehaviorFactory) {
+        if (::CollidableCompositeLayer.jclinitstate[0] != 3) ::jclinit(::CollidableCompositeLayer);
         ::AllBinaryGameLayer.jinit_AllBinaryGameLayer_3.call(this, name, layerInfo, viewPosition);
         this.initFields_CollidableCompositeLayer();
         if ((collidableBaseBehaviorFactory != ::CollidableNeverCollideBehaviorFactory.getInstance_0())) {

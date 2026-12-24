@@ -19,6 +19,7 @@
     static jclassname = "AbeLicenseInterfaceFactory";
     static jpackage = "org.allbinary.logic.system.security.licensing";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbeLicenseInterfaceFactory"];
     logUtil = null;
     commonStrings = null;
     time = 0;
@@ -35,16 +36,24 @@
         this.abeLicenseInterface = null;
     }
     function staticGet_SINGLETON() {
-        if (!("AbeLicenseInterfaceFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["AbeLicenseInterfaceFactory.SINGLETON"] <- null;
-            ::jstatic["AbeLicenseInterfaceFactory.SINGLETON"] <- ::AbeLicenseInterfaceFactory().jinit_AbeLicenseInterfaceFactory_0();
+        if (::AbeLicenseInterfaceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AbeLicenseInterfaceFactory);
+            if (!("AbeLicenseInterfaceFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["AbeLicenseInterfaceFactory.SINGLETON"] <- null;
+                ::jstatic["AbeLicenseInterfaceFactory.SINGLETON"] <- ::AbeLicenseInterfaceFactory().jinit_AbeLicenseInterfaceFactory_0();
+            }
         }
         return ::jstatic["AbeLicenseInterfaceFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::AbeLicenseInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::AbeLicenseInterfaceFactory);
         ::jstatic["AbeLicenseInterfaceFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbeLicenseInterfaceFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@
     
 
     function jinit_AbeLicenseInterfaceFactory_0() {
+        if (::AbeLicenseInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::AbeLicenseInterfaceFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbeLicenseInterfaceFactory();
         return this;

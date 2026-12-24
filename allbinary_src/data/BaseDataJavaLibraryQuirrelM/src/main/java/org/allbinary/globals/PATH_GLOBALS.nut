@@ -19,6 +19,7 @@
     static jclassname = "PATH_GLOBALS";
     static jpackage = "org.allbinary.globals";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PATH_GLOBALS"];
     DATA_PATH = null;
     INIT_PATH = null;
     VIEWS_PATH = null;
@@ -33,16 +34,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("PATH_GLOBALS.instance" in ::jstatic)) {
-            ::jstatic["PATH_GLOBALS.instance"] <- null;
-            ::jstatic["PATH_GLOBALS.instance"] <- ::PATH_GLOBALS().jinit_PATH_GLOBALS_0();
+        if (::PATH_GLOBALS.jclinitstate[0] != 3) {
+            ::jclinit(::PATH_GLOBALS);
+            if (!("PATH_GLOBALS.instance" in ::jstatic)) {
+                ::jstatic["PATH_GLOBALS.instance"] <- null;
+                ::jstatic["PATH_GLOBALS.instance"] <- ::PATH_GLOBALS().jinit_PATH_GLOBALS_0();
+            }
         }
         return ::jstatic["PATH_GLOBALS.instance"];
     }
     function staticSet_instance(value) {
+        if (::PATH_GLOBALS.jclinitstate[0] != 3) ::jclinit(::PATH_GLOBALS);
         ::jstatic["PATH_GLOBALS.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PATH_GLOBALS, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@
     
 
     function jinit_PATH_GLOBALS_0() {
+        if (::PATH_GLOBALS.jclinitstate[0] != 3) ::jclinit(::PATH_GLOBALS);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PATH_GLOBALS();
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();

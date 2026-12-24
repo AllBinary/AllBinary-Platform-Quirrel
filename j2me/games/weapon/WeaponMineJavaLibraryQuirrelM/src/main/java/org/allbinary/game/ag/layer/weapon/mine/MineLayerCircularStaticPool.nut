@@ -19,29 +19,40 @@
     static jclassname = "MineLayerCircularStaticPool";
     static jpackage = "org.allbinary.game.ag.layer.weapon.mine";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MineLayerCircularStaticPool"];
 
     function initFields_MineLayerCircularStaticPool() {
     }
 
     function jinit_MineLayerCircularStaticPool_0() {
+        if (::MineLayerCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::MineLayerCircularStaticPool);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MineLayerCircularStaticPool();
         return this;
     }
     function staticGet_WEAPON_LAYER_CIRCULAR_STATIC_POOL() {
-        if (!("MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL" in ::jstatic)) {
-            ::jstatic["MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL"] <- null;
-            ::jstatic["MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL"] <- ::WeaponLayerCircularPool().jinit_WeaponLayerCircularPool_0();
+        if (::MineLayerCircularStaticPool.jclinitstate[0] != 3) {
+            ::jclinit(::MineLayerCircularStaticPool);
+            if (!("MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL" in ::jstatic)) {
+                ::jstatic["MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL"] <- null;
+                ::jstatic["MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL"] <- ::WeaponLayerCircularPool().jinit_WeaponLayerCircularPool_0();
+            }
         }
         return ::jstatic["MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL"];
     }
     function staticSet_WEAPON_LAYER_CIRCULAR_STATIC_POOL(value) {
+        if (::MineLayerCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::MineLayerCircularStaticPool);
         ::jstatic["MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MineLayerCircularStaticPool, ["WEAPON_LAYER_CIRCULAR_STATIC_POOL"]);
+    }
     
 
     function init_1(viewPositionFactoryInterface) {
+        if (::MineLayerCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::MineLayerCircularStaticPool);
         ::MineCountedPickedUpLayerInterfaceFactory.init_0();
         ::MineLayerCircularStaticPool.staticGet_WEAPON_LAYER_CIRCULAR_STATIC_POOL().initAllBinaryLayerCircularPool_2(::MineLayerFactory().jinit_MineLayerFactory_1(viewPositionFactoryInterface), 20);
     }

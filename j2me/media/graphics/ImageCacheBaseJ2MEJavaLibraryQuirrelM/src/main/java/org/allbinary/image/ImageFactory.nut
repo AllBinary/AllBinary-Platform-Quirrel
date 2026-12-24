@@ -20,26 +20,36 @@
     static jclassname = "ImageFactory";
     static jpackage = "org.allbinary.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageFactory"];
 
     function initFields_ImageFactory() {
     }
 
     function jinit_ImageFactory_0() {
+        if (::ImageFactory.jclinitstate[0] != 3) ::jclinit(::ImageFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ImageFactory.instance" in ::jstatic)) {
-            ::jstatic["ImageFactory.instance"] <- null;
-            ::jstatic["ImageFactory.instance"] <- ::ImageFactory().jinit_ImageFactory_0();
+        if (::ImageFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ImageFactory);
+            if (!("ImageFactory.instance" in ::jstatic)) {
+                ::jstatic["ImageFactory.instance"] <- null;
+                ::jstatic["ImageFactory.instance"] <- ::ImageFactory().jinit_ImageFactory_0();
+            }
         }
         return ::jstatic["ImageFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageFactory.jclinitstate[0] != 3) ::jclinit(::ImageFactory);
         ::jstatic["ImageFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

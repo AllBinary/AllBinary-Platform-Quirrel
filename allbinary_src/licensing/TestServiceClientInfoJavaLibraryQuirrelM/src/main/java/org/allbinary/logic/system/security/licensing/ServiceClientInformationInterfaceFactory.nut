@@ -19,26 +19,36 @@
     static jclassname = "ServiceClientInformationInterfaceFactory";
     static jpackage = "org.allbinary.logic.system.security.licensing";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ServiceClientInformationInterfaceFactory"];
 
     function initFields_ServiceClientInformationInterfaceFactory() {
     }
 
     function jinit_ServiceClientInformationInterfaceFactory_0() {
+        if (::ServiceClientInformationInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::ServiceClientInformationInterfaceFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ServiceClientInformationInterfaceFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ServiceClientInformationInterfaceFactory.instance" in ::jstatic)) {
-            ::jstatic["ServiceClientInformationInterfaceFactory.instance"] <- null;
-            ::jstatic["ServiceClientInformationInterfaceFactory.instance"] <- ::TestClientInformation().jinit_TestClientInformation_0();
+        if (::ServiceClientInformationInterfaceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ServiceClientInformationInterfaceFactory);
+            if (!("ServiceClientInformationInterfaceFactory.instance" in ::jstatic)) {
+                ::jstatic["ServiceClientInformationInterfaceFactory.instance"] <- null;
+                ::jstatic["ServiceClientInformationInterfaceFactory.instance"] <- ::TestClientInformation().jinit_TestClientInformation_0();
+            }
         }
         return ::jstatic["ServiceClientInformationInterfaceFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ServiceClientInformationInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::ServiceClientInformationInterfaceFactory);
         ::jstatic["ServiceClientInformationInterfaceFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ServiceClientInformationInterfaceFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

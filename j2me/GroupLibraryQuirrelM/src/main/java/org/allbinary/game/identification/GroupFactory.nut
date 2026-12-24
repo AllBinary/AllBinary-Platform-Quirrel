@@ -19,6 +19,7 @@
     static jclassname = "GroupFactory";
     static jpackage = "org.allbinary.game.identification";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GroupFactory"];
     logUtil = null;
     NULL_GROUP_ARRAY = null;
     list = null;
@@ -32,21 +33,30 @@
     }
 
     function jinit_GroupFactory_0() {
+        if (::GroupFactory.jclinitstate[0] != 3) ::jclinit(::GroupFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GroupFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("GroupFactory.instance" in ::jstatic)) {
-            ::jstatic["GroupFactory.instance"] <- null;
-            ::jstatic["GroupFactory.instance"] <- ::GroupFactory().jinit_GroupFactory_0();
+        if (::GroupFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GroupFactory);
+            if (!("GroupFactory.instance" in ::jstatic)) {
+                ::jstatic["GroupFactory.instance"] <- null;
+                ::jstatic["GroupFactory.instance"] <- ::GroupFactory().jinit_GroupFactory_0();
+            }
         }
         return ::jstatic["GroupFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GroupFactory.jclinitstate[0] != 3) ::jclinit(::GroupFactory);
         ::jstatic["GroupFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GroupFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

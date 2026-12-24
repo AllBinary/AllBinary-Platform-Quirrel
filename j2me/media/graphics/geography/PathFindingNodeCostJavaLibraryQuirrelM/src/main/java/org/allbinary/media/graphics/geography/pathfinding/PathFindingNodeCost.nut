@@ -19,6 +19,7 @@
     static jclassname = "PathFindingNodeCost";
     static jpackage = "org.allbinary.media.graphics.geography.pathfinding";
     static jinterfaces = " Comparable ";
+    static jclinitstate = [0, "PathFindingNodeCost"];
     commonSeps = null;
     pathFindingNodeCostInfoP = null;
 
@@ -27,19 +28,28 @@
         ;
     }
     function staticGet_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY() {
-        if (!("PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY" in ::jstatic)) {
-            ::jstatic["PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY"] <- null;
-            ::jstatic["PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY"] <- ::jnewarray2(0, 0, null);
+        if (::PathFindingNodeCost.jclinitstate[0] != 3) {
+            ::jclinit(::PathFindingNodeCost);
+            if (!("PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY" in ::jstatic)) {
+                ::jstatic["PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY"] <- null;
+                ::jstatic["PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY"] <- ::jnewarray2(0, 0, null);
+            }
         }
         return ::jstatic["PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY"];
     }
     function staticSet_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(value) {
+        if (::PathFindingNodeCost.jclinitstate[0] != 3) ::jclinit(::PathFindingNodeCost);
         ::jstatic["PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PathFindingNodeCost, ["NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY"]);
+    }
     
 
     function jinit_PathFindingNodeCost_3(parent, geographicMapCellPosition, pathFindingNodeCostInfo) {
+        if (::PathFindingNodeCost.jclinitstate[0] != 3) ::jclinit(::PathFindingNodeCost);
         ::PathFindingNode.jinit_PathFindingNode_2.call(this, parent, geographicMapCellPosition);
         this.initFields_PathFindingNodeCost();
         this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo;

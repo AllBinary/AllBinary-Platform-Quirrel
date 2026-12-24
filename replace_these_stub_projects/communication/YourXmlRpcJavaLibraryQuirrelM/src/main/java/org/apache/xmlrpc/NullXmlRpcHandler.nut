@@ -19,26 +19,36 @@
     static jclassname = "NullXmlRpcHandler";
     static jpackage = "org.apache.xmlrpc";
     static jinterfaces = " XmlRpcHandler ";
+    static jclinitstate = [0, "NullXmlRpcHandler"];
 
     function initFields_NullXmlRpcHandler() {
     }
 
     function jinit_NullXmlRpcHandler_0() {
+        if (::NullXmlRpcHandler.jclinitstate[0] != 3) ::jclinit(::NullXmlRpcHandler);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullXmlRpcHandler();
         return this;
     }
     function staticGet_NULL_XML_RPC_HANDLER() {
-        if (!("NullXmlRpcHandler.NULL_XML_RPC_HANDLER" in ::jstatic)) {
-            ::jstatic["NullXmlRpcHandler.NULL_XML_RPC_HANDLER"] <- null;
-            ::jstatic["NullXmlRpcHandler.NULL_XML_RPC_HANDLER"] <- ::NullXmlRpcHandler().jinit_NullXmlRpcHandler_0();
+        if (::NullXmlRpcHandler.jclinitstate[0] != 3) {
+            ::jclinit(::NullXmlRpcHandler);
+            if (!("NullXmlRpcHandler.NULL_XML_RPC_HANDLER" in ::jstatic)) {
+                ::jstatic["NullXmlRpcHandler.NULL_XML_RPC_HANDLER"] <- null;
+                ::jstatic["NullXmlRpcHandler.NULL_XML_RPC_HANDLER"] <- ::NullXmlRpcHandler().jinit_NullXmlRpcHandler_0();
+            }
         }
         return ::jstatic["NullXmlRpcHandler.NULL_XML_RPC_HANDLER"];
     }
     function staticSet_NULL_XML_RPC_HANDLER(value) {
+        if (::NullXmlRpcHandler.jclinitstate[0] != 3) ::jclinit(::NullXmlRpcHandler);
         ::jstatic["NullXmlRpcHandler.NULL_XML_RPC_HANDLER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullXmlRpcHandler, ["NULL_XML_RPC_HANDLER"]);
+    }
     
 
     function execute_2(method, params) {

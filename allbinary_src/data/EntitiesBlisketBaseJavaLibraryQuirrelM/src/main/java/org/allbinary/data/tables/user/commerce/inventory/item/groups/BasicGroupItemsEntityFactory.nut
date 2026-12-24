@@ -19,22 +19,31 @@
     static jclassname = "BasicGroupItemsEntityFactory";
     static jpackage = "org.allbinary.data.tables.user.commerce.inventory.item.groups";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicGroupItemsEntityFactory"];
     logUtil = null;
 
     function initFields_BasicGroupItemsEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("BasicGroupItemsEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["BasicGroupItemsEntityFactory.instance"] <- null;
-            ::jstatic["BasicGroupItemsEntityFactory.instance"] <- ::BasicGroupItemsEntityFactory().jinit_BasicGroupItemsEntityFactory_0();
+        if (::BasicGroupItemsEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BasicGroupItemsEntityFactory);
+            if (!("BasicGroupItemsEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["BasicGroupItemsEntityFactory.instance"] <- null;
+                ::jstatic["BasicGroupItemsEntityFactory.instance"] <- ::BasicGroupItemsEntityFactory().jinit_BasicGroupItemsEntityFactory_0();
+            }
         }
         return ::jstatic["BasicGroupItemsEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicGroupItemsEntityFactory.jclinitstate[0] != 3) ::jclinit(::BasicGroupItemsEntityFactory);
         ::jstatic["BasicGroupItemsEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicGroupItemsEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_BasicGroupItemsEntityFactory_0() {
+        if (::BasicGroupItemsEntityFactory.jclinitstate[0] != 3) ::jclinit(::BasicGroupItemsEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicGroupItemsEntityFactory();
         return this;

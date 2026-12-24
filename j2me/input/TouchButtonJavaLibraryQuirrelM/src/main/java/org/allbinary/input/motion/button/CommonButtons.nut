@@ -19,6 +19,7 @@
     static jclassname = "CommonButtons";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CommonButtons"];
     STANDARD_BUTTON_SIZE = 0;
     NORMAL_BUTTON = null;
     LARGE_BUTTON = null;
@@ -29,16 +30,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("CommonButtons.instance" in ::jstatic)) {
-            ::jstatic["CommonButtons.instance"] <- null;
-            ::jstatic["CommonButtons.instance"] <- ::CommonButtons().jinit_CommonButtons_0();
+        if (::CommonButtons.jclinitstate[0] != 3) {
+            ::jclinit(::CommonButtons);
+            if (!("CommonButtons.instance" in ::jstatic)) {
+                ::jstatic["CommonButtons.instance"] <- null;
+                ::jstatic["CommonButtons.instance"] <- ::CommonButtons().jinit_CommonButtons_0();
+            }
         }
         return ::jstatic["CommonButtons.instance"];
     }
     function staticSet_instance(value) {
+        if (::CommonButtons.jclinitstate[0] != 3) ::jclinit(::CommonButtons);
         ::jstatic["CommonButtons.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CommonButtons, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_CommonButtons_0() {
+        if (::CommonButtons.jclinitstate[0] != 3) ::jclinit(::CommonButtons);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CommonButtons();
         local displayInfo = ::DisplayInfoSingleton.getInstance_0();

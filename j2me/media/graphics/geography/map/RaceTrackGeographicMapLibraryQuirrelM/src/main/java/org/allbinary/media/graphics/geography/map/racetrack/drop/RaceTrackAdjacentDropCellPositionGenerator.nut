@@ -19,6 +19,7 @@
     static jclassname = "RaceTrackAdjacentDropCellPositionGenerator";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack.drop";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RaceTrackAdjacentDropCellPositionGenerator"];
     layerCoveringCellPositionsUtil = null;
     groupCommonFactory = null;
     surroundingCellPositions = null;
@@ -33,16 +34,24 @@
         this.geographicMapDirectionUtil = ::GeographicMapDirectionUtil.getInstance_0();
     }
     function staticGet_SINGLETON() {
-        if (!("RaceTrackAdjacentDropCellPositionGenerator.SINGLETON" in ::jstatic)) {
-            ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"] <- null;
-            ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"] <- ::RaceTrackAdjacentDropCellPositionGenerator().jinit_RaceTrackAdjacentDropCellPositionGenerator_0();
+        if (::RaceTrackAdjacentDropCellPositionGenerator.jclinitstate[0] != 3) {
+            ::jclinit(::RaceTrackAdjacentDropCellPositionGenerator);
+            if (!("RaceTrackAdjacentDropCellPositionGenerator.SINGLETON" in ::jstatic)) {
+                ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"] <- null;
+                ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"] <- ::RaceTrackAdjacentDropCellPositionGenerator().jinit_RaceTrackAdjacentDropCellPositionGenerator_0();
+            }
         }
         return ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::RaceTrackAdjacentDropCellPositionGenerator.jclinitstate[0] != 3) ::jclinit(::RaceTrackAdjacentDropCellPositionGenerator);
         ::jstatic["RaceTrackAdjacentDropCellPositionGenerator.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RaceTrackAdjacentDropCellPositionGenerator, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@
     
 
     function jinit_RaceTrackAdjacentDropCellPositionGenerator_0() {
+        if (::RaceTrackAdjacentDropCellPositionGenerator.jclinitstate[0] != 3) ::jclinit(::RaceTrackAdjacentDropCellPositionGenerator);
         ::RaceTrackDropCellPositionGenerator.jinit_RaceTrackDropCellPositionGenerator_0.call(this);
         this.initFields_RaceTrackAdjacentDropCellPositionGenerator();
         return this;

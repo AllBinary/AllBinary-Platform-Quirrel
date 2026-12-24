@@ -19,6 +19,7 @@
     static jclassname = "GuiLog";
     static jpackage = "org.allbinary.logic.communication.log";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GuiLog"];
     logFormatUtil = null;
     commonStrings = null;
 
@@ -27,16 +28,24 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("GuiLog.instance" in ::jstatic)) {
-            ::jstatic["GuiLog.instance"] <- null;
-            ::jstatic["GuiLog.instance"] <- ::GuiLog().jinit_GuiLog_0();
+        if (::GuiLog.jclinitstate[0] != 3) {
+            ::jclinit(::GuiLog);
+            if (!("GuiLog.instance" in ::jstatic)) {
+                ::jstatic["GuiLog.instance"] <- null;
+                ::jstatic["GuiLog.instance"] <- ::GuiLog().jinit_GuiLog_0();
+            }
         }
         return ::jstatic["GuiLog.instance"];
     }
     function staticSet_instance(value) {
+        if (::GuiLog.jclinitstate[0] != 3) ::jclinit(::GuiLog);
         ::jstatic["GuiLog.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GuiLog, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_GuiLog_0() {
+        if (::GuiLog.jclinitstate[0] != 3) ::jclinit(::GuiLog);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GuiLog();
         return this;

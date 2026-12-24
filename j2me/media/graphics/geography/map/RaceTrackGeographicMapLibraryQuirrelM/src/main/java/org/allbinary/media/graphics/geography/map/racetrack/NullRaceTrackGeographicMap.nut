@@ -19,26 +19,36 @@
     static jclassname = "NullRaceTrackGeographicMap";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack";
     static jinterfaces = " RaceTrackGeographicMapInterface ";
+    static jclinitstate = [0, "NullRaceTrackGeographicMap"];
 
     function initFields_NullRaceTrackGeographicMap() {
     }
 
     function jinit_NullRaceTrackGeographicMap_0() {
+        if (::NullRaceTrackGeographicMap.jclinitstate[0] != 3) ::jclinit(::NullRaceTrackGeographicMap);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullRaceTrackGeographicMap();
         return this;
     }
     function staticGet_NULL_RACE_TRACK_GEOGRAPHIC_MAP() {
-        if (!("NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP" in ::jstatic)) {
-            ::jstatic["NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP"] <- null;
-            ::jstatic["NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP"] <- ::NullRaceTrackGeographicMap().jinit_NullRaceTrackGeographicMap_0();
+        if (::NullRaceTrackGeographicMap.jclinitstate[0] != 3) {
+            ::jclinit(::NullRaceTrackGeographicMap);
+            if (!("NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP" in ::jstatic)) {
+                ::jstatic["NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP"] <- null;
+                ::jstatic["NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP"] <- ::NullRaceTrackGeographicMap().jinit_NullRaceTrackGeographicMap_0();
+            }
         }
         return ::jstatic["NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP"];
     }
     function staticSet_NULL_RACE_TRACK_GEOGRAPHIC_MAP(value) {
+        if (::NullRaceTrackGeographicMap.jclinitstate[0] != 3) ::jclinit(::NullRaceTrackGeographicMap);
         ::jstatic["NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullRaceTrackGeographicMap, ["NULL_RACE_TRACK_GEOGRAPHIC_MAP"]);
+    }
     
 
     function getId_0() {

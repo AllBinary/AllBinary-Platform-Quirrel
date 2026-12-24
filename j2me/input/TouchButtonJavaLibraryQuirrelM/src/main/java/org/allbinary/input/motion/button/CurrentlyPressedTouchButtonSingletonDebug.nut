@@ -19,6 +19,7 @@
     static jclassname = "CurrentlyPressedTouchButtonSingletonDebug";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CurrentlyPressedTouchButtonSingletonDebug"];
     string = null;
     listString = null;
     appendText = null;
@@ -42,21 +43,30 @@
     }
 
     function jinit_CurrentlyPressedTouchButtonSingletonDebug_0() {
+        if (::CurrentlyPressedTouchButtonSingletonDebug.jclinitstate[0] != 3) ::jclinit(::CurrentlyPressedTouchButtonSingletonDebug);
         ::CurrentlyPressedTouchButtonSingleton.jinit_CurrentlyPressedTouchButtonSingleton_0.call(this);
         this.initFields_CurrentlyPressedTouchButtonSingletonDebug();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("CurrentlyPressedTouchButtonSingletonDebug.instanceC" in ::jstatic)) {
-            ::jstatic["CurrentlyPressedTouchButtonSingletonDebug.instanceC"] <- null;
-            ::jstatic["CurrentlyPressedTouchButtonSingletonDebug.instanceC"] <- ::CurrentlyPressedTouchButtonSingletonDebug().jinit_CurrentlyPressedTouchButtonSingletonDebug_0();
+        if (::CurrentlyPressedTouchButtonSingletonDebug.jclinitstate[0] != 3) {
+            ::jclinit(::CurrentlyPressedTouchButtonSingletonDebug);
+            if (!("CurrentlyPressedTouchButtonSingletonDebug.instanceC" in ::jstatic)) {
+                ::jstatic["CurrentlyPressedTouchButtonSingletonDebug.instanceC"] <- null;
+                ::jstatic["CurrentlyPressedTouchButtonSingletonDebug.instanceC"] <- ::CurrentlyPressedTouchButtonSingletonDebug().jinit_CurrentlyPressedTouchButtonSingletonDebug_0();
+            }
         }
         return ::jstatic["CurrentlyPressedTouchButtonSingletonDebug.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::CurrentlyPressedTouchButtonSingletonDebug.jclinitstate[0] != 3) ::jclinit(::CurrentlyPressedTouchButtonSingletonDebug);
         ::jstatic["CurrentlyPressedTouchButtonSingletonDebug.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CurrentlyPressedTouchButtonSingletonDebug, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

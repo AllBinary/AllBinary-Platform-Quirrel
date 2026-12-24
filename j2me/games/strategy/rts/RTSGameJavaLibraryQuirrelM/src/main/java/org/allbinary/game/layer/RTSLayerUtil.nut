@@ -19,6 +19,7 @@
     static jclassname = "RTSLayerUtil";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RTSLayerUtil"];
     logUtil = null;
     groupCommonFactory = null;
     MAX_RELOAD_TIME = 0;
@@ -30,21 +31,30 @@
     }
 
     function jinit_RTSLayerUtil_0() {
+        if (::RTSLayerUtil.jclinitstate[0] != 3) ::jclinit(::RTSLayerUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RTSLayerUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("RTSLayerUtil.instance" in ::jstatic)) {
-            ::jstatic["RTSLayerUtil.instance"] <- null;
-            ::jstatic["RTSLayerUtil.instance"] <- ::RTSLayerUtil().jinit_RTSLayerUtil_0();
+        if (::RTSLayerUtil.jclinitstate[0] != 3) {
+            ::jclinit(::RTSLayerUtil);
+            if (!("RTSLayerUtil.instance" in ::jstatic)) {
+                ::jstatic["RTSLayerUtil.instance"] <- null;
+                ::jstatic["RTSLayerUtil.instance"] <- ::RTSLayerUtil().jinit_RTSLayerUtil_0();
+            }
         }
         return ::jstatic["RTSLayerUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::RTSLayerUtil.jclinitstate[0] != 3) ::jclinit(::RTSLayerUtil);
         ::jstatic["RTSLayerUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RTSLayerUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

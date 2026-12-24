@@ -19,6 +19,7 @@
     static jclassname = "GameConfigurationCentral";
     static jpackage = "org.allbinary.game.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameConfigurationCentral"];
     logUtil = null;
     SCALE = null;
     ORIENTATION = null;
@@ -57,19 +58,28 @@
         this.gameControlFidelity = 36;
     }
     function staticGet_SINGLETON() {
-        if (!("GameConfigurationCentral.SINGLETON" in ::jstatic)) {
-            ::jstatic["GameConfigurationCentral.SINGLETON"] <- null;
-            ::jstatic["GameConfigurationCentral.SINGLETON"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::GameConfigurationCentral.jclinitstate[0] != 3) {
+            ::jclinit(::GameConfigurationCentral);
+            if (!("GameConfigurationCentral.SINGLETON" in ::jstatic)) {
+                ::jstatic["GameConfigurationCentral.SINGLETON"] <- null;
+                ::jstatic["GameConfigurationCentral.SINGLETON"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["GameConfigurationCentral.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::GameConfigurationCentral.jclinitstate[0] != 3) ::jclinit(::GameConfigurationCentral);
         ::jstatic["GameConfigurationCentral.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameConfigurationCentral, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
+        if (::GameConfigurationCentral.jclinitstate[0] != 3) ::jclinit(::GameConfigurationCentral);
         if ((::GameConfigurationCentral.staticGet_SINGLETON() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::GameConfigurationCentral.staticSet_SINGLETON(::GameConfigurationCentral().jinit_GameConfigurationCentral_0());
         }
@@ -78,6 +88,7 @@
     
 
     function jinit_GameConfigurationCentral_0() {
+        if (::GameConfigurationCentral.jclinitstate[0] != 3) ::jclinit(::GameConfigurationCentral);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameConfigurationCentral();
         local smallIntegerSingletonFactory = ::SmallIntegerSingletonFactory.getInstance_0();

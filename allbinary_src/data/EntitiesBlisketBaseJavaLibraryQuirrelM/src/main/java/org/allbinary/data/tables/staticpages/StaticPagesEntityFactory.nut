@@ -19,22 +19,31 @@
     static jclassname = "StaticPagesEntityFactory";
     static jpackage = "org.allbinary.data.tables.staticpages";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StaticPagesEntityFactory"];
     logUtil = null;
 
     function initFields_StaticPagesEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("StaticPagesEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["StaticPagesEntityFactory.instance"] <- null;
-            ::jstatic["StaticPagesEntityFactory.instance"] <- ::StaticPagesEntityFactory().jinit_StaticPagesEntityFactory_0();
+        if (::StaticPagesEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::StaticPagesEntityFactory);
+            if (!("StaticPagesEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["StaticPagesEntityFactory.instance"] <- null;
+                ::jstatic["StaticPagesEntityFactory.instance"] <- ::StaticPagesEntityFactory().jinit_StaticPagesEntityFactory_0();
+            }
         }
         return ::jstatic["StaticPagesEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::StaticPagesEntityFactory.jclinitstate[0] != 3) ::jclinit(::StaticPagesEntityFactory);
         ::jstatic["StaticPagesEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StaticPagesEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_StaticPagesEntityFactory_0() {
+        if (::StaticPagesEntityFactory.jclinitstate[0] != 3) ::jclinit(::StaticPagesEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StaticPagesEntityFactory();
         return this;

@@ -5,6 +5,7 @@
     static jclassname = "BasicGeographicMapExtractedPathCacheFactory";
     static jpackage = "org.allbinary.media.graphics.geography.pathfinding";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicGeographicMapExtractedPathCacheFactory"];
     maxConcurrentPaths = 0;
     maxPaths = 0;
 
@@ -13,16 +14,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("BasicGeographicMapExtractedPathCacheFactory.instance" in ::jstatic)) {
-            ::jstatic["BasicGeographicMapExtractedPathCacheFactory.instance"] <- null;
-            ::jstatic["BasicGeographicMapExtractedPathCacheFactory.instance"] <- ::BasicGeographicMapExtractedPathCacheFactory().jinit_BasicGeographicMapExtractedPathCacheFactory_0();
+        if (::BasicGeographicMapExtractedPathCacheFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BasicGeographicMapExtractedPathCacheFactory);
+            if (!("BasicGeographicMapExtractedPathCacheFactory.instance" in ::jstatic)) {
+                ::jstatic["BasicGeographicMapExtractedPathCacheFactory.instance"] <- null;
+                ::jstatic["BasicGeographicMapExtractedPathCacheFactory.instance"] <- ::BasicGeographicMapExtractedPathCacheFactory().jinit_BasicGeographicMapExtractedPathCacheFactory_0();
+            }
         }
         return ::jstatic["BasicGeographicMapExtractedPathCacheFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicGeographicMapExtractedPathCacheFactory.jclinitstate[0] != 3) ::jclinit(::BasicGeographicMapExtractedPathCacheFactory);
         ::jstatic["BasicGeographicMapExtractedPathCacheFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicGeographicMapExtractedPathCacheFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -31,6 +40,7 @@
     
 
     function jinit_BasicGeographicMapExtractedPathCacheFactory_0() {
+        if (::BasicGeographicMapExtractedPathCacheFactory.jclinitstate[0] != 3) ::jclinit(::BasicGeographicMapExtractedPathCacheFactory);
         ::BaseBasicArrayListCache.jinit_BaseBasicArrayListCache_0.call(this);
         this.initFields_BasicGeographicMapExtractedPathCacheFactory();
         return this;

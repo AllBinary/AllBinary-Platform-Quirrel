@@ -19,26 +19,36 @@
     static jclassname = "GameSpeed";
     static jpackage = "org.allbinary.game.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameSpeed"];
 
     function initFields_GameSpeed() {
     }
 
     function jinit_GameSpeed_0() {
+        if (::GameSpeed.jclinitstate[0] != 3) ::jclinit(::GameSpeed);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameSpeed();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameSpeed.instance" in ::jstatic)) {
-            ::jstatic["GameSpeed.instance"] <- null;
-            ::jstatic["GameSpeed.instance"] <- ::GameSpeed().jinit_GameSpeed_0();
+        if (::GameSpeed.jclinitstate[0] != 3) {
+            ::jclinit(::GameSpeed);
+            if (!("GameSpeed.instance" in ::jstatic)) {
+                ::jstatic["GameSpeed.instance"] <- null;
+                ::jstatic["GameSpeed.instance"] <- ::GameSpeed().jinit_GameSpeed_0();
+            }
         }
         return ::jstatic["GameSpeed.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameSpeed.jclinitstate[0] != 3) ::jclinit(::GameSpeed);
         ::jstatic["GameSpeed.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameSpeed, ["instance"]);
+    }
     
 
     function getSpeed_0() {

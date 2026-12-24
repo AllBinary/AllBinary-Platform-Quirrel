@@ -19,6 +19,7 @@
     static jclassname = "TrackballMotionGestureFactory";
     static jpackage = "org.allbinary.input.motion.gesture";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TrackballMotionGestureFactory"];
     LEFT = null;
     RIGHT = null;
     UP = null;
@@ -31,19 +32,28 @@
         ;
     }
     function staticGet_instance() {
-        if (!("TrackballMotionGestureFactory.instance" in ::jstatic)) {
-            ::jstatic["TrackballMotionGestureFactory.instance"] <- null;
-            ::jstatic["TrackballMotionGestureFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::TrackballMotionGestureFactory.jclinitstate[0] != 3) {
+            ::jclinit(::TrackballMotionGestureFactory);
+            if (!("TrackballMotionGestureFactory.instance" in ::jstatic)) {
+                ::jstatic["TrackballMotionGestureFactory.instance"] <- null;
+                ::jstatic["TrackballMotionGestureFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["TrackballMotionGestureFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TrackballMotionGestureFactory.jclinitstate[0] != 3) ::jclinit(::TrackballMotionGestureFactory);
         ::jstatic["TrackballMotionGestureFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TrackballMotionGestureFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::TrackballMotionGestureFactory.jclinitstate[0] != 3) ::jclinit(::TrackballMotionGestureFactory);
         if ((::TrackballMotionGestureFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::TrackballMotionGestureFactory.staticSet_instance(::TrackballMotionGestureFactory().jinit_TrackballMotionGestureFactory_0());
         }
@@ -52,6 +62,7 @@
     
 
     function jinit_TrackballMotionGestureFactory_0() {
+        if (::TrackballMotionGestureFactory.jclinitstate[0] != 3) ::jclinit(::TrackballMotionGestureFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TrackballMotionGestureFactory();
         local MAX = ::InputFactory.getInstance_0().MAX;

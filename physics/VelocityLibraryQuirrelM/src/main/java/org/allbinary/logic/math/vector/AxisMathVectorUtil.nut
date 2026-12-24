@@ -19,6 +19,7 @@
     static jclassname = "AxisMathVectorUtil";
     static jpackage = "org.allbinary.logic.math.vector";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AxisMathVectorUtil"];
     noDecimalTrigTable = null;
 
     function initFields_AxisMathVectorUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_AxisMathVectorUtil_0() {
+        if (::AxisMathVectorUtil.jclinitstate[0] != 3) ::jclinit(::AxisMathVectorUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AxisMathVectorUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("AxisMathVectorUtil.instance" in ::jstatic)) {
-            ::jstatic["AxisMathVectorUtil.instance"] <- null;
-            ::jstatic["AxisMathVectorUtil.instance"] <- ::AxisMathVectorUtil().jinit_AxisMathVectorUtil_0();
+        if (::AxisMathVectorUtil.jclinitstate[0] != 3) {
+            ::jclinit(::AxisMathVectorUtil);
+            if (!("AxisMathVectorUtil.instance" in ::jstatic)) {
+                ::jstatic["AxisMathVectorUtil.instance"] <- null;
+                ::jstatic["AxisMathVectorUtil.instance"] <- ::AxisMathVectorUtil().jinit_AxisMathVectorUtil_0();
+            }
         }
         return ::jstatic["AxisMathVectorUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AxisMathVectorUtil.jclinitstate[0] != 3) ::jclinit(::AxisMathVectorUtil);
         ::jstatic["AxisMathVectorUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AxisMathVectorUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

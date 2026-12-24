@@ -5,6 +5,7 @@
     static jclassname = "TimeTypeUtil";
     static jpackage = "org.allbinary.time";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TimeTypeUtil"];
     NIGHT = null;
     DAY = null;
 
@@ -14,21 +15,30 @@
     }
 
     function jinit_TimeTypeUtil_0() {
+        if (::TimeTypeUtil.jclinitstate[0] != 3) ::jclinit(::TimeTypeUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TimeTypeUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("TimeTypeUtil.instance" in ::jstatic)) {
-            ::jstatic["TimeTypeUtil.instance"] <- null;
-            ::jstatic["TimeTypeUtil.instance"] <- ::TimeTypeUtil().jinit_TimeTypeUtil_0();
+        if (::TimeTypeUtil.jclinitstate[0] != 3) {
+            ::jclinit(::TimeTypeUtil);
+            if (!("TimeTypeUtil.instance" in ::jstatic)) {
+                ::jstatic["TimeTypeUtil.instance"] <- null;
+                ::jstatic["TimeTypeUtil.instance"] <- ::TimeTypeUtil().jinit_TimeTypeUtil_0();
+            }
         }
         return ::jstatic["TimeTypeUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::TimeTypeUtil.jclinitstate[0] != 3) ::jclinit(::TimeTypeUtil);
         ::jstatic["TimeTypeUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TimeTypeUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

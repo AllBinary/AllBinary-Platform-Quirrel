@@ -19,30 +19,41 @@
     static jclassname = "LifePickedUpLayerInterfaceFactory";
     static jpackage = "org.allbinary.game.ag.layer.pickup.life";
     static jinterfaces = " PickupProcessorInterface ";
+    static jclinitstate = [0, "LifePickedUpLayerInterfaceFactory"];
     pool = null;
 
     function initFields_LifePickedUpLayerInterfaceFactory() {
         this.pool = ::LifeLayerCircularStaticPool().jinit_LifeLayerCircularStaticPool_2(::LifeLayerFactory().jinit_LifeLayerFactory_0(), 1);
     }
     function staticGet_pickedUpLayerInterfaceFactoryInterface() {
-        if (!("LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface" in ::jstatic)) {
-            ::jstatic["LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"] <- null;
-            ::jstatic["LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"] <- ::CountedPickedUpLayerInterfaceFactory.staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY();
+        if (::LifePickedUpLayerInterfaceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::LifePickedUpLayerInterfaceFactory);
+            if (!("LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface" in ::jstatic)) {
+                ::jstatic["LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"] <- null;
+                ::jstatic["LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"] <- ::CountedPickedUpLayerInterfaceFactory.staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY();
+            }
         }
         return ::jstatic["LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"];
     }
     function staticSet_pickedUpLayerInterfaceFactoryInterface(value) {
+        if (::LifePickedUpLayerInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::LifePickedUpLayerInterfaceFactory);
         ::jstatic["LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LifePickedUpLayerInterfaceFactory, ["pickedUpLayerInterfaceFactoryInterface"]);
+    }
     
 
     function init_0() {
+        if (::LifePickedUpLayerInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::LifePickedUpLayerInterfaceFactory);
         ::LifePickedUpLayerInterfaceFactory.staticSet_pickedUpLayerInterfaceFactoryInterface(::LifePickedUpLayerInterfaceFactory().jinit_LifePickedUpLayerInterfaceFactory_0());
     }
     
 
     function jinit_LifePickedUpLayerInterfaceFactory_0() {
+        if (::LifePickedUpLayerInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::LifePickedUpLayerInterfaceFactory);
         ::PickedUpLayerInterfaceFactory.jinit_PickedUpLayerInterfaceFactory_3.call(this, ::PickedUpLayerTypeFactory.getInstance_0().LIFE, ::IconLayerFactory.getInstance_3(::FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(::LifeResources.getInstance_0().RESOURCE).getInstance_1(0), 10, 10), ::FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(::LifeResources.getInstance_0().RESOURCE).getInstance_1(0));
         this.initFields_LifePickedUpLayerInterfaceFactory();
         return this;

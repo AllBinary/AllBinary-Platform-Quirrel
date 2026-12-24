@@ -19,26 +19,36 @@
     static jclassname = "RendererInitializedStupidTimerFactory";
     static jpackage = "org.allbinary.time";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RendererInitializedStupidTimerFactory"];
 
     function initFields_RendererInitializedStupidTimerFactory() {
     }
 
     function jinit_RendererInitializedStupidTimerFactory_0() {
+        if (::RendererInitializedStupidTimerFactory.jclinitstate[0] != 3) ::jclinit(::RendererInitializedStupidTimerFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RendererInitializedStupidTimerFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("RendererInitializedStupidTimerFactory.instance" in ::jstatic)) {
-            ::jstatic["RendererInitializedStupidTimerFactory.instance"] <- null;
-            ::jstatic["RendererInitializedStupidTimerFactory.instance"] <- ::StupidTimer().jinit_StupidTimer_0();
+        if (::RendererInitializedStupidTimerFactory.jclinitstate[0] != 3) {
+            ::jclinit(::RendererInitializedStupidTimerFactory);
+            if (!("RendererInitializedStupidTimerFactory.instance" in ::jstatic)) {
+                ::jstatic["RendererInitializedStupidTimerFactory.instance"] <- null;
+                ::jstatic["RendererInitializedStupidTimerFactory.instance"] <- ::StupidTimer().jinit_StupidTimer_0();
+            }
         }
         return ::jstatic["RendererInitializedStupidTimerFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::RendererInitializedStupidTimerFactory.jclinitstate[0] != 3) ::jclinit(::RendererInitializedStupidTimerFactory);
         ::jstatic["RendererInitializedStupidTimerFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RendererInitializedStupidTimerFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

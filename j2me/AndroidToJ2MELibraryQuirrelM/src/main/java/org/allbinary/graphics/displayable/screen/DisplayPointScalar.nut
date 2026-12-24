@@ -19,26 +19,36 @@
     static jclassname = "DisplayPointScalar";
     static jpackage = "org.allbinary.graphics.displayable.screen";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DisplayPointScalar"];
 
     function initFields_DisplayPointScalar() {
     }
 
     function jinit_DisplayPointScalar_0() {
+        if (::DisplayPointScalar.jclinitstate[0] != 3) ::jclinit(::DisplayPointScalar);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DisplayPointScalar();
         return this;
     }
     function staticGet_instance() {
-        if (!("DisplayPointScalar.instance" in ::jstatic)) {
-            ::jstatic["DisplayPointScalar.instance"] <- null;
-            ::jstatic["DisplayPointScalar.instance"] <- ::DisplayPointScalar().jinit_DisplayPointScalar_0();
+        if (::DisplayPointScalar.jclinitstate[0] != 3) {
+            ::jclinit(::DisplayPointScalar);
+            if (!("DisplayPointScalar.instance" in ::jstatic)) {
+                ::jstatic["DisplayPointScalar.instance"] <- null;
+                ::jstatic["DisplayPointScalar.instance"] <- ::DisplayPointScalar().jinit_DisplayPointScalar_0();
+            }
         }
         return ::jstatic["DisplayPointScalar.instance"];
     }
     function staticSet_instance(value) {
+        if (::DisplayPointScalar.jclinitstate[0] != 3) ::jclinit(::DisplayPointScalar);
         ::jstatic["DisplayPointScalar.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DisplayPointScalar, ["instance"]);
+    }
     
 
     function getInstance_0() {

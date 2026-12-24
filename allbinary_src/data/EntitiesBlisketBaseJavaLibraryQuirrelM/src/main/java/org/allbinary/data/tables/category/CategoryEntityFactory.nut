@@ -19,22 +19,31 @@
     static jclassname = "CategoryEntityFactory";
     static jpackage = "org.allbinary.data.tables.category";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CategoryEntityFactory"];
     logUtil = null;
 
     function initFields_CategoryEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("CategoryEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["CategoryEntityFactory.instance"] <- null;
-            ::jstatic["CategoryEntityFactory.instance"] <- ::CategoryEntityFactory().jinit_CategoryEntityFactory_0();
+        if (::CategoryEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CategoryEntityFactory);
+            if (!("CategoryEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["CategoryEntityFactory.instance"] <- null;
+                ::jstatic["CategoryEntityFactory.instance"] <- ::CategoryEntityFactory().jinit_CategoryEntityFactory_0();
+            }
         }
         return ::jstatic["CategoryEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::CategoryEntityFactory.jclinitstate[0] != 3) ::jclinit(::CategoryEntityFactory);
         ::jstatic["CategoryEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CategoryEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_CategoryEntityFactory_0() {
+        if (::CategoryEntityFactory.jclinitstate[0] != 3) ::jclinit(::CategoryEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CategoryEntityFactory();
         return this;

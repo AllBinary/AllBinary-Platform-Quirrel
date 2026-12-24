@@ -19,6 +19,7 @@
     static jclassname = "GameLevelDisplayChangeEventListenersFactory";
     static jpackage = "org.allbinary.game.displayable";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameLevelDisplayChangeEventListenersFactory"];
     list = null;
 
     function initFields_GameLevelDisplayChangeEventListenersFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_GameLevelDisplayChangeEventListenersFactory_0() {
+        if (::GameLevelDisplayChangeEventListenersFactory.jclinitstate[0] != 3) ::jclinit(::GameLevelDisplayChangeEventListenersFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameLevelDisplayChangeEventListenersFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameLevelDisplayChangeEventListenersFactory.instance" in ::jstatic)) {
-            ::jstatic["GameLevelDisplayChangeEventListenersFactory.instance"] <- null;
-            ::jstatic["GameLevelDisplayChangeEventListenersFactory.instance"] <- ::GameLevelDisplayChangeEventListenersFactory().jinit_GameLevelDisplayChangeEventListenersFactory_0();
+        if (::GameLevelDisplayChangeEventListenersFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameLevelDisplayChangeEventListenersFactory);
+            if (!("GameLevelDisplayChangeEventListenersFactory.instance" in ::jstatic)) {
+                ::jstatic["GameLevelDisplayChangeEventListenersFactory.instance"] <- null;
+                ::jstatic["GameLevelDisplayChangeEventListenersFactory.instance"] <- ::GameLevelDisplayChangeEventListenersFactory().jinit_GameLevelDisplayChangeEventListenersFactory_0();
+            }
         }
         return ::jstatic["GameLevelDisplayChangeEventListenersFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameLevelDisplayChangeEventListenersFactory.jclinitstate[0] != 3) ::jclinit(::GameLevelDisplayChangeEventListenersFactory);
         ::jstatic["GameLevelDisplayChangeEventListenersFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameLevelDisplayChangeEventListenersFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

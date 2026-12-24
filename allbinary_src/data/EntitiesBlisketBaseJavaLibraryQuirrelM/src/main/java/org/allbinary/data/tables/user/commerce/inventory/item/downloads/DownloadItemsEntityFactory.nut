@@ -19,22 +19,31 @@
     static jclassname = "DownloadItemsEntityFactory";
     static jpackage = "org.allbinary.data.tables.user.commerce.inventory.item.downloads";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DownloadItemsEntityFactory"];
     logUtil = null;
 
     function initFields_DownloadItemsEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("DownloadItemsEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["DownloadItemsEntityFactory.instance"] <- null;
-            ::jstatic["DownloadItemsEntityFactory.instance"] <- ::DownloadItemsEntityFactory().jinit_DownloadItemsEntityFactory_0();
+        if (::DownloadItemsEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::DownloadItemsEntityFactory);
+            if (!("DownloadItemsEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["DownloadItemsEntityFactory.instance"] <- null;
+                ::jstatic["DownloadItemsEntityFactory.instance"] <- ::DownloadItemsEntityFactory().jinit_DownloadItemsEntityFactory_0();
+            }
         }
         return ::jstatic["DownloadItemsEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::DownloadItemsEntityFactory.jclinitstate[0] != 3) ::jclinit(::DownloadItemsEntityFactory);
         ::jstatic["DownloadItemsEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DownloadItemsEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_DownloadItemsEntityFactory_0() {
+        if (::DownloadItemsEntityFactory.jclinitstate[0] != 3) ::jclinit(::DownloadItemsEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DownloadItemsEntityFactory();
         return this;

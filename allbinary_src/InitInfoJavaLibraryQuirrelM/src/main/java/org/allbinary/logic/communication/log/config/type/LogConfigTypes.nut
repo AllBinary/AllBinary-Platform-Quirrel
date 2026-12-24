@@ -19,45 +19,46 @@
     static jclassname = "LogConfigTypes";
     static jpackage = "org.allbinary.logic.communication.log.config.type";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LogConfigTypes"];
 
     function initFields_LogConfigTypes() {
     }
     function staticGet_JSP_ERROR_NO_FUNCTION() {
-        ::jclinit(::LogConfigTypes);
-        if (!("LogConfigTypes.JSP_ERROR_NO_FUNCTION" in ::jstatic)) {
-            ::jstatic["LogConfigTypes.JSP_ERROR_NO_FUNCTION"] <- null;
-            ::jstatic["LogConfigTypes.JSP_ERROR_NO_FUNCTION"] <- "in JSP Not In Function";
-        }
+        if (!("LogConfigTypes.JSP_ERROR_NO_FUNCTION" in ::jstatic)) ::jstatic["LogConfigTypes.JSP_ERROR_NO_FUNCTION"] <- "in JSP Not In Function";
         return ::jstatic["LogConfigTypes.JSP_ERROR_NO_FUNCTION"];
     }
     function staticSet_JSP_ERROR_NO_FUNCTION(value) {
-        ::jclinit(::LogConfigTypes);
+        if (::LogConfigTypes.jclinitstate[0] != 3) ::jclinit(::LogConfigTypes);
         ::jstatic["LogConfigTypes.JSP_ERROR_NO_FUNCTION"] <- value;
         return value;
     };
     function staticGet_LOGGING() {
-        ::jclinit(::LogConfigTypes);
-        if (!("LogConfigTypes.LOGGING" in ::jstatic)) {
-            ::jstatic["LogConfigTypes.LOGGING"] <- null;
-            ::jstatic["LogConfigTypes.LOGGING"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+        if (::LogConfigTypes.jclinitstate[0] != 3) {
+            ::jclinit(::LogConfigTypes);
+            if (!("LogConfigTypes.LOGGING" in ::jstatic)) {
+                ::jstatic["LogConfigTypes.LOGGING"] <- null;
+                ::jstatic["LogConfigTypes.LOGGING"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+            }
         }
         return ::jstatic["LogConfigTypes.LOGGING"];
     }
     function staticSet_LOGGING(value) {
-        ::jclinit(::LogConfigTypes);
+        if (::LogConfigTypes.jclinitstate[0] != 3) ::jclinit(::LogConfigTypes);
         ::jstatic["LogConfigTypes.LOGGING"] <- value;
         return value;
     };
-    
 
     function jstaticinit() {
+        ::jstaticfields(::LogConfigTypes, ["JSP_ERROR_NO_FUNCTION", "LOGGING"]);
         {
         ::LogConfigTypes.init_0();
         }
     }
     
+    
 
     function jinit_LogConfigTypes_0() {
+        if (::LogConfigTypes.jclinitstate[0] != 3) ::jclinit(::LogConfigTypes);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LogConfigTypes();
         return this;
@@ -65,6 +66,7 @@
     
 
     function init_0() {
+        if (::LogConfigTypes.jclinitstate[0] != 3) ::jclinit(::LogConfigTypes);
         try {
             ::PreLogUtil.put_3("Initialize LogconfigTypes", "LogConfigTypes", "init()");
             ::LogConfigTypeFactory.getInstance_0();
@@ -87,6 +89,7 @@
     
 
     function getInstance_1(node) {
+        if (::LogConfigTypes.jclinitstate[0] != 3) ::jclinit(::LogConfigTypes);
         local nameValueNode = ::DomSearchHelper.getNode_2(::LogConfigTypeData.getInstance_0().NAME, node.getChildNodes_0());
         local name = ::DomNodeHelper.getTextNodeValue_1(nameValueNode);
         local descriptionValueNode = ::DomSearchHelper.getNodeNoThrow_2(::LogConfigTypeData.getInstance_0().DESCRIPTION, node.getChildNodes_0());

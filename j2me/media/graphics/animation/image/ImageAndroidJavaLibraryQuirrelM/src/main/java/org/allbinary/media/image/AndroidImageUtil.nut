@@ -19,26 +19,36 @@
     static jclassname = "AndroidImageUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AndroidImageUtil"];
 
     function initFields_AndroidImageUtil() {
     }
 
     function jinit_AndroidImageUtil_0() {
+        if (::AndroidImageUtil.jclinitstate[0] != 3) ::jclinit(::AndroidImageUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AndroidImageUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("AndroidImageUtil.instance" in ::jstatic)) {
-            ::jstatic["AndroidImageUtil.instance"] <- null;
-            ::jstatic["AndroidImageUtil.instance"] <- ::AndroidImageUtil().jinit_AndroidImageUtil_0();
+        if (::AndroidImageUtil.jclinitstate[0] != 3) {
+            ::jclinit(::AndroidImageUtil);
+            if (!("AndroidImageUtil.instance" in ::jstatic)) {
+                ::jstatic["AndroidImageUtil.instance"] <- null;
+                ::jstatic["AndroidImageUtil.instance"] <- ::AndroidImageUtil().jinit_AndroidImageUtil_0();
+            }
         }
         return ::jstatic["AndroidImageUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AndroidImageUtil.jclinitstate[0] != 3) ::jclinit(::AndroidImageUtil);
         ::jstatic["AndroidImageUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AndroidImageUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "FontFamilyData";
     static jpackage = "org.allbinary.logic.visual.dhtml.style.css.property.font";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FontFamilyData"];
     NAME = null;
     VALUE = null;
 
@@ -27,16 +28,24 @@
         this.VALUE = "font-family";
     }
     function staticGet_instance() {
-        if (!("FontFamilyData.instance" in ::jstatic)) {
-            ::jstatic["FontFamilyData.instance"] <- null;
-            ::jstatic["FontFamilyData.instance"] <- ::FontFamilyData().jinit_FontFamilyData_0();
+        if (::FontFamilyData.jclinitstate[0] != 3) {
+            ::jclinit(::FontFamilyData);
+            if (!("FontFamilyData.instance" in ::jstatic)) {
+                ::jstatic["FontFamilyData.instance"] <- null;
+                ::jstatic["FontFamilyData.instance"] <- ::FontFamilyData().jinit_FontFamilyData_0();
+            }
         }
         return ::jstatic["FontFamilyData.instance"];
     }
     function staticSet_instance(value) {
+        if (::FontFamilyData.jclinitstate[0] != 3) ::jclinit(::FontFamilyData);
         ::jstatic["FontFamilyData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FontFamilyData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_FontFamilyData_0() {
+        if (::FontFamilyData.jclinitstate[0] != 3) ::jclinit(::FontFamilyData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FontFamilyData();
         return this;

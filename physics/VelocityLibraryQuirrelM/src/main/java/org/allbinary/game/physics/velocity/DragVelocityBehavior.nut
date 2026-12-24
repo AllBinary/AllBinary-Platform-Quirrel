@@ -19,26 +19,36 @@
     static jclassname = "DragVelocityBehavior";
     static jpackage = "org.allbinary.game.physics.velocity";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DragVelocityBehavior"];
 
     function initFields_DragVelocityBehavior() {
     }
 
     function jinit_DragVelocityBehavior_0() {
+        if (::DragVelocityBehavior.jclinitstate[0] != 3) ::jclinit(::DragVelocityBehavior);
         ::VelocityBehaviorBase.jinit_VelocityBehaviorBase_0.call(this);
         this.initFields_DragVelocityBehavior();
         return this;
     }
     function staticGet_instance() {
-        if (!("DragVelocityBehavior.instance" in ::jstatic)) {
-            ::jstatic["DragVelocityBehavior.instance"] <- null;
-            ::jstatic["DragVelocityBehavior.instance"] <- ::DragVelocityBehavior().jinit_DragVelocityBehavior_0();
+        if (::DragVelocityBehavior.jclinitstate[0] != 3) {
+            ::jclinit(::DragVelocityBehavior);
+            if (!("DragVelocityBehavior.instance" in ::jstatic)) {
+                ::jstatic["DragVelocityBehavior.instance"] <- null;
+                ::jstatic["DragVelocityBehavior.instance"] <- ::DragVelocityBehavior().jinit_DragVelocityBehavior_0();
+            }
         }
         return ::jstatic["DragVelocityBehavior.instance"];
     }
     function staticSet_instance(value) {
+        if (::DragVelocityBehavior.jclinitstate[0] != 3) ::jclinit(::DragVelocityBehavior);
         ::jstatic["DragVelocityBehavior.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DragVelocityBehavior, ["instance"]);
+    }
     
 
     function reduce_3(velocityProperties, nominator, denominator) {

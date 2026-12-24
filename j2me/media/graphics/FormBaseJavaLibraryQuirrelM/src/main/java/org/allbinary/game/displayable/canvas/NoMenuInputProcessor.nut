@@ -19,20 +19,29 @@
     static jclassname = "NoMenuInputProcessor";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NoMenuInputProcessor"];
 
     function initFields_NoMenuInputProcessor() {
     }
     function staticGet_SINGLETON() {
-        if (!("NoMenuInputProcessor.SINGLETON" in ::jstatic)) {
-            ::jstatic["NoMenuInputProcessor.SINGLETON"] <- null;
-            ::jstatic["NoMenuInputProcessor.SINGLETON"] <- ::NoMenuInputProcessor().jinit_NoMenuInputProcessor_0();
+        if (::NoMenuInputProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::NoMenuInputProcessor);
+            if (!("NoMenuInputProcessor.SINGLETON" in ::jstatic)) {
+                ::jstatic["NoMenuInputProcessor.SINGLETON"] <- null;
+                ::jstatic["NoMenuInputProcessor.SINGLETON"] <- ::NoMenuInputProcessor().jinit_NoMenuInputProcessor_0();
+            }
         }
         return ::jstatic["NoMenuInputProcessor.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::NoMenuInputProcessor.jclinitstate[0] != 3) ::jclinit(::NoMenuInputProcessor);
         ::jstatic["NoMenuInputProcessor.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoMenuInputProcessor, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_NoMenuInputProcessor_0() {
+        if (::NoMenuInputProcessor.jclinitstate[0] != 3) ::jclinit(::NoMenuInputProcessor);
         ::BasicMenuInputProcessor.jinit_BasicMenuInputProcessor_3.call(this, ::BasicArrayListUtil.getInstance_0().getImmutableInstance_0(), ::jint(-1), ::NullCanvas.staticGet_NULL_CANVAS());
         this.initFields_NoMenuInputProcessor();
         return this;

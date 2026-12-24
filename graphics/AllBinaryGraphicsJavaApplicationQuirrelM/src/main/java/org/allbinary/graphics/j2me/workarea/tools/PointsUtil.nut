@@ -19,26 +19,36 @@
     static jclassname = "PointsUtil";
     static jpackage = "org.allbinary.graphics.j2me.workarea.tools";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PointsUtil"];
 
     function initFields_PointsUtil() {
     }
 
     function jinit_PointsUtil_0() {
+        if (::PointsUtil.jclinitstate[0] != 3) ::jclinit(::PointsUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PointsUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("PointsUtil.instance" in ::jstatic)) {
-            ::jstatic["PointsUtil.instance"] <- null;
-            ::jstatic["PointsUtil.instance"] <- ::PointsUtil().jinit_PointsUtil_0();
+        if (::PointsUtil.jclinitstate[0] != 3) {
+            ::jclinit(::PointsUtil);
+            if (!("PointsUtil.instance" in ::jstatic)) {
+                ::jstatic["PointsUtil.instance"] <- null;
+                ::jstatic["PointsUtil.instance"] <- ::PointsUtil().jinit_PointsUtil_0();
+            }
         }
         return ::jstatic["PointsUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::PointsUtil.jclinitstate[0] != 3) ::jclinit(::PointsUtil);
         ::jstatic["PointsUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PointsUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

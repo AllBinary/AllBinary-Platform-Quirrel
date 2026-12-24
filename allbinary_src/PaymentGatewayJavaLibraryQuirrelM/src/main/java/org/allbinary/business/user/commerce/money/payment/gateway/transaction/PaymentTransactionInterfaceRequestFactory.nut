@@ -19,6 +19,7 @@
     static jclassname = "PaymentTransactionInterfaceRequestFactory";
     static jpackage = "org.allbinary.business.user.commerce.money.payment.gateway.transaction";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PaymentTransactionInterfaceRequestFactory"];
     logUtil = null;
     commonStrings = null;
 
@@ -27,16 +28,24 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("PaymentTransactionInterfaceRequestFactory.instance" in ::jstatic)) {
-            ::jstatic["PaymentTransactionInterfaceRequestFactory.instance"] <- null;
-            ::jstatic["PaymentTransactionInterfaceRequestFactory.instance"] <- ::PaymentTransactionInterfaceRequestFactory().jinit_PaymentTransactionInterfaceRequestFactory_0();
+        if (::PaymentTransactionInterfaceRequestFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PaymentTransactionInterfaceRequestFactory);
+            if (!("PaymentTransactionInterfaceRequestFactory.instance" in ::jstatic)) {
+                ::jstatic["PaymentTransactionInterfaceRequestFactory.instance"] <- null;
+                ::jstatic["PaymentTransactionInterfaceRequestFactory.instance"] <- ::PaymentTransactionInterfaceRequestFactory().jinit_PaymentTransactionInterfaceRequestFactory_0();
+            }
         }
         return ::jstatic["PaymentTransactionInterfaceRequestFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PaymentTransactionInterfaceRequestFactory.jclinitstate[0] != 3) ::jclinit(::PaymentTransactionInterfaceRequestFactory);
         ::jstatic["PaymentTransactionInterfaceRequestFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PaymentTransactionInterfaceRequestFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_PaymentTransactionInterfaceRequestFactory_0() {
+        if (::PaymentTransactionInterfaceRequestFactory.jclinitstate[0] != 3) ::jclinit(::PaymentTransactionInterfaceRequestFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PaymentTransactionInterfaceRequestFactory();
         return this;

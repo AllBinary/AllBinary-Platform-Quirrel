@@ -19,26 +19,36 @@
     static jclassname = "NullPlayerGameInputComposite";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " PlayerGameInputCompositeInterface ";
+    static jclinitstate = [0, "NullPlayerGameInputComposite"];
 
     function initFields_NullPlayerGameInputComposite() {
     }
 
     function jinit_NullPlayerGameInputComposite_0() {
+        if (::NullPlayerGameInputComposite.jclinitstate[0] != 3) ::jclinit(::NullPlayerGameInputComposite);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullPlayerGameInputComposite();
         return this;
     }
     function staticGet_NULL_PLAYER_GAME_INPUT_COMPOSITE() {
-        if (!("NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE" in ::jstatic)) {
-            ::jstatic["NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE"] <- null;
-            ::jstatic["NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE"] <- ::NullPlayerGameInputComposite().jinit_NullPlayerGameInputComposite_0();
+        if (::NullPlayerGameInputComposite.jclinitstate[0] != 3) {
+            ::jclinit(::NullPlayerGameInputComposite);
+            if (!("NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE" in ::jstatic)) {
+                ::jstatic["NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE"] <- null;
+                ::jstatic["NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE"] <- ::NullPlayerGameInputComposite().jinit_NullPlayerGameInputComposite_0();
+            }
         }
         return ::jstatic["NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE"];
     }
     function staticSet_NULL_PLAYER_GAME_INPUT_COMPOSITE(value) {
+        if (::NullPlayerGameInputComposite.jclinitstate[0] != 3) ::jclinit(::NullPlayerGameInputComposite);
         ::jstatic["NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullPlayerGameInputComposite, ["NULL_PLAYER_GAME_INPUT_COMPOSITE"]);
+    }
     
 
     function getName_0() {

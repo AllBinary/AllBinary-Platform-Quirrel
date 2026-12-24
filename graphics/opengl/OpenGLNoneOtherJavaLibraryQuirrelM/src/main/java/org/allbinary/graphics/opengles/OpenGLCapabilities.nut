@@ -19,6 +19,7 @@
     static jclassname = "OpenGLCapabilities";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLCapabilities"];
     CUSTOM_GL_SURFACE_VIEW = false;
     VERSION_1_0 = null;
     VERSION_1_1 = null;
@@ -47,16 +48,24 @@
         this.maxTextureSize = 64;
     }
     function staticGet_instance() {
-        if (!("OpenGLCapabilities.instance" in ::jstatic)) {
-            ::jstatic["OpenGLCapabilities.instance"] <- null;
-            ::jstatic["OpenGLCapabilities.instance"] <- ::OpenGLCapabilities().jinit_OpenGLCapabilities_0();
+        if (::OpenGLCapabilities.jclinitstate[0] != 3) {
+            ::jclinit(::OpenGLCapabilities);
+            if (!("OpenGLCapabilities.instance" in ::jstatic)) {
+                ::jstatic["OpenGLCapabilities.instance"] <- null;
+                ::jstatic["OpenGLCapabilities.instance"] <- ::OpenGLCapabilities().jinit_OpenGLCapabilities_0();
+            }
         }
         return ::jstatic["OpenGLCapabilities.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLCapabilities.jclinitstate[0] != 3) ::jclinit(::OpenGLCapabilities);
         ::jstatic["OpenGLCapabilities.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OpenGLCapabilities, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -65,6 +74,7 @@
     
 
     function jinit_OpenGLCapabilities_0() {
+        if (::OpenGLCapabilities.jclinitstate[0] != 3) ::jclinit(::OpenGLCapabilities);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OpenGLCapabilities();
         return this;

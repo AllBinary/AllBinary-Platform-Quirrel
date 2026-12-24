@@ -19,6 +19,7 @@
     static jclassname = "GameFeatureItemStateListener";
     static jpackage = "org.allbinary.game.configuration.feature";
     static jinterfaces = " ItemStateListener ";
+    static jclinitstate = [0, "GameFeatureItemStateListener"];
     logUtil = null;
     gameOptionsForm = null;
 
@@ -27,19 +28,28 @@
         ;
     }
     function staticGet_toggleList() {
-        if (!("GameFeatureItemStateListener.toggleList" in ::jstatic)) {
-            ::jstatic["GameFeatureItemStateListener.toggleList"] <- null;
-            ::jstatic["GameFeatureItemStateListener.toggleList"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+        if (::GameFeatureItemStateListener.jclinitstate[0] != 3) {
+            ::jclinit(::GameFeatureItemStateListener);
+            if (!("GameFeatureItemStateListener.toggleList" in ::jstatic)) {
+                ::jstatic["GameFeatureItemStateListener.toggleList"] <- null;
+                ::jstatic["GameFeatureItemStateListener.toggleList"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+            }
         }
         return ::jstatic["GameFeatureItemStateListener.toggleList"];
     }
     function staticSet_toggleList(value) {
+        if (::GameFeatureItemStateListener.jclinitstate[0] != 3) ::jclinit(::GameFeatureItemStateListener);
         ::jstatic["GameFeatureItemStateListener.toggleList"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameFeatureItemStateListener, ["toggleList"]);
+    }
     
 
     function jinit_GameFeatureItemStateListener_1(gameOptionsForm) {
+        if (::GameFeatureItemStateListener.jclinitstate[0] != 3) ::jclinit(::GameFeatureItemStateListener);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameFeatureItemStateListener();
         this.gameOptionsForm = gameOptionsForm;
@@ -57,6 +67,7 @@
     
 
     function add_1(gameFeature) {
+        if (::GameFeatureItemStateListener.jclinitstate[0] != 3) ::jclinit(::GameFeatureItemStateListener);
         if (!::jcall(::GameFeatureItemStateListener.staticGet_toggleList(), "contains_1", gameFeature)) {
             ::GameFeatureItemStateListener.staticGet_toggleList().add_1(gameFeature);
         }

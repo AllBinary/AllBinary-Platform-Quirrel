@@ -19,26 +19,36 @@
     static jclassname = "NullWaitGameRunnable";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullWaitGameRunnable"];
 
     function initFields_NullWaitGameRunnable() {
     }
 
     function jinit_NullWaitGameRunnable_0() {
+        if (::NullWaitGameRunnable.jclinitstate[0] != 3) ::jclinit(::NullWaitGameRunnable);
         ::GameRunnable.jinit_GameRunnable_0.call(this);
         this.initFields_NullWaitGameRunnable();
         return this;
     }
     function staticGet_instance() {
-        if (!("NullWaitGameRunnable.instance" in ::jstatic)) {
-            ::jstatic["NullWaitGameRunnable.instance"] <- null;
-            ::jstatic["NullWaitGameRunnable.instance"] <- ::NullWaitGameRunnable().jinit_NullWaitGameRunnable_0();
+        if (::NullWaitGameRunnable.jclinitstate[0] != 3) {
+            ::jclinit(::NullWaitGameRunnable);
+            if (!("NullWaitGameRunnable.instance" in ::jstatic)) {
+                ::jstatic["NullWaitGameRunnable.instance"] <- null;
+                ::jstatic["NullWaitGameRunnable.instance"] <- ::NullWaitGameRunnable().jinit_NullWaitGameRunnable_0();
+            }
         }
         return ::jstatic["NullWaitGameRunnable.instance"];
     }
     function staticSet_instance(value) {
+        if (::NullWaitGameRunnable.jclinitstate[0] != 3) ::jclinit(::NullWaitGameRunnable);
         ::jstatic["NullWaitGameRunnable.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullWaitGameRunnable, ["instance"]);
+    }
     
 
     function getInstance_0() {

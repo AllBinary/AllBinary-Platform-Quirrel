@@ -19,6 +19,7 @@
     static jclassname = "AuthenticationHelperUtil";
     static jpackage = "admin.taghelpers";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AuthenticationHelperUtil"];
     logUtil = null;
 
     function initFields_AuthenticationHelperUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_AuthenticationHelperUtil_0() {
+        if (::AuthenticationHelperUtil.jclinitstate[0] != 3) ::jclinit(::AuthenticationHelperUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AuthenticationHelperUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("AuthenticationHelperUtil.instance" in ::jstatic)) {
-            ::jstatic["AuthenticationHelperUtil.instance"] <- null;
-            ::jstatic["AuthenticationHelperUtil.instance"] <- ::AuthenticationHelperUtil().jinit_AuthenticationHelperUtil_0();
+        if (::AuthenticationHelperUtil.jclinitstate[0] != 3) {
+            ::jclinit(::AuthenticationHelperUtil);
+            if (!("AuthenticationHelperUtil.instance" in ::jstatic)) {
+                ::jstatic["AuthenticationHelperUtil.instance"] <- null;
+                ::jstatic["AuthenticationHelperUtil.instance"] <- ::AuthenticationHelperUtil().jinit_AuthenticationHelperUtil_0();
+            }
         }
         return ::jstatic["AuthenticationHelperUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AuthenticationHelperUtil.jclinitstate[0] != 3) ::jclinit(::AuthenticationHelperUtil);
         ::jstatic["AuthenticationHelperUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AuthenticationHelperUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

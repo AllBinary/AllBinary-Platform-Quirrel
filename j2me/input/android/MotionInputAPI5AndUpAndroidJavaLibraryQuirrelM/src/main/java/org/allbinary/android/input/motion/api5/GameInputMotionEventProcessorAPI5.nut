@@ -19,6 +19,7 @@
     static jclassname = "GameInputMotionEventProcessorAPI5";
     static jpackage = "org.allbinary.android.input.motion.api5";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameInputMotionEventProcessorAPI5"];
     logUtil = null;
     displayInfo = null;
     motionRecognizerArray = null;
@@ -31,19 +32,28 @@
         ;
     }
     function staticGet_instance() {
-        if (!("GameInputMotionEventProcessorAPI5.instance" in ::jstatic)) {
-            ::jstatic["GameInputMotionEventProcessorAPI5.instance"] <- null;
-            ::jstatic["GameInputMotionEventProcessorAPI5.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::GameInputMotionEventProcessorAPI5.jclinitstate[0] != 3) {
+            ::jclinit(::GameInputMotionEventProcessorAPI5);
+            if (!("GameInputMotionEventProcessorAPI5.instance" in ::jstatic)) {
+                ::jstatic["GameInputMotionEventProcessorAPI5.instance"] <- null;
+                ::jstatic["GameInputMotionEventProcessorAPI5.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["GameInputMotionEventProcessorAPI5.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameInputMotionEventProcessorAPI5.jclinitstate[0] != 3) ::jclinit(::GameInputMotionEventProcessorAPI5);
         ::jstatic["GameInputMotionEventProcessorAPI5.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameInputMotionEventProcessorAPI5, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::GameInputMotionEventProcessorAPI5.jclinitstate[0] != 3) ::jclinit(::GameInputMotionEventProcessorAPI5);
         if ((::GameInputMotionEventProcessorAPI5.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::GameInputMotionEventProcessorAPI5.staticSet_instance(::GameInputMotionEventProcessorAPI5().jinit_GameInputMotionEventProcessorAPI5_0());
         }
@@ -52,6 +62,7 @@
     
 
     function jinit_GameInputMotionEventProcessorAPI5_0() {
+        if (::GameInputMotionEventProcessorAPI5.jclinitstate[0] != 3) ::jclinit(::GameInputMotionEventProcessorAPI5);
         ::BaseGameInputMotionEventProcessor.jinit_BaseGameInputMotionEventProcessor_0.call(this);
         this.initFields_GameInputMotionEventProcessorAPI5();
         local size = ::GameInputMotionInfoAPI5.getInstance_0().MAX_POINTERS;

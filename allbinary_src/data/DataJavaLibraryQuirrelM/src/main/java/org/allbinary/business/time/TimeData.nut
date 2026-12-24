@@ -19,6 +19,7 @@
     static jclassname = "TimeData";
     static jpackage = "org.allbinary.business.time";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TimeData"];
     NAME = null;
     START = null;
     END = null;
@@ -29,16 +30,24 @@
         this.END = "TIME_END";
     }
     function staticGet_instance() {
-        if (!("TimeData.instance" in ::jstatic)) {
-            ::jstatic["TimeData.instance"] <- null;
-            ::jstatic["TimeData.instance"] <- ::TimeData().jinit_TimeData_0();
+        if (::TimeData.jclinitstate[0] != 3) {
+            ::jclinit(::TimeData);
+            if (!("TimeData.instance" in ::jstatic)) {
+                ::jstatic["TimeData.instance"] <- null;
+                ::jstatic["TimeData.instance"] <- ::TimeData().jinit_TimeData_0();
+            }
         }
         return ::jstatic["TimeData.instance"];
     }
     function staticSet_instance(value) {
+        if (::TimeData.jclinitstate[0] != 3) ::jclinit(::TimeData);
         ::jstatic["TimeData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TimeData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_TimeData_0() {
+        if (::TimeData.jclinitstate[0] != 3) ::jclinit(::TimeData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TimeData();
         return this;

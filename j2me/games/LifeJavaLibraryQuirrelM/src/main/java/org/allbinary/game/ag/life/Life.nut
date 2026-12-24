@@ -19,6 +19,7 @@
     static jclassname = "Life";
     static jpackage = "org.allbinary.game.ag.life";
     static jinterfaces = " LifeInterface ";
+    static jclinitstate = [0, "Life"];
     lives = 0;
     startLives = 0;
     maxlives = 0;
@@ -29,19 +30,28 @@
         ;
     }
     function staticGet_NO_LIFE() {
-        if (!("Life.NO_LIFE" in ::jstatic)) {
-            ::jstatic["Life.NO_LIFE"] <- null;
-            ::jstatic["Life.NO_LIFE"] <- ::Life.createLife_0();
+        if (::Life.jclinitstate[0] != 3) {
+            ::jclinit(::Life);
+            if (!("Life.NO_LIFE" in ::jstatic)) {
+                ::jstatic["Life.NO_LIFE"] <- null;
+                ::jstatic["Life.NO_LIFE"] <- ::Life.createLife_0();
+            }
         }
         return ::jstatic["Life.NO_LIFE"];
     }
     function staticSet_NO_LIFE(value) {
+        if (::Life.jclinitstate[0] != 3) ::jclinit(::Life);
         ::jstatic["Life.NO_LIFE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Life, ["NO_LIFE"]);
+    }
     
 
     function createLife_0() {
+        if (::Life.jclinitstate[0] != 3) ::jclinit(::Life);
         try {
             return ::Life().jinit_Life_2(::jshort(0), ::jshort(0));
         } catch (jcaught0v) {
@@ -57,6 +67,7 @@
     
 
     function jinit_Life_2(lives, maxlives) {
+        if (::Life.jclinitstate[0] != 3) ::jclinit(::Life);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Life();
         this.maxlives = maxlives;

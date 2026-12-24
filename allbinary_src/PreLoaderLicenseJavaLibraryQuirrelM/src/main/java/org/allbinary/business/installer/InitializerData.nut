@@ -19,6 +19,7 @@
     static jclassname = "InitializerData";
     static jpackage = "org.allbinary.business.installer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InitializerData"];
     DBUSER = null;
     DBPASSWORD = null;
     ADMINJDBCDRIVER = null;
@@ -106,21 +107,30 @@
     }
 
     function jinit_InitializerData_0() {
+        if (::InitializerData.jclinitstate[0] != 3) ::jclinit(::InitializerData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InitializerData();
         return this;
     }
     function staticGet_instance() {
-        if (!("InitializerData.instance" in ::jstatic)) {
-            ::jstatic["InitializerData.instance"] <- null;
-            ::jstatic["InitializerData.instance"] <- ::InitializerData().jinit_InitializerData_0();
+        if (::InitializerData.jclinitstate[0] != 3) {
+            ::jclinit(::InitializerData);
+            if (!("InitializerData.instance" in ::jstatic)) {
+                ::jstatic["InitializerData.instance"] <- null;
+                ::jstatic["InitializerData.instance"] <- ::InitializerData().jinit_InitializerData_0();
+            }
         }
         return ::jstatic["InitializerData.instance"];
     }
     function staticSet_instance(value) {
+        if (::InitializerData.jclinitstate[0] != 3) ::jclinit(::InitializerData);
         ::jstatic["InitializerData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InitializerData, ["instance"]);
+    }
     
 
     function getInstance_0() {

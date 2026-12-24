@@ -19,22 +19,31 @@
     static jclassname = "QuoteRequestEntityFactory";
     static jpackage = "org.allbinary.data.tables.user.quoterequest";
     static jinterfaces = " ";
+    static jclinitstate = [0, "QuoteRequestEntityFactory"];
     logUtil = null;
 
     function initFields_QuoteRequestEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("QuoteRequestEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["QuoteRequestEntityFactory.instance"] <- null;
-            ::jstatic["QuoteRequestEntityFactory.instance"] <- ::QuoteRequestEntityFactory().jinit_QuoteRequestEntityFactory_0();
+        if (::QuoteRequestEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::QuoteRequestEntityFactory);
+            if (!("QuoteRequestEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["QuoteRequestEntityFactory.instance"] <- null;
+                ::jstatic["QuoteRequestEntityFactory.instance"] <- ::QuoteRequestEntityFactory().jinit_QuoteRequestEntityFactory_0();
+            }
         }
         return ::jstatic["QuoteRequestEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::QuoteRequestEntityFactory.jclinitstate[0] != 3) ::jclinit(::QuoteRequestEntityFactory);
         ::jstatic["QuoteRequestEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::QuoteRequestEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_QuoteRequestEntityFactory_0() {
+        if (::QuoteRequestEntityFactory.jclinitstate[0] != 3) ::jclinit(::QuoteRequestEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_QuoteRequestEntityFactory();
         return this;

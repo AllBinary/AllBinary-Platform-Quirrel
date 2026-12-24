@@ -20,6 +20,7 @@
     static jclassname = "ResourceUtil";
     static jpackage = "org.allbinary.data.resource";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ResourceUtil"];
     logUtil = null;
     context = null;
     resources = null;
@@ -32,16 +33,24 @@
         this.hashMap = ::StdUtil.getInstance_0().createHashtable_0();
     }
     function staticGet_instance() {
-        if (!("ResourceUtil.instance" in ::jstatic)) {
-            ::jstatic["ResourceUtil.instance"] <- null;
-            ::jstatic["ResourceUtil.instance"] <- ::ResourceUtil().jinit_ResourceUtil_0();
+        if (::ResourceUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ResourceUtil);
+            if (!("ResourceUtil.instance" in ::jstatic)) {
+                ::jstatic["ResourceUtil.instance"] <- null;
+                ::jstatic["ResourceUtil.instance"] <- ::ResourceUtil().jinit_ResourceUtil_0();
+            }
         }
         return ::jstatic["ResourceUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ResourceUtil.jclinitstate[0] != 3) ::jclinit(::ResourceUtil);
         ::jstatic["ResourceUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ResourceUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -50,6 +59,7 @@
     
 
     function jinit_ResourceUtil_0() {
+        if (::ResourceUtil.jclinitstate[0] != 3) ::jclinit(::ResourceUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ResourceUtil();
         return this;

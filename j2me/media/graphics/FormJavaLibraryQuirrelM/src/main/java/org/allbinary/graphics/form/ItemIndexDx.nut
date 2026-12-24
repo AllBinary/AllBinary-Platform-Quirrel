@@ -19,26 +19,36 @@
     static jclassname = "ItemIndexDx";
     static jpackage = "org.allbinary.graphics.form";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ItemIndexDx"];
 
     function initFields_ItemIndexDx() {
     }
 
     function jinit_ItemIndexDx_0() {
+        if (::ItemIndexDx.jclinitstate[0] != 3) ::jclinit(::ItemIndexDx);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ItemIndexDx();
         return this;
     }
     function staticGet_instance() {
-        if (!("ItemIndexDx.instance" in ::jstatic)) {
-            ::jstatic["ItemIndexDx.instance"] <- null;
-            ::jstatic["ItemIndexDx.instance"] <- ::ItemIndexDx().jinit_ItemIndexDx_0();
+        if (::ItemIndexDx.jclinitstate[0] != 3) {
+            ::jclinit(::ItemIndexDx);
+            if (!("ItemIndexDx.instance" in ::jstatic)) {
+                ::jstatic["ItemIndexDx.instance"] <- null;
+                ::jstatic["ItemIndexDx.instance"] <- ::ItemIndexDx().jinit_ItemIndexDx_0();
+            }
         }
         return ::jstatic["ItemIndexDx.instance"];
     }
     function staticSet_instance(value) {
+        if (::ItemIndexDx.jclinitstate[0] != 3) ::jclinit(::ItemIndexDx);
         ::jstatic["ItemIndexDx.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ItemIndexDx, ["instance"]);
+    }
     
 
     function getInstance_0() {

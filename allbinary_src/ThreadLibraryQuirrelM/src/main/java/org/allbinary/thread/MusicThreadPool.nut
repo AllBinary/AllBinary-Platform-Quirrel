@@ -19,20 +19,29 @@
     static jclassname = "MusicThreadPool";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MusicThreadPool"];
 
     function initFields_MusicThreadPool() {
     }
     function staticGet_THREAD_POOL() {
-        if (!("MusicThreadPool.THREAD_POOL" in ::jstatic)) {
-            ::jstatic["MusicThreadPool.THREAD_POOL"] <- null;
-            ::jstatic["MusicThreadPool.THREAD_POOL"] <- ::ThreadPool().jinit_ThreadPool_3("Music", 2, ::ThreadPool.staticGet_NORMAL_PRIORITY());
+        if (::MusicThreadPool.jclinitstate[0] != 3) {
+            ::jclinit(::MusicThreadPool);
+            if (!("MusicThreadPool.THREAD_POOL" in ::jstatic)) {
+                ::jstatic["MusicThreadPool.THREAD_POOL"] <- null;
+                ::jstatic["MusicThreadPool.THREAD_POOL"] <- ::ThreadPool().jinit_ThreadPool_3("Music", 2, ::ThreadPool.staticGet_NORMAL_PRIORITY());
+            }
         }
         return ::jstatic["MusicThreadPool.THREAD_POOL"];
     }
     function staticSet_THREAD_POOL(value) {
+        if (::MusicThreadPool.jclinitstate[0] != 3) ::jclinit(::MusicThreadPool);
         ::jstatic["MusicThreadPool.THREAD_POOL"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MusicThreadPool, ["THREAD_POOL"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_MusicThreadPool_3(poolName, numThreads, priority) {
+        if (::MusicThreadPool.jclinitstate[0] != 3) ::jclinit(::MusicThreadPool);
         ::ThreadPool.jinit_ThreadPool_3.call(this, poolName, numThreads, priority);
         this.initFields_MusicThreadPool();
         return this;

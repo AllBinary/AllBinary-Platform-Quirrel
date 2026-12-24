@@ -19,25 +19,35 @@
     static jclassname = "AbeNoLicense";
     static jpackage = "org.allbinary.logic.system.security.licensing";
     static jinterfaces = " AbeLicenseInterface ";
+    static jclinitstate = [0, "AbeNoLicense"];
     serverVector = null;
 
     function initFields_AbeNoLicense() {
         this.serverVector = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_abeNoLicense() {
-        if (!("AbeNoLicense.abeNoLicense" in ::jstatic)) {
-            ::jstatic["AbeNoLicense.abeNoLicense"] <- null;
-            ::jstatic["AbeNoLicense.abeNoLicense"] <- ::AbeNoLicense().jinit_AbeNoLicense_0();
+        if (::AbeNoLicense.jclinitstate[0] != 3) {
+            ::jclinit(::AbeNoLicense);
+            if (!("AbeNoLicense.abeNoLicense" in ::jstatic)) {
+                ::jstatic["AbeNoLicense.abeNoLicense"] <- null;
+                ::jstatic["AbeNoLicense.abeNoLicense"] <- ::AbeNoLicense().jinit_AbeNoLicense_0();
+            }
         }
         return ::jstatic["AbeNoLicense.abeNoLicense"];
     }
     function staticSet_abeNoLicense(value) {
+        if (::AbeNoLicense.jclinitstate[0] != 3) ::jclinit(::AbeNoLicense);
         ::jstatic["AbeNoLicense.abeNoLicense"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbeNoLicense, ["abeNoLicense"]);
+    }
     
 
     function jinit_AbeNoLicense_0() {
+        if (::AbeNoLicense.jclinitstate[0] != 3) ::jclinit(::AbeNoLicense);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbeNoLicense();
         return this;

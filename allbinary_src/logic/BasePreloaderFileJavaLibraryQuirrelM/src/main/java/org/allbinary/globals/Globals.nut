@@ -19,22 +19,31 @@
     static jclassname = "Globals";
     static jpackage = "org.allbinary.globals";
     static jinterfaces = " ";
+    static jclinitstate = [0, "Globals"];
     logUtil = null;
 
     function initFields_Globals() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("Globals.instance" in ::jstatic)) {
-            ::jstatic["Globals.instance"] <- null;
-            ::jstatic["Globals.instance"] <- ::Globals().jinit_Globals_0();
+        if (::Globals.jclinitstate[0] != 3) {
+            ::jclinit(::Globals);
+            if (!("Globals.instance" in ::jstatic)) {
+                ::jstatic["Globals.instance"] <- null;
+                ::jstatic["Globals.instance"] <- ::Globals().jinit_Globals_0();
+            }
         }
         return ::jstatic["Globals.instance"];
     }
     function staticSet_instance(value) {
+        if (::Globals.jclinitstate[0] != 3) ::jclinit(::Globals);
         ::jstatic["Globals.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Globals, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_Globals_0() {
+        if (::Globals.jclinitstate[0] != 3) ::jclinit(::Globals);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Globals();
         return this;

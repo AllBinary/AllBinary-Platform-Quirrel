@@ -19,25 +19,35 @@
     static jclassname = "CountedPickedUpLayerInterfaceFactoryPool";
     static jpackage = "org.allbinary.game.layer.pickup";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CountedPickedUpLayerInterfaceFactoryPool"];
     list = null;
 
     function initFields_CountedPickedUpLayerInterfaceFactoryPool() {
         ;
     }
     function staticGet_SINGLETON() {
-        if (!("CountedPickedUpLayerInterfaceFactoryPool.SINGLETON" in ::jstatic)) {
-            ::jstatic["CountedPickedUpLayerInterfaceFactoryPool.SINGLETON"] <- null;
-            ::jstatic["CountedPickedUpLayerInterfaceFactoryPool.SINGLETON"] <- ::CountedPickedUpLayerInterfaceFactoryPool().jinit_CountedPickedUpLayerInterfaceFactoryPool_0();
+        if (::CountedPickedUpLayerInterfaceFactoryPool.jclinitstate[0] != 3) {
+            ::jclinit(::CountedPickedUpLayerInterfaceFactoryPool);
+            if (!("CountedPickedUpLayerInterfaceFactoryPool.SINGLETON" in ::jstatic)) {
+                ::jstatic["CountedPickedUpLayerInterfaceFactoryPool.SINGLETON"] <- null;
+                ::jstatic["CountedPickedUpLayerInterfaceFactoryPool.SINGLETON"] <- ::CountedPickedUpLayerInterfaceFactoryPool().jinit_CountedPickedUpLayerInterfaceFactoryPool_0();
+            }
         }
         return ::jstatic["CountedPickedUpLayerInterfaceFactoryPool.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::CountedPickedUpLayerInterfaceFactoryPool.jclinitstate[0] != 3) ::jclinit(::CountedPickedUpLayerInterfaceFactoryPool);
         ::jstatic["CountedPickedUpLayerInterfaceFactoryPool.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CountedPickedUpLayerInterfaceFactoryPool, ["SINGLETON"]);
+    }
     
 
     function jinit_CountedPickedUpLayerInterfaceFactoryPool_0() {
+        if (::CountedPickedUpLayerInterfaceFactoryPool.jclinitstate[0] != 3) ::jclinit(::CountedPickedUpLayerInterfaceFactoryPool);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CountedPickedUpLayerInterfaceFactoryPool();
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
@@ -56,6 +66,7 @@
     
 
     function init_0() {
+        if (::CountedPickedUpLayerInterfaceFactoryPool.jclinitstate[0] != 3) ::jclinit(::CountedPickedUpLayerInterfaceFactoryPool);
         ::CountedPickedUpLayerInterfaceFactoryPool.staticSet_SINGLETON(::CountedPickedUpLayerInterfaceFactoryPool().jinit_CountedPickedUpLayerInterfaceFactoryPool_0());
     }
 }

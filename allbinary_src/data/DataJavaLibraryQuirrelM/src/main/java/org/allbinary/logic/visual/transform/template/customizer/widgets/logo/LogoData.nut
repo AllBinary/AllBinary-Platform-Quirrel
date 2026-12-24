@@ -19,6 +19,7 @@
     static jclassname = "LogoData";
     static jpackage = "org.allbinary.logic.visual.transform.template.customizer.widgets.logo";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LogoData"];
     NAME = null;
     IMAGEPATH = null;
     IMAGEFILENAME = null;
@@ -31,16 +32,24 @@
         this.IMAGE = "LOGO_IMAGE";
     }
     function staticGet_instance() {
-        if (!("LogoData.instance" in ::jstatic)) {
-            ::jstatic["LogoData.instance"] <- null;
-            ::jstatic["LogoData.instance"] <- ::LogoData().jinit_LogoData_0();
+        if (::LogoData.jclinitstate[0] != 3) {
+            ::jclinit(::LogoData);
+            if (!("LogoData.instance" in ::jstatic)) {
+                ::jstatic["LogoData.instance"] <- null;
+                ::jstatic["LogoData.instance"] <- ::LogoData().jinit_LogoData_0();
+            }
         }
         return ::jstatic["LogoData.instance"];
     }
     function staticSet_instance(value) {
+        if (::LogoData.jclinitstate[0] != 3) ::jclinit(::LogoData);
         ::jstatic["LogoData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LogoData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_LogoData_0() {
+        if (::LogoData.jclinitstate[0] != 3) ::jclinit(::LogoData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LogoData();
         return this;

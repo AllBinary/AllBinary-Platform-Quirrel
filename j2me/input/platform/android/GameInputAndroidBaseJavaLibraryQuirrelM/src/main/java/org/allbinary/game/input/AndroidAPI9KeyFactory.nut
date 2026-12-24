@@ -5,23 +5,33 @@
     static jclassname = "AndroidAPI9KeyFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AndroidAPI9KeyFactory"];
 
     function initFields_AndroidAPI9KeyFactory() {
     }
     function staticGet_instance() {
-        if (!("AndroidAPI9KeyFactory.instance" in ::jstatic)) {
-            ::jstatic["AndroidAPI9KeyFactory.instance"] <- null;
-            ::jstatic["AndroidAPI9KeyFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::AndroidAPI9KeyFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AndroidAPI9KeyFactory);
+            if (!("AndroidAPI9KeyFactory.instance" in ::jstatic)) {
+                ::jstatic["AndroidAPI9KeyFactory.instance"] <- null;
+                ::jstatic["AndroidAPI9KeyFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["AndroidAPI9KeyFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AndroidAPI9KeyFactory.jclinitstate[0] != 3) ::jclinit(::AndroidAPI9KeyFactory);
         ::jstatic["AndroidAPI9KeyFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AndroidAPI9KeyFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::AndroidAPI9KeyFactory.jclinitstate[0] != 3) ::jclinit(::AndroidAPI9KeyFactory);
         if ((::AndroidAPI9KeyFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::AndroidAPI9KeyFactory.staticSet_instance(::AndroidAPI9KeyFactory().jinit_AndroidAPI9KeyFactory_0());
         }
@@ -30,6 +40,7 @@
     
 
     function jinit_AndroidAPI9KeyFactory_0() {
+        if (::AndroidAPI9KeyFactory.jclinitstate[0] != 3) ::jclinit(::AndroidAPI9KeyFactory);
         ::AndroidKeyFactory.jinit_AndroidKeyFactory_0.call(this);
         this.initFields_AndroidAPI9KeyFactory();
         this.KEYCODE_BUTTON_L1 = ::AndroidGameKey().jinit_AndroidGameKey_2(::KeyEvent.staticGet_KEYCODE_BUTTON_L1(), "BUTTON L1");

@@ -19,6 +19,7 @@
     static jclassname = "BasicHudFactory";
     static jpackage = "org.allbinary.game.graphics.hud";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicHudFactory"];
     DIRECTION_EXCEPTION = null;
     VERTICAL = 0;
     HORIZONTAL = 0;
@@ -43,16 +44,24 @@
         this.ABSOLUTE = 6;
     }
     function staticGet_instance() {
-        if (!("BasicHudFactory.instance" in ::jstatic)) {
-            ::jstatic["BasicHudFactory.instance"] <- null;
-            ::jstatic["BasicHudFactory.instance"] <- ::BasicHudFactory().jinit_BasicHudFactory_0();
+        if (::BasicHudFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BasicHudFactory);
+            if (!("BasicHudFactory.instance" in ::jstatic)) {
+                ::jstatic["BasicHudFactory.instance"] <- null;
+                ::jstatic["BasicHudFactory.instance"] <- ::BasicHudFactory().jinit_BasicHudFactory_0();
+            }
         }
         return ::jstatic["BasicHudFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicHudFactory.jclinitstate[0] != 3) ::jclinit(::BasicHudFactory);
         ::jstatic["BasicHudFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicHudFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -61,6 +70,7 @@
     
 
     function jinit_BasicHudFactory_0() {
+        if (::BasicHudFactory.jclinitstate[0] != 3) ::jclinit(::BasicHudFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicHudFactory();
         return this;

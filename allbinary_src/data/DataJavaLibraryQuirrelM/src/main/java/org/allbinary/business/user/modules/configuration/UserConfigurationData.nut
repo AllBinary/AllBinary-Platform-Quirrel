@@ -19,45 +19,57 @@
     static jclassname = "UserConfigurationData";
     static jpackage = "org.allbinary.business.user.modules.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UserConfigurationData"];
 
     function initFields_UserConfigurationData() {
     }
     function staticGet_NAME() {
-        if (!("UserConfigurationData.NAME" in ::jstatic)) {
-            ::jstatic["UserConfigurationData.NAME"] <- null;
-            ::jstatic["UserConfigurationData.NAME"] <- "USER_CONFIGURATION_NAME";
-        }
+        if (!("UserConfigurationData.NAME" in ::jstatic)) ::jstatic["UserConfigurationData.NAME"] <- "USER_CONFIGURATION_NAME";
         return ::jstatic["UserConfigurationData.NAME"];
     }
     function staticSet_NAME(value) {
+        if (::UserConfigurationData.jclinitstate[0] != 3) ::jclinit(::UserConfigurationData);
         ::jstatic["UserConfigurationData.NAME"] <- value;
         return value;
     };
     function staticGet_UNCRYPTED_EXTENSION() {
-        if (!("UserConfigurationData.UNCRYPTED_EXTENSION" in ::jstatic)) {
-            ::jstatic["UserConfigurationData.UNCRYPTED_EXTENSION"] <- null;
-            ::jstatic["UserConfigurationData.UNCRYPTED_EXTENSION"] <- ::CommonDataFileStrings.getInstance_0().UNCRYPTED_EXTENSION;
+        if (::UserConfigurationData.jclinitstate[0] != 3) {
+            ::jclinit(::UserConfigurationData);
+            if (!("UserConfigurationData.UNCRYPTED_EXTENSION" in ::jstatic)) {
+                ::jstatic["UserConfigurationData.UNCRYPTED_EXTENSION"] <- null;
+                ::jstatic["UserConfigurationData.UNCRYPTED_EXTENSION"] <- ::CommonDataFileStrings.getInstance_0().UNCRYPTED_EXTENSION;
+            }
         }
         return ::jstatic["UserConfigurationData.UNCRYPTED_EXTENSION"];
     }
     function staticSet_UNCRYPTED_EXTENSION(value) {
+        if (::UserConfigurationData.jclinitstate[0] != 3) ::jclinit(::UserConfigurationData);
         ::jstatic["UserConfigurationData.UNCRYPTED_EXTENSION"] <- value;
         return value;
     };
     function staticGet_ENCRYPTED_EXTENSION() {
-        if (!("UserConfigurationData.ENCRYPTED_EXTENSION" in ::jstatic)) {
-            ::jstatic["UserConfigurationData.ENCRYPTED_EXTENSION"] <- null;
-            ::jstatic["UserConfigurationData.ENCRYPTED_EXTENSION"] <- ::CommonDataFileStrings.getInstance_0().ENCRYPTED_EXTENSION;
+        if (::UserConfigurationData.jclinitstate[0] != 3) {
+            ::jclinit(::UserConfigurationData);
+            if (!("UserConfigurationData.ENCRYPTED_EXTENSION" in ::jstatic)) {
+                ::jstatic["UserConfigurationData.ENCRYPTED_EXTENSION"] <- null;
+                ::jstatic["UserConfigurationData.ENCRYPTED_EXTENSION"] <- ::CommonDataFileStrings.getInstance_0().ENCRYPTED_EXTENSION;
+            }
         }
         return ::jstatic["UserConfigurationData.ENCRYPTED_EXTENSION"];
     }
     function staticSet_ENCRYPTED_EXTENSION(value) {
+        if (::UserConfigurationData.jclinitstate[0] != 3) ::jclinit(::UserConfigurationData);
         ::jstatic["UserConfigurationData.ENCRYPTED_EXTENSION"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UserConfigurationData, ["NAME", "UNCRYPTED_EXTENSION", "ENCRYPTED_EXTENSION"]);
+    }
     
 
     function jinit_UserConfigurationData_0() {
+        if (::UserConfigurationData.jclinitstate[0] != 3) ::jclinit(::UserConfigurationData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_UserConfigurationData();
         return this;

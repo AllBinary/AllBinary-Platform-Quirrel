@@ -19,6 +19,7 @@
     static jclassname = "AbeFactory";
     static jpackage = "org.allbinary.logic.system.loader";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbeFactory"];
     logUtil = null;
     useCustomLoader = false;
 
@@ -27,16 +28,24 @@
         this.useCustomLoader = false;
     }
     function staticGet_instance() {
-        if (!("AbeFactory.instance" in ::jstatic)) {
-            ::jstatic["AbeFactory.instance"] <- null;
-            ::jstatic["AbeFactory.instance"] <- ::AbeFactory().jinit_AbeFactory_0();
+        if (::AbeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AbeFactory);
+            if (!("AbeFactory.instance" in ::jstatic)) {
+                ::jstatic["AbeFactory.instance"] <- null;
+                ::jstatic["AbeFactory.instance"] <- ::AbeFactory().jinit_AbeFactory_0();
+            }
         }
         return ::jstatic["AbeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbeFactory.jclinitstate[0] != 3) ::jclinit(::AbeFactory);
         ::jstatic["AbeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_AbeFactory_0() {
+        if (::AbeFactory.jclinitstate[0] != 3) ::jclinit(::AbeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbeFactory();
         return this;

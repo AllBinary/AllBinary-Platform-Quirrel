@@ -19,6 +19,7 @@
     static jclassname = "SmallBasicColorCacheFactory";
     static jpackage = "org.allbinary.graphics.color";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SmallBasicColorCacheFactory"];
     SIZE = 0;
     INDEX_TO_COLOR = null;
     BASIC_COLOR_ARRAY = null;
@@ -31,16 +32,24 @@
         this.colorIndex = 0;
     }
     function staticGet_instance() {
-        if (!("SmallBasicColorCacheFactory.instance" in ::jstatic)) {
-            ::jstatic["SmallBasicColorCacheFactory.instance"] <- null;
-            ::jstatic["SmallBasicColorCacheFactory.instance"] <- ::SmallBasicColorCacheFactory().jinit_SmallBasicColorCacheFactory_0();
+        if (::SmallBasicColorCacheFactory.jclinitstate[0] != 3) {
+            ::jclinit(::SmallBasicColorCacheFactory);
+            if (!("SmallBasicColorCacheFactory.instance" in ::jstatic)) {
+                ::jstatic["SmallBasicColorCacheFactory.instance"] <- null;
+                ::jstatic["SmallBasicColorCacheFactory.instance"] <- ::SmallBasicColorCacheFactory().jinit_SmallBasicColorCacheFactory_0();
+            }
         }
         return ::jstatic["SmallBasicColorCacheFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::SmallBasicColorCacheFactory.jclinitstate[0] != 3) ::jclinit(::SmallBasicColorCacheFactory);
         ::jstatic["SmallBasicColorCacheFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SmallBasicColorCacheFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_SmallBasicColorCacheFactory_0() {
+        if (::SmallBasicColorCacheFactory.jclinitstate[0] != 3) ::jclinit(::SmallBasicColorCacheFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SmallBasicColorCacheFactory();
         return this;

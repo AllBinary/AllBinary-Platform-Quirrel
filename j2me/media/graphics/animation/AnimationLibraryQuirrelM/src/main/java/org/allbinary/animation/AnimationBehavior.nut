@@ -19,26 +19,36 @@
     static jclassname = "AnimationBehavior";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AnimationBehavior"];
 
     function initFields_AnimationBehavior() {
     }
 
     function jinit_AnimationBehavior_0() {
+        if (::AnimationBehavior.jclinitstate[0] != 3) ::jclinit(::AnimationBehavior);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AnimationBehavior();
         return this;
     }
     function staticGet_instance() {
-        if (!("AnimationBehavior.instance" in ::jstatic)) {
-            ::jstatic["AnimationBehavior.instance"] <- null;
-            ::jstatic["AnimationBehavior.instance"] <- ::AnimationBehavior().jinit_AnimationBehavior_0();
+        if (::AnimationBehavior.jclinitstate[0] != 3) {
+            ::jclinit(::AnimationBehavior);
+            if (!("AnimationBehavior.instance" in ::jstatic)) {
+                ::jstatic["AnimationBehavior.instance"] <- null;
+                ::jstatic["AnimationBehavior.instance"] <- ::AnimationBehavior().jinit_AnimationBehavior_0();
+            }
         }
         return ::jstatic["AnimationBehavior.instance"];
     }
     function staticSet_instance(value) {
+        if (::AnimationBehavior.jclinitstate[0] != 3) ::jclinit(::AnimationBehavior);
         ::jstatic["AnimationBehavior.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AnimationBehavior, ["instance"]);
+    }
     
 
     function getInstance_0() {

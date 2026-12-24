@@ -19,23 +19,33 @@
     static jclassname = "CombatGameCanvas";
     static jpackage = "org.allbinary.game.combat.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CombatGameCanvas"];
 
     function initFields_CombatGameCanvas() {
     }
     function staticGet_basicLayerProcessor() {
-        if (!("CombatGameCanvas.basicLayerProcessor" in ::jstatic)) {
-            ::jstatic["CombatGameCanvas.basicLayerProcessor"] <- null;
-            ::jstatic["CombatGameCanvas.basicLayerProcessor"] <- ::jnewarray(0, null);
+        if (::CombatGameCanvas.jclinitstate[0] != 3) {
+            ::jclinit(::CombatGameCanvas);
+            if (!("CombatGameCanvas.basicLayerProcessor" in ::jstatic)) {
+                ::jstatic["CombatGameCanvas.basicLayerProcessor"] <- null;
+                ::jstatic["CombatGameCanvas.basicLayerProcessor"] <- ::jnewarray(0, null);
+            }
         }
         return ::jstatic["CombatGameCanvas.basicLayerProcessor"];
     }
     function staticSet_basicLayerProcessor(value) {
+        if (::CombatGameCanvas.jclinitstate[0] != 3) ::jclinit(::CombatGameCanvas);
         ::jstatic["CombatGameCanvas.basicLayerProcessor"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CombatGameCanvas, ["basicLayerProcessor"]);
+    }
     
 
     function jinit_CombatGameCanvas_5(cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered) {
+        if (::CombatGameCanvas.jclinitstate[0] != 3) ::jclinit(::CombatGameCanvas);
         ::AllBinaryGameCanvas.jinit_AllBinaryGameCanvas_5.call(this, cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered);
         this.initFields_CombatGameCanvas();
         return this;

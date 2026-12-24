@@ -19,6 +19,7 @@
     static jclassname = "AcceptableResponseUtil";
     static jpackage = "org.allbinary.logic.communication.http";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AcceptableResponseUtil"];
     candidateVector = null;
     tagNameVector = null;
 
@@ -28,35 +29,39 @@
     }
 
     function jinit_AcceptableResponseUtil_0() {
+        if (::AcceptableResponseUtil.jclinitstate[0] != 3) ::jclinit(::AcceptableResponseUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AcceptableResponseUtil();
         return this;
     }
     function staticGet_instance() {
-        ::jclinit(::AcceptableResponseUtil);
-        if (!("AcceptableResponseUtil.instance" in ::jstatic)) {
-            ::jstatic["AcceptableResponseUtil.instance"] <- null;
-            ::jstatic["AcceptableResponseUtil.instance"] <- ::AcceptableResponseUtil().jinit_AcceptableResponseUtil_0();
+        if (::AcceptableResponseUtil.jclinitstate[0] != 3) {
+            ::jclinit(::AcceptableResponseUtil);
+            if (!("AcceptableResponseUtil.instance" in ::jstatic)) {
+                ::jstatic["AcceptableResponseUtil.instance"] <- null;
+                ::jstatic["AcceptableResponseUtil.instance"] <- ::AcceptableResponseUtil().jinit_AcceptableResponseUtil_0();
+            }
         }
         return ::jstatic["AcceptableResponseUtil.instance"];
     }
     function staticSet_instance(value) {
-        ::jclinit(::AcceptableResponseUtil);
+        if (::AcceptableResponseUtil.jclinitstate[0] != 3) ::jclinit(::AcceptableResponseUtil);
         ::jstatic["AcceptableResponseUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AcceptableResponseUtil, ["instance"]);
+        {
+        ::jcall(::TsUtil.getInstance_0(), "hashCode_1", ::AcceptableResponseFactory.getInstance_0().HTML);
+        }
+    }
     
 
     function getInstance_0() {
         return ::AcceptableResponseUtil.staticGet_instance();
     }
     
-
-    function jstaticinit() {
-        {
-        ::jcall(::TsUtil.getInstance_0(), "hashCode_1", ::AcceptableResponseFactory.getInstance_0().HTML);
-        }
-    }
     
 
     function get_1(index) {

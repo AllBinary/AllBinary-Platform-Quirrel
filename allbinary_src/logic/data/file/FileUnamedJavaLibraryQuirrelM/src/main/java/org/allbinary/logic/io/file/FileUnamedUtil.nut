@@ -19,6 +19,7 @@
     static jclassname = "FileUnamedUtil";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileUnamedUtil"];
     commonSeps = null;
 
     function initFields_FileUnamedUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_FileUnamedUtil_0() {
+        if (::FileUnamedUtil.jclinitstate[0] != 3) ::jclinit(::FileUnamedUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileUnamedUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("FileUnamedUtil.instance" in ::jstatic)) {
-            ::jstatic["FileUnamedUtil.instance"] <- null;
-            ::jstatic["FileUnamedUtil.instance"] <- ::FileUnamedUtil().jinit_FileUnamedUtil_0();
+        if (::FileUnamedUtil.jclinitstate[0] != 3) {
+            ::jclinit(::FileUnamedUtil);
+            if (!("FileUnamedUtil.instance" in ::jstatic)) {
+                ::jstatic["FileUnamedUtil.instance"] <- null;
+                ::jstatic["FileUnamedUtil.instance"] <- ::FileUnamedUtil().jinit_FileUnamedUtil_0();
+            }
         }
         return ::jstatic["FileUnamedUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::FileUnamedUtil.jclinitstate[0] != 3) ::jclinit(::FileUnamedUtil);
         ::jstatic["FileUnamedUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileUnamedUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

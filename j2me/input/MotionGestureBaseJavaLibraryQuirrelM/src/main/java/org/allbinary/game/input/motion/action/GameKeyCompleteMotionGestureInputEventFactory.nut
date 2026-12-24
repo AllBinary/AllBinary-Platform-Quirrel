@@ -19,6 +19,7 @@
     static jclassname = "GameKeyCompleteMotionGestureInputEventFactory";
     static jpackage = "org.allbinary.game.input.motion.action";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameKeyCompleteMotionGestureInputEventFactory"];
     logUtil = null;
     eventList = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_GameKeyCompleteMotionGestureInputEventFactory_0() {
+        if (::GameKeyCompleteMotionGestureInputEventFactory.jclinitstate[0] != 3) ::jclinit(::GameKeyCompleteMotionGestureInputEventFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameKeyCompleteMotionGestureInputEventFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("GameKeyCompleteMotionGestureInputEventFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["GameKeyCompleteMotionGestureInputEventFactory.SINGLETON"] <- null;
-            ::jstatic["GameKeyCompleteMotionGestureInputEventFactory.SINGLETON"] <- ::GameKeyCompleteMotionGestureInputEventFactory().jinit_GameKeyCompleteMotionGestureInputEventFactory_0();
+        if (::GameKeyCompleteMotionGestureInputEventFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameKeyCompleteMotionGestureInputEventFactory);
+            if (!("GameKeyCompleteMotionGestureInputEventFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["GameKeyCompleteMotionGestureInputEventFactory.SINGLETON"] <- null;
+                ::jstatic["GameKeyCompleteMotionGestureInputEventFactory.SINGLETON"] <- ::GameKeyCompleteMotionGestureInputEventFactory().jinit_GameKeyCompleteMotionGestureInputEventFactory_0();
+            }
         }
         return ::jstatic["GameKeyCompleteMotionGestureInputEventFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::GameKeyCompleteMotionGestureInputEventFactory.jclinitstate[0] != 3) ::jclinit(::GameKeyCompleteMotionGestureInputEventFactory);
         ::jstatic["GameKeyCompleteMotionGestureInputEventFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameKeyCompleteMotionGestureInputEventFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

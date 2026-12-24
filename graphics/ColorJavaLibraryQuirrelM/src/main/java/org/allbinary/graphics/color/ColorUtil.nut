@@ -19,26 +19,36 @@
     static jclassname = "ColorUtil";
     static jpackage = "org.allbinary.graphics.color";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ColorUtil"];
 
     function initFields_ColorUtil() {
     }
 
     function jinit_ColorUtil_0() {
+        if (::ColorUtil.jclinitstate[0] != 3) ::jclinit(::ColorUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ColorUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ColorUtil.instance" in ::jstatic)) {
-            ::jstatic["ColorUtil.instance"] <- null;
-            ::jstatic["ColorUtil.instance"] <- ::ColorUtil().jinit_ColorUtil_0();
+        if (::ColorUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ColorUtil);
+            if (!("ColorUtil.instance" in ::jstatic)) {
+                ::jstatic["ColorUtil.instance"] <- null;
+                ::jstatic["ColorUtil.instance"] <- ::ColorUtil().jinit_ColorUtil_0();
+            }
         }
         return ::jstatic["ColorUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ColorUtil.jclinitstate[0] != 3) ::jclinit(::ColorUtil);
         ::jstatic["ColorUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ColorUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

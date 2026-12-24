@@ -19,6 +19,7 @@
     static jclassname = "TrackingEventCircularStaticPool";
     static jpackage = "org.allbinary.game.tracking";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TrackingEventCircularStaticPool"];
     EVENT_POOL = null;
 
     function initFields_TrackingEventCircularStaticPool() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_TrackingEventCircularStaticPool_0() {
+        if (::TrackingEventCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::TrackingEventCircularStaticPool);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TrackingEventCircularStaticPool();
         return this;
     }
     function staticGet_instance() {
-        if (!("TrackingEventCircularStaticPool.instance" in ::jstatic)) {
-            ::jstatic["TrackingEventCircularStaticPool.instance"] <- null;
-            ::jstatic["TrackingEventCircularStaticPool.instance"] <- ::TrackingEventCircularStaticPool().jinit_TrackingEventCircularStaticPool_0();
+        if (::TrackingEventCircularStaticPool.jclinitstate[0] != 3) {
+            ::jclinit(::TrackingEventCircularStaticPool);
+            if (!("TrackingEventCircularStaticPool.instance" in ::jstatic)) {
+                ::jstatic["TrackingEventCircularStaticPool.instance"] <- null;
+                ::jstatic["TrackingEventCircularStaticPool.instance"] <- ::TrackingEventCircularStaticPool().jinit_TrackingEventCircularStaticPool_0();
+            }
         }
         return ::jstatic["TrackingEventCircularStaticPool.instance"];
     }
     function staticSet_instance(value) {
+        if (::TrackingEventCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::TrackingEventCircularStaticPool);
         ::jstatic["TrackingEventCircularStaticPool.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TrackingEventCircularStaticPool, ["instance"]);
+    }
     
 
     function getInstance_0() {

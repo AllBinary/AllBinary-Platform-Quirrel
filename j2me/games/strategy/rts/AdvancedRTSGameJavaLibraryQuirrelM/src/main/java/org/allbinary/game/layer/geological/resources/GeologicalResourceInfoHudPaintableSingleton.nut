@@ -19,26 +19,36 @@
     static jclassname = "GeologicalResourceInfoHudPaintableSingleton";
     static jpackage = "org.allbinary.game.layer.geological.resources";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GeologicalResourceInfoHudPaintableSingleton"];
 
     function initFields_GeologicalResourceInfoHudPaintableSingleton() {
     }
 
     function jinit_GeologicalResourceInfoHudPaintableSingleton_0() {
+        if (::GeologicalResourceInfoHudPaintableSingleton.jclinitstate[0] != 3) ::jclinit(::GeologicalResourceInfoHudPaintableSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GeologicalResourceInfoHudPaintableSingleton();
         return this;
     }
     function staticGet_instance() {
-        if (!("GeologicalResourceInfoHudPaintableSingleton.instance" in ::jstatic)) {
-            ::jstatic["GeologicalResourceInfoHudPaintableSingleton.instance"] <- null;
-            ::jstatic["GeologicalResourceInfoHudPaintableSingleton.instance"] <- ::GeologicalResourceInfoHudPaintable().jinit_GeologicalResourceInfoHudPaintable_0();
+        if (::GeologicalResourceInfoHudPaintableSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::GeologicalResourceInfoHudPaintableSingleton);
+            if (!("GeologicalResourceInfoHudPaintableSingleton.instance" in ::jstatic)) {
+                ::jstatic["GeologicalResourceInfoHudPaintableSingleton.instance"] <- null;
+                ::jstatic["GeologicalResourceInfoHudPaintableSingleton.instance"] <- ::GeologicalResourceInfoHudPaintable().jinit_GeologicalResourceInfoHudPaintable_0();
+            }
         }
         return ::jstatic["GeologicalResourceInfoHudPaintableSingleton.instance"];
     }
     function staticSet_instance(value) {
+        if (::GeologicalResourceInfoHudPaintableSingleton.jclinitstate[0] != 3) ::jclinit(::GeologicalResourceInfoHudPaintableSingleton);
         ::jstatic["GeologicalResourceInfoHudPaintableSingleton.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GeologicalResourceInfoHudPaintableSingleton, ["instance"]);
+    }
     
 
     function getInstance_0() {

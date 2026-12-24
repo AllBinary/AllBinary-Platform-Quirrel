@@ -19,6 +19,7 @@
     static jclassname = "StoreFrontsData";
     static jpackage = "org.allbinary.business.context.modules.storefront";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StoreFrontsData"];
     TYPE = null;
     RETAIL = null;
     SUBSCRIPTION = null;
@@ -38,21 +39,30 @@
     }
 
     function jinit_StoreFrontsData_0() {
+        if (::StoreFrontsData.jclinitstate[0] != 3) ::jclinit(::StoreFrontsData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StoreFrontsData();
         return this;
     }
     function staticGet_instance() {
-        if (!("StoreFrontsData.instance" in ::jstatic)) {
-            ::jstatic["StoreFrontsData.instance"] <- null;
-            ::jstatic["StoreFrontsData.instance"] <- ::StoreFrontsData().jinit_StoreFrontsData_0();
+        if (::StoreFrontsData.jclinitstate[0] != 3) {
+            ::jclinit(::StoreFrontsData);
+            if (!("StoreFrontsData.instance" in ::jstatic)) {
+                ::jstatic["StoreFrontsData.instance"] <- null;
+                ::jstatic["StoreFrontsData.instance"] <- ::StoreFrontsData().jinit_StoreFrontsData_0();
+            }
         }
         return ::jstatic["StoreFrontsData.instance"];
     }
     function staticSet_instance(value) {
+        if (::StoreFrontsData.jclinitstate[0] != 3) ::jclinit(::StoreFrontsData);
         ::jstatic["StoreFrontsData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StoreFrontsData, ["instance"]);
+    }
     
 
     function getInstance_0() {

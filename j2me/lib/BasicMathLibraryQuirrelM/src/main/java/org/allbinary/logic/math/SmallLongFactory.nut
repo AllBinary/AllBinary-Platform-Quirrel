@@ -19,6 +19,7 @@
     static jclassname = "SmallLongFactory";
     static jpackage = "org.allbinary.logic.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SmallLongFactory"];
     NEGATIVE_MAX = 0;
     POSITIVE_MAX = 0;
     INTEGER_ARRAY = null;
@@ -37,16 +38,24 @@
         this.lastNegativeMin = 0;
     }
     function staticGet_instance() {
-        if (!("SmallLongFactory.instance" in ::jstatic)) {
-            ::jstatic["SmallLongFactory.instance"] <- null;
-            ::jstatic["SmallLongFactory.instance"] <- ::SmallLongFactory().jinit_SmallLongFactory_0();
+        if (::SmallLongFactory.jclinitstate[0] != 3) {
+            ::jclinit(::SmallLongFactory);
+            if (!("SmallLongFactory.instance" in ::jstatic)) {
+                ::jstatic["SmallLongFactory.instance"] <- null;
+                ::jstatic["SmallLongFactory.instance"] <- ::SmallLongFactory().jinit_SmallLongFactory_0();
+            }
         }
         return ::jstatic["SmallLongFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::SmallLongFactory.jclinitstate[0] != 3) ::jclinit(::SmallLongFactory);
         ::jstatic["SmallLongFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SmallLongFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -88,6 +97,7 @@
     
 
     function jinit_SmallLongFactory_0() {
+        if (::SmallLongFactory.jclinitstate[0] != 3) ::jclinit(::SmallLongFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SmallLongFactory();
         return this;

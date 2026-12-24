@@ -19,6 +19,7 @@
     static jclassname = "BasicUserRoleFactory";
     static jpackage = "org.allbinary.business.user.role";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicUserRoleFactory"];
     INACTIVITYTIMEOUT = 0;
     CUSTOMERTIMEOUT = 0;
     CUSTOMERMAXSESSIONTIME = 0;
@@ -66,21 +67,30 @@
     }
 
     function jinit_BasicUserRoleFactory_0() {
+        if (::BasicUserRoleFactory.jclinitstate[0] != 3) ::jclinit(::BasicUserRoleFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicUserRoleFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("BasicUserRoleFactory.instance" in ::jstatic)) {
-            ::jstatic["BasicUserRoleFactory.instance"] <- null;
-            ::jstatic["BasicUserRoleFactory.instance"] <- ::BasicUserRoleFactory().jinit_BasicUserRoleFactory_0();
+        if (::BasicUserRoleFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BasicUserRoleFactory);
+            if (!("BasicUserRoleFactory.instance" in ::jstatic)) {
+                ::jstatic["BasicUserRoleFactory.instance"] <- null;
+                ::jstatic["BasicUserRoleFactory.instance"] <- ::BasicUserRoleFactory().jinit_BasicUserRoleFactory_0();
+            }
         }
         return ::jstatic["BasicUserRoleFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicUserRoleFactory.jclinitstate[0] != 3) ::jclinit(::BasicUserRoleFactory);
         ::jstatic["BasicUserRoleFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicUserRoleFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

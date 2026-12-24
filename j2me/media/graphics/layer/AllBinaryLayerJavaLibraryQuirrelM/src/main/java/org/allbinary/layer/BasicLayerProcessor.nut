@@ -19,6 +19,7 @@
     static jclassname = "BasicLayerProcessor";
     static jpackage = "org.allbinary.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicLayerProcessor"];
     logUtil = null;
     list = null;
 
@@ -27,19 +28,28 @@
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_NULL_LAYER_PROCESSOR() {
-        if (!("BasicLayerProcessor.NULL_LAYER_PROCESSOR" in ::jstatic)) {
-            ::jstatic["BasicLayerProcessor.NULL_LAYER_PROCESSOR"] <- null;
-            ::jstatic["BasicLayerProcessor.NULL_LAYER_PROCESSOR"] <- ::BasicLayerProcessor().jinit_BasicLayerProcessor_0();
+        if (::BasicLayerProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::BasicLayerProcessor);
+            if (!("BasicLayerProcessor.NULL_LAYER_PROCESSOR" in ::jstatic)) {
+                ::jstatic["BasicLayerProcessor.NULL_LAYER_PROCESSOR"] <- null;
+                ::jstatic["BasicLayerProcessor.NULL_LAYER_PROCESSOR"] <- ::BasicLayerProcessor().jinit_BasicLayerProcessor_0();
+            }
         }
         return ::jstatic["BasicLayerProcessor.NULL_LAYER_PROCESSOR"];
     }
     function staticSet_NULL_LAYER_PROCESSOR(value) {
+        if (::BasicLayerProcessor.jclinitstate[0] != 3) ::jclinit(::BasicLayerProcessor);
         ::jstatic["BasicLayerProcessor.NULL_LAYER_PROCESSOR"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicLayerProcessor, ["NULL_LAYER_PROCESSOR"]);
+    }
     
 
     function jinit_BasicLayerProcessor_0() {
+        if (::BasicLayerProcessor.jclinitstate[0] != 3) ::jclinit(::BasicLayerProcessor);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicLayerProcessor();
         return this;

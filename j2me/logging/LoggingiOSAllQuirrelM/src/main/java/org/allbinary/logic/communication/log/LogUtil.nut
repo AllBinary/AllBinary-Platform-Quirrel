@@ -20,33 +20,40 @@
     static jclassname = "LogUtil";
     static jpackage = "org.allbinary.logic.communication.log";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LogUtil"];
     logFormatUtil = null;
 
     function initFields_LogUtil() {
         this.logFormatUtil = ::LogFormatUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("LogUtil.instance" in ::jstatic)) {
-            ::jstatic["LogUtil.instance"] <- null;
-            ::jstatic["LogUtil.instance"] <- ::LogUtil().jinit_LogUtil_0();
+        if (::LogUtil.jclinitstate[0] != 3) {
+            ::jclinit(::LogUtil);
+            if (!("LogUtil.instance" in ::jstatic)) {
+                ::jstatic["LogUtil.instance"] <- null;
+                ::jstatic["LogUtil.instance"] <- ::LogUtil().jinit_LogUtil_0();
+            }
         }
         return ::jstatic["LogUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LogUtil.jclinitstate[0] != 3) ::jclinit(::LogUtil);
         ::jstatic["LogUtil.instance"] <- value;
         return value;
     };
     function staticGet_LOG_SUCCESS() {
-        if (!("LogUtil.LOG_SUCCESS" in ::jstatic)) {
-            ::jstatic["LogUtil.LOG_SUCCESS"] <- null;
-            ::jstatic["LogUtil.LOG_SUCCESS"] <- "org.allbinary: ";
-        }
+        if (!("LogUtil.LOG_SUCCESS" in ::jstatic)) ::jstatic["LogUtil.LOG_SUCCESS"] <- "org.allbinary: ";
         return ::jstatic["LogUtil.LOG_SUCCESS"];
     }
     function staticSet_LOG_SUCCESS(value) {
+        if (::LogUtil.jclinitstate[0] != 3) ::jclinit(::LogUtil);
         ::jstatic["LogUtil.LOG_SUCCESS"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LogUtil, ["instance", "LOG_SUCCESS"]);
+    }
     
 
     function getInstance_0() {
@@ -55,6 +62,7 @@
     
 
     function jinit_LogUtil_0() {
+        if (::LogUtil.jclinitstate[0] != 3) ::jclinit(::LogUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LogUtil();
         return this;

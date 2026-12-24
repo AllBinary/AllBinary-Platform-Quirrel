@@ -19,6 +19,7 @@
     static jclassname = "GameConfigurationSingleton";
     static jpackage = "org.allbinary.game.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameConfigurationSingleton"];
     list = null;
     hashtable = null;
 
@@ -27,16 +28,24 @@
         ;
     }
     function staticGet_SINGLETON() {
-        if (!("GameConfigurationSingleton.SINGLETON" in ::jstatic)) {
-            ::jstatic["GameConfigurationSingleton.SINGLETON"] <- null;
-            ::jstatic["GameConfigurationSingleton.SINGLETON"] <- ::GameConfigurationSingleton().jinit_GameConfigurationSingleton_0();
+        if (::GameConfigurationSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::GameConfigurationSingleton);
+            if (!("GameConfigurationSingleton.SINGLETON" in ::jstatic)) {
+                ::jstatic["GameConfigurationSingleton.SINGLETON"] <- null;
+                ::jstatic["GameConfigurationSingleton.SINGLETON"] <- ::GameConfigurationSingleton().jinit_GameConfigurationSingleton_0();
+            }
         }
         return ::jstatic["GameConfigurationSingleton.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::GameConfigurationSingleton.jclinitstate[0] != 3) ::jclinit(::GameConfigurationSingleton);
         ::jstatic["GameConfigurationSingleton.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameConfigurationSingleton, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_GameConfigurationSingleton_0() {
+        if (::GameConfigurationSingleton.jclinitstate[0] != 3) ::jclinit(::GameConfigurationSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameConfigurationSingleton();
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();

@@ -19,6 +19,7 @@
     static jclassname = "ImageCache";
     static jpackage = "org.allbinary.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageCache"];
     commonStrings = null;
     systemWrapper = null;
     tsUtil = null;
@@ -29,19 +30,28 @@
         this.tsUtil = ::TsUtil.getInstance_0();
     }
     function staticGet_NULL_IMAGE_CACHE() {
-        if (!("ImageCache.NULL_IMAGE_CACHE" in ::jstatic)) {
-            ::jstatic["ImageCache.NULL_IMAGE_CACHE"] <- null;
-            ::jstatic["ImageCache.NULL_IMAGE_CACHE"] <- ::ImageCache().jinit_ImageCache_0();
+        if (::ImageCache.jclinitstate[0] != 3) {
+            ::jclinit(::ImageCache);
+            if (!("ImageCache.NULL_IMAGE_CACHE" in ::jstatic)) {
+                ::jstatic["ImageCache.NULL_IMAGE_CACHE"] <- null;
+                ::jstatic["ImageCache.NULL_IMAGE_CACHE"] <- ::ImageCache().jinit_ImageCache_0();
+            }
         }
         return ::jstatic["ImageCache.NULL_IMAGE_CACHE"];
     }
     function staticSet_NULL_IMAGE_CACHE(value) {
+        if (::ImageCache.jclinitstate[0] != 3) ::jclinit(::ImageCache);
         ::jstatic["ImageCache.NULL_IMAGE_CACHE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageCache, ["NULL_IMAGE_CACHE"]);
+    }
     
 
     function jinit_ImageCache_0() {
+        if (::ImageCache.jclinitstate[0] != 3) ::jclinit(::ImageCache);
         ::ImageCacheBase.jinit_ImageCacheBase_0.call(this);
         this.initFields_ImageCache();
         return this;

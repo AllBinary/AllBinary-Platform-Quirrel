@@ -19,25 +19,35 @@
     static jclassname = "GameOptionsFormFactory";
     static jpackage = "org.allbinary.game.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameOptionsFormFactory"];
     logUtil = null;
 
     function initFields_GameOptionsFormFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("GameOptionsFormFactory.instance" in ::jstatic)) {
-            ::jstatic["GameOptionsFormFactory.instance"] <- null;
-            ::jstatic["GameOptionsFormFactory.instance"] <- ::GameOptionsFormFactory().jinit_GameOptionsFormFactory_0();
+        if (::GameOptionsFormFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameOptionsFormFactory);
+            if (!("GameOptionsFormFactory.instance" in ::jstatic)) {
+                ::jstatic["GameOptionsFormFactory.instance"] <- null;
+                ::jstatic["GameOptionsFormFactory.instance"] <- ::GameOptionsFormFactory().jinit_GameOptionsFormFactory_0();
+            }
         }
         return ::jstatic["GameOptionsFormFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameOptionsFormFactory.jclinitstate[0] != 3) ::jclinit(::GameOptionsFormFactory);
         ::jstatic["GameOptionsFormFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameOptionsFormFactory, ["instance"]);
+    }
     
 
     function jinit_GameOptionsFormFactory_0() {
+        if (::GameOptionsFormFactory.jclinitstate[0] != 3) ::jclinit(::GameOptionsFormFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameOptionsFormFactory();
         return this;

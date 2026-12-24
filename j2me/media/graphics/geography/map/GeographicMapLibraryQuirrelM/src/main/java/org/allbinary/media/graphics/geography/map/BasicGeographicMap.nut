@@ -20,6 +20,7 @@
     static jclassname = "BasicGeographicMap";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " GeographicMapInterface ";
+    static jclinitstate = [0, "BasicGeographicMap"];
     mathUtil = null;
     geographicMapCellPositionFactory = null;
     geographicMapCellPositionFactoryInterface = null;
@@ -32,19 +33,28 @@
         ;
     }
     function staticGet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY() {
-        if (!("BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY" in ::jstatic)) {
-            ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"] <- null;
-            ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"] <- ::jnewarray(0, null);
+        if (::BasicGeographicMap.jclinitstate[0] != 3) {
+            ::jclinit(::BasicGeographicMap);
+            if (!("BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY" in ::jstatic)) {
+                ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"] <- null;
+                ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"] <- ::jnewarray(0, null);
+            }
         }
         return ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"];
     }
     function staticSet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(value) {
+        if (::BasicGeographicMap.jclinitstate[0] != 3) ::jclinit(::BasicGeographicMap);
         ::jstatic["BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicGeographicMap, ["NULL_BASIC_GEOGRAPHIC_MAP_ARRAY"]);
+    }
     
 
     function jinit_BasicGeographicMap_9(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory) {
+        if (::BasicGeographicMap.jclinitstate[0] != 3) ::jclinit(::BasicGeographicMap);
         ::SimpleGeographicMap.jinit_SimpleGeographicMap_6.call(this, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor);
         this.initFields_BasicGeographicMap();
         this.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface;

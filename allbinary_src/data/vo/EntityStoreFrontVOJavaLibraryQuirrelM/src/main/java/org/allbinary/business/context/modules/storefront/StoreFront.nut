@@ -19,6 +19,7 @@
     static jclassname = "StoreFront";
     static jpackage = "org.allbinary.business.context.modules.storefront";
     static jinterfaces = " StoreFrontInterface ";
+    static jclinitstate = [0, "StoreFront"];
     logUtil = null;
     commonStrings = null;
     directory = null;
@@ -99,19 +100,28 @@
         this.ONE_EMPTY_STRING_ARRAY = ::StringUtil.getInstance_0().ONE_EMPTY_STRING_ARRAY;
     }
     function staticGet_RESOURCES() {
-        if (!("StoreFront.RESOURCES" in ::jstatic)) {
-            ::jstatic["StoreFront.RESOURCES"] <- null;
-            ::jstatic["StoreFront.RESOURCES"] <- (" Resources" + ::AbPathData.getInstance_0().SEPARATOR);
+        if (::StoreFront.jclinitstate[0] != 3) {
+            ::jclinit(::StoreFront);
+            if (!("StoreFront.RESOURCES" in ::jstatic)) {
+                ::jstatic["StoreFront.RESOURCES"] <- null;
+                ::jstatic["StoreFront.RESOURCES"] <- (" Resources" + ::AbPathData.getInstance_0().SEPARATOR);
+            }
         }
         return ::jstatic["StoreFront.RESOURCES"];
     }
     function staticSet_RESOURCES(value) {
+        if (::StoreFront.jclinitstate[0] != 3) ::jclinit(::StoreFront);
         ::jstatic["StoreFront.RESOURCES"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StoreFront, ["RESOURCES"]);
+    }
     
 
     function jinit_StoreFront_0() {
+        if (::StoreFront.jclinitstate[0] != 3) ::jclinit(::StoreFront);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StoreFront();
         this.contextConfigurationInterface = ::ContextConfiguration().jinit_ContextConfiguration_0();
@@ -121,6 +131,7 @@
 
     // jquirrel overload: HttpServletRequest
     function jinit_StoreFront_1_jo1(request) {
+        if (::StoreFront.jclinitstate[0] != 3) ::jclinit(::StoreFront);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StoreFront();
         this.getFormData_1(::RequestParams().jinit_RequestParams_1(request).toHashMap_0());
@@ -134,6 +145,7 @@
 
     // jquirrel overload: HashMap
     function jinit_StoreFront_1_jo2(hashMap) {
+        if (::StoreFront.jclinitstate[0] != 3) ::jclinit(::StoreFront);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StoreFront();
         this.getFormData_1(hashMap);

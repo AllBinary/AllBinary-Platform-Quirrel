@@ -181,7 +181,7 @@
     }
     
 
-    function waitOnNotify_1(wait) {
+    function waitOnNotify_1_jlong_(wait) {
         if (!this.notified) {
             if ((wait > 0)) {
                 this.threadObjectUtil.waitObjectFor_2(this, wait);

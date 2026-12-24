@@ -19,6 +19,7 @@
     static jclassname = "VirtualKeyboardAPI3";
     static jpackage = "org.allbinary.android.input.api3";
     static jinterfaces = " VirtualKeyboardEventListenerInterface ";
+    static jclinitstate = [0, "VirtualKeyboardAPI3"];
     virtualKeyboard = false;
     activity = null;
     showVirtualKeyboardRunnable = null;
@@ -31,30 +32,43 @@
         ;
     }
     function staticGet_MAX_API() {
-        if (!("VirtualKeyboardAPI3.MAX_API" in ::jstatic)) {
-            ::jstatic["VirtualKeyboardAPI3.MAX_API"] <- 0;
-            ::jstatic["VirtualKeyboardAPI3.MAX_API"] <- ::Integer.staticGet_MAX_VALUE();
+        if (::VirtualKeyboardAPI3.jclinitstate[0] != 3) {
+            ::jclinit(::VirtualKeyboardAPI3);
+            if (!("VirtualKeyboardAPI3.MAX_API" in ::jstatic)) {
+                ::jstatic["VirtualKeyboardAPI3.MAX_API"] <- 0;
+                ::jstatic["VirtualKeyboardAPI3.MAX_API"] <- ::Integer.staticGet_MAX_VALUE();
+            }
         }
         return ::jstatic["VirtualKeyboardAPI3.MAX_API"];
     }
     function staticSet_MAX_API(value) {
+        if (::VirtualKeyboardAPI3.jclinitstate[0] != 3) ::jclinit(::VirtualKeyboardAPI3);
         ::jstatic["VirtualKeyboardAPI3.MAX_API"] <- value;
         return value;
     };
     function staticGet_MIN_API() {
-        if (!("VirtualKeyboardAPI3.MIN_API" in ::jstatic)) {
-            ::jstatic["VirtualKeyboardAPI3.MIN_API"] <- 0;
-            ::jstatic["VirtualKeyboardAPI3.MIN_API"] <- 3;
+        if (::VirtualKeyboardAPI3.jclinitstate[0] != 3) {
+            ::jclinit(::VirtualKeyboardAPI3);
+            if (!("VirtualKeyboardAPI3.MIN_API" in ::jstatic)) {
+                ::jstatic["VirtualKeyboardAPI3.MIN_API"] <- 0;
+                ::jstatic["VirtualKeyboardAPI3.MIN_API"] <- 3;
+            }
         }
         return ::jstatic["VirtualKeyboardAPI3.MIN_API"];
     }
     function staticSet_MIN_API(value) {
+        if (::VirtualKeyboardAPI3.jclinitstate[0] != 3) ::jclinit(::VirtualKeyboardAPI3);
         ::jstatic["VirtualKeyboardAPI3.MIN_API"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VirtualKeyboardAPI3, ["MAX_API", "MIN_API"]);
+    }
     
 
     function jinit_VirtualKeyboardAPI3_1(activity) {
+        if (::VirtualKeyboardAPI3.jclinitstate[0] != 3) ::jclinit(::VirtualKeyboardAPI3);
         ::VirtualKeyboard.jinit_VirtualKeyboard_0.call(this);
         this.initFields_VirtualKeyboardAPI3();
         this.activity = activity;

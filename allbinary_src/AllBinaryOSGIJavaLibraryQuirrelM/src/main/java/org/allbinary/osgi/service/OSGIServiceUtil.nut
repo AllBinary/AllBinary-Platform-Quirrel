@@ -19,22 +19,31 @@
     static jclassname = "OSGIServiceUtil";
     static jpackage = "org.allbinary.osgi.service";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OSGIServiceUtil"];
     logUtil = null;
 
     function initFields_OSGIServiceUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("OSGIServiceUtil.instance" in ::jstatic)) {
-            ::jstatic["OSGIServiceUtil.instance"] <- null;
-            ::jstatic["OSGIServiceUtil.instance"] <- ::OSGIServiceUtil().jinit_OSGIServiceUtil_0();
+        if (::OSGIServiceUtil.jclinitstate[0] != 3) {
+            ::jclinit(::OSGIServiceUtil);
+            if (!("OSGIServiceUtil.instance" in ::jstatic)) {
+                ::jstatic["OSGIServiceUtil.instance"] <- null;
+                ::jstatic["OSGIServiceUtil.instance"] <- ::OSGIServiceUtil().jinit_OSGIServiceUtil_0();
+            }
         }
         return ::jstatic["OSGIServiceUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::OSGIServiceUtil.jclinitstate[0] != 3) ::jclinit(::OSGIServiceUtil);
         ::jstatic["OSGIServiceUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OSGIServiceUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_OSGIServiceUtil_0() {
+        if (::OSGIServiceUtil.jclinitstate[0] != 3) ::jclinit(::OSGIServiceUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OSGIServiceUtil();
         return this;

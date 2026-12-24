@@ -19,23 +19,33 @@
     static jclassname = "MineVectorData";
     static jpackage = "org.allbinary.game.ag.vector";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MineVectorData"];
 
     function initFields_MineVectorData() {
     }
     function staticGet_points() {
-        if (!("MineVectorData.points" in ::jstatic)) {
-            ::jstatic["MineVectorData.points"] <- null;
-            ::jstatic["MineVectorData.points"] <- [[[10, 5], [2, 6], [1000, 1000], [2, 2], [10, 9], [1000, 1000], [10, 2], [2, 9], [1000, 1000], [2, 5], [10, 6], [1000, 1000], [7, 9], [5, 2], [1000, 1000], [7, 2], [5, 9], [1000, 1000]]];
+        if (::MineVectorData.jclinitstate[0] != 3) {
+            ::jclinit(::MineVectorData);
+            if (!("MineVectorData.points" in ::jstatic)) {
+                ::jstatic["MineVectorData.points"] <- null;
+                ::jstatic["MineVectorData.points"] <- [[[10, 5], [2, 6], [1000, 1000], [2, 2], [10, 9], [1000, 1000], [10, 2], [2, 9], [1000, 1000], [2, 5], [10, 6], [1000, 1000], [7, 9], [5, 2], [1000, 1000], [7, 2], [5, 9], [1000, 1000]]];
+            }
         }
         return ::jstatic["MineVectorData.points"];
     }
     function staticSet_points(value) {
+        if (::MineVectorData.jclinitstate[0] != 3) ::jclinit(::MineVectorData);
         ::jstatic["MineVectorData.points"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MineVectorData, ["points"]);
+    }
     
 
     function jinit_MineVectorData_0() {
+        if (::MineVectorData.jclinitstate[0] != 3) ::jclinit(::MineVectorData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MineVectorData();
         return this;

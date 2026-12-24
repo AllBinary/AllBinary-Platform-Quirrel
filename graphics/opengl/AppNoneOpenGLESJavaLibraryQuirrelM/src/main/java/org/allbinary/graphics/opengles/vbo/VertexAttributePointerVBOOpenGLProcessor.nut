@@ -19,20 +19,29 @@
     static jclassname = "VertexAttributePointerVBOOpenGLProcessor";
     static jpackage = "org.allbinary.graphics.opengles.vbo";
     static jinterfaces = " ";
+    static jclinitstate = [0, "VertexAttributePointerVBOOpenGLProcessor"];
 
     function initFields_VertexAttributePointerVBOOpenGLProcessor() {
     }
     function staticGet_instance() {
-        if (!("VertexAttributePointerVBOOpenGLProcessor.instance" in ::jstatic)) {
-            ::jstatic["VertexAttributePointerVBOOpenGLProcessor.instance"] <- null;
-            ::jstatic["VertexAttributePointerVBOOpenGLProcessor.instance"] <- ::VertexAttributePointerVBOOpenGLProcessor().jinit_VertexAttributePointerVBOOpenGLProcessor_0();
+        if (::VertexAttributePointerVBOOpenGLProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::VertexAttributePointerVBOOpenGLProcessor);
+            if (!("VertexAttributePointerVBOOpenGLProcessor.instance" in ::jstatic)) {
+                ::jstatic["VertexAttributePointerVBOOpenGLProcessor.instance"] <- null;
+                ::jstatic["VertexAttributePointerVBOOpenGLProcessor.instance"] <- ::VertexAttributePointerVBOOpenGLProcessor().jinit_VertexAttributePointerVBOOpenGLProcessor_0();
+            }
         }
         return ::jstatic["VertexAttributePointerVBOOpenGLProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::VertexAttributePointerVBOOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::VertexAttributePointerVBOOpenGLProcessor);
         ::jstatic["VertexAttributePointerVBOOpenGLProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VertexAttributePointerVBOOpenGLProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_VertexAttributePointerVBOOpenGLProcessor_0() {
+        if (::VertexAttributePointerVBOOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::VertexAttributePointerVBOOpenGLProcessor);
         ::ObjectThreedOpenGLProcessor.jinit_ObjectThreedOpenGLProcessor_0.call(this);
         this.initFields_VertexAttributePointerVBOOpenGLProcessor();
         return this;

@@ -19,29 +19,40 @@
     static jclassname = "AllBinaryMediaManagerShutdown";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AllBinaryMediaManagerShutdown"];
 
     function initFields_AllBinaryMediaManagerShutdown() {
     }
 
     function jinit_AllBinaryMediaManagerShutdown_0() {
+        if (::AllBinaryMediaManagerShutdown.jclinitstate[0] != 3) ::jclinit(::AllBinaryMediaManagerShutdown);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AllBinaryMediaManagerShutdown();
         return this;
     }
     function staticGet_instance() {
-        if (!("AllBinaryMediaManagerShutdown.instance" in ::jstatic)) {
-            ::jstatic["AllBinaryMediaManagerShutdown.instance"] <- null;
-            ::jstatic["AllBinaryMediaManagerShutdown.instance"] <- ::AllBinaryMediaManagerShutdown().jinit_AllBinaryMediaManagerShutdown_0();
+        if (::AllBinaryMediaManagerShutdown.jclinitstate[0] != 3) {
+            ::jclinit(::AllBinaryMediaManagerShutdown);
+            if (!("AllBinaryMediaManagerShutdown.instance" in ::jstatic)) {
+                ::jstatic["AllBinaryMediaManagerShutdown.instance"] <- null;
+                ::jstatic["AllBinaryMediaManagerShutdown.instance"] <- ::AllBinaryMediaManagerShutdown().jinit_AllBinaryMediaManagerShutdown_0();
+            }
         }
         return ::jstatic["AllBinaryMediaManagerShutdown.instance"];
     }
     function staticSet_instance(value) {
+        if (::AllBinaryMediaManagerShutdown.jclinitstate[0] != 3) ::jclinit(::AllBinaryMediaManagerShutdown);
         ::jstatic["AllBinaryMediaManagerShutdown.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AllBinaryMediaManagerShutdown, ["instance"]);
+    }
     
 
     function shutdown_1(soundsFactoryInterface) {
+        if (::AllBinaryMediaManagerShutdown.jclinitstate[0] != 3) ::jclinit(::AllBinaryMediaManagerShutdown);
         local logUtil = ::LogUtil.getInstance_0();
         local commonStrings = ::CommonStrings.getInstance_0();
         logUtil.putF_3(commonStrings.START, ::AllBinaryMediaManagerShutdown.staticGet_instance(), "shutdown");

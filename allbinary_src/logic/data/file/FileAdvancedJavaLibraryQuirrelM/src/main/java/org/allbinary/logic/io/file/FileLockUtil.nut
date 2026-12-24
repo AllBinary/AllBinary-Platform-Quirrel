@@ -19,22 +19,31 @@
     static jclassname = "FileLockUtil";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileLockUtil"];
     logUtil = null;
 
     function initFields_FileLockUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("FileLockUtil.instance" in ::jstatic)) {
-            ::jstatic["FileLockUtil.instance"] <- null;
-            ::jstatic["FileLockUtil.instance"] <- ::FileLockUtil().jinit_FileLockUtil_0();
+        if (::FileLockUtil.jclinitstate[0] != 3) {
+            ::jclinit(::FileLockUtil);
+            if (!("FileLockUtil.instance" in ::jstatic)) {
+                ::jstatic["FileLockUtil.instance"] <- null;
+                ::jstatic["FileLockUtil.instance"] <- ::FileLockUtil().jinit_FileLockUtil_0();
+            }
         }
         return ::jstatic["FileLockUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::FileLockUtil.jclinitstate[0] != 3) ::jclinit(::FileLockUtil);
         ::jstatic["FileLockUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileLockUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_FileLockUtil_0() {
+        if (::FileLockUtil.jclinitstate[0] != 3) ::jclinit(::FileLockUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileLockUtil();
         return this;

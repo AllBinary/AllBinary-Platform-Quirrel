@@ -19,6 +19,7 @@
     static jclassname = "FREEBLISKET_PATH_GLOBALS";
     static jpackage = "org.allbinary.globals";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FREEBLISKET_PATH_GLOBALS"];
     INSTALLPATH = null;
     XSLPATH = null;
     TEMPLATEPATH = null;
@@ -47,16 +48,24 @@
         this.ERRORPAGE = "Error.jsp";
     }
     function staticGet_instance() {
-        if (!("FREEBLISKET_PATH_GLOBALS.instance" in ::jstatic)) {
-            ::jstatic["FREEBLISKET_PATH_GLOBALS.instance"] <- null;
-            ::jstatic["FREEBLISKET_PATH_GLOBALS.instance"] <- ::FREEBLISKET_PATH_GLOBALS().jinit_FREEBLISKET_PATH_GLOBALS_0();
+        if (::FREEBLISKET_PATH_GLOBALS.jclinitstate[0] != 3) {
+            ::jclinit(::FREEBLISKET_PATH_GLOBALS);
+            if (!("FREEBLISKET_PATH_GLOBALS.instance" in ::jstatic)) {
+                ::jstatic["FREEBLISKET_PATH_GLOBALS.instance"] <- null;
+                ::jstatic["FREEBLISKET_PATH_GLOBALS.instance"] <- ::FREEBLISKET_PATH_GLOBALS().jinit_FREEBLISKET_PATH_GLOBALS_0();
+            }
         }
         return ::jstatic["FREEBLISKET_PATH_GLOBALS.instance"];
     }
     function staticSet_instance(value) {
+        if (::FREEBLISKET_PATH_GLOBALS.jclinitstate[0] != 3) ::jclinit(::FREEBLISKET_PATH_GLOBALS);
         ::jstatic["FREEBLISKET_PATH_GLOBALS.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FREEBLISKET_PATH_GLOBALS, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -65,6 +74,7 @@
     
 
     function jinit_FREEBLISKET_PATH_GLOBALS_0() {
+        if (::FREEBLISKET_PATH_GLOBALS.jclinitstate[0] != 3) ::jclinit(::FREEBLISKET_PATH_GLOBALS);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FREEBLISKET_PATH_GLOBALS();
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();

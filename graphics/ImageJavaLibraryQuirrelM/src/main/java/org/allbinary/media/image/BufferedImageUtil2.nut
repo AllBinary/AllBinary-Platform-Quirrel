@@ -5,6 +5,7 @@
     static jclassname = "BufferedImageUtil2";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BufferedImageUtil2"];
     imageUtil = null;
 
     function initFields_BufferedImageUtil2() {
@@ -12,21 +13,30 @@
     }
 
     function jinit_BufferedImageUtil2_0() {
+        if (::BufferedImageUtil2.jclinitstate[0] != 3) ::jclinit(::BufferedImageUtil2);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BufferedImageUtil2();
         return this;
     }
     function staticGet_instance() {
-        if (!("BufferedImageUtil2.instance" in ::jstatic)) {
-            ::jstatic["BufferedImageUtil2.instance"] <- null;
-            ::jstatic["BufferedImageUtil2.instance"] <- ::BufferedImageUtil2().jinit_BufferedImageUtil2_0();
+        if (::BufferedImageUtil2.jclinitstate[0] != 3) {
+            ::jclinit(::BufferedImageUtil2);
+            if (!("BufferedImageUtil2.instance" in ::jstatic)) {
+                ::jstatic["BufferedImageUtil2.instance"] <- null;
+                ::jstatic["BufferedImageUtil2.instance"] <- ::BufferedImageUtil2().jinit_BufferedImageUtil2_0();
+            }
         }
         return ::jstatic["BufferedImageUtil2.instance"];
     }
     function staticSet_instance(value) {
+        if (::BufferedImageUtil2.jclinitstate[0] != 3) ::jclinit(::BufferedImageUtil2);
         ::jstatic["BufferedImageUtil2.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BufferedImageUtil2, ["instance"]);
+    }
     
 
     function getInstance_0() {

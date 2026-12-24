@@ -19,6 +19,7 @@
     static jclassname = "NumberStringHudFactory";
     static jpackage = "org.allbinary.game.ag.layer.hud.basic";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NumberStringHudFactory"];
     NULL_NUMBER_STRING_HUD = null;
 
     function initFields_NumberStringHudFactory() {
@@ -26,24 +27,34 @@
     }
 
     function jinit_NumberStringHudFactory_0() {
+        if (::NumberStringHudFactory.jclinitstate[0] != 3) ::jclinit(::NumberStringHudFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NumberStringHudFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("NumberStringHudFactory.instance" in ::jstatic)) {
-            ::jstatic["NumberStringHudFactory.instance"] <- null;
-            ::jstatic["NumberStringHudFactory.instance"] <- ::NullUtil.getInstance_0();
+        if (::NumberStringHudFactory.jclinitstate[0] != 3) {
+            ::jclinit(::NumberStringHudFactory);
+            if (!("NumberStringHudFactory.instance" in ::jstatic)) {
+                ::jstatic["NumberStringHudFactory.instance"] <- null;
+                ::jstatic["NumberStringHudFactory.instance"] <- ::NullUtil.getInstance_0();
+            }
         }
         return ::jstatic["NumberStringHudFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::NumberStringHudFactory.jclinitstate[0] != 3) ::jclinit(::NumberStringHudFactory);
         ::jstatic["NumberStringHudFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NumberStringHudFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::NumberStringHudFactory.jclinitstate[0] != 3) ::jclinit(::NumberStringHudFactory);
         if ((::NumberStringHudFactory.staticGet_instance() == ::NullUtil.getInstance_0())) {
             ::NumberStringHudFactory.staticSet_instance(::NumberStringHudFactory().jinit_NumberStringHudFactory_0());
         }

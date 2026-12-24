@@ -20,22 +20,31 @@
     static jclassname = "GitProcessHelper";
     static jpackage = "org.allbinary.java.runtime.process.git";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GitProcessHelper"];
     trackedStrings = null;
 
     function initFields_GitProcessHelper() {
         this.trackedStrings = ::TrackedStrings.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("GitProcessHelper.instance" in ::jstatic)) {
-            ::jstatic["GitProcessHelper.instance"] <- null;
-            ::jstatic["GitProcessHelper.instance"] <- ::GitProcessHelper().jinit_GitProcessHelper_0();
+        if (::GitProcessHelper.jclinitstate[0] != 3) {
+            ::jclinit(::GitProcessHelper);
+            if (!("GitProcessHelper.instance" in ::jstatic)) {
+                ::jstatic["GitProcessHelper.instance"] <- null;
+                ::jstatic["GitProcessHelper.instance"] <- ::GitProcessHelper().jinit_GitProcessHelper_0();
+            }
         }
         return ::jstatic["GitProcessHelper.instance"];
     }
     function staticSet_instance(value) {
+        if (::GitProcessHelper.jclinitstate[0] != 3) ::jclinit(::GitProcessHelper);
         ::jstatic["GitProcessHelper.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GitProcessHelper, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -44,6 +53,7 @@
     
 
     function jinit_GitProcessHelper_0() {
+        if (::GitProcessHelper.jclinitstate[0] != 3) ::jclinit(::GitProcessHelper);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GitProcessHelper();
         local logUtil = ::LogUtil.getInstance_0();

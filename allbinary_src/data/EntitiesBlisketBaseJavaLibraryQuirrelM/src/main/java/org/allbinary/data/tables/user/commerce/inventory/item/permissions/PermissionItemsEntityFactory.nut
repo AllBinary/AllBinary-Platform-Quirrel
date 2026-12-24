@@ -19,22 +19,31 @@
     static jclassname = "PermissionItemsEntityFactory";
     static jpackage = "org.allbinary.data.tables.user.commerce.inventory.item.permissions";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PermissionItemsEntityFactory"];
     logUtil = null;
 
     function initFields_PermissionItemsEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("PermissionItemsEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["PermissionItemsEntityFactory.instance"] <- null;
-            ::jstatic["PermissionItemsEntityFactory.instance"] <- ::PermissionItemsEntityFactory().jinit_PermissionItemsEntityFactory_0();
+        if (::PermissionItemsEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PermissionItemsEntityFactory);
+            if (!("PermissionItemsEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["PermissionItemsEntityFactory.instance"] <- null;
+                ::jstatic["PermissionItemsEntityFactory.instance"] <- ::PermissionItemsEntityFactory().jinit_PermissionItemsEntityFactory_0();
+            }
         }
         return ::jstatic["PermissionItemsEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PermissionItemsEntityFactory.jclinitstate[0] != 3) ::jclinit(::PermissionItemsEntityFactory);
         ::jstatic["PermissionItemsEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PermissionItemsEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_PermissionItemsEntityFactory_0() {
+        if (::PermissionItemsEntityFactory.jclinitstate[0] != 3) ::jclinit(::PermissionItemsEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PermissionItemsEntityFactory();
         return this;
@@ -50,6 +60,7 @@
     
 
     function getPermissionItemsEntityInstance_0() {
+        if (::PermissionItemsEntityFactory.jclinitstate[0] != 3) ::jclinit(::PermissionItemsEntityFactory);
         local logUtil = ::LogUtil.getInstance_0();
         try {
             return ::PermissionItemsEntity().jinit_PermissionItemsEntity_0();

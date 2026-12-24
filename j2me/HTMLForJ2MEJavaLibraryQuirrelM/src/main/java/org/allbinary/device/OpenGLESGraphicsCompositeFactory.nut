@@ -19,6 +19,7 @@
     static jclassname = "OpenGLESGraphicsCompositeFactory";
     static jpackage = "org.allbinary.device";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLESGraphicsCompositeFactory"];
     openGLESGraphicsFactory = null;
 
     function initFields_OpenGLESGraphicsCompositeFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_OpenGLESGraphicsCompositeFactory_0() {
+        if (::OpenGLESGraphicsCompositeFactory.jclinitstate[0] != 3) ::jclinit(::OpenGLESGraphicsCompositeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OpenGLESGraphicsCompositeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("OpenGLESGraphicsCompositeFactory.instance" in ::jstatic)) {
-            ::jstatic["OpenGLESGraphicsCompositeFactory.instance"] <- null;
-            ::jstatic["OpenGLESGraphicsCompositeFactory.instance"] <- ::OpenGLESGraphicsCompositeFactory().jinit_OpenGLESGraphicsCompositeFactory_0();
+        if (::OpenGLESGraphicsCompositeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::OpenGLESGraphicsCompositeFactory);
+            if (!("OpenGLESGraphicsCompositeFactory.instance" in ::jstatic)) {
+                ::jstatic["OpenGLESGraphicsCompositeFactory.instance"] <- null;
+                ::jstatic["OpenGLESGraphicsCompositeFactory.instance"] <- ::OpenGLESGraphicsCompositeFactory().jinit_OpenGLESGraphicsCompositeFactory_0();
+            }
         }
         return ::jstatic["OpenGLESGraphicsCompositeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLESGraphicsCompositeFactory.jclinitstate[0] != 3) ::jclinit(::OpenGLESGraphicsCompositeFactory);
         ::jstatic["OpenGLESGraphicsCompositeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OpenGLESGraphicsCompositeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

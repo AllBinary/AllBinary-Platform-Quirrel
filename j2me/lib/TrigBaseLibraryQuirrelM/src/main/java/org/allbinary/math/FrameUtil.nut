@@ -19,20 +19,29 @@
     static jclassname = "FrameUtil";
     static jpackage = "org.allbinary.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FrameUtil"];
 
     function initFields_FrameUtil() {
     }
     function staticGet_instance() {
-        if (!("FrameUtil.instance" in ::jstatic)) {
-            ::jstatic["FrameUtil.instance"] <- null;
-            ::jstatic["FrameUtil.instance"] <- ::FrameUtil().jinit_FrameUtil_0();
+        if (::FrameUtil.jclinitstate[0] != 3) {
+            ::jclinit(::FrameUtil);
+            if (!("FrameUtil.instance" in ::jstatic)) {
+                ::jstatic["FrameUtil.instance"] <- null;
+                ::jstatic["FrameUtil.instance"] <- ::FrameUtil().jinit_FrameUtil_0();
+            }
         }
         return ::jstatic["FrameUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::FrameUtil.jclinitstate[0] != 3) ::jclinit(::FrameUtil);
         ::jstatic["FrameUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FrameUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_FrameUtil_0() {
+        if (::FrameUtil.jclinitstate[0] != 3) ::jclinit(::FrameUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FrameUtil();
         return this;

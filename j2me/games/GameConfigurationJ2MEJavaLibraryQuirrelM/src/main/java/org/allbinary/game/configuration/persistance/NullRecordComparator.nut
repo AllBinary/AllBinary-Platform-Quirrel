@@ -19,26 +19,36 @@
     static jclassname = "NullRecordComparator";
     static jpackage = "org.allbinary.game.configuration.persistance";
     static jinterfaces = " RecordComparator ";
+    static jclinitstate = [0, "NullRecordComparator"];
 
     function initFields_NullRecordComparator() {
     }
 
     function jinit_NullRecordComparator_0() {
+        if (::NullRecordComparator.jclinitstate[0] != 3) ::jclinit(::NullRecordComparator);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullRecordComparator();
         return this;
     }
     function staticGet_NULL_RECORD_COMPARATOR() {
-        if (!("NullRecordComparator.NULL_RECORD_COMPARATOR" in ::jstatic)) {
-            ::jstatic["NullRecordComparator.NULL_RECORD_COMPARATOR"] <- null;
-            ::jstatic["NullRecordComparator.NULL_RECORD_COMPARATOR"] <- ::NullRecordComparator().jinit_NullRecordComparator_0();
+        if (::NullRecordComparator.jclinitstate[0] != 3) {
+            ::jclinit(::NullRecordComparator);
+            if (!("NullRecordComparator.NULL_RECORD_COMPARATOR" in ::jstatic)) {
+                ::jstatic["NullRecordComparator.NULL_RECORD_COMPARATOR"] <- null;
+                ::jstatic["NullRecordComparator.NULL_RECORD_COMPARATOR"] <- ::NullRecordComparator().jinit_NullRecordComparator_0();
+            }
         }
         return ::jstatic["NullRecordComparator.NULL_RECORD_COMPARATOR"];
     }
     function staticSet_NULL_RECORD_COMPARATOR(value) {
+        if (::NullRecordComparator.jclinitstate[0] != 3) ::jclinit(::NullRecordComparator);
         ::jstatic["NullRecordComparator.NULL_RECORD_COMPARATOR"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullRecordComparator, ["NULL_RECORD_COMPARATOR"]);
+    }
     
 
     function compare_2(rec1, rec2) {

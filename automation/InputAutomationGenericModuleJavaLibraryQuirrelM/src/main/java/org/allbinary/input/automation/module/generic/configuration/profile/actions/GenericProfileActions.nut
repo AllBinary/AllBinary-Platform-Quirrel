@@ -19,6 +19,7 @@
     static jclassname = "GenericProfileActions";
     static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile.actions";
     static jinterfaces = " DomNodeInterface DomDocumentMappingInterface ";
+    static jclinitstate = [0, "GenericProfileActions"];
     logUtil = null;
     commonFileStrings = null;
     name = null;
@@ -35,19 +36,28 @@
         ;
     }
     function staticGet_DEFAULT_PROFILE_ACTIONS_PATH() {
-        if (!("GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH" in ::jstatic)) {
-            ::jstatic["GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH"] <- null;
-            ::jstatic["GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH"] <- (::GenericProfiles.staticGet_DEFAULT_PROFILES_PATH() + "actions/");
+        if (::GenericProfileActions.jclinitstate[0] != 3) {
+            ::jclinit(::GenericProfileActions);
+            if (!("GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH" in ::jstatic)) {
+                ::jstatic["GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH"] <- null;
+                ::jstatic["GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH"] <- (::GenericProfiles.staticGet_DEFAULT_PROFILES_PATH() + "actions/");
+            }
         }
         return ::jstatic["GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH"];
     }
     function staticSet_DEFAULT_PROFILE_ACTIONS_PATH(value) {
+        if (::GenericProfileActions.jclinitstate[0] != 3) ::jclinit(::GenericProfileActions);
         ::jstatic["GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GenericProfileActions, ["DEFAULT_PROFILE_ACTIONS_PATH"]);
+    }
     
 
     function jinit_GenericProfileActions_2(genericProfileActionsJPanel, name) {
+        if (::GenericProfileActions.jclinitstate[0] != 3) ::jclinit(::GenericProfileActions);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GenericProfileActions();
         this.setName_1(name);
@@ -59,6 +69,7 @@
 
     // jquirrel overload: GenericProfileActionsJPanel AbPath String
     function jinit_GenericProfileActions_3_jo1(genericProfileActionsJPanel, abPath, name) {
+        if (::GenericProfileActions.jclinitstate[0] != 3) ::jclinit(::GenericProfileActions);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GenericProfileActions();
         this.setName_1(name);
@@ -70,6 +81,7 @@
 
     // jquirrel overload: GenericProfileActionsJPanel FileInputStream String
     function jinit_GenericProfileActions_3_jo2(genericProfileActionsJPanel, fileInputStream, name) {
+        if (::GenericProfileActions.jclinitstate[0] != 3) ::jclinit(::GenericProfileActions);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GenericProfileActions();
         this.setName_1(name);

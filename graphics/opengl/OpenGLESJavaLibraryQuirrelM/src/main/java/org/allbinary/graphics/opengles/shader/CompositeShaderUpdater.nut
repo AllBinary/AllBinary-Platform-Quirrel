@@ -19,6 +19,7 @@
     static jclassname = "CompositeShaderUpdater";
     static jpackage = "org.allbinary.graphics.opengles.shader";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CompositeShaderUpdater"];
     commonSeps = null;
     shaderStrings = null;
     uniformBlockHandleArray = null;
@@ -39,16 +40,24 @@
         ;
     }
     function staticGet_instanceC() {
-        if (!("CompositeShaderUpdater.instanceC" in ::jstatic)) {
-            ::jstatic["CompositeShaderUpdater.instanceC"] <- null;
-            ::jstatic["CompositeShaderUpdater.instanceC"] <- ::CompositeShaderUpdater().jinit_CompositeShaderUpdater_4(::StringUtil.getInstance_0().getArrayInstance_0(), ::StringUtil.getInstance_0().getArrayInstance_0(), ::StringUtil.getInstance_0().getArrayInstance_0(), ::NullUtil.getInstance_0().NULL_INT_ARRAY);
+        if (::CompositeShaderUpdater.jclinitstate[0] != 3) {
+            ::jclinit(::CompositeShaderUpdater);
+            if (!("CompositeShaderUpdater.instanceC" in ::jstatic)) {
+                ::jstatic["CompositeShaderUpdater.instanceC"] <- null;
+                ::jstatic["CompositeShaderUpdater.instanceC"] <- ::CompositeShaderUpdater().jinit_CompositeShaderUpdater_4(::StringUtil.getInstance_0().getArrayInstance_0(), ::StringUtil.getInstance_0().getArrayInstance_0(), ::StringUtil.getInstance_0().getArrayInstance_0(), ::NullUtil.getInstance_0().NULL_INT_ARRAY);
+            }
         }
         return ::jstatic["CompositeShaderUpdater.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::CompositeShaderUpdater.jclinitstate[0] != 3) ::jclinit(::CompositeShaderUpdater);
         ::jstatic["CompositeShaderUpdater.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CompositeShaderUpdater, ["instanceC"]);
+    }
     
 
     function getInstance_0() {
@@ -57,6 +66,7 @@
     
 
     function jinit_CompositeShaderUpdater_4(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray) {
+        if (::CompositeShaderUpdater.jclinitstate[0] != 3) ::jclinit(::CompositeShaderUpdater);
         ::ShaderUpdater.jinit_ShaderUpdater_0.call(this);
         this.initFields_CompositeShaderUpdater();
         this.uniformBlockArray = uniformBlockArray;

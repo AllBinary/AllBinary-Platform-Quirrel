@@ -19,26 +19,36 @@
     static jclassname = "RemoteHighScoresProcessorFactory";
     static jpackage = "org.allbinary.game.score.remote";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RemoteHighScoresProcessorFactory"];
 
     function initFields_RemoteHighScoresProcessorFactory() {
     }
 
     function jinit_RemoteHighScoresProcessorFactory_0() {
+        if (::RemoteHighScoresProcessorFactory.jclinitstate[0] != 3) ::jclinit(::RemoteHighScoresProcessorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RemoteHighScoresProcessorFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("RemoteHighScoresProcessorFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["RemoteHighScoresProcessorFactory.SINGLETON"] <- null;
-            ::jstatic["RemoteHighScoresProcessorFactory.SINGLETON"] <- ::RemoteHighScoresProcessor().jinit_RemoteHighScoresProcessor_0();
+        if (::RemoteHighScoresProcessorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::RemoteHighScoresProcessorFactory);
+            if (!("RemoteHighScoresProcessorFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["RemoteHighScoresProcessorFactory.SINGLETON"] <- null;
+                ::jstatic["RemoteHighScoresProcessorFactory.SINGLETON"] <- ::RemoteHighScoresProcessor().jinit_RemoteHighScoresProcessor_0();
+            }
         }
         return ::jstatic["RemoteHighScoresProcessorFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::RemoteHighScoresProcessorFactory.jclinitstate[0] != 3) ::jclinit(::RemoteHighScoresProcessorFactory);
         ::jstatic["RemoteHighScoresProcessorFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RemoteHighScoresProcessorFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

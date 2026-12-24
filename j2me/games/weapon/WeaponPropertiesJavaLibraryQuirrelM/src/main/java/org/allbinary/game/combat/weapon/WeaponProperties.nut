@@ -19,6 +19,7 @@
     static jclassname = "WeaponProperties";
     static jpackage = "org.allbinary.game.combat.weapon";
     static jinterfaces = " ";
+    static jclinitstate = [0, "WeaponProperties"];
     reloadTime = 0;
     targetingTime = 0;
     speed = null;
@@ -33,63 +34,70 @@
         this.ZERO = 0;
     }
     function staticGet_NULL_WEAPON_PROPERTIES() {
-        if (!("WeaponProperties.NULL_WEAPON_PROPERTIES" in ::jstatic)) {
-            ::jstatic["WeaponProperties.NULL_WEAPON_PROPERTIES"] <- null;
-            ::jstatic["WeaponProperties.NULL_WEAPON_PROPERTIES"] <- ::WeaponProperties().jinit_WeaponProperties_5(0, 0, 0, 0, ::jshort(0));
+        if (::WeaponProperties.jclinitstate[0] != 3) {
+            ::jclinit(::WeaponProperties);
+            if (!("WeaponProperties.NULL_WEAPON_PROPERTIES" in ::jstatic)) {
+                ::jstatic["WeaponProperties.NULL_WEAPON_PROPERTIES"] <- null;
+                ::jstatic["WeaponProperties.NULL_WEAPON_PROPERTIES"] <- ::WeaponProperties().jinit_WeaponProperties_5(0, 0, 0, 0, ::jshort(0));
+            }
         }
         return ::jstatic["WeaponProperties.NULL_WEAPON_PROPERTIES"];
     }
     function staticSet_NULL_WEAPON_PROPERTIES(value) {
+        if (::WeaponProperties.jclinitstate[0] != 3) ::jclinit(::WeaponProperties);
         ::jstatic["WeaponProperties.NULL_WEAPON_PROPERTIES"] <- value;
         return value;
     };
     function staticGet_messageSent() {
-        if (!("WeaponProperties.messageSent" in ::jstatic)) {
-            ::jstatic["WeaponProperties.messageSent"] <- false;
-            ::jstatic["WeaponProperties.messageSent"] <- false;
+        if (::WeaponProperties.jclinitstate[0] != 3) {
+            ::jclinit(::WeaponProperties);
+            if (!("WeaponProperties.messageSent" in ::jstatic)) {
+                ::jstatic["WeaponProperties.messageSent"] <- false;
+                ::jstatic["WeaponProperties.messageSent"] <- false;
+            }
         }
         return ::jstatic["WeaponProperties.messageSent"];
     }
     function staticSet_messageSent(value) {
+        if (::WeaponProperties.jclinitstate[0] != 3) ::jclinit(::WeaponProperties);
         ::jstatic["WeaponProperties.messageSent"] <- value;
         return value;
     };
     function staticGet_DAMAGE() {
-        if (!("WeaponProperties.DAMAGE" in ::jstatic)) {
-            ::jstatic["WeaponProperties.DAMAGE"] <- null;
-            ::jstatic["WeaponProperties.DAMAGE"] <- "Damage: ";
-        }
+        if (!("WeaponProperties.DAMAGE" in ::jstatic)) ::jstatic["WeaponProperties.DAMAGE"] <- "Damage: ";
         return ::jstatic["WeaponProperties.DAMAGE"];
     }
     function staticSet_DAMAGE(value) {
+        if (::WeaponProperties.jclinitstate[0] != 3) ::jclinit(::WeaponProperties);
         ::jstatic["WeaponProperties.DAMAGE"] <- value;
         return value;
     };
     function staticGet_RANGE() {
-        if (!("WeaponProperties.RANGE" in ::jstatic)) {
-            ::jstatic["WeaponProperties.RANGE"] <- null;
-            ::jstatic["WeaponProperties.RANGE"] <- "Range: ";
-        }
+        if (!("WeaponProperties.RANGE" in ::jstatic)) ::jstatic["WeaponProperties.RANGE"] <- "Range: ";
         return ::jstatic["WeaponProperties.RANGE"];
     }
     function staticSet_RANGE(value) {
+        if (::WeaponProperties.jclinitstate[0] != 3) ::jclinit(::WeaponProperties);
         ::jstatic["WeaponProperties.RANGE"] <- value;
         return value;
     };
     function staticGet_RELOAD() {
-        if (!("WeaponProperties.RELOAD" in ::jstatic)) {
-            ::jstatic["WeaponProperties.RELOAD"] <- null;
-            ::jstatic["WeaponProperties.RELOAD"] <- "Reload: ";
-        }
+        if (!("WeaponProperties.RELOAD" in ::jstatic)) ::jstatic["WeaponProperties.RELOAD"] <- "Reload: ";
         return ::jstatic["WeaponProperties.RELOAD"];
     }
     function staticSet_RELOAD(value) {
+        if (::WeaponProperties.jclinitstate[0] != 3) ::jclinit(::WeaponProperties);
         ::jstatic["WeaponProperties.RELOAD"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::WeaponProperties, ["NULL_WEAPON_PROPERTIES", "messageSent", "DAMAGE", "RANGE", "RELOAD"]);
+    }
     
 
     function jinit_WeaponProperties_5(reloadTime, targetingTime, speed, damage, dissipation) {
+        if (::WeaponProperties.jclinitstate[0] != 3) ::jclinit(::WeaponProperties);
         ::SimpleWeaponProperties.jinit_SimpleWeaponProperties_0.call(this);
         this.initFields_WeaponProperties();
         if ((((speed < this.MAX) && (speed != 0)) && !::WeaponProperties.staticGet_messageSent())) {

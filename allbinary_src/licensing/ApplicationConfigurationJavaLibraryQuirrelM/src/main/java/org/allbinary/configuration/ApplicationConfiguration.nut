@@ -5,6 +5,7 @@
     static jclassname = "ApplicationConfiguration";
     static jpackage = "org.allbinary.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ApplicationConfiguration"];
     logUtil = null;
     fullscreen = false;
     showTitleBar = false;
@@ -19,19 +20,28 @@
         this.FILE = "ReloadConfiguration.dat";
     }
     function staticGet_instance() {
-        if (!("ApplicationConfiguration.instance" in ::jstatic)) {
-            ::jstatic["ApplicationConfiguration.instance"] <- null;
-            ::jstatic["ApplicationConfiguration.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::ApplicationConfiguration.jclinitstate[0] != 3) {
+            ::jclinit(::ApplicationConfiguration);
+            if (!("ApplicationConfiguration.instance" in ::jstatic)) {
+                ::jstatic["ApplicationConfiguration.instance"] <- null;
+                ::jstatic["ApplicationConfiguration.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["ApplicationConfiguration.instance"];
     }
     function staticSet_instance(value) {
+        if (::ApplicationConfiguration.jclinitstate[0] != 3) ::jclinit(::ApplicationConfiguration);
         ::jstatic["ApplicationConfiguration.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ApplicationConfiguration, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::ApplicationConfiguration.jclinitstate[0] != 3) ::jclinit(::ApplicationConfiguration);
         if ((::ApplicationConfiguration.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::ApplicationConfiguration.staticSet_instance(::ApplicationConfiguration().jinit_ApplicationConfiguration_0());
         }
@@ -40,6 +50,7 @@
     
 
     function jinit_ApplicationConfiguration_0() {
+        if (::ApplicationConfiguration.jclinitstate[0] != 3) ::jclinit(::ApplicationConfiguration);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ApplicationConfiguration();
         try {

@@ -18,23 +18,33 @@
     static jclassname = "BuildingSound";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BuildingSound"];
 
     function initFields_BuildingSound() {
     }
     function staticGet_soundInterface() {
-        if (!("BuildingSound.soundInterface" in ::jstatic)) {
-            ::jstatic["BuildingSound.soundInterface"] <- null;
-            ::jstatic["BuildingSound.soundInterface"] <- ::BuildingSound().jinit_BuildingSound_0();
+        if (::BuildingSound.jclinitstate[0] != 3) {
+            ::jclinit(::BuildingSound);
+            if (!("BuildingSound.soundInterface" in ::jstatic)) {
+                ::jstatic["BuildingSound.soundInterface"] <- null;
+                ::jstatic["BuildingSound.soundInterface"] <- ::BuildingSound().jinit_BuildingSound_0();
+            }
         }
         return ::jstatic["BuildingSound.soundInterface"];
     }
     function staticSet_soundInterface(value) {
+        if (::BuildingSound.jclinitstate[0] != 3) ::jclinit(::BuildingSound);
         ::jstatic["BuildingSound.soundInterface"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BuildingSound, ["soundInterface"]);
+    }
     
 
     function jinit_BuildingSound_0() {
+        if (::BuildingSound.jclinitstate[0] != 3) ::jclinit(::BuildingSound);
         ::CompositeSound.jinit_CompositeSound_1.call(this, "resource:/wav/building.wav");
         this.initFields_BuildingSound();
         return this;

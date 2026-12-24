@@ -19,6 +19,7 @@
     static jclassname = "GameInfoData";
     static jpackage = "org.allbinary.game";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameInfoData"];
     GAME_TYPE = null;
     GAME_MODE = null;
     PLAYER_TYPE = null;
@@ -35,16 +36,24 @@
         this.SOFTWARE_INFORMATION = "SOFTWARE_INFORMATION";
     }
     function staticGet_instance() {
-        if (!("GameInfoData.instance" in ::jstatic)) {
-            ::jstatic["GameInfoData.instance"] <- null;
-            ::jstatic["GameInfoData.instance"] <- ::GameInfoData().jinit_GameInfoData_0();
+        if (::GameInfoData.jclinitstate[0] != 3) {
+            ::jclinit(::GameInfoData);
+            if (!("GameInfoData.instance" in ::jstatic)) {
+                ::jstatic["GameInfoData.instance"] <- null;
+                ::jstatic["GameInfoData.instance"] <- ::GameInfoData().jinit_GameInfoData_0();
+            }
         }
         return ::jstatic["GameInfoData.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameInfoData.jclinitstate[0] != 3) ::jclinit(::GameInfoData);
         ::jstatic["GameInfoData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameInfoData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@
     
 
     function jinit_GameInfoData_0() {
+        if (::GameInfoData.jclinitstate[0] != 3) ::jclinit(::GameInfoData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameInfoData();
         return this;

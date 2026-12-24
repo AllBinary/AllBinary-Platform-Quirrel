@@ -11,6 +11,7 @@
     static jclassname = "ImagePersistanceUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImagePersistanceUtil"];
     logUtil = null;
     commonStrings = null;
 
@@ -20,21 +21,30 @@
     }
 
     function jinit_ImagePersistanceUtil_0() {
+        if (::ImagePersistanceUtil.jclinitstate[0] != 3) ::jclinit(::ImagePersistanceUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImagePersistanceUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ImagePersistanceUtil.instance" in ::jstatic)) {
-            ::jstatic["ImagePersistanceUtil.instance"] <- null;
-            ::jstatic["ImagePersistanceUtil.instance"] <- ::ImagePersistanceUtil().jinit_ImagePersistanceUtil_0();
+        if (::ImagePersistanceUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImagePersistanceUtil);
+            if (!("ImagePersistanceUtil.instance" in ::jstatic)) {
+                ::jstatic["ImagePersistanceUtil.instance"] <- null;
+                ::jstatic["ImagePersistanceUtil.instance"] <- ::ImagePersistanceUtil().jinit_ImagePersistanceUtil_0();
+            }
         }
         return ::jstatic["ImagePersistanceUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImagePersistanceUtil.jclinitstate[0] != 3) ::jclinit(::ImagePersistanceUtil);
         ::jstatic["ImagePersistanceUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImagePersistanceUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "PCKeyFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PCKeyFactory"];
     UNKNOWN = null;
     ENTER = null;
     _A = null;
@@ -184,21 +185,30 @@
     }
 
     function jinit_PCKeyFactory_0() {
+        if (::PCKeyFactory.jclinitstate[0] != 3) ::jclinit(::PCKeyFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PCKeyFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("PCKeyFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["PCKeyFactory.SINGLETON"] <- null;
-            ::jstatic["PCKeyFactory.SINGLETON"] <- ::PCKeyFactory().jinit_PCKeyFactory_0();
+        if (::PCKeyFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PCKeyFactory);
+            if (!("PCKeyFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["PCKeyFactory.SINGLETON"] <- null;
+                ::jstatic["PCKeyFactory.SINGLETON"] <- ::PCKeyFactory().jinit_PCKeyFactory_0();
+            }
         }
         return ::jstatic["PCKeyFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::PCKeyFactory.jclinitstate[0] != 3) ::jclinit(::PCKeyFactory);
         ::jstatic["PCKeyFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PCKeyFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

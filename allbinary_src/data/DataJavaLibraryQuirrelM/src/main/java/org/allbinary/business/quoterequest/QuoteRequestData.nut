@@ -19,6 +19,7 @@
     static jclassname = "QuoteRequestData";
     static jpackage = "org.allbinary.business.quoterequest";
     static jinterfaces = " ";
+    static jclinitstate = [0, "QuoteRequestData"];
     ID = null;
     PROJECT_INFO = null;
     CUSTOMER_COMMENTS = null;
@@ -35,16 +36,24 @@
         this.COMMENTS = "QUOTEREQUEST_COMMENTS";
     }
     function staticGet_instance() {
-        if (!("QuoteRequestData.instance" in ::jstatic)) {
-            ::jstatic["QuoteRequestData.instance"] <- null;
-            ::jstatic["QuoteRequestData.instance"] <- ::QuoteRequestData().jinit_QuoteRequestData_0();
+        if (::QuoteRequestData.jclinitstate[0] != 3) {
+            ::jclinit(::QuoteRequestData);
+            if (!("QuoteRequestData.instance" in ::jstatic)) {
+                ::jstatic["QuoteRequestData.instance"] <- null;
+                ::jstatic["QuoteRequestData.instance"] <- ::QuoteRequestData().jinit_QuoteRequestData_0();
+            }
         }
         return ::jstatic["QuoteRequestData.instance"];
     }
     function staticSet_instance(value) {
+        if (::QuoteRequestData.jclinitstate[0] != 3) ::jclinit(::QuoteRequestData);
         ::jstatic["QuoteRequestData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::QuoteRequestData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@
     
 
     function jinit_QuoteRequestData_0() {
+        if (::QuoteRequestData.jclinitstate[0] != 3) ::jclinit(::QuoteRequestData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_QuoteRequestData();
         return this;

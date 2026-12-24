@@ -19,26 +19,36 @@
     static jclassname = "ModelViewProjection";
     static jpackage = "org.allbinary.graphics.opengles.shader";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ModelViewProjection"];
 
     function initFields_ModelViewProjection() {
     }
 
     function jinit_ModelViewProjection_0() {
+        if (::ModelViewProjection.jclinitstate[0] != 3) ::jclinit(::ModelViewProjection);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ModelViewProjection();
         return this;
     }
     function staticGet_instance() {
-        if (!("ModelViewProjection.instance" in ::jstatic)) {
-            ::jstatic["ModelViewProjection.instance"] <- null;
-            ::jstatic["ModelViewProjection.instance"] <- ::ModelViewProjection().jinit_ModelViewProjection_0();
+        if (::ModelViewProjection.jclinitstate[0] != 3) {
+            ::jclinit(::ModelViewProjection);
+            if (!("ModelViewProjection.instance" in ::jstatic)) {
+                ::jstatic["ModelViewProjection.instance"] <- null;
+                ::jstatic["ModelViewProjection.instance"] <- ::ModelViewProjection().jinit_ModelViewProjection_0();
+            }
         }
         return ::jstatic["ModelViewProjection.instance"];
     }
     function staticSet_instance(value) {
+        if (::ModelViewProjection.jclinitstate[0] != 3) ::jclinit(::ModelViewProjection);
         ::jstatic["ModelViewProjection.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ModelViewProjection, ["instance"]);
+    }
     
 
     function getInstance_0() {

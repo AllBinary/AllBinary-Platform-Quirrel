@@ -19,6 +19,7 @@
     static jclassname = "AuthorizationTypeFactory";
     static jpackage = "org.allbinary.business.user.commerce.money.payment.types";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AuthorizationTypeFactory"];
     NONE = null;
     VOICE = null;
     RETINAL = null;
@@ -38,21 +39,30 @@
     }
 
     function jinit_AuthorizationTypeFactory_0() {
+        if (::AuthorizationTypeFactory.jclinitstate[0] != 3) ::jclinit(::AuthorizationTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AuthorizationTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("AuthorizationTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["AuthorizationTypeFactory.instance"] <- null;
-            ::jstatic["AuthorizationTypeFactory.instance"] <- ::AuthorizationTypeFactory().jinit_AuthorizationTypeFactory_0();
+        if (::AuthorizationTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AuthorizationTypeFactory);
+            if (!("AuthorizationTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["AuthorizationTypeFactory.instance"] <- null;
+                ::jstatic["AuthorizationTypeFactory.instance"] <- ::AuthorizationTypeFactory().jinit_AuthorizationTypeFactory_0();
+            }
         }
         return ::jstatic["AuthorizationTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AuthorizationTypeFactory.jclinitstate[0] != 3) ::jclinit(::AuthorizationTypeFactory);
         ::jstatic["AuthorizationTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AuthorizationTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

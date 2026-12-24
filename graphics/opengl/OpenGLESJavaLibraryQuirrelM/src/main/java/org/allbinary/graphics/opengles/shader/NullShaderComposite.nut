@@ -19,20 +19,29 @@
     static jclassname = "NullShaderComposite";
     static jpackage = "org.allbinary.graphics.opengles.shader";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullShaderComposite"];
 
     function initFields_NullShaderComposite() {
     }
     function staticGet_instance() {
-        if (!("NullShaderComposite.instance" in ::jstatic)) {
-            ::jstatic["NullShaderComposite.instance"] <- null;
-            ::jstatic["NullShaderComposite.instance"] <- ::NullShaderComposite_NullShaderComposite_Anon_instance_1().jinit_NullShaderComposite_NullShaderComposite_Anon_instance_1_8(::OpenGLCapabilities.getInstance_0().VERSION_2_0, [::Shader().jinit_Shader_0(), ::Shader().jinit_Shader_0()], ::CompositeShaderUpdater.getInstance_0(), ::ShaderInitializer.getInstance_0(), ::ModelViewProjection.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0());
+        if (::NullShaderComposite.jclinitstate[0] != 3) {
+            ::jclinit(::NullShaderComposite);
+            if (!("NullShaderComposite.instance" in ::jstatic)) {
+                ::jstatic["NullShaderComposite.instance"] <- null;
+                ::jstatic["NullShaderComposite.instance"] <- ::NullShaderComposite_NullShaderComposite_Anon_instance_1().jinit_NullShaderComposite_NullShaderComposite_Anon_instance_1_8(::OpenGLCapabilities.getInstance_0().VERSION_2_0, [::Shader().jinit_Shader_0(), ::Shader().jinit_Shader_0()], ::CompositeShaderUpdater.getInstance_0(), ::ShaderInitializer.getInstance_0(), ::ModelViewProjection.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0(), ::NullOpenGLProcessorFactory.getInstance_0());
+            }
         }
         return ::jstatic["NullShaderComposite.instance"];
     }
     function staticSet_instance(value) {
+        if (::NullShaderComposite.jclinitstate[0] != 3) ::jclinit(::NullShaderComposite);
         ::jstatic["NullShaderComposite.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullShaderComposite, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_NullShaderComposite_8(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor) {
+        if (::NullShaderComposite.jclinitstate[0] != 3) ::jclinit(::NullShaderComposite);
         ::ShaderComposite.jinit_ShaderComposite_8.call(this, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor);
         this.initFields_NullShaderComposite();
         this.useProgramShaderOpenGLProcessor = ::NullOpenGLProcessorFactory.getInstance_0();

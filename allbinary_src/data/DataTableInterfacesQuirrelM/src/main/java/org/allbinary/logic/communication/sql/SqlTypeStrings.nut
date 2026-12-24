@@ -5,6 +5,7 @@
     static jclassname = "SqlTypeStrings";
     static jpackage = "org.allbinary.logic.communication.sql";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SqlTypeStrings"];
     CHAR_COLUMN = null;
     INT_COLUMN = null;
     MAX_SIZE = null;
@@ -72,21 +73,30 @@
     }
 
     function jinit_SqlTypeStrings_0() {
+        if (::SqlTypeStrings.jclinitstate[0] != 3) ::jclinit(::SqlTypeStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SqlTypeStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("SqlTypeStrings.instance" in ::jstatic)) {
-            ::jstatic["SqlTypeStrings.instance"] <- null;
-            ::jstatic["SqlTypeStrings.instance"] <- ::SqlTypeStrings().jinit_SqlTypeStrings_0();
+        if (::SqlTypeStrings.jclinitstate[0] != 3) {
+            ::jclinit(::SqlTypeStrings);
+            if (!("SqlTypeStrings.instance" in ::jstatic)) {
+                ::jstatic["SqlTypeStrings.instance"] <- null;
+                ::jstatic["SqlTypeStrings.instance"] <- ::SqlTypeStrings().jinit_SqlTypeStrings_0();
+            }
         }
         return ::jstatic["SqlTypeStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::SqlTypeStrings.jclinitstate[0] != 3) ::jclinit(::SqlTypeStrings);
         ::jstatic["SqlTypeStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SqlTypeStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

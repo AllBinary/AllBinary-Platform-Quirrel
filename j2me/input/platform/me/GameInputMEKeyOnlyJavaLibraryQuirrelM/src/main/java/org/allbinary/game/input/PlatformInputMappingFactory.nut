@@ -19,6 +19,7 @@
     static jclassname = "PlatformInputMappingFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PlatformInputMappingFactory"];
     logUtil = null;
     inputToGameKeyMapping = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_PlatformInputMappingFactory_0() {
+        if (::PlatformInputMappingFactory.jclinitstate[0] != 3) ::jclinit(::PlatformInputMappingFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PlatformInputMappingFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("PlatformInputMappingFactory.instance" in ::jstatic)) {
-            ::jstatic["PlatformInputMappingFactory.instance"] <- null;
-            ::jstatic["PlatformInputMappingFactory.instance"] <- ::PlatformInputMappingFactory().jinit_PlatformInputMappingFactory_0();
+        if (::PlatformInputMappingFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PlatformInputMappingFactory);
+            if (!("PlatformInputMappingFactory.instance" in ::jstatic)) {
+                ::jstatic["PlatformInputMappingFactory.instance"] <- null;
+                ::jstatic["PlatformInputMappingFactory.instance"] <- ::PlatformInputMappingFactory().jinit_PlatformInputMappingFactory_0();
+            }
         }
         return ::jstatic["PlatformInputMappingFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PlatformInputMappingFactory.jclinitstate[0] != 3) ::jclinit(::PlatformInputMappingFactory);
         ::jstatic["PlatformInputMappingFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PlatformInputMappingFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,23 +19,33 @@
     static jclassname = "LeftTouchInputToGameKeyEventAction";
     static jpackage = "org.allbinary.input.motion.touch.action";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LeftTouchInputToGameKeyEventAction"];
 
     function initFields_LeftTouchInputToGameKeyEventAction() {
     }
     function staticGet_instance() {
-        if (!("LeftTouchInputToGameKeyEventAction.instance" in ::jstatic)) {
-            ::jstatic["LeftTouchInputToGameKeyEventAction.instance"] <- null;
-            ::jstatic["LeftTouchInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::LeftTouchInputToGameKeyEventAction.jclinitstate[0] != 3) {
+            ::jclinit(::LeftTouchInputToGameKeyEventAction);
+            if (!("LeftTouchInputToGameKeyEventAction.instance" in ::jstatic)) {
+                ::jstatic["LeftTouchInputToGameKeyEventAction.instance"] <- null;
+                ::jstatic["LeftTouchInputToGameKeyEventAction.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["LeftTouchInputToGameKeyEventAction.instance"];
     }
     function staticSet_instance(value) {
+        if (::LeftTouchInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::LeftTouchInputToGameKeyEventAction);
         ::jstatic["LeftTouchInputToGameKeyEventAction.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LeftTouchInputToGameKeyEventAction, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::LeftTouchInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::LeftTouchInputToGameKeyEventAction);
         if ((::LeftTouchInputToGameKeyEventAction.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::LeftTouchInputToGameKeyEventAction.staticSet_instance(::LeftTouchInputToGameKeyEventAction().jinit_LeftTouchInputToGameKeyEventAction_0());
         }
@@ -44,6 +54,7 @@
     
 
     function jinit_LeftTouchInputToGameKeyEventAction_0() {
+        if (::LeftTouchInputToGameKeyEventAction.jclinitstate[0] != 3) ::jclinit(::LeftTouchInputToGameKeyEventAction);
         ::GameKeyCompleteMotionGestureInputEvent.jinit_GameKeyCompleteMotionGestureInputEvent_3.call(this, "Left Action", ::TouchMotionGestureFactory.getInstance_0().LEFT, ::PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0());
         this.initFields_LeftTouchInputToGameKeyEventAction();
         return this;

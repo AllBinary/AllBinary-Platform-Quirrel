@@ -19,6 +19,7 @@
     static jclassname = "ABKeyEventWrapper";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ABKeyEventWrapper"];
     VK_ENTER = 0;
     VK_BACK_SPACE = 0;
     VK_TAB = 0;
@@ -402,21 +403,30 @@
     }
 
     function jinit_ABKeyEventWrapper_0() {
+        if (::ABKeyEventWrapper.jclinitstate[0] != 3) ::jclinit(::ABKeyEventWrapper);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ABKeyEventWrapper();
         return this;
     }
     function staticGet_instance() {
-        if (!("ABKeyEventWrapper.instance" in ::jstatic)) {
-            ::jstatic["ABKeyEventWrapper.instance"] <- null;
-            ::jstatic["ABKeyEventWrapper.instance"] <- ::ABKeyEventWrapper().jinit_ABKeyEventWrapper_0();
+        if (::ABKeyEventWrapper.jclinitstate[0] != 3) {
+            ::jclinit(::ABKeyEventWrapper);
+            if (!("ABKeyEventWrapper.instance" in ::jstatic)) {
+                ::jstatic["ABKeyEventWrapper.instance"] <- null;
+                ::jstatic["ABKeyEventWrapper.instance"] <- ::ABKeyEventWrapper().jinit_ABKeyEventWrapper_0();
+            }
         }
         return ::jstatic["ABKeyEventWrapper.instance"];
     }
     function staticSet_instance(value) {
+        if (::ABKeyEventWrapper.jclinitstate[0] != 3) ::jclinit(::ABKeyEventWrapper);
         ::jstatic["ABKeyEventWrapper.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ABKeyEventWrapper, ["instance"]);
+    }
     
 
     function getInstance_0() {

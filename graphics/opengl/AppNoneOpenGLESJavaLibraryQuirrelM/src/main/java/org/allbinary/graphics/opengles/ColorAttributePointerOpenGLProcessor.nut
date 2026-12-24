@@ -19,20 +19,29 @@
     static jclassname = "ColorAttributePointerOpenGLProcessor";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ColorAttributePointerOpenGLProcessor"];
 
     function initFields_ColorAttributePointerOpenGLProcessor() {
     }
     function staticGet_instance() {
-        if (!("ColorAttributePointerOpenGLProcessor.instance" in ::jstatic)) {
-            ::jstatic["ColorAttributePointerOpenGLProcessor.instance"] <- null;
-            ::jstatic["ColorAttributePointerOpenGLProcessor.instance"] <- ::ColorAttributePointerOpenGLProcessor().jinit_ColorAttributePointerOpenGLProcessor_0();
+        if (::ColorAttributePointerOpenGLProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::ColorAttributePointerOpenGLProcessor);
+            if (!("ColorAttributePointerOpenGLProcessor.instance" in ::jstatic)) {
+                ::jstatic["ColorAttributePointerOpenGLProcessor.instance"] <- null;
+                ::jstatic["ColorAttributePointerOpenGLProcessor.instance"] <- ::ColorAttributePointerOpenGLProcessor().jinit_ColorAttributePointerOpenGLProcessor_0();
+            }
         }
         return ::jstatic["ColorAttributePointerOpenGLProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::ColorAttributePointerOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::ColorAttributePointerOpenGLProcessor);
         ::jstatic["ColorAttributePointerOpenGLProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ColorAttributePointerOpenGLProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_ColorAttributePointerOpenGLProcessor_0() {
+        if (::ColorAttributePointerOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::ColorAttributePointerOpenGLProcessor);
         ::ObjectThreedOpenGLProcessor.jinit_ObjectThreedOpenGLProcessor_0.call(this);
         this.initFields_ColorAttributePointerOpenGLProcessor();
         return this;

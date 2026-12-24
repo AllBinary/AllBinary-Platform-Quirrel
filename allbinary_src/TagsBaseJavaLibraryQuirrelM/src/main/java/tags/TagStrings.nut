@@ -19,6 +19,7 @@
     static jclassname = "TagStrings";
     static jpackage = "tags";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TagStrings"];
     DO_START_TAG = null;
 
     function initFields_TagStrings() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_TagStrings_0() {
+        if (::TagStrings.jclinitstate[0] != 3) ::jclinit(::TagStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TagStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("TagStrings.instance" in ::jstatic)) {
-            ::jstatic["TagStrings.instance"] <- null;
-            ::jstatic["TagStrings.instance"] <- ::TagStrings().jinit_TagStrings_0();
+        if (::TagStrings.jclinitstate[0] != 3) {
+            ::jclinit(::TagStrings);
+            if (!("TagStrings.instance" in ::jstatic)) {
+                ::jstatic["TagStrings.instance"] <- null;
+                ::jstatic["TagStrings.instance"] <- ::TagStrings().jinit_TagStrings_0();
+            }
         }
         return ::jstatic["TagStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::TagStrings.jclinitstate[0] != 3) ::jclinit(::TagStrings);
         ::jstatic["TagStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TagStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

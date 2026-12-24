@@ -5,6 +5,7 @@
     static jclassname = "PlacedLayerFactory";
     static jpackage = "org.allbinary.game.layer.drop";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PlacedLayerFactory"];
     list = null;
     basicArrayListUtil = null;
 
@@ -13,19 +14,28 @@
         this.basicArrayListUtil = ::BasicArrayListUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("PlacedLayerFactory.instance" in ::jstatic)) {
-            ::jstatic["PlacedLayerFactory.instance"] <- null;
-            ::jstatic["PlacedLayerFactory.instance"] <- ::PlacedLayerFactory().jinit_PlacedLayerFactory_0();
+        if (::PlacedLayerFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PlacedLayerFactory);
+            if (!("PlacedLayerFactory.instance" in ::jstatic)) {
+                ::jstatic["PlacedLayerFactory.instance"] <- null;
+                ::jstatic["PlacedLayerFactory.instance"] <- ::PlacedLayerFactory().jinit_PlacedLayerFactory_0();
+            }
         }
         return ::jstatic["PlacedLayerFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PlacedLayerFactory.jclinitstate[0] != 3) ::jclinit(::PlacedLayerFactory);
         ::jstatic["PlacedLayerFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PlacedLayerFactory, ["instance"]);
+    }
     
 
     function jinit_PlacedLayerFactory_0() {
+        if (::PlacedLayerFactory.jclinitstate[0] != 3) ::jclinit(::PlacedLayerFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PlacedLayerFactory();
         return this;

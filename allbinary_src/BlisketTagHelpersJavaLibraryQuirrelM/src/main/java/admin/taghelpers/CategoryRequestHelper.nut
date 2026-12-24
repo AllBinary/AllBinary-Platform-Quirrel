@@ -19,6 +19,7 @@
     static jclassname = "CategoryRequestHelper";
     static jpackage = "admin.taghelpers";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CategoryRequestHelper"];
     logUtil = null;
     pageContext = null;
     hashMap = null;
@@ -39,19 +40,28 @@
         ;
     }
     function staticGet_categoryRequest() {
-        if (!("CategoryRequestHelper.categoryRequest" in ::jstatic)) {
-            ::jstatic["CategoryRequestHelper.categoryRequest"] <- null;
-            ::jstatic["CategoryRequestHelper.categoryRequest"] <- ::jcall(::StringMaker().jinit_StringMaker_0().append_1("<").append_1(::CategoryData.getInstance_0().REQUEST).append_1(">"), "toString_0");
+        if (::CategoryRequestHelper.jclinitstate[0] != 3) {
+            ::jclinit(::CategoryRequestHelper);
+            if (!("CategoryRequestHelper.categoryRequest" in ::jstatic)) {
+                ::jstatic["CategoryRequestHelper.categoryRequest"] <- null;
+                ::jstatic["CategoryRequestHelper.categoryRequest"] <- ::jcall(::StringMaker().jinit_StringMaker_0().append_1("<").append_1(::CategoryData.getInstance_0().REQUEST).append_1(">"), "toString_0");
+            }
         }
         return ::jstatic["CategoryRequestHelper.categoryRequest"];
     }
     function staticSet_categoryRequest(value) {
+        if (::CategoryRequestHelper.jclinitstate[0] != 3) ::jclinit(::CategoryRequestHelper);
         ::jstatic["CategoryRequestHelper.categoryRequest"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CategoryRequestHelper, ["categoryRequest"]);
+    }
     
 
     function jinit_CategoryRequestHelper_2(hashMap, pageContext) {
+        if (::CategoryRequestHelper.jclinitstate[0] != 3) ::jclinit(::CategoryRequestHelper);
         ::ModifyTable.jinit_ModifyTable_0.call(this);
         this.initFields_CategoryRequestHelper();
         try {

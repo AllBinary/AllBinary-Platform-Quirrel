@@ -19,6 +19,7 @@
     static jclassname = "HashtableUtil";
     static jpackage = "org.allbinary.util";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HashtableUtil"];
     enumerationUtil = null;
 
     function initFields_HashtableUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_HashtableUtil_0() {
+        if (::HashtableUtil.jclinitstate[0] != 3) ::jclinit(::HashtableUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HashtableUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("HashtableUtil.instance" in ::jstatic)) {
-            ::jstatic["HashtableUtil.instance"] <- null;
-            ::jstatic["HashtableUtil.instance"] <- ::HashtableUtil().jinit_HashtableUtil_0();
+        if (::HashtableUtil.jclinitstate[0] != 3) {
+            ::jclinit(::HashtableUtil);
+            if (!("HashtableUtil.instance" in ::jstatic)) {
+                ::jstatic["HashtableUtil.instance"] <- null;
+                ::jstatic["HashtableUtil.instance"] <- ::HashtableUtil().jinit_HashtableUtil_0();
+            }
         }
         return ::jstatic["HashtableUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::HashtableUtil.jclinitstate[0] != 3) ::jclinit(::HashtableUtil);
         ::jstatic["HashtableUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HashtableUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

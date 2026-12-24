@@ -19,23 +19,33 @@
     static jclassname = "GenericModuleFactory";
     static jpackage = "org.allbinary.input.automation.module.generic";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GenericModuleFactory"];
 
     function initFields_GenericModuleFactory() {
     }
     function staticGet_NAME() {
-        if (!("GenericModuleFactory.NAME" in ::jstatic)) {
-            ::jstatic["GenericModuleFactory.NAME"] <- null;
-            ::jstatic["GenericModuleFactory.NAME"] <- ("Generic" + ::InputAutomationModuleData.staticGet_MODULE_NAME_END());
+        if (::GenericModuleFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GenericModuleFactory);
+            if (!("GenericModuleFactory.NAME" in ::jstatic)) {
+                ::jstatic["GenericModuleFactory.NAME"] <- null;
+                ::jstatic["GenericModuleFactory.NAME"] <- ("Generic" + ::InputAutomationModuleData.staticGet_MODULE_NAME_END());
+            }
         }
         return ::jstatic["GenericModuleFactory.NAME"];
     }
     function staticSet_NAME(value) {
+        if (::GenericModuleFactory.jclinitstate[0] != 3) ::jclinit(::GenericModuleFactory);
         ::jstatic["GenericModuleFactory.NAME"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GenericModuleFactory, ["NAME"]);
+    }
     
 
     function jinit_GenericModuleFactory_0() {
+        if (::GenericModuleFactory.jclinitstate[0] != 3) ::jclinit(::GenericModuleFactory);
         ::AbstractInputAutomationFactory.jinit_AbstractInputAutomationFactory_2.call(this, ::GenericModuleFactory.staticGet_NAME(), ::GenericModuleConfigurationJPanel().jinit_GenericModuleConfigurationJPanel_0());
         this.initFields_GenericModuleFactory();
         return this;

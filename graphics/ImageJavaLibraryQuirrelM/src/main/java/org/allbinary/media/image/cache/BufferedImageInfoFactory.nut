@@ -19,23 +19,33 @@
     static jclassname = "BufferedImageInfoFactory";
     static jpackage = "org.allbinary.media.image.cache";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BufferedImageInfoFactory"];
 
     function initFields_BufferedImageInfoFactory() {
     }
     function staticGet_hashMap() {
-        if (!("BufferedImageInfoFactory.hashMap" in ::jstatic)) {
-            ::jstatic["BufferedImageInfoFactory.hashMap"] <- null;
-            ::jstatic["BufferedImageInfoFactory.hashMap"] <- ::StdUtil.getInstance_0().createHashMap_0();
+        if (::BufferedImageInfoFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BufferedImageInfoFactory);
+            if (!("BufferedImageInfoFactory.hashMap" in ::jstatic)) {
+                ::jstatic["BufferedImageInfoFactory.hashMap"] <- null;
+                ::jstatic["BufferedImageInfoFactory.hashMap"] <- ::StdUtil.getInstance_0().createHashMap_0();
+            }
         }
         return ::jstatic["BufferedImageInfoFactory.hashMap"];
     }
     function staticSet_hashMap(value) {
+        if (::BufferedImageInfoFactory.jclinitstate[0] != 3) ::jclinit(::BufferedImageInfoFactory);
         ::jstatic["BufferedImageInfoFactory.hashMap"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BufferedImageInfoFactory, ["hashMap"]);
+    }
     
 
     function jinit_BufferedImageInfoFactory_0() {
+        if (::BufferedImageInfoFactory.jclinitstate[0] != 3) ::jclinit(::BufferedImageInfoFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BufferedImageInfoFactory();
         return this;
@@ -43,6 +53,7 @@
     
 
     function getInstance_3(width, height, type_) {
+        if (::BufferedImageInfoFactory.jclinitstate[0] != 3) ::jclinit(::BufferedImageInfoFactory);
         local stringbuffer = ::StringMaker().jinit_StringMaker_0();
         stringbuffer.appendint_1(width);
         stringbuffer.appendint_1(height);

@@ -19,6 +19,7 @@
     static jclassname = "BasicItemData";
     static jpackage = "org.allbinary.business.user.commerce.inventory.item";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicItemData"];
     ITEM = null;
     TOTAL = null;
     ID = null;
@@ -82,21 +83,30 @@
     }
 
     function jinit_BasicItemData_0() {
+        if (::BasicItemData.jclinitstate[0] != 3) ::jclinit(::BasicItemData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicItemData();
         return this;
     }
     function staticGet_instance() {
-        if (!("BasicItemData.instance" in ::jstatic)) {
-            ::jstatic["BasicItemData.instance"] <- null;
-            ::jstatic["BasicItemData.instance"] <- ::BasicItemData().jinit_BasicItemData_0();
+        if (::BasicItemData.jclinitstate[0] != 3) {
+            ::jclinit(::BasicItemData);
+            if (!("BasicItemData.instance" in ::jstatic)) {
+                ::jstatic["BasicItemData.instance"] <- null;
+                ::jstatic["BasicItemData.instance"] <- ::BasicItemData().jinit_BasicItemData_0();
+            }
         }
         return ::jstatic["BasicItemData.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicItemData.jclinitstate[0] != 3) ::jclinit(::BasicItemData);
         ::jstatic["BasicItemData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicItemData, ["instance"]);
+    }
     
 
     function getInstance_0() {

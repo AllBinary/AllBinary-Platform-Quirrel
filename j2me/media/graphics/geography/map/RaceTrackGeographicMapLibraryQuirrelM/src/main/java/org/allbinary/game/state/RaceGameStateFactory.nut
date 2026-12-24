@@ -19,6 +19,7 @@
     static jclassname = "RaceGameStateFactory";
     static jpackage = "org.allbinary.game.state";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RaceGameStateFactory"];
     START_GAME_STATE = null;
     YELLOW_LIGHT_GAME_STATE = null;
     RED_LIGHT_GAME_STATE = null;
@@ -30,24 +31,34 @@
     }
 
     function jinit_RaceGameStateFactory_0() {
+        if (::RaceGameStateFactory.jclinitstate[0] != 3) ::jclinit(::RaceGameStateFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RaceGameStateFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("RaceGameStateFactory.instance" in ::jstatic)) {
-            ::jstatic["RaceGameStateFactory.instance"] <- null;
-            ::jstatic["RaceGameStateFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::RaceGameStateFactory.jclinitstate[0] != 3) {
+            ::jclinit(::RaceGameStateFactory);
+            if (!("RaceGameStateFactory.instance" in ::jstatic)) {
+                ::jstatic["RaceGameStateFactory.instance"] <- null;
+                ::jstatic["RaceGameStateFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["RaceGameStateFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::RaceGameStateFactory.jclinitstate[0] != 3) ::jclinit(::RaceGameStateFactory);
         ::jstatic["RaceGameStateFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RaceGameStateFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::RaceGameStateFactory.jclinitstate[0] != 3) ::jclinit(::RaceGameStateFactory);
         if ((::RaceGameStateFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::RaceGameStateFactory.staticSet_instance(::RaceGameStateFactory().jinit_RaceGameStateFactory_0());
         }

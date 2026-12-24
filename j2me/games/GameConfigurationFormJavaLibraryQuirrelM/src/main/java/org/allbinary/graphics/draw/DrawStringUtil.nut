@@ -19,6 +19,7 @@
     static jclassname = "DrawStringUtil";
     static jpackage = "org.allbinary.graphics.draw";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DrawStringUtil"];
     EMPTY_STRING = null;
     anchor = 0;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_DrawStringUtil_0() {
+        if (::DrawStringUtil.jclinitstate[0] != 3) ::jclinit(::DrawStringUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DrawStringUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("DrawStringUtil.instance" in ::jstatic)) {
-            ::jstatic["DrawStringUtil.instance"] <- null;
-            ::jstatic["DrawStringUtil.instance"] <- ::DrawStringUtil().jinit_DrawStringUtil_0();
+        if (::DrawStringUtil.jclinitstate[0] != 3) {
+            ::jclinit(::DrawStringUtil);
+            if (!("DrawStringUtil.instance" in ::jstatic)) {
+                ::jstatic["DrawStringUtil.instance"] <- null;
+                ::jstatic["DrawStringUtil.instance"] <- ::DrawStringUtil().jinit_DrawStringUtil_0();
+            }
         }
         return ::jstatic["DrawStringUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::DrawStringUtil.jclinitstate[0] != 3) ::jclinit(::DrawStringUtil);
         ::jstatic["DrawStringUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DrawStringUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

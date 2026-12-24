@@ -19,6 +19,7 @@
     static jclassname = "NoHighScoresFactory";
     static jpackage = "org.allbinary.game.score";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NoHighScoresFactory"];
     logUtil = null;
     NO_HIGH_SCORES = null;
 
@@ -27,16 +28,24 @@
         this.NO_HIGH_SCORES = ::jnewarray(0, null);
     }
     function staticGet_instance() {
-        if (!("NoHighScoresFactory.instance" in ::jstatic)) {
-            ::jstatic["NoHighScoresFactory.instance"] <- null;
-            ::jstatic["NoHighScoresFactory.instance"] <- ::NoHighScoresFactory().jinit_NoHighScoresFactory_0();
+        if (::NoHighScoresFactory.jclinitstate[0] != 3) {
+            ::jclinit(::NoHighScoresFactory);
+            if (!("NoHighScoresFactory.instance" in ::jstatic)) {
+                ::jstatic["NoHighScoresFactory.instance"] <- null;
+                ::jstatic["NoHighScoresFactory.instance"] <- ::NoHighScoresFactory().jinit_NoHighScoresFactory_0();
+            }
         }
         return ::jstatic["NoHighScoresFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::NoHighScoresFactory.jclinitstate[0] != 3) ::jclinit(::NoHighScoresFactory);
         ::jstatic["NoHighScoresFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoHighScoresFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_NoHighScoresFactory_0() {
+        if (::NoHighScoresFactory.jclinitstate[0] != 3) ::jclinit(::NoHighScoresFactory);
         ::HighScoresBase.jinit_HighScoresBase_0.call(this);
         this.initFields_NoHighScoresFactory();
         return this;

@@ -19,6 +19,7 @@
     static jclassname = "FileUploadData";
     static jpackage = "org.allbinary.logic.communication.http.file.upload";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileUploadData"];
     FILE = null;
     UPLOAD_TO_FILE_PATH = null;
     FILE_DATA = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_FileUploadData_0() {
+        if (::FileUploadData.jclinitstate[0] != 3) ::jclinit(::FileUploadData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileUploadData();
         return this;
     }
     function staticGet_instance() {
-        if (!("FileUploadData.instance" in ::jstatic)) {
-            ::jstatic["FileUploadData.instance"] <- null;
-            ::jstatic["FileUploadData.instance"] <- ::FileUploadData().jinit_FileUploadData_0();
+        if (::FileUploadData.jclinitstate[0] != 3) {
+            ::jclinit(::FileUploadData);
+            if (!("FileUploadData.instance" in ::jstatic)) {
+                ::jstatic["FileUploadData.instance"] <- null;
+                ::jstatic["FileUploadData.instance"] <- ::FileUploadData().jinit_FileUploadData_0();
+            }
         }
         return ::jstatic["FileUploadData.instance"];
     }
     function staticSet_instance(value) {
+        if (::FileUploadData.jclinitstate[0] != 3) ::jclinit(::FileUploadData);
         ::jstatic["FileUploadData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileUploadData, ["instance"]);
+    }
     
 
     function getInstance_0() {

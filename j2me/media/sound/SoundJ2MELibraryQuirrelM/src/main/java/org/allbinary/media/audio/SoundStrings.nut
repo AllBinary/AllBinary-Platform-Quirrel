@@ -19,6 +19,7 @@
     static jclassname = "SoundStrings";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SoundStrings"];
     STOP_ALL = null;
     CLOSE_ALL = null;
     SOUND = null;
@@ -36,21 +37,30 @@
     }
 
     function jinit_SoundStrings_0() {
+        if (::SoundStrings.jclinitstate[0] != 3) ::jclinit(::SoundStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SoundStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("SoundStrings.instance" in ::jstatic)) {
-            ::jstatic["SoundStrings.instance"] <- null;
-            ::jstatic["SoundStrings.instance"] <- ::SoundStrings().jinit_SoundStrings_0();
+        if (::SoundStrings.jclinitstate[0] != 3) {
+            ::jclinit(::SoundStrings);
+            if (!("SoundStrings.instance" in ::jstatic)) {
+                ::jstatic["SoundStrings.instance"] <- null;
+                ::jstatic["SoundStrings.instance"] <- ::SoundStrings().jinit_SoundStrings_0();
+            }
         }
         return ::jstatic["SoundStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::SoundStrings.jclinitstate[0] != 3) ::jclinit(::SoundStrings);
         ::jstatic["SoundStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SoundStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

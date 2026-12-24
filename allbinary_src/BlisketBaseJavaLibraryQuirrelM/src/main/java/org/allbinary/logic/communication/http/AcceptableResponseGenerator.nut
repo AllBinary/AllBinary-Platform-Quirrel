@@ -19,22 +19,31 @@
     static jclassname = "AcceptableResponseGenerator";
     static jpackage = "org.allbinary.logic.communication.http";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AcceptableResponseGenerator"];
     logUtil = null;
 
     function initFields_AcceptableResponseGenerator() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("AcceptableResponseGenerator.instance" in ::jstatic)) {
-            ::jstatic["AcceptableResponseGenerator.instance"] <- null;
-            ::jstatic["AcceptableResponseGenerator.instance"] <- ::AcceptableResponseGenerator().jinit_AcceptableResponseGenerator_0();
+        if (::AcceptableResponseGenerator.jclinitstate[0] != 3) {
+            ::jclinit(::AcceptableResponseGenerator);
+            if (!("AcceptableResponseGenerator.instance" in ::jstatic)) {
+                ::jstatic["AcceptableResponseGenerator.instance"] <- null;
+                ::jstatic["AcceptableResponseGenerator.instance"] <- ::AcceptableResponseGenerator().jinit_AcceptableResponseGenerator_0();
+            }
         }
         return ::jstatic["AcceptableResponseGenerator.instance"];
     }
     function staticSet_instance(value) {
+        if (::AcceptableResponseGenerator.jclinitstate[0] != 3) ::jclinit(::AcceptableResponseGenerator);
         ::jstatic["AcceptableResponseGenerator.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AcceptableResponseGenerator, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_AcceptableResponseGenerator_0() {
+        if (::AcceptableResponseGenerator.jclinitstate[0] != 3) ::jclinit(::AcceptableResponseGenerator);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AcceptableResponseGenerator();
         return this;

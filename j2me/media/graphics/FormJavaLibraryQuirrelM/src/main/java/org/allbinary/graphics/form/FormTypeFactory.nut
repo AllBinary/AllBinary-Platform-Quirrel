@@ -19,6 +19,7 @@
     static jclassname = "FormTypeFactory";
     static jpackage = "org.allbinary.graphics.form";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FormTypeFactory"];
     UNK = null;
     NULL_FORM_TYPE = null;
     TEMP_HORIZONTAL_FORM = null;
@@ -34,21 +35,30 @@
     }
 
     function jinit_FormTypeFactory_0() {
+        if (::FormTypeFactory.jclinitstate[0] != 3) ::jclinit(::FormTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FormTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("FormTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["FormTypeFactory.instance"] <- null;
-            ::jstatic["FormTypeFactory.instance"] <- ::FormTypeFactory().jinit_FormTypeFactory_0();
+        if (::FormTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::FormTypeFactory);
+            if (!("FormTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["FormTypeFactory.instance"] <- null;
+                ::jstatic["FormTypeFactory.instance"] <- ::FormTypeFactory().jinit_FormTypeFactory_0();
+            }
         }
         return ::jstatic["FormTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::FormTypeFactory.jclinitstate[0] != 3) ::jclinit(::FormTypeFactory);
         ::jstatic["FormTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FormTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

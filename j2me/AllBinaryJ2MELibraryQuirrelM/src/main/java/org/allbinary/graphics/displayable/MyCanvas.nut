@@ -157,8 +157,7 @@
     }
     
 
-    function draw_1(graphics) {
-        if (graphics != null && !::jinstanceof(graphics, "Graphics")) return ::Canvas.draw_1.call(this, graphics);
+    function draw_1_jGraphics_(graphics) {
     }
     
 

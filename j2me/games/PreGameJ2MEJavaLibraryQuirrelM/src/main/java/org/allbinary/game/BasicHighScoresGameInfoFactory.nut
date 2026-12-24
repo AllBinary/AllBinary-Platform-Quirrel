@@ -19,6 +19,7 @@
     static jclassname = "BasicHighScoresGameInfoFactory";
     static jpackage = "org.allbinary.game";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicHighScoresGameInfoFactory"];
     MULTI_PLAYER_SERVER = null;
     SINGLE_PLAYER_SERVER = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_BasicHighScoresGameInfoFactory_0() {
+        if (::BasicHighScoresGameInfoFactory.jclinitstate[0] != 3) ::jclinit(::BasicHighScoresGameInfoFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicHighScoresGameInfoFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("BasicHighScoresGameInfoFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["BasicHighScoresGameInfoFactory.SINGLETON"] <- null;
-            ::jstatic["BasicHighScoresGameInfoFactory.SINGLETON"] <- ::BasicHighScoresGameInfoFactory().jinit_BasicHighScoresGameInfoFactory_0();
+        if (::BasicHighScoresGameInfoFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BasicHighScoresGameInfoFactory);
+            if (!("BasicHighScoresGameInfoFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["BasicHighScoresGameInfoFactory.SINGLETON"] <- null;
+                ::jstatic["BasicHighScoresGameInfoFactory.SINGLETON"] <- ::BasicHighScoresGameInfoFactory().jinit_BasicHighScoresGameInfoFactory_0();
+            }
         }
         return ::jstatic["BasicHighScoresGameInfoFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::BasicHighScoresGameInfoFactory.jclinitstate[0] != 3) ::jclinit(::BasicHighScoresGameInfoFactory);
         ::jstatic["BasicHighScoresGameInfoFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicHighScoresGameInfoFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

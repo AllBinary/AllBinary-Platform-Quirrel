@@ -19,25 +19,35 @@
     static jclassname = "FileFactory";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileFactory"];
     context = null;
 
     function initFields_FileFactory() {
         ;
     }
     function staticGet_SINGLETON() {
-        if (!("FileFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["FileFactory.SINGLETON"] <- null;
-            ::jstatic["FileFactory.SINGLETON"] <- ::FileFactory().jinit_FileFactory_1(::ResourceUtil.getInstance_0().getContext_0());
+        if (::FileFactory.jclinitstate[0] != 3) {
+            ::jclinit(::FileFactory);
+            if (!("FileFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["FileFactory.SINGLETON"] <- null;
+                ::jstatic["FileFactory.SINGLETON"] <- ::FileFactory().jinit_FileFactory_1(::ResourceUtil.getInstance_0().getContext_0());
+            }
         }
         return ::jstatic["FileFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::FileFactory.jclinitstate[0] != 3) ::jclinit(::FileFactory);
         ::jstatic["FileFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileFactory, ["SINGLETON"]);
+    }
     
 
     function jinit_FileFactory_1(context) {
+        if (::FileFactory.jclinitstate[0] != 3) ::jclinit(::FileFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileFactory();
         this.context = context;

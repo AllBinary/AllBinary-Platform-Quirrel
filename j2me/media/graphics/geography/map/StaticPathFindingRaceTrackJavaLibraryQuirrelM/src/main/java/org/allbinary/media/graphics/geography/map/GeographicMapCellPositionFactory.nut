@@ -19,6 +19,7 @@
     static jclassname = "GeographicMapCellPositionFactory";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GeographicMapCellPositionFactory"];
     logUtil = null;
 
     function initFields_GeographicMapCellPositionFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_GeographicMapCellPositionFactory_0() {
+        if (::GeographicMapCellPositionFactory.jclinitstate[0] != 3) ::jclinit(::GeographicMapCellPositionFactory);
         ::GeographicMapCellPositionBaseFactory.jinit_GeographicMapCellPositionBaseFactory_0.call(this);
         this.initFields_GeographicMapCellPositionFactory();
         return this;
     }
     function staticGet_hashtable() {
-        if (!("GeographicMapCellPositionFactory.hashtable" in ::jstatic)) {
-            ::jstatic["GeographicMapCellPositionFactory.hashtable"] <- null;
-            ::jstatic["GeographicMapCellPositionFactory.hashtable"] <- ::StdUtil.getInstance_0().createHashtable_0();
+        if (::GeographicMapCellPositionFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GeographicMapCellPositionFactory);
+            if (!("GeographicMapCellPositionFactory.hashtable" in ::jstatic)) {
+                ::jstatic["GeographicMapCellPositionFactory.hashtable"] <- null;
+                ::jstatic["GeographicMapCellPositionFactory.hashtable"] <- ::StdUtil.getInstance_0().createHashtable_0();
+            }
         }
         return ::jstatic["GeographicMapCellPositionFactory.hashtable"];
     }
     function staticSet_hashtable(value) {
+        if (::GeographicMapCellPositionFactory.jclinitstate[0] != 3) ::jclinit(::GeographicMapCellPositionFactory);
         ::jstatic["GeographicMapCellPositionFactory.hashtable"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GeographicMapCellPositionFactory, ["hashtable"]);
+    }
     
 
     function getInstance_1(geographicMapInterface) {

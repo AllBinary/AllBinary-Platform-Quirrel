@@ -5,6 +5,7 @@
     static jclassname = "ToastUtil";
     static jpackage = "org.allbinary.android";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ToastUtil"];
     logUtil = null;
 
     function initFields_ToastUtil() {
@@ -12,21 +13,30 @@
     }
 
     function jinit_ToastUtil_0() {
+        if (::ToastUtil.jclinitstate[0] != 3) ::jclinit(::ToastUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ToastUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ToastUtil.instance" in ::jstatic)) {
-            ::jstatic["ToastUtil.instance"] <- null;
-            ::jstatic["ToastUtil.instance"] <- ::ToastUtil().jinit_ToastUtil_0();
+        if (::ToastUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ToastUtil);
+            if (!("ToastUtil.instance" in ::jstatic)) {
+                ::jstatic["ToastUtil.instance"] <- null;
+                ::jstatic["ToastUtil.instance"] <- ::ToastUtil().jinit_ToastUtil_0();
+            }
         }
         return ::jstatic["ToastUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ToastUtil.jclinitstate[0] != 3) ::jclinit(::ToastUtil);
         ::jstatic["ToastUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ToastUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

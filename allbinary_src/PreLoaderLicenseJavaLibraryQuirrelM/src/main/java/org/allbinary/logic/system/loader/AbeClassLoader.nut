@@ -19,6 +19,7 @@
     static jclassname = "AbeClassLoader";
     static jpackage = "org.allbinary.logic.system.loader";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbeClassLoader"];
     logUtil = null;
     abCryptUtil = null;
     LOAD_CLASS = null;
@@ -33,30 +34,43 @@
         ;
     }
     function staticGet_classes() {
-        if (!("AbeClassLoader.classes" in ::jstatic)) {
-            ::jstatic["AbeClassLoader.classes"] <- null;
-            ::jstatic["AbeClassLoader.classes"] <- ::StdUtil.getInstance_0().createHashMap_0();
+        if (::AbeClassLoader.jclinitstate[0] != 3) {
+            ::jclinit(::AbeClassLoader);
+            if (!("AbeClassLoader.classes" in ::jstatic)) {
+                ::jstatic["AbeClassLoader.classes"] <- null;
+                ::jstatic["AbeClassLoader.classes"] <- ::StdUtil.getInstance_0().createHashMap_0();
+            }
         }
         return ::jstatic["AbeClassLoader.classes"];
     }
     function staticSet_classes(value) {
+        if (::AbeClassLoader.jclinitstate[0] != 3) ::jclinit(::AbeClassLoader);
         ::jstatic["AbeClassLoader.classes"] <- value;
         return value;
     };
     function staticGet_PATH() {
-        if (!("AbeClassLoader.PATH" in ::jstatic)) {
-            ::jstatic["AbeClassLoader.PATH"] <- null;
-            ::jstatic["AbeClassLoader.PATH"] <- null;
+        if (::AbeClassLoader.jclinitstate[0] != 3) {
+            ::jclinit(::AbeClassLoader);
+            if (!("AbeClassLoader.PATH" in ::jstatic)) {
+                ::jstatic["AbeClassLoader.PATH"] <- null;
+                ::jstatic["AbeClassLoader.PATH"] <- null;
+            }
         }
         return ::jstatic["AbeClassLoader.PATH"];
     }
     function staticSet_PATH(value) {
+        if (::AbeClassLoader.jclinitstate[0] != 3) ::jclinit(::AbeClassLoader);
         ::jstatic["AbeClassLoader.PATH"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbeClassLoader, ["classes", "PATH"]);
+    }
     
 
     function jinit_AbeClassLoader_2(parent, key) {
+        if (::AbeClassLoader.jclinitstate[0] != 3) ::jclinit(::AbeClassLoader);
         ::ClassLoader.jinit_ClassLoader_1.call(this, parent);
         this.initFields_AbeClassLoader();
         this.key = key;

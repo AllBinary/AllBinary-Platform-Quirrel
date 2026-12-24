@@ -19,6 +19,7 @@
     static jclassname = "MyCommandsFactory";
     static jpackage = "org.allbinary.graphics.displayable.command";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MyCommandsFactory"];
     NO_COMMAND = null;
     GAUGE_CHANGE = null;
     SET_DISPLAYABLE = null;
@@ -33,16 +34,24 @@
         this.RESUME_COMMAND = ::Command().jinit_Command_4("Resume", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 0);
     }
     function staticGet_instance() {
-        if (!("MyCommandsFactory.instance" in ::jstatic)) {
-            ::jstatic["MyCommandsFactory.instance"] <- null;
-            ::jstatic["MyCommandsFactory.instance"] <- ::MyCommandsFactory().jinit_MyCommandsFactory_0();
+        if (::MyCommandsFactory.jclinitstate[0] != 3) {
+            ::jclinit(::MyCommandsFactory);
+            if (!("MyCommandsFactory.instance" in ::jstatic)) {
+                ::jstatic["MyCommandsFactory.instance"] <- null;
+                ::jstatic["MyCommandsFactory.instance"] <- ::MyCommandsFactory().jinit_MyCommandsFactory_0();
+            }
         }
         return ::jstatic["MyCommandsFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::MyCommandsFactory.jclinitstate[0] != 3) ::jclinit(::MyCommandsFactory);
         ::jstatic["MyCommandsFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MyCommandsFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@
     
 
     function jinit_MyCommandsFactory_0() {
+        if (::MyCommandsFactory.jclinitstate[0] != 3) ::jclinit(::MyCommandsFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MyCommandsFactory();
         return this;

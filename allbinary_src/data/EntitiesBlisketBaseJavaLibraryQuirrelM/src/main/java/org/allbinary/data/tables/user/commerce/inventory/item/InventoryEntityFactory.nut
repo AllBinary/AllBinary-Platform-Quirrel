@@ -19,22 +19,31 @@
     static jclassname = "InventoryEntityFactory";
     static jpackage = "org.allbinary.data.tables.user.commerce.inventory.item";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InventoryEntityFactory"];
     logUtil = null;
 
     function initFields_InventoryEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("InventoryEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["InventoryEntityFactory.instance"] <- null;
-            ::jstatic["InventoryEntityFactory.instance"] <- ::InventoryEntityFactory().jinit_InventoryEntityFactory_0();
+        if (::InventoryEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::InventoryEntityFactory);
+            if (!("InventoryEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["InventoryEntityFactory.instance"] <- null;
+                ::jstatic["InventoryEntityFactory.instance"] <- ::InventoryEntityFactory().jinit_InventoryEntityFactory_0();
+            }
         }
         return ::jstatic["InventoryEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::InventoryEntityFactory.jclinitstate[0] != 3) ::jclinit(::InventoryEntityFactory);
         ::jstatic["InventoryEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InventoryEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_InventoryEntityFactory_0() {
+        if (::InventoryEntityFactory.jclinitstate[0] != 3) ::jclinit(::InventoryEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InventoryEntityFactory();
         return this;

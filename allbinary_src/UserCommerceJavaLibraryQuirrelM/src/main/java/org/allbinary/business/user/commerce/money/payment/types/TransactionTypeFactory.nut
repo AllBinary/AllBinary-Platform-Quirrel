@@ -19,6 +19,7 @@
     static jclassname = "TransactionTypeFactory";
     static jpackage = "org.allbinary.business.user.commerce.money.payment.types";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TransactionTypeFactory"];
     SALE = null;
     CREDIT = null;
     AUTHORIZATION = null;
@@ -36,21 +37,30 @@
     }
 
     function jinit_TransactionTypeFactory_0() {
+        if (::TransactionTypeFactory.jclinitstate[0] != 3) ::jclinit(::TransactionTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransactionTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("TransactionTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["TransactionTypeFactory.instance"] <- null;
-            ::jstatic["TransactionTypeFactory.instance"] <- ::TransactionTypeFactory().jinit_TransactionTypeFactory_0();
+        if (::TransactionTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::TransactionTypeFactory);
+            if (!("TransactionTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["TransactionTypeFactory.instance"] <- null;
+                ::jstatic["TransactionTypeFactory.instance"] <- ::TransactionTypeFactory().jinit_TransactionTypeFactory_0();
+            }
         }
         return ::jstatic["TransactionTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TransactionTypeFactory.jclinitstate[0] != 3) ::jclinit(::TransactionTypeFactory);
         ::jstatic["TransactionTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TransactionTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

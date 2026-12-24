@@ -19,6 +19,7 @@
     static jclassname = "ShakeEventFactory";
     static jpackage = "org.allbinary.animation.transition.shake";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ShakeEventFactory"];
     MICRO = null;
     SMALL = null;
     MEDIUM = null;
@@ -32,21 +33,30 @@
     }
 
     function jinit_ShakeEventFactory_0() {
+        if (::ShakeEventFactory.jclinitstate[0] != 3) ::jclinit(::ShakeEventFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ShakeEventFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ShakeEventFactory.instance" in ::jstatic)) {
-            ::jstatic["ShakeEventFactory.instance"] <- null;
-            ::jstatic["ShakeEventFactory.instance"] <- ::ShakeEventFactory().jinit_ShakeEventFactory_0();
+        if (::ShakeEventFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ShakeEventFactory);
+            if (!("ShakeEventFactory.instance" in ::jstatic)) {
+                ::jstatic["ShakeEventFactory.instance"] <- null;
+                ::jstatic["ShakeEventFactory.instance"] <- ::ShakeEventFactory().jinit_ShakeEventFactory_0();
+            }
         }
         return ::jstatic["ShakeEventFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ShakeEventFactory.jclinitstate[0] != 3) ::jclinit(::ShakeEventFactory);
         ::jstatic["ShakeEventFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ShakeEventFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

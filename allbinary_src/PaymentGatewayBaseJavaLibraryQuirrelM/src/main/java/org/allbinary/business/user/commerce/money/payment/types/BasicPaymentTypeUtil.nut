@@ -19,30 +19,34 @@
     static jclassname = "BasicPaymentTypeUtil";
     static jpackage = "org.allbinary.business.user.commerce.money.payment.types";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicPaymentTypeUtil"];
     paymentTypeVector = null;
 
     function initFields_BasicPaymentTypeUtil() {
         this.paymentTypeVector = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        ::jclinit(::BasicPaymentTypeUtil);
-        if (!("BasicPaymentTypeUtil.instance" in ::jstatic)) {
-            ::jstatic["BasicPaymentTypeUtil.instance"] <- null;
-            ::jstatic["BasicPaymentTypeUtil.instance"] <- ::BasicPaymentTypeUtil().jinit_BasicPaymentTypeUtil_0();
+        if (::BasicPaymentTypeUtil.jclinitstate[0] != 3) {
+            ::jclinit(::BasicPaymentTypeUtil);
+            if (!("BasicPaymentTypeUtil.instance" in ::jstatic)) {
+                ::jstatic["BasicPaymentTypeUtil.instance"] <- null;
+                ::jstatic["BasicPaymentTypeUtil.instance"] <- ::BasicPaymentTypeUtil().jinit_BasicPaymentTypeUtil_0();
+            }
         }
         return ::jstatic["BasicPaymentTypeUtil.instance"];
     }
     function staticSet_instance(value) {
-        ::jclinit(::BasicPaymentTypeUtil);
+        if (::BasicPaymentTypeUtil.jclinitstate[0] != 3) ::jclinit(::BasicPaymentTypeUtil);
         ::jstatic["BasicPaymentTypeUtil.instance"] <- value;
         return value;
     };
-    
 
     function jstaticinit() {
+        ::jstaticfields(::BasicPaymentTypeUtil, ["instance"]);
         {
         }
     }
+    
     
 
     function getInstance_0() {
@@ -51,6 +55,7 @@
     
 
     function jinit_BasicPaymentTypeUtil_0() {
+        if (::BasicPaymentTypeUtil.jclinitstate[0] != 3) ::jclinit(::BasicPaymentTypeUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicPaymentTypeUtil();
         return this;

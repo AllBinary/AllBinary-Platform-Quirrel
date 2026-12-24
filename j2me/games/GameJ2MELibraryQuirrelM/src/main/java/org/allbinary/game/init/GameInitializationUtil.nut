@@ -19,6 +19,7 @@
     static jclassname = "GameInitializationUtil";
     static jpackage = "org.allbinary.game.init";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameInitializationUtil"];
     EVENT = null;
 
     function initFields_GameInitializationUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_GameInitializationUtil_0() {
+        if (::GameInitializationUtil.jclinitstate[0] != 3) ::jclinit(::GameInitializationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameInitializationUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameInitializationUtil.instance" in ::jstatic)) {
-            ::jstatic["GameInitializationUtil.instance"] <- null;
-            ::jstatic["GameInitializationUtil.instance"] <- ::GameInitializationUtil().jinit_GameInitializationUtil_0();
+        if (::GameInitializationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::GameInitializationUtil);
+            if (!("GameInitializationUtil.instance" in ::jstatic)) {
+                ::jstatic["GameInitializationUtil.instance"] <- null;
+                ::jstatic["GameInitializationUtil.instance"] <- ::GameInitializationUtil().jinit_GameInitializationUtil_0();
+            }
         }
         return ::jstatic["GameInitializationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameInitializationUtil.jclinitstate[0] != 3) ::jclinit(::GameInitializationUtil);
         ::jstatic["GameInitializationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameInitializationUtil, ["instance"]);
+    }
     
 
     function initDemo_3(abeClientInformation, canvas, gameInitializationInterfaceFactoryInterface) {

@@ -19,6 +19,7 @@
     static jclassname = "WaypointBase";
     static jpackage = "org.allbinary.game.layer.waypoint";
     static jinterfaces = " EventListenerInterface ";
+    static jclinitstate = [0, "WaypointBase"];
     connectedWaypointList = null;
     sound = null;
     allBinaryGameLayerManagerP = null;
@@ -29,19 +30,28 @@
         this.allBinaryGameLayerManagerP = ::AllBinaryGameLayerManager.getNullInstance_0();
     }
     function staticGet_NULL_WAYPOINT_BASE() {
-        if (!("WaypointBase.NULL_WAYPOINT_BASE" in ::jstatic)) {
-            ::jstatic["WaypointBase.NULL_WAYPOINT_BASE"] <- null;
-            ::jstatic["WaypointBase.NULL_WAYPOINT_BASE"] <- ::WaypointBase().jinit_WaypointBase_1(::NoSound.getInstance_0());
+        if (::WaypointBase.jclinitstate[0] != 3) {
+            ::jclinit(::WaypointBase);
+            if (!("WaypointBase.NULL_WAYPOINT_BASE" in ::jstatic)) {
+                ::jstatic["WaypointBase.NULL_WAYPOINT_BASE"] <- null;
+                ::jstatic["WaypointBase.NULL_WAYPOINT_BASE"] <- ::WaypointBase().jinit_WaypointBase_1(::NoSound.getInstance_0());
+            }
         }
         return ::jstatic["WaypointBase.NULL_WAYPOINT_BASE"];
     }
     function staticSet_NULL_WAYPOINT_BASE(value) {
+        if (::WaypointBase.jclinitstate[0] != 3) ::jclinit(::WaypointBase);
         ::jstatic["WaypointBase.NULL_WAYPOINT_BASE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::WaypointBase, ["NULL_WAYPOINT_BASE"]);
+    }
     
 
     function jinit_WaypointBase_1(sound) {
+        if (::WaypointBase.jclinitstate[0] != 3) ::jclinit(::WaypointBase);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_WaypointBase();
         this.sound = sound;

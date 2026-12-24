@@ -19,6 +19,7 @@
     static jclassname = "BooleanFactory";
     static jpackage = "org.allbinary.logic.java.bool";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BooleanFactory"];
     TRUE = null;
     FALSE = null;
     TRUE_STRING = null;
@@ -36,21 +37,30 @@
     }
 
     function jinit_BooleanFactory_0() {
+        if (::BooleanFactory.jclinitstate[0] != 3) ::jclinit(::BooleanFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BooleanFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("BooleanFactory.instance" in ::jstatic)) {
-            ::jstatic["BooleanFactory.instance"] <- null;
-            ::jstatic["BooleanFactory.instance"] <- ::BooleanFactory().jinit_BooleanFactory_0();
+        if (::BooleanFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BooleanFactory);
+            if (!("BooleanFactory.instance" in ::jstatic)) {
+                ::jstatic["BooleanFactory.instance"] <- null;
+                ::jstatic["BooleanFactory.instance"] <- ::BooleanFactory().jinit_BooleanFactory_0();
+            }
         }
         return ::jstatic["BooleanFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BooleanFactory.jclinitstate[0] != 3) ::jclinit(::BooleanFactory);
         ::jstatic["BooleanFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BooleanFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

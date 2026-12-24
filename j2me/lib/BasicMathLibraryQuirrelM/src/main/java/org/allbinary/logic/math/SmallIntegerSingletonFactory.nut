@@ -19,6 +19,7 @@
     static jclassname = "SmallIntegerSingletonFactory";
     static jpackage = "org.allbinary.logic.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SmallIntegerSingletonFactory"];
     NEGATIVE_MAX = 0;
     POSITIVE_MAX = 0;
     INTEGER_ARRAY = null;
@@ -37,16 +38,24 @@
         this.lastNegativeMin = 0;
     }
     function staticGet_instance() {
-        if (!("SmallIntegerSingletonFactory.instance" in ::jstatic)) {
-            ::jstatic["SmallIntegerSingletonFactory.instance"] <- null;
-            ::jstatic["SmallIntegerSingletonFactory.instance"] <- ::SmallIntegerSingletonFactory().jinit_SmallIntegerSingletonFactory_0();
+        if (::SmallIntegerSingletonFactory.jclinitstate[0] != 3) {
+            ::jclinit(::SmallIntegerSingletonFactory);
+            if (!("SmallIntegerSingletonFactory.instance" in ::jstatic)) {
+                ::jstatic["SmallIntegerSingletonFactory.instance"] <- null;
+                ::jstatic["SmallIntegerSingletonFactory.instance"] <- ::SmallIntegerSingletonFactory().jinit_SmallIntegerSingletonFactory_0();
+            }
         }
         return ::jstatic["SmallIntegerSingletonFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::SmallIntegerSingletonFactory.jclinitstate[0] != 3) ::jclinit(::SmallIntegerSingletonFactory);
         ::jstatic["SmallIntegerSingletonFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SmallIntegerSingletonFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -122,6 +131,7 @@
     
 
     function jinit_SmallIntegerSingletonFactory_0() {
+        if (::SmallIntegerSingletonFactory.jclinitstate[0] != 3) ::jclinit(::SmallIntegerSingletonFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SmallIntegerSingletonFactory();
         this.initWithRange_2(23, 0);

@@ -19,6 +19,7 @@
     static jclassname = "LayerPlacementTypeFactory";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerPlacementTypeFactory"];
     MAP = null;
     LEFT = null;
     DOWN = null;
@@ -34,21 +35,30 @@
     }
 
     function jinit_LayerPlacementTypeFactory_0() {
+        if (::LayerPlacementTypeFactory.jclinitstate[0] != 3) ::jclinit(::LayerPlacementTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LayerPlacementTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("LayerPlacementTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["LayerPlacementTypeFactory.instance"] <- null;
-            ::jstatic["LayerPlacementTypeFactory.instance"] <- ::LayerPlacementTypeFactory().jinit_LayerPlacementTypeFactory_0();
+        if (::LayerPlacementTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::LayerPlacementTypeFactory);
+            if (!("LayerPlacementTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["LayerPlacementTypeFactory.instance"] <- null;
+                ::jstatic["LayerPlacementTypeFactory.instance"] <- ::LayerPlacementTypeFactory().jinit_LayerPlacementTypeFactory_0();
+            }
         }
         return ::jstatic["LayerPlacementTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::LayerPlacementTypeFactory.jclinitstate[0] != 3) ::jclinit(::LayerPlacementTypeFactory);
         ::jstatic["LayerPlacementTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LayerPlacementTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

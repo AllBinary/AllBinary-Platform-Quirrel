@@ -5,6 +5,7 @@
     static jclassname = "AndroidResources";
     static jpackage = "org.allbinary";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AndroidResources"];
     drawable = null;
     id = null;
     layout = null;
@@ -20,21 +21,30 @@
     }
 
     function jinit_AndroidResources_0() {
+        if (::AndroidResources.jclinitstate[0] != 3) ::jclinit(::AndroidResources);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AndroidResources();
         return this;
     }
     function staticGet_instance() {
-        if (!("AndroidResources.instance" in ::jstatic)) {
-            ::jstatic["AndroidResources.instance"] <- null;
-            ::jstatic["AndroidResources.instance"] <- ::AndroidResources().jinit_AndroidResources_0();
+        if (::AndroidResources.jclinitstate[0] != 3) {
+            ::jclinit(::AndroidResources);
+            if (!("AndroidResources.instance" in ::jstatic)) {
+                ::jstatic["AndroidResources.instance"] <- null;
+                ::jstatic["AndroidResources.instance"] <- ::AndroidResources().jinit_AndroidResources_0();
+            }
         }
         return ::jstatic["AndroidResources.instance"];
     }
     function staticSet_instance(value) {
+        if (::AndroidResources.jclinitstate[0] != 3) ::jclinit(::AndroidResources);
         ::jstatic["AndroidResources.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AndroidResources, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,22 +19,31 @@
     static jclassname = "AndroidSystemProperties";
     static jpackage = "org.allbinary.logic.system.os.android";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AndroidSystemProperties"];
     commonStrings = null;
 
     function initFields_AndroidSystemProperties() {
         this.commonStrings = ::CommonStrings.getInstance_0();
     }
     function staticGet_SINGLETON() {
-        if (!("AndroidSystemProperties.SINGLETON" in ::jstatic)) {
-            ::jstatic["AndroidSystemProperties.SINGLETON"] <- null;
-            ::jstatic["AndroidSystemProperties.SINGLETON"] <- ::AndroidSystemProperties().jinit_AndroidSystemProperties_1(::ResourceUtil.getInstance_0().getContext_0());
+        if (::AndroidSystemProperties.jclinitstate[0] != 3) {
+            ::jclinit(::AndroidSystemProperties);
+            if (!("AndroidSystemProperties.SINGLETON" in ::jstatic)) {
+                ::jstatic["AndroidSystemProperties.SINGLETON"] <- null;
+                ::jstatic["AndroidSystemProperties.SINGLETON"] <- ::AndroidSystemProperties().jinit_AndroidSystemProperties_1(::ResourceUtil.getInstance_0().getContext_0());
+            }
         }
         return ::jstatic["AndroidSystemProperties.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::AndroidSystemProperties.jclinitstate[0] != 3) ::jclinit(::AndroidSystemProperties);
         ::jstatic["AndroidSystemProperties.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AndroidSystemProperties, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_AndroidSystemProperties_1(context) {
+        if (::AndroidSystemProperties.jclinitstate[0] != 3) ::jclinit(::AndroidSystemProperties);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AndroidSystemProperties();
         return this;

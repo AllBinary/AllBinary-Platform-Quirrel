@@ -20,6 +20,7 @@
     static jclassname = "AbFileSystem";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbFileSystem"];
     logUtil = null;
     commonStrings = null;
 
@@ -29,21 +30,30 @@
     }
 
     function jinit_AbFileSystem_0() {
+        if (::AbFileSystem.jclinitstate[0] != 3) ::jclinit(::AbFileSystem);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbFileSystem();
         return this;
     }
     function staticGet_instance() {
-        if (!("AbFileSystem.instance" in ::jstatic)) {
-            ::jstatic["AbFileSystem.instance"] <- null;
-            ::jstatic["AbFileSystem.instance"] <- ::AbFileSystem().jinit_AbFileSystem_0();
+        if (::AbFileSystem.jclinitstate[0] != 3) {
+            ::jclinit(::AbFileSystem);
+            if (!("AbFileSystem.instance" in ::jstatic)) {
+                ::jstatic["AbFileSystem.instance"] <- null;
+                ::jstatic["AbFileSystem.instance"] <- ::AbFileSystem().jinit_AbFileSystem_0();
+            }
         }
         return ::jstatic["AbFileSystem.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbFileSystem.jclinitstate[0] != 3) ::jclinit(::AbFileSystem);
         ::jstatic["AbFileSystem.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbFileSystem, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -131,6 +141,7 @@
     
 
     function main_1(args) {
+        if (::AbFileSystem.jclinitstate[0] != 3) ::jclinit(::AbFileSystem);
         local isDirectory = ::AbFileSystem.getInstance_0().isDirectory_1("c:");
         ::System.staticGet_out().println_1(("isDirectory: " + ::jstr(isDirectory)));
     }

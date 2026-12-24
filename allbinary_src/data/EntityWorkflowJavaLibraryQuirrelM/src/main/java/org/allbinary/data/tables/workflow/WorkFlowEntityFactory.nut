@@ -19,22 +19,31 @@
     static jclassname = "WorkFlowEntityFactory";
     static jpackage = "org.allbinary.data.tables.workflow";
     static jinterfaces = " ";
+    static jclinitstate = [0, "WorkFlowEntityFactory"];
     logUtil = null;
 
     function initFields_WorkFlowEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("WorkFlowEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["WorkFlowEntityFactory.instance"] <- null;
-            ::jstatic["WorkFlowEntityFactory.instance"] <- ::WorkFlowEntityFactory().jinit_WorkFlowEntityFactory_0();
+        if (::WorkFlowEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::WorkFlowEntityFactory);
+            if (!("WorkFlowEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["WorkFlowEntityFactory.instance"] <- null;
+                ::jstatic["WorkFlowEntityFactory.instance"] <- ::WorkFlowEntityFactory().jinit_WorkFlowEntityFactory_0();
+            }
         }
         return ::jstatic["WorkFlowEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::WorkFlowEntityFactory.jclinitstate[0] != 3) ::jclinit(::WorkFlowEntityFactory);
         ::jstatic["WorkFlowEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::WorkFlowEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_WorkFlowEntityFactory_0() {
+        if (::WorkFlowEntityFactory.jclinitstate[0] != 3) ::jclinit(::WorkFlowEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_WorkFlowEntityFactory();
         return this;

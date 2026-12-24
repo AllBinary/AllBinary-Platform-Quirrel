@@ -20,6 +20,7 @@
     static jclassname = "StdUtil";
     static jpackage = "org.allbinary.logic";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StdUtil"];
     EMPTY_VECTOR = null;
     NULL_TABLE = null;
     NULL_MAP = null;
@@ -31,21 +32,30 @@
     }
 
     function jinit_StdUtil_0() {
+        if (::StdUtil.jclinitstate[0] != 3) ::jclinit(::StdUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StdUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("StdUtil.instance" in ::jstatic)) {
-            ::jstatic["StdUtil.instance"] <- null;
-            ::jstatic["StdUtil.instance"] <- ::StdUtil().jinit_StdUtil_0();
+        if (::StdUtil.jclinitstate[0] != 3) {
+            ::jclinit(::StdUtil);
+            if (!("StdUtil.instance" in ::jstatic)) {
+                ::jstatic["StdUtil.instance"] <- null;
+                ::jstatic["StdUtil.instance"] <- ::StdUtil().jinit_StdUtil_0();
+            }
         }
         return ::jstatic["StdUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::StdUtil.jclinitstate[0] != 3) ::jclinit(::StdUtil);
         ::jstatic["StdUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StdUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -5,6 +5,7 @@
     static jclassname = "FileItemUtil";
     static jpackage = "org.apache.commons.fileupload";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileItemUtil"];
     logUtil = null;
     DEFAULT_CHARSET = null;
 
@@ -14,21 +15,30 @@
     }
 
     function jinit_FileItemUtil_0() {
+        if (::FileItemUtil.jclinitstate[0] != 3) ::jclinit(::FileItemUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileItemUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("FileItemUtil.instance" in ::jstatic)) {
-            ::jstatic["FileItemUtil.instance"] <- null;
-            ::jstatic["FileItemUtil.instance"] <- ::FileItemUtil().jinit_FileItemUtil_0();
+        if (::FileItemUtil.jclinitstate[0] != 3) {
+            ::jclinit(::FileItemUtil);
+            if (!("FileItemUtil.instance" in ::jstatic)) {
+                ::jstatic["FileItemUtil.instance"] <- null;
+                ::jstatic["FileItemUtil.instance"] <- ::FileItemUtil().jinit_FileItemUtil_0();
+            }
         }
         return ::jstatic["FileItemUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::FileItemUtil.jclinitstate[0] != 3) ::jclinit(::FileItemUtil);
         ::jstatic["FileItemUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileItemUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

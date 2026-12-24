@@ -6,22 +6,31 @@
     static jclassname = "NullDisplayable";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullDisplayable"];
     baseGameStatistics = null;
 
     function initFields_NullDisplayable() {
         this.baseGameStatistics = ::GameStatisticsFactory.getInstance_0();
     }
     function staticGet_SINGLETON() {
-        if (!("NullDisplayable.SINGLETON" in ::jstatic)) {
-            ::jstatic["NullDisplayable.SINGLETON"] <- null;
-            ::jstatic["NullDisplayable.SINGLETON"] <- ::NullDisplayable().jinit_NullDisplayable_0();
+        if (::NullDisplayable.jclinitstate[0] != 3) {
+            ::jclinit(::NullDisplayable);
+            if (!("NullDisplayable.SINGLETON" in ::jstatic)) {
+                ::jstatic["NullDisplayable.SINGLETON"] <- null;
+                ::jstatic["NullDisplayable.SINGLETON"] <- ::NullDisplayable().jinit_NullDisplayable_0();
+            }
         }
         return ::jstatic["NullDisplayable.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::NullDisplayable.jclinitstate[0] != 3) ::jclinit(::NullDisplayable);
         ::jstatic["NullDisplayable.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullDisplayable, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -30,6 +39,7 @@
     
 
     function jinit_NullDisplayable_0() {
+        if (::NullDisplayable.jclinitstate[0] != 3) ::jclinit(::NullDisplayable);
         ::Canvas.jinit_Canvas_0.call(this);
         this.initFields_NullDisplayable();
         return this;

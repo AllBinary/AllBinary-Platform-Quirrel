@@ -19,20 +19,29 @@
     static jclassname = "ContextConfigurationInterfaceFactory";
     static jpackage = "org.allbinary.business.context.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ContextConfigurationInterfaceFactory"];
 
     function initFields_ContextConfigurationInterfaceFactory() {
     }
     function staticGet_instance() {
-        if (!("ContextConfigurationInterfaceFactory.instance" in ::jstatic)) {
-            ::jstatic["ContextConfigurationInterfaceFactory.instance"] <- null;
-            ::jstatic["ContextConfigurationInterfaceFactory.instance"] <- ::ContextConfigurationInterfaceFactory().jinit_ContextConfigurationInterfaceFactory_0();
+        if (::ContextConfigurationInterfaceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ContextConfigurationInterfaceFactory);
+            if (!("ContextConfigurationInterfaceFactory.instance" in ::jstatic)) {
+                ::jstatic["ContextConfigurationInterfaceFactory.instance"] <- null;
+                ::jstatic["ContextConfigurationInterfaceFactory.instance"] <- ::ContextConfigurationInterfaceFactory().jinit_ContextConfigurationInterfaceFactory_0();
+            }
         }
         return ::jstatic["ContextConfigurationInterfaceFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ContextConfigurationInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::ContextConfigurationInterfaceFactory);
         ::jstatic["ContextConfigurationInterfaceFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ContextConfigurationInterfaceFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_ContextConfigurationInterfaceFactory_0() {
+        if (::ContextConfigurationInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::ContextConfigurationInterfaceFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ContextConfigurationInterfaceFactory();
         return this;

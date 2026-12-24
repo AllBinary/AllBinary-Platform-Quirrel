@@ -19,26 +19,36 @@
     static jclassname = "NullAllBinaryGameCanvas";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " AllBinaryGameCanvasInterface ";
+    static jclinitstate = [0, "NullAllBinaryGameCanvas"];
 
     function initFields_NullAllBinaryGameCanvas() {
     }
 
     function jinit_NullAllBinaryGameCanvas_0() {
+        if (::NullAllBinaryGameCanvas.jclinitstate[0] != 3) ::jclinit(::NullAllBinaryGameCanvas);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullAllBinaryGameCanvas();
         return this;
     }
     function staticGet_NULL_ALLBINARY_GAME_CANVAS() {
-        if (!("NullAllBinaryGameCanvas.NULL_ALLBINARY_GAME_CANVAS" in ::jstatic)) {
-            ::jstatic["NullAllBinaryGameCanvas.NULL_ALLBINARY_GAME_CANVAS"] <- null;
-            ::jstatic["NullAllBinaryGameCanvas.NULL_ALLBINARY_GAME_CANVAS"] <- ::NullAllBinaryGameCanvas().jinit_NullAllBinaryGameCanvas_0();
+        if (::NullAllBinaryGameCanvas.jclinitstate[0] != 3) {
+            ::jclinit(::NullAllBinaryGameCanvas);
+            if (!("NullAllBinaryGameCanvas.NULL_ALLBINARY_GAME_CANVAS" in ::jstatic)) {
+                ::jstatic["NullAllBinaryGameCanvas.NULL_ALLBINARY_GAME_CANVAS"] <- null;
+                ::jstatic["NullAllBinaryGameCanvas.NULL_ALLBINARY_GAME_CANVAS"] <- ::NullAllBinaryGameCanvas().jinit_NullAllBinaryGameCanvas_0();
+            }
         }
         return ::jstatic["NullAllBinaryGameCanvas.NULL_ALLBINARY_GAME_CANVAS"];
     }
     function staticSet_NULL_ALLBINARY_GAME_CANVAS(value) {
+        if (::NullAllBinaryGameCanvas.jclinitstate[0] != 3) ::jclinit(::NullAllBinaryGameCanvas);
         ::jstatic["NullAllBinaryGameCanvas.NULL_ALLBINARY_GAME_CANVAS"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullAllBinaryGameCanvas, ["NULL_ALLBINARY_GAME_CANVAS"]);
+    }
     
 
     function getLayerManager_0() {

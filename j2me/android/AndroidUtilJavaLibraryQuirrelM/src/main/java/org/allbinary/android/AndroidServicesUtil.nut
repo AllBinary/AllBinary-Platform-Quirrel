@@ -19,6 +19,7 @@
     static jclassname = "AndroidServicesUtil";
     static jpackage = "org.allbinary.android";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AndroidServicesUtil"];
     logUtil = null;
     resourceUtil = null;
     SERVICE_LIMIT_MAX = 0;
@@ -34,21 +35,30 @@
     }
 
     function jinit_AndroidServicesUtil_0() {
+        if (::AndroidServicesUtil.jclinitstate[0] != 3) ::jclinit(::AndroidServicesUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AndroidServicesUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("AndroidServicesUtil.instance" in ::jstatic)) {
-            ::jstatic["AndroidServicesUtil.instance"] <- null;
-            ::jstatic["AndroidServicesUtil.instance"] <- ::AndroidServicesUtil().jinit_AndroidServicesUtil_0();
+        if (::AndroidServicesUtil.jclinitstate[0] != 3) {
+            ::jclinit(::AndroidServicesUtil);
+            if (!("AndroidServicesUtil.instance" in ::jstatic)) {
+                ::jstatic["AndroidServicesUtil.instance"] <- null;
+                ::jstatic["AndroidServicesUtil.instance"] <- ::AndroidServicesUtil().jinit_AndroidServicesUtil_0();
+            }
         }
         return ::jstatic["AndroidServicesUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AndroidServicesUtil.jclinitstate[0] != 3) ::jclinit(::AndroidServicesUtil);
         ::jstatic["AndroidServicesUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AndroidServicesUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

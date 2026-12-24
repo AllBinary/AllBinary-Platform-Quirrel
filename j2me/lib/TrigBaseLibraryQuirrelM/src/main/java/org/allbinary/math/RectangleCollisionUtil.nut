@@ -19,20 +19,29 @@
     static jclassname = "RectangleCollisionUtil";
     static jpackage = "org.allbinary.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RectangleCollisionUtil"];
 
     function initFields_RectangleCollisionUtil() {
     }
     function staticGet_instance() {
-        if (!("RectangleCollisionUtil.instance" in ::jstatic)) {
-            ::jstatic["RectangleCollisionUtil.instance"] <- null;
-            ::jstatic["RectangleCollisionUtil.instance"] <- ::RectangleCollisionUtil().jinit_RectangleCollisionUtil_0();
+        if (::RectangleCollisionUtil.jclinitstate[0] != 3) {
+            ::jclinit(::RectangleCollisionUtil);
+            if (!("RectangleCollisionUtil.instance" in ::jstatic)) {
+                ::jstatic["RectangleCollisionUtil.instance"] <- null;
+                ::jstatic["RectangleCollisionUtil.instance"] <- ::RectangleCollisionUtil().jinit_RectangleCollisionUtil_0();
+            }
         }
         return ::jstatic["RectangleCollisionUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::RectangleCollisionUtil.jclinitstate[0] != 3) ::jclinit(::RectangleCollisionUtil);
         ::jstatic["RectangleCollisionUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RectangleCollisionUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_RectangleCollisionUtil_0() {
+        if (::RectangleCollisionUtil.jclinitstate[0] != 3) ::jclinit(::RectangleCollisionUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RectangleCollisionUtil();
         return this;

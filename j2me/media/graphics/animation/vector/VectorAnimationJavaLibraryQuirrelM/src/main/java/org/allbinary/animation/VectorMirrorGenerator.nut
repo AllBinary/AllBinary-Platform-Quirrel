@@ -19,6 +19,7 @@
     static jclassname = "VectorMirrorGenerator";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "VectorMirrorGenerator"];
     logUtil = null;
     vectorAnimationUtil = null;
 
@@ -27,16 +28,24 @@
         this.vectorAnimationUtil = ::VectorAnimationUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("VectorMirrorGenerator.instance" in ::jstatic)) {
-            ::jstatic["VectorMirrorGenerator.instance"] <- null;
-            ::jstatic["VectorMirrorGenerator.instance"] <- ::VectorMirrorGenerator().jinit_VectorMirrorGenerator_0();
+        if (::VectorMirrorGenerator.jclinitstate[0] != 3) {
+            ::jclinit(::VectorMirrorGenerator);
+            if (!("VectorMirrorGenerator.instance" in ::jstatic)) {
+                ::jstatic["VectorMirrorGenerator.instance"] <- null;
+                ::jstatic["VectorMirrorGenerator.instance"] <- ::VectorMirrorGenerator().jinit_VectorMirrorGenerator_0();
+            }
         }
         return ::jstatic["VectorMirrorGenerator.instance"];
     }
     function staticSet_instance(value) {
+        if (::VectorMirrorGenerator.jclinitstate[0] != 3) ::jclinit(::VectorMirrorGenerator);
         ::jstatic["VectorMirrorGenerator.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VectorMirrorGenerator, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_VectorMirrorGenerator_0() {
+        if (::VectorMirrorGenerator.jclinitstate[0] != 3) ::jclinit(::VectorMirrorGenerator);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_VectorMirrorGenerator();
         return this;

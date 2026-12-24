@@ -19,6 +19,7 @@
     static jclassname = "NullServiceReferenceFactory";
     static jpackage = "org.osgi.framework";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullServiceReferenceFactory"];
     NULL_SERVICE_REFERENCE = null;
 
     function initFields_NullServiceReferenceFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_NullServiceReferenceFactory_0() {
+        if (::NullServiceReferenceFactory.jclinitstate[0] != 3) ::jclinit(::NullServiceReferenceFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullServiceReferenceFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("NullServiceReferenceFactory.instance" in ::jstatic)) {
-            ::jstatic["NullServiceReferenceFactory.instance"] <- null;
-            ::jstatic["NullServiceReferenceFactory.instance"] <- ::NullServiceReferenceFactory().jinit_NullServiceReferenceFactory_0();
+        if (::NullServiceReferenceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::NullServiceReferenceFactory);
+            if (!("NullServiceReferenceFactory.instance" in ::jstatic)) {
+                ::jstatic["NullServiceReferenceFactory.instance"] <- null;
+                ::jstatic["NullServiceReferenceFactory.instance"] <- ::NullServiceReferenceFactory().jinit_NullServiceReferenceFactory_0();
+            }
         }
         return ::jstatic["NullServiceReferenceFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::NullServiceReferenceFactory.jclinitstate[0] != 3) ::jclinit(::NullServiceReferenceFactory);
         ::jstatic["NullServiceReferenceFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullServiceReferenceFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

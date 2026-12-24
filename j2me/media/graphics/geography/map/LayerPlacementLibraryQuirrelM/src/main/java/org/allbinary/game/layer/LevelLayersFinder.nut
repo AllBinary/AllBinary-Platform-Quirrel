@@ -19,6 +19,7 @@
     static jclassname = "LevelLayersFinder";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LevelLayersFinder"];
     enumerationUtil = null;
 
     function initFields_LevelLayersFinder() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_LevelLayersFinder_0() {
+        if (::LevelLayersFinder.jclinitstate[0] != 3) ::jclinit(::LevelLayersFinder);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LevelLayersFinder();
         return this;
     }
     function staticGet_instance() {
-        if (!("LevelLayersFinder.instance" in ::jstatic)) {
-            ::jstatic["LevelLayersFinder.instance"] <- null;
-            ::jstatic["LevelLayersFinder.instance"] <- ::LevelLayersFinder().jinit_LevelLayersFinder_0();
+        if (::LevelLayersFinder.jclinitstate[0] != 3) {
+            ::jclinit(::LevelLayersFinder);
+            if (!("LevelLayersFinder.instance" in ::jstatic)) {
+                ::jstatic["LevelLayersFinder.instance"] <- null;
+                ::jstatic["LevelLayersFinder.instance"] <- ::LevelLayersFinder().jinit_LevelLayersFinder_0();
+            }
         }
         return ::jstatic["LevelLayersFinder.instance"];
     }
     function staticSet_instance(value) {
+        if (::LevelLayersFinder.jclinitstate[0] != 3) ::jclinit(::LevelLayersFinder);
         ::jstatic["LevelLayersFinder.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LevelLayersFinder, ["instance"]);
+    }
     
 
     function getInstance_0() {

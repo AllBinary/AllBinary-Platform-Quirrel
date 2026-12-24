@@ -19,26 +19,36 @@
     static jclassname = "NullABRunnable";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullABRunnable"];
 
     function initFields_NullABRunnable() {
     }
 
     function jinit_NullABRunnable_0() {
+        if (::NullABRunnable.jclinitstate[0] != 3) ::jclinit(::NullABRunnable);
         ::ABRunnable.jinit_ABRunnable_0.call(this);
         this.initFields_NullABRunnable();
         return this;
     }
     function staticGet_instance() {
-        if (!("NullABRunnable.instance" in ::jstatic)) {
-            ::jstatic["NullABRunnable.instance"] <- null;
-            ::jstatic["NullABRunnable.instance"] <- ::NullABRunnable().jinit_NullABRunnable_0();
+        if (::NullABRunnable.jclinitstate[0] != 3) {
+            ::jclinit(::NullABRunnable);
+            if (!("NullABRunnable.instance" in ::jstatic)) {
+                ::jstatic["NullABRunnable.instance"] <- null;
+                ::jstatic["NullABRunnable.instance"] <- ::NullABRunnable().jinit_NullABRunnable_0();
+            }
         }
         return ::jstatic["NullABRunnable.instance"];
     }
     function staticSet_instance(value) {
+        if (::NullABRunnable.jclinitstate[0] != 3) ::jclinit(::NullABRunnable);
         ::jstatic["NullABRunnable.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullABRunnable, ["instance"]);
+    }
     
 
     function getInstance_0() {

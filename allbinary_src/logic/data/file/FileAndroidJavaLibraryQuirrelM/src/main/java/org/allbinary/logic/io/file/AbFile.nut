@@ -19,50 +19,65 @@
     static jclassname = "AbFile";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " AbFileInterface ";
+    static jclinitstate = [0, "AbFile"];
     file = null;
 
     function initFields_AbFile() {
         ;
     }
     function staticGet_NULL_FILE() {
-        if (!("AbFile.NULL_FILE" in ::jstatic)) {
-            ::jstatic["AbFile.NULL_FILE"] <- null;
-            ::jstatic["AbFile.NULL_FILE"] <- ::AbFile.createAbFileFromRawPath_1(::StringUtil.getInstance_0().EMPTY_STRING);
+        if (::AbFile.jclinitstate[0] != 3) {
+            ::jclinit(::AbFile);
+            if (!("AbFile.NULL_FILE" in ::jstatic)) {
+                ::jstatic["AbFile.NULL_FILE"] <- null;
+                ::jstatic["AbFile.NULL_FILE"] <- ::AbFile.createAbFileFromRawPath_1(::StringUtil.getInstance_0().EMPTY_STRING);
+            }
         }
         return ::jstatic["AbFile.NULL_FILE"];
     }
     function staticSet_NULL_FILE(value) {
+        if (::AbFile.jclinitstate[0] != 3) ::jclinit(::AbFile);
         ::jstatic["AbFile.NULL_FILE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbFile, ["NULL_FILE"]);
+    }
     
 
     function createAbFileWithChild_2(file, childPathName) {
+        if (::AbFile.jclinitstate[0] != 3) ::jclinit(::AbFile);
         return ::AbFile().jinit_AbFile_1(::File().jinit_File_2(file.getFile_0(), childPathName));
     }
     
 
     function createAbFile_1(filePath) {
+        if (::AbFile.jclinitstate[0] != 3) ::jclinit(::AbFile);
         return ::AbFile().jinit_AbFile_1(::File().jinit_File_1(::AbPath().jinit_AbPath_2(filePath, ::StringUtil.getInstance_0().EMPTY_STRING).toFileSystemString_0()));
     }
     
 
     function createAbFilePathAndName_2(filePath, fileName) {
+        if (::AbFile.jclinitstate[0] != 3) ::jclinit(::AbFile);
         return ::AbFile().jinit_AbFile_1(::File().jinit_File_2(::AbPath().jinit_AbPath_2(filePath, ::StringUtil.getInstance_0().EMPTY_STRING).toFileSystemString_0(), fileName));
     }
     
 
     function createAbFileFromAbPath_1(abPath) {
+        if (::AbFile.jclinitstate[0] != 3) ::jclinit(::AbFile);
         return ::AbFile().jinit_AbFile_1(::File().jinit_File_1(abPath.toFileSystemString_0()));
     }
     
 
     function createAbFileFromRawPath_1(filePath) {
+        if (::AbFile.jclinitstate[0] != 3) ::jclinit(::AbFile);
         return ::AbFile().jinit_AbFile_1(::File().jinit_File_1(filePath));
     }
     
 
     function jinit_AbFile_1(file) {
+        if (::AbFile.jclinitstate[0] != 3) ::jclinit(::AbFile);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbFile();
         this.file = file;

@@ -19,26 +19,36 @@
     static jclassname = "SpecialMessageUtil";
     static jpackage = "org.allbinary.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SpecialMessageUtil"];
 
     function initFields_SpecialMessageUtil() {
     }
 
     function jinit_SpecialMessageUtil_0() {
+        if (::SpecialMessageUtil.jclinitstate[0] != 3) ::jclinit(::SpecialMessageUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SpecialMessageUtil();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("SpecialMessageUtil.SINGLETON" in ::jstatic)) {
-            ::jstatic["SpecialMessageUtil.SINGLETON"] <- null;
-            ::jstatic["SpecialMessageUtil.SINGLETON"] <- ::SpecialMessageUtil().jinit_SpecialMessageUtil_0();
+        if (::SpecialMessageUtil.jclinitstate[0] != 3) {
+            ::jclinit(::SpecialMessageUtil);
+            if (!("SpecialMessageUtil.SINGLETON" in ::jstatic)) {
+                ::jstatic["SpecialMessageUtil.SINGLETON"] <- null;
+                ::jstatic["SpecialMessageUtil.SINGLETON"] <- ::SpecialMessageUtil().jinit_SpecialMessageUtil_0();
+            }
         }
         return ::jstatic["SpecialMessageUtil.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::SpecialMessageUtil.jclinitstate[0] != 3) ::jclinit(::SpecialMessageUtil);
         ::jstatic["SpecialMessageUtil.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SpecialMessageUtil, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

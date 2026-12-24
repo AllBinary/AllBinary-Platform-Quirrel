@@ -19,26 +19,36 @@
     static jclassname = "ResizableListenerHandler";
     static jpackage = "org.allbinary.graphics";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ResizableListenerHandler"];
 
     function initFields_ResizableListenerHandler() {
     }
 
     function jinit_ResizableListenerHandler_0() {
+        if (::ResizableListenerHandler.jclinitstate[0] != 3) ::jclinit(::ResizableListenerHandler);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ResizableListenerHandler();
         return this;
     }
     function staticGet_instance() {
-        if (!("ResizableListenerHandler.instance" in ::jstatic)) {
-            ::jstatic["ResizableListenerHandler.instance"] <- null;
-            ::jstatic["ResizableListenerHandler.instance"] <- ::ResizableListenerHandler().jinit_ResizableListenerHandler_0();
+        if (::ResizableListenerHandler.jclinitstate[0] != 3) {
+            ::jclinit(::ResizableListenerHandler);
+            if (!("ResizableListenerHandler.instance" in ::jstatic)) {
+                ::jstatic["ResizableListenerHandler.instance"] <- null;
+                ::jstatic["ResizableListenerHandler.instance"] <- ::ResizableListenerHandler().jinit_ResizableListenerHandler_0();
+            }
         }
         return ::jstatic["ResizableListenerHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::ResizableListenerHandler.jclinitstate[0] != 3) ::jclinit(::ResizableListenerHandler);
         ::jstatic["ResizableListenerHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ResizableListenerHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {

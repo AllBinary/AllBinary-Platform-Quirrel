@@ -19,26 +19,36 @@
     static jclassname = "PointsUtil";
     static jpackage = "org.allbinary.vector";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PointsUtil"];
 
     function initFields_PointsUtil() {
     }
 
     function jinit_PointsUtil_0() {
+        if (::PointsUtil.jclinitstate[0] != 3) ::jclinit(::PointsUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PointsUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("PointsUtil.instance" in ::jstatic)) {
-            ::jstatic["PointsUtil.instance"] <- null;
-            ::jstatic["PointsUtil.instance"] <- ::PointsUtil().jinit_PointsUtil_0();
+        if (::PointsUtil.jclinitstate[0] != 3) {
+            ::jclinit(::PointsUtil);
+            if (!("PointsUtil.instance" in ::jstatic)) {
+                ::jstatic["PointsUtil.instance"] <- null;
+                ::jstatic["PointsUtil.instance"] <- ::PointsUtil().jinit_PointsUtil_0();
+            }
         }
         return ::jstatic["PointsUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::PointsUtil.jclinitstate[0] != 3) ::jclinit(::PointsUtil);
         ::jstatic["PointsUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PointsUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -54,8 +64,8 @@
             newPoints[index] = ::jnewarray2(size2, 2, 0);
             for (local index2 = 0; (index2 < size2); index2++) {
                 if ((points[index][index2][0] != 1000)) {
-                    newPoints[index][index2][0] = (points[index][index2][0] + x);
-                    newPoints[index][index2][1] = (points[index][index2][1] + y);
+                    newPoints[index][index2][0] = ::jint(points[index][index2][0] + x);
+                    newPoints[index][index2][1] = ::jint(points[index][index2][1] + y);
                 } else {
                     newPoints[index][index2][0] = 1000;
                     newPoints[index][index2][1] = 1000;
@@ -75,8 +85,8 @@
         local newPoints = ::jnewarray2(points.len(), 2, 0);
         for (local index2 = 0; (index2 < points.len()); index2++) {
             if ((points[index2][0] != 1000)) {
-                newPoints[index2][0] = (points[index2][0] + x);
-                newPoints[index2][1] = (points[index2][1] + y);
+                newPoints[index2][0] = ::jint(points[index2][0] + x);
+                newPoints[index2][1] = ::jint(points[index2][1] + y);
             } else {
                 newPoints[index2][0] = 1000;
                 newPoints[index2][1] = 1000;

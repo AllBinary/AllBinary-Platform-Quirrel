@@ -19,20 +19,29 @@
     static jclassname = "ByteUtil";
     static jpackage = "org.allbinary.logic.java.byteutil";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ByteUtil"];
 
     function initFields_ByteUtil() {
     }
     function staticGet_instance() {
-        if (!("ByteUtil.instance" in ::jstatic)) {
-            ::jstatic["ByteUtil.instance"] <- null;
-            ::jstatic["ByteUtil.instance"] <- ::ByteUtil().jinit_ByteUtil_0();
+        if (::ByteUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ByteUtil);
+            if (!("ByteUtil.instance" in ::jstatic)) {
+                ::jstatic["ByteUtil.instance"] <- null;
+                ::jstatic["ByteUtil.instance"] <- ::ByteUtil().jinit_ByteUtil_0();
+            }
         }
         return ::jstatic["ByteUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ByteUtil.jclinitstate[0] != 3) ::jclinit(::ByteUtil);
         ::jstatic["ByteUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ByteUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_ByteUtil_0() {
+        if (::ByteUtil.jclinitstate[0] != 3) ::jclinit(::ByteUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ByteUtil();
         return this;

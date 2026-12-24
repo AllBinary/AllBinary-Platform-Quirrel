@@ -19,27 +19,30 @@
     static jclassname = "ImageComparisonResultCacheSingleton";
     static jpackage = "org.allbinary.media.image.comparison";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageComparisonResultCacheSingleton"];
     logUtil = null;
 
     function initFields_ImageComparisonResultCacheSingleton() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_cacheInterface() {
-        ::jclinit(::ImageComparisonResultCacheSingleton);
-        if (!("ImageComparisonResultCacheSingleton.cacheInterface" in ::jstatic)) {
-            ::jstatic["ImageComparisonResultCacheSingleton.cacheInterface"] <- null;
-            ::jstatic["ImageComparisonResultCacheSingleton.cacheInterface"] <- null;
+        if (::ImageComparisonResultCacheSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::ImageComparisonResultCacheSingleton);
+            if (!("ImageComparisonResultCacheSingleton.cacheInterface" in ::jstatic)) {
+                ::jstatic["ImageComparisonResultCacheSingleton.cacheInterface"] <- null;
+                ::jstatic["ImageComparisonResultCacheSingleton.cacheInterface"] <- null;
+            }
         }
         return ::jstatic["ImageComparisonResultCacheSingleton.cacheInterface"];
     }
     function staticSet_cacheInterface(value) {
-        ::jclinit(::ImageComparisonResultCacheSingleton);
+        if (::ImageComparisonResultCacheSingleton.jclinitstate[0] != 3) ::jclinit(::ImageComparisonResultCacheSingleton);
         ::jstatic["ImageComparisonResultCacheSingleton.cacheInterface"] <- value;
         return value;
     };
-    
 
     function jstaticinit() {
+        ::jstaticfields(::ImageComparisonResultCacheSingleton, ["cacheInterface"]);
         {
         local logUtil = ::LogUtil.getInstance_0();
         local commonStrings = ::CommonStrings.getInstance_0();
@@ -61,8 +64,10 @@
         }
     }
     
+    
 
     function jinit_ImageComparisonResultCacheSingleton_0() {
+        if (::ImageComparisonResultCacheSingleton.jclinitstate[0] != 3) ::jclinit(::ImageComparisonResultCacheSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageComparisonResultCacheSingleton();
         return this;

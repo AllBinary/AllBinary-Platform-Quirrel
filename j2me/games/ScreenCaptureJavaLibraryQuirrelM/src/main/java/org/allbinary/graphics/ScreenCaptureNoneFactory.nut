@@ -19,26 +19,36 @@
     static jclassname = "ScreenCaptureNoneFactory";
     static jpackage = "org.allbinary.graphics";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ScreenCaptureNoneFactory"];
 
     function initFields_ScreenCaptureNoneFactory() {
     }
 
     function jinit_ScreenCaptureNoneFactory_0() {
+        if (::ScreenCaptureNoneFactory.jclinitstate[0] != 3) ::jclinit(::ScreenCaptureNoneFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ScreenCaptureNoneFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ScreenCaptureNoneFactory.instance" in ::jstatic)) {
-            ::jstatic["ScreenCaptureNoneFactory.instance"] <- null;
-            ::jstatic["ScreenCaptureNoneFactory.instance"] <- ::ScreenCapture().jinit_ScreenCapture_0();
+        if (::ScreenCaptureNoneFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ScreenCaptureNoneFactory);
+            if (!("ScreenCaptureNoneFactory.instance" in ::jstatic)) {
+                ::jstatic["ScreenCaptureNoneFactory.instance"] <- null;
+                ::jstatic["ScreenCaptureNoneFactory.instance"] <- ::ScreenCapture().jinit_ScreenCapture_0();
+            }
         }
         return ::jstatic["ScreenCaptureNoneFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ScreenCaptureNoneFactory.jclinitstate[0] != 3) ::jclinit(::ScreenCaptureNoneFactory);
         ::jstatic["ScreenCaptureNoneFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ScreenCaptureNoneFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

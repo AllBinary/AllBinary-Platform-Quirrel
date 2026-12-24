@@ -19,6 +19,7 @@
     static jclassname = "MirrorImageUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MirrorImageUtil"];
     logUtil = null;
     imageUtil = null;
 
@@ -27,16 +28,24 @@
         this.imageUtil = ::ImageUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("MirrorImageUtil.instance" in ::jstatic)) {
-            ::jstatic["MirrorImageUtil.instance"] <- null;
-            ::jstatic["MirrorImageUtil.instance"] <- ::MirrorImageUtil().jinit_MirrorImageUtil_0();
+        if (::MirrorImageUtil.jclinitstate[0] != 3) {
+            ::jclinit(::MirrorImageUtil);
+            if (!("MirrorImageUtil.instance" in ::jstatic)) {
+                ::jstatic["MirrorImageUtil.instance"] <- null;
+                ::jstatic["MirrorImageUtil.instance"] <- ::MirrorImageUtil().jinit_MirrorImageUtil_0();
+            }
         }
         return ::jstatic["MirrorImageUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::MirrorImageUtil.jclinitstate[0] != 3) ::jclinit(::MirrorImageUtil);
         ::jstatic["MirrorImageUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MirrorImageUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_MirrorImageUtil_0() {
+        if (::MirrorImageUtil.jclinitstate[0] != 3) ::jclinit(::MirrorImageUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MirrorImageUtil();
         return this;

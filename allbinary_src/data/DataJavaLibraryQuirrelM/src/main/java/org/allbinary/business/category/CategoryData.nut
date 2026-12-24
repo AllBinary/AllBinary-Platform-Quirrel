@@ -19,6 +19,7 @@
     static jclassname = "CategoryData";
     static jpackage = "org.allbinary.business.category";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CategoryData"];
     PARENT = null;
     NAME = null;
     PATH = null;
@@ -43,16 +44,24 @@
         this.ENCRYPTED_EXTENSION = ::CommonDataFileStrings.getInstance_0().ENCRYPTED_EXTENSION;
     }
     function staticGet_instance() {
-        if (!("CategoryData.instance" in ::jstatic)) {
-            ::jstatic["CategoryData.instance"] <- null;
-            ::jstatic["CategoryData.instance"] <- ::CategoryData().jinit_CategoryData_0();
+        if (::CategoryData.jclinitstate[0] != 3) {
+            ::jclinit(::CategoryData);
+            if (!("CategoryData.instance" in ::jstatic)) {
+                ::jstatic["CategoryData.instance"] <- null;
+                ::jstatic["CategoryData.instance"] <- ::CategoryData().jinit_CategoryData_0();
+            }
         }
         return ::jstatic["CategoryData.instance"];
     }
     function staticSet_instance(value) {
+        if (::CategoryData.jclinitstate[0] != 3) ::jclinit(::CategoryData);
         ::jstatic["CategoryData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CategoryData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -61,6 +70,7 @@
     
 
     function jinit_CategoryData_0() {
+        if (::CategoryData.jclinitstate[0] != 3) ::jclinit(::CategoryData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CategoryData();
         return this;

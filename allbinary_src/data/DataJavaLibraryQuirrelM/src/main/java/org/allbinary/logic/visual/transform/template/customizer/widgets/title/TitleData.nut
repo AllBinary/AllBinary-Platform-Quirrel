@@ -19,6 +19,7 @@
     static jclassname = "TitleData";
     static jpackage = "org.allbinary.logic.visual.transform.template.customizer.widgets.title";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TitleData"];
     NAME = null;
     TEXT = null;
     VIEWNAMEKEY = null;
@@ -31,16 +32,24 @@
         this.MAXLEN = 255;
     }
     function staticGet_instance() {
-        if (!("TitleData.instance" in ::jstatic)) {
-            ::jstatic["TitleData.instance"] <- null;
-            ::jstatic["TitleData.instance"] <- ::TitleData().jinit_TitleData_0();
+        if (::TitleData.jclinitstate[0] != 3) {
+            ::jclinit(::TitleData);
+            if (!("TitleData.instance" in ::jstatic)) {
+                ::jstatic["TitleData.instance"] <- null;
+                ::jstatic["TitleData.instance"] <- ::TitleData().jinit_TitleData_0();
+            }
         }
         return ::jstatic["TitleData.instance"];
     }
     function staticSet_instance(value) {
+        if (::TitleData.jclinitstate[0] != 3) ::jclinit(::TitleData);
         ::jstatic["TitleData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TitleData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_TitleData_0() {
+        if (::TitleData.jclinitstate[0] != 3) ::jclinit(::TitleData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TitleData();
         return this;

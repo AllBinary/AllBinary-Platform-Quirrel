@@ -19,30 +19,41 @@
     static jclassname = "TerrainEventHandler";
     static jpackage = "org.allbinary.game.terrain";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TerrainEventHandler"];
     list = null;
 
     function initFields_TerrainEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_hashtable() {
-        if (!("TerrainEventHandler.hashtable" in ::jstatic)) {
-            ::jstatic["TerrainEventHandler.hashtable"] <- null;
-            ::jstatic["TerrainEventHandler.hashtable"] <- ::StdUtil.getInstance_0().NULL_TABLE;
+        if (::TerrainEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::TerrainEventHandler);
+            if (!("TerrainEventHandler.hashtable" in ::jstatic)) {
+                ::jstatic["TerrainEventHandler.hashtable"] <- null;
+                ::jstatic["TerrainEventHandler.hashtable"] <- ::StdUtil.getInstance_0().NULL_TABLE;
+            }
         }
         return ::jstatic["TerrainEventHandler.hashtable"];
     }
     function staticSet_hashtable(value) {
+        if (::TerrainEventHandler.jclinitstate[0] != 3) ::jclinit(::TerrainEventHandler);
         ::jstatic["TerrainEventHandler.hashtable"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TerrainEventHandler, ["hashtable"]);
+    }
     
 
     function init_0() {
+        if (::TerrainEventHandler.jclinitstate[0] != 3) ::jclinit(::TerrainEventHandler);
         ::TerrainEventHandler.staticSet_hashtable(::StdUtil.getInstance_0().createHashtable_0());
     }
     
 
     function getInstance_1(anyType) {
+        if (::TerrainEventHandler.jclinitstate[0] != 3) ::jclinit(::TerrainEventHandler);
         local eventHandlerCanBeNull = ::TerrainEventHandler.staticGet_hashtable().get_1(anyType);
         if ((eventHandlerCanBeNull == null)) {
             eventHandlerCanBeNull = ::TerrainEventHandler().jinit_TerrainEventHandler_0();
@@ -53,6 +64,7 @@
     
 
     function jinit_TerrainEventHandler_0() {
+        if (::TerrainEventHandler.jclinitstate[0] != 3) ::jclinit(::TerrainEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_TerrainEventHandler();
         return this;

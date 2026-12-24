@@ -19,27 +19,30 @@
     static jclassname = "AllMotionRectanglesResultsCacheSingleton";
     static jpackage = "org.allbinary.media.image.comparison.motion";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AllMotionRectanglesResultsCacheSingleton"];
     logUtil = null;
 
     function initFields_AllMotionRectanglesResultsCacheSingleton() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_cacheInterface() {
-        ::jclinit(::AllMotionRectanglesResultsCacheSingleton);
-        if (!("AllMotionRectanglesResultsCacheSingleton.cacheInterface" in ::jstatic)) {
-            ::jstatic["AllMotionRectanglesResultsCacheSingleton.cacheInterface"] <- null;
-            ::jstatic["AllMotionRectanglesResultsCacheSingleton.cacheInterface"] <- null;
+        if (::AllMotionRectanglesResultsCacheSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::AllMotionRectanglesResultsCacheSingleton);
+            if (!("AllMotionRectanglesResultsCacheSingleton.cacheInterface" in ::jstatic)) {
+                ::jstatic["AllMotionRectanglesResultsCacheSingleton.cacheInterface"] <- null;
+                ::jstatic["AllMotionRectanglesResultsCacheSingleton.cacheInterface"] <- null;
+            }
         }
         return ::jstatic["AllMotionRectanglesResultsCacheSingleton.cacheInterface"];
     }
     function staticSet_cacheInterface(value) {
-        ::jclinit(::AllMotionRectanglesResultsCacheSingleton);
+        if (::AllMotionRectanglesResultsCacheSingleton.jclinitstate[0] != 3) ::jclinit(::AllMotionRectanglesResultsCacheSingleton);
         ::jstatic["AllMotionRectanglesResultsCacheSingleton.cacheInterface"] <- value;
         return value;
     };
-    
 
     function jstaticinit() {
+        ::jstaticfields(::AllMotionRectanglesResultsCacheSingleton, ["cacheInterface"]);
         {
         local logUtil = ::LogUtil.getInstance_0();
         local commonStrings = ::CommonStrings.getInstance_0();
@@ -61,8 +64,10 @@
         }
     }
     
+    
 
     function jinit_AllMotionRectanglesResultsCacheSingleton_0() {
+        if (::AllMotionRectanglesResultsCacheSingleton.jclinitstate[0] != 3) ::jclinit(::AllMotionRectanglesResultsCacheSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AllMotionRectanglesResultsCacheSingleton();
         return this;

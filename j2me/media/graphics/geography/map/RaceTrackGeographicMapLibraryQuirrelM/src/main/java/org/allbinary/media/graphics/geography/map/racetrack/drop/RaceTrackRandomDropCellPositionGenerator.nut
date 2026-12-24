@@ -19,6 +19,7 @@
     static jclassname = "RaceTrackRandomDropCellPositionGenerator";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack.drop";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RaceTrackRandomDropCellPositionGenerator"];
     myRandomFactory = null;
     cellsPerRowOrColumn = 0;
     totalCells = 0;
@@ -37,16 +38,24 @@
         ;
     }
     function staticGet_SINGLETON() {
-        if (!("RaceTrackRandomDropCellPositionGenerator.SINGLETON" in ::jstatic)) {
-            ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"] <- null;
-            ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"] <- ::RaceTrackRandomDropCellPositionGenerator().jinit_RaceTrackRandomDropCellPositionGenerator_0();
+        if (::RaceTrackRandomDropCellPositionGenerator.jclinitstate[0] != 3) {
+            ::jclinit(::RaceTrackRandomDropCellPositionGenerator);
+            if (!("RaceTrackRandomDropCellPositionGenerator.SINGLETON" in ::jstatic)) {
+                ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"] <- null;
+                ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"] <- ::RaceTrackRandomDropCellPositionGenerator().jinit_RaceTrackRandomDropCellPositionGenerator_0();
+            }
         }
         return ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::RaceTrackRandomDropCellPositionGenerator.jclinitstate[0] != 3) ::jclinit(::RaceTrackRandomDropCellPositionGenerator);
         ::jstatic["RaceTrackRandomDropCellPositionGenerator.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RaceTrackRandomDropCellPositionGenerator, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -55,6 +64,7 @@
     
 
     function jinit_RaceTrackRandomDropCellPositionGenerator_0() {
+        if (::RaceTrackRandomDropCellPositionGenerator.jclinitstate[0] != 3) ::jclinit(::RaceTrackRandomDropCellPositionGenerator);
         ::RaceTrackDropCellPositionGenerator.jinit_RaceTrackDropCellPositionGenerator_0.call(this);
         this.initFields_RaceTrackRandomDropCellPositionGenerator();
         return this;

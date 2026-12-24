@@ -20,6 +20,7 @@
     static jclassname = "AbPathUtilOld";
     static jpackage = "org.allbinary.logic.io.file.path";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbPathUtilOld"];
     logUtil = null;
     abPathData = null;
     filePathData = null;
@@ -30,27 +31,33 @@
         this.filePathData = ::FilePathData.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("AbPathUtilOld.instance" in ::jstatic)) {
-            ::jstatic["AbPathUtilOld.instance"] <- null;
-            ::jstatic["AbPathUtilOld.instance"] <- ::AbPathUtilOld().jinit_AbPathUtilOld_0();
+        if (::AbPathUtilOld.jclinitstate[0] != 3) {
+            ::jclinit(::AbPathUtilOld);
+            if (!("AbPathUtilOld.instance" in ::jstatic)) {
+                ::jstatic["AbPathUtilOld.instance"] <- null;
+                ::jstatic["AbPathUtilOld.instance"] <- ::AbPathUtilOld().jinit_AbPathUtilOld_0();
+            }
         }
         return ::jstatic["AbPathUtilOld.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbPathUtilOld.jclinitstate[0] != 3) ::jclinit(::AbPathUtilOld);
         ::jstatic["AbPathUtilOld.instance"] <- value;
         return value;
     };
     function staticGet_MIN() {
-        if (!("AbPathUtilOld.MIN" in ::jstatic)) {
-            ::jstatic["AbPathUtilOld.MIN"] <- 0;
-            ::jstatic["AbPathUtilOld.MIN"] <- 4;
-        }
+        if (!("AbPathUtilOld.MIN" in ::jstatic)) ::jstatic["AbPathUtilOld.MIN"] <- 4;
         return ::jstatic["AbPathUtilOld.MIN"];
     }
     function staticSet_MIN(value) {
+        if (::AbPathUtilOld.jclinitstate[0] != 3) ::jclinit(::AbPathUtilOld);
         ::jstatic["AbPathUtilOld.MIN"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbPathUtilOld, ["instance", "MIN"]);
+    }
     
 
     function getInstance_0() {
@@ -59,6 +66,7 @@
     
 
     function jinit_AbPathUtilOld_0() {
+        if (::AbPathUtilOld.jclinitstate[0] != 3) ::jclinit(::AbPathUtilOld);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbPathUtilOld();
         return this;

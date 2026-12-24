@@ -19,6 +19,7 @@
     static jclassname = "ScaleFactorFactory";
     static jpackage = "org.allbinary.logic.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ScaleFactorFactory"];
     DEFAULT_SCALE_FACTOR = 0;
     DEFAULT_SCALE_VALUE = 0;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_ScaleFactorFactory_0() {
+        if (::ScaleFactorFactory.jclinitstate[0] != 3) ::jclinit(::ScaleFactorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ScaleFactorFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ScaleFactorFactory.instance" in ::jstatic)) {
-            ::jstatic["ScaleFactorFactory.instance"] <- null;
-            ::jstatic["ScaleFactorFactory.instance"] <- ::ScaleFactorFactory().jinit_ScaleFactorFactory_0();
+        if (::ScaleFactorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ScaleFactorFactory);
+            if (!("ScaleFactorFactory.instance" in ::jstatic)) {
+                ::jstatic["ScaleFactorFactory.instance"] <- null;
+                ::jstatic["ScaleFactorFactory.instance"] <- ::ScaleFactorFactory().jinit_ScaleFactorFactory_0();
+            }
         }
         return ::jstatic["ScaleFactorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ScaleFactorFactory.jclinitstate[0] != 3) ::jclinit(::ScaleFactorFactory);
         ::jstatic["ScaleFactorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ScaleFactorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

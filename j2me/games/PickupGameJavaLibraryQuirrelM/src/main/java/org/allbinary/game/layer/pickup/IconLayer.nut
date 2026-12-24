@@ -19,25 +19,35 @@
     static jclassname = "IconLayer";
     static jpackage = "org.allbinary.game.layer.pickup";
     static jinterfaces = " ";
+    static jclinitstate = [0, "IconLayer"];
     animationInterface = null;
 
     function initFields_IconLayer() {
         ;
     }
     function staticGet_NULL_ICON_LAYER() {
-        if (!("IconLayer.NULL_ICON_LAYER" in ::jstatic)) {
-            ::jstatic["IconLayer.NULL_ICON_LAYER"] <- null;
-            ::jstatic["IconLayer.NULL_ICON_LAYER"] <- ::IconLayer().jinit_IconLayer_3(::NullAnimationFactory.getFactoryInstance_0().getInstance_1(0), 0, 0);
+        if (::IconLayer.jclinitstate[0] != 3) {
+            ::jclinit(::IconLayer);
+            if (!("IconLayer.NULL_ICON_LAYER" in ::jstatic)) {
+                ::jstatic["IconLayer.NULL_ICON_LAYER"] <- null;
+                ::jstatic["IconLayer.NULL_ICON_LAYER"] <- ::IconLayer().jinit_IconLayer_3(::NullAnimationFactory.getFactoryInstance_0().getInstance_1(0), 0, 0);
+            }
         }
         return ::jstatic["IconLayer.NULL_ICON_LAYER"];
     }
     function staticSet_NULL_ICON_LAYER(value) {
+        if (::IconLayer.jclinitstate[0] != 3) ::jclinit(::IconLayer);
         ::jstatic["IconLayer.NULL_ICON_LAYER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::IconLayer, ["NULL_ICON_LAYER"]);
+    }
     
 
     function jinit_IconLayer_3(animationInterface, width, height) {
+        if (::IconLayer.jclinitstate[0] != 3) ::jclinit(::IconLayer);
         ::AllBinaryLayer.jinit_AllBinaryLayer_3.call(this, ::StringUtil.getInstance_0().EMPTY_STRING, ::Rectangle().jinit_Rectangle_3(::PointFactory.getInstance_0().ZERO_ZERO, width, height), ::ViewPosition.getInstanceD_0());
         this.initFields_IconLayer();
         this.animationInterface = animationInterface;

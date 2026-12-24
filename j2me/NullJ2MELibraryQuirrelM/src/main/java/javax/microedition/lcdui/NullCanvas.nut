@@ -5,23 +5,33 @@
     static jclassname = "NullCanvas";
     static jpackage = "javax.microedition.lcdui";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullCanvas"];
 
     function initFields_NullCanvas() {
     }
     function staticGet_NULL_CANVAS() {
-        if (!("NullCanvas.NULL_CANVAS" in ::jstatic)) {
-            ::jstatic["NullCanvas.NULL_CANVAS"] <- null;
-            ::jstatic["NullCanvas.NULL_CANVAS"] <- ::NullCanvas().jinit_NullCanvas_0();
+        if (::NullCanvas.jclinitstate[0] != 3) {
+            ::jclinit(::NullCanvas);
+            if (!("NullCanvas.NULL_CANVAS" in ::jstatic)) {
+                ::jstatic["NullCanvas.NULL_CANVAS"] <- null;
+                ::jstatic["NullCanvas.NULL_CANVAS"] <- ::NullCanvas().jinit_NullCanvas_0();
+            }
         }
         return ::jstatic["NullCanvas.NULL_CANVAS"];
     }
     function staticSet_NULL_CANVAS(value) {
+        if (::NullCanvas.jclinitstate[0] != 3) ::jclinit(::NullCanvas);
         ::jstatic["NullCanvas.NULL_CANVAS"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullCanvas, ["NULL_CANVAS"]);
+    }
     
 
     function jinit_NullCanvas_0() {
+        if (::NullCanvas.jclinitstate[0] != 3) ::jclinit(::NullCanvas);
         ::Canvas.jinit_Canvas_0.call(this);
         this.initFields_NullCanvas();
         return this;

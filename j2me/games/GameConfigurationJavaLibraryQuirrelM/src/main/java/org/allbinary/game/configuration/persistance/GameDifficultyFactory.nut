@@ -19,6 +19,7 @@
     static jclassname = "GameDifficultyFactory";
     static jpackage = "org.allbinary.game.configuration.persistance";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameDifficultyFactory"];
     level = 0;
 
     function initFields_GameDifficultyFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_GameDifficultyFactory_0() {
+        if (::GameDifficultyFactory.jclinitstate[0] != 3) ::jclinit(::GameDifficultyFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameDifficultyFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameDifficultyFactory.instance" in ::jstatic)) {
-            ::jstatic["GameDifficultyFactory.instance"] <- null;
-            ::jstatic["GameDifficultyFactory.instance"] <- ::GameDifficultyFactory().jinit_GameDifficultyFactory_0();
+        if (::GameDifficultyFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameDifficultyFactory);
+            if (!("GameDifficultyFactory.instance" in ::jstatic)) {
+                ::jstatic["GameDifficultyFactory.instance"] <- null;
+                ::jstatic["GameDifficultyFactory.instance"] <- ::GameDifficultyFactory().jinit_GameDifficultyFactory_0();
+            }
         }
         return ::jstatic["GameDifficultyFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameDifficultyFactory.jclinitstate[0] != 3) ::jclinit(::GameDifficultyFactory);
         ::jstatic["GameDifficultyFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameDifficultyFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

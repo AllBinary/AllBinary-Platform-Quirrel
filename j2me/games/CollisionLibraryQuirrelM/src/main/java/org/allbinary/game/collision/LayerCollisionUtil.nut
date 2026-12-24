@@ -19,22 +19,31 @@
     static jclassname = "LayerCollisionUtil";
     static jpackage = "org.allbinary.game.collision";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerCollisionUtil"];
     collisionProcessor = null;
 
     function initFields_LayerCollisionUtil() {
         ;
     }
     function staticGet_instance() {
-        if (!("LayerCollisionUtil.instance" in ::jstatic)) {
-            ::jstatic["LayerCollisionUtil.instance"] <- null;
-            ::jstatic["LayerCollisionUtil.instance"] <- ::LayerCollisionUtil().jinit_LayerCollisionUtil_0();
+        if (::LayerCollisionUtil.jclinitstate[0] != 3) {
+            ::jclinit(::LayerCollisionUtil);
+            if (!("LayerCollisionUtil.instance" in ::jstatic)) {
+                ::jstatic["LayerCollisionUtil.instance"] <- null;
+                ::jstatic["LayerCollisionUtil.instance"] <- ::LayerCollisionUtil().jinit_LayerCollisionUtil_0();
+            }
         }
         return ::jstatic["LayerCollisionUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LayerCollisionUtil.jclinitstate[0] != 3) ::jclinit(::LayerCollisionUtil);
         ::jstatic["LayerCollisionUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LayerCollisionUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_LayerCollisionUtil_0() {
+        if (::LayerCollisionUtil.jclinitstate[0] != 3) ::jclinit(::LayerCollisionUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LayerCollisionUtil();
         local features = ::Features.getInstance_0();

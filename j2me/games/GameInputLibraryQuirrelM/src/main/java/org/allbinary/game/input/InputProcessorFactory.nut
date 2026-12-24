@@ -19,6 +19,7 @@
     static jclassname = "InputProcessorFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InputProcessorFactory"];
     inputProcessor = null;
 
     function initFields_InputProcessorFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_InputProcessorFactory_0() {
+        if (::InputProcessorFactory.jclinitstate[0] != 3) ::jclinit(::InputProcessorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InputProcessorFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("InputProcessorFactory.instance" in ::jstatic)) {
-            ::jstatic["InputProcessorFactory.instance"] <- null;
-            ::jstatic["InputProcessorFactory.instance"] <- ::InputProcessorFactory().jinit_InputProcessorFactory_0();
+        if (::InputProcessorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::InputProcessorFactory);
+            if (!("InputProcessorFactory.instance" in ::jstatic)) {
+                ::jstatic["InputProcessorFactory.instance"] <- null;
+                ::jstatic["InputProcessorFactory.instance"] <- ::InputProcessorFactory().jinit_InputProcessorFactory_0();
+            }
         }
         return ::jstatic["InputProcessorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::InputProcessorFactory.jclinitstate[0] != 3) ::jclinit(::InputProcessorFactory);
         ::jstatic["InputProcessorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InputProcessorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

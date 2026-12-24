@@ -19,6 +19,7 @@
     static jclassname = "UnitGameResources";
     static jpackage = "org.allbinary.game.layer.unit";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UnitGameResources"];
     NAME = null;
     RESOURCE_ICON_ANIMATION = null;
     RESOURCE_ICON_BUILD = null;
@@ -33,52 +34,55 @@
         this.ICON_SIZE = "_64_by_64.png";
     }
     function staticGet_ICON() {
-        if (!("UnitGameResources.ICON" in ::jstatic)) {
-            ::jstatic["UnitGameResources.ICON"] <- null;
-            ::jstatic["UnitGameResources.ICON"] <- "_icon";
-        }
+        if (!("UnitGameResources.ICON" in ::jstatic)) ::jstatic["UnitGameResources.ICON"] <- "_icon";
         return ::jstatic["UnitGameResources.ICON"];
     }
     function staticSet_ICON(value) {
+        if (::UnitGameResources.jclinitstate[0] != 3) ::jclinit(::UnitGameResources);
         ::jstatic["UnitGameResources.ICON"] <- value;
         return value;
     };
     function staticGet_BUILD() {
-        if (!("UnitGameResources.BUILD" in ::jstatic)) {
-            ::jstatic["UnitGameResources.BUILD"] <- null;
-            ::jstatic["UnitGameResources.BUILD"] <- "_build";
-        }
+        if (!("UnitGameResources.BUILD" in ::jstatic)) ::jstatic["UnitGameResources.BUILD"] <- "_build";
         return ::jstatic["UnitGameResources.BUILD"];
     }
     function staticSet_BUILD(value) {
+        if (::UnitGameResources.jclinitstate[0] != 3) ::jclinit(::UnitGameResources);
         ::jstatic["UnitGameResources.BUILD"] <- value;
         return value;
     };
     function staticGet_DESTROY() {
-        if (!("UnitGameResources.DESTROY" in ::jstatic)) {
-            ::jstatic["UnitGameResources.DESTROY"] <- null;
-            ::jstatic["UnitGameResources.DESTROY"] <- "_destroy";
-        }
+        if (!("UnitGameResources.DESTROY" in ::jstatic)) ::jstatic["UnitGameResources.DESTROY"] <- "_destroy";
         return ::jstatic["UnitGameResources.DESTROY"];
     }
     function staticSet_DESTROY(value) {
+        if (::UnitGameResources.jclinitstate[0] != 3) ::jclinit(::UnitGameResources);
         ::jstatic["UnitGameResources.DESTROY"] <- value;
         return value;
     };
     function staticGet_ICON_BUILD() {
-        if (!("UnitGameResources.ICON_BUILD" in ::jstatic)) {
-            ::jstatic["UnitGameResources.ICON_BUILD"] <- null;
-            ::jstatic["UnitGameResources.ICON_BUILD"] <- ("_icon" + ::UnitGameResources.staticGet_BUILD());
+        if (::UnitGameResources.jclinitstate[0] != 3) {
+            ::jclinit(::UnitGameResources);
+            if (!("UnitGameResources.ICON_BUILD" in ::jstatic)) {
+                ::jstatic["UnitGameResources.ICON_BUILD"] <- null;
+                ::jstatic["UnitGameResources.ICON_BUILD"] <- ("_icon" + ::UnitGameResources.staticGet_BUILD());
+            }
         }
         return ::jstatic["UnitGameResources.ICON_BUILD"];
     }
     function staticSet_ICON_BUILD(value) {
+        if (::UnitGameResources.jclinitstate[0] != 3) ::jclinit(::UnitGameResources);
         ::jstatic["UnitGameResources.ICON_BUILD"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UnitGameResources, ["ICON", "BUILD", "DESTROY", "ICON_BUILD"]);
+    }
     
 
     function jinit_UnitGameResources_0() {
+        if (::UnitGameResources.jclinitstate[0] != 3) ::jclinit(::UnitGameResources);
         ::BasicGameResources.jinit_BasicGameResources_0.call(this);
         this.initFields_UnitGameResources();
         return this;

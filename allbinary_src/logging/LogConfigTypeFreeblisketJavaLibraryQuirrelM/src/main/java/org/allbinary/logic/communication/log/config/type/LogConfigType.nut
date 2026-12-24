@@ -19,6 +19,7 @@
     static jclassname = "LogConfigType";
     static jpackage = "org.allbinary.logic.communication.log.config.type";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LogConfigType"];
     logUtil = null;
     name = null;
     description = null;
@@ -29,19 +30,28 @@
         ;
     }
     function staticGet_availableLogConfigTypes() {
-        if (!("LogConfigType.availableLogConfigTypes" in ::jstatic)) {
-            ::jstatic["LogConfigType.availableLogConfigTypes"] <- null;
-            ::jstatic["LogConfigType.availableLogConfigTypes"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+        if (::LogConfigType.jclinitstate[0] != 3) {
+            ::jclinit(::LogConfigType);
+            if (!("LogConfigType.availableLogConfigTypes" in ::jstatic)) {
+                ::jstatic["LogConfigType.availableLogConfigTypes"] <- null;
+                ::jstatic["LogConfigType.availableLogConfigTypes"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+            }
         }
         return ::jstatic["LogConfigType.availableLogConfigTypes"];
     }
     function staticSet_availableLogConfigTypes(value) {
+        if (::LogConfigType.jclinitstate[0] != 3) ::jclinit(::LogConfigType);
         ::jstatic["LogConfigType.availableLogConfigTypes"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LogConfigType, ["availableLogConfigTypes"]);
+    }
     
 
     function jinit_LogConfigType_2(name, description) {
+        if (::LogConfigType.jclinitstate[0] != 3) ::jclinit(::LogConfigType);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LogConfigType();
         this.name = name;

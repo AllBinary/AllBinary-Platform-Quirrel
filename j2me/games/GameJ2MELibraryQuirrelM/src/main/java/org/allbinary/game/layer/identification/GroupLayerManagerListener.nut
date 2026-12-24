@@ -19,6 +19,7 @@
     static jclassname = "GroupLayerManagerListener";
     static jpackage = "org.allbinary.game.layer.identification";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GroupLayerManagerListener"];
     logUtil = null;
     list = null;
 
@@ -27,16 +28,24 @@
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_SINGLETON() {
-        if (!("GroupLayerManagerListener.SINGLETON" in ::jstatic)) {
-            ::jstatic["GroupLayerManagerListener.SINGLETON"] <- null;
-            ::jstatic["GroupLayerManagerListener.SINGLETON"] <- ::GroupLayerManagerListener().jinit_GroupLayerManagerListener_0();
+        if (::GroupLayerManagerListener.jclinitstate[0] != 3) {
+            ::jclinit(::GroupLayerManagerListener);
+            if (!("GroupLayerManagerListener.SINGLETON" in ::jstatic)) {
+                ::jstatic["GroupLayerManagerListener.SINGLETON"] <- null;
+                ::jstatic["GroupLayerManagerListener.SINGLETON"] <- ::GroupLayerManagerListener().jinit_GroupLayerManagerListener_0();
+            }
         }
         return ::jstatic["GroupLayerManagerListener.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::GroupLayerManagerListener.jclinitstate[0] != 3) ::jclinit(::GroupLayerManagerListener);
         ::jstatic["GroupLayerManagerListener.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GroupLayerManagerListener, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_GroupLayerManagerListener_0() {
+        if (::GroupLayerManagerListener.jclinitstate[0] != 3) ::jclinit(::GroupLayerManagerListener);
         ::LayerManagerEventListener.jinit_LayerManagerEventListener_0.call(this);
         this.initFields_GroupLayerManagerListener();
         ::LayerManagerEventHandler.getInstance_0().addListener_1(this);

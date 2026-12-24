@@ -19,22 +19,31 @@
     static jclassname = "CompleteMotionGestureInputEventHandler";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CompleteMotionGestureInputEventHandler"];
     list = null;
 
     function initFields_CompleteMotionGestureInputEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_SINGLETON() {
-        if (!("CompleteMotionGestureInputEventHandler.SINGLETON" in ::jstatic)) {
-            ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"] <- null;
-            ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"] <- ::CompleteMotionGestureInputEventHandler().jinit_CompleteMotionGestureInputEventHandler_0();
+        if (::CompleteMotionGestureInputEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::CompleteMotionGestureInputEventHandler);
+            if (!("CompleteMotionGestureInputEventHandler.SINGLETON" in ::jstatic)) {
+                ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"] <- null;
+                ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"] <- ::CompleteMotionGestureInputEventHandler().jinit_CompleteMotionGestureInputEventHandler_0();
+            }
         }
         return ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::CompleteMotionGestureInputEventHandler.jclinitstate[0] != 3) ::jclinit(::CompleteMotionGestureInputEventHandler);
         ::jstatic["CompleteMotionGestureInputEventHandler.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CompleteMotionGestureInputEventHandler, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_CompleteMotionGestureInputEventHandler_0() {
+        if (::CompleteMotionGestureInputEventHandler.jclinitstate[0] != 3) ::jclinit(::CompleteMotionGestureInputEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_CompleteMotionGestureInputEventHandler();
         return this;

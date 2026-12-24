@@ -19,6 +19,7 @@
     static jclassname = "LockedFeatureNotificationUtil";
     static jpackage = "org.allbinary.logic.system.security.licensing";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LockedFeatureNotificationUtil"];
     gameNotificationEvent = null;
 
     function initFields_LockedFeatureNotificationUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_LockedFeatureNotificationUtil_0() {
+        if (::LockedFeatureNotificationUtil.jclinitstate[0] != 3) ::jclinit(::LockedFeatureNotificationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LockedFeatureNotificationUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("LockedFeatureNotificationUtil.instance" in ::jstatic)) {
-            ::jstatic["LockedFeatureNotificationUtil.instance"] <- null;
-            ::jstatic["LockedFeatureNotificationUtil.instance"] <- ::LockedFeatureNotificationUtil().jinit_LockedFeatureNotificationUtil_0();
+        if (::LockedFeatureNotificationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::LockedFeatureNotificationUtil);
+            if (!("LockedFeatureNotificationUtil.instance" in ::jstatic)) {
+                ::jstatic["LockedFeatureNotificationUtil.instance"] <- null;
+                ::jstatic["LockedFeatureNotificationUtil.instance"] <- ::LockedFeatureNotificationUtil().jinit_LockedFeatureNotificationUtil_0();
+            }
         }
         return ::jstatic["LockedFeatureNotificationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LockedFeatureNotificationUtil.jclinitstate[0] != 3) ::jclinit(::LockedFeatureNotificationUtil);
         ::jstatic["LockedFeatureNotificationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LockedFeatureNotificationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

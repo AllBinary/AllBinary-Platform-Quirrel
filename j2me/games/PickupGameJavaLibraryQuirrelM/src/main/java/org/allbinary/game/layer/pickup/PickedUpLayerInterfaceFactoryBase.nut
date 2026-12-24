@@ -19,26 +19,36 @@
     static jclassname = "PickedUpLayerInterfaceFactoryBase";
     static jpackage = "org.allbinary.game.layer.pickup";
     static jinterfaces = " PickedUpLayerInterfaceFactoryInterface ";
+    static jclinitstate = [0, "PickedUpLayerInterfaceFactoryBase"];
 
     function initFields_PickedUpLayerInterfaceFactoryBase() {
     }
 
     function jinit_PickedUpLayerInterfaceFactoryBase_0() {
+        if (::PickedUpLayerInterfaceFactoryBase.jclinitstate[0] != 3) ::jclinit(::PickedUpLayerInterfaceFactoryBase);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PickedUpLayerInterfaceFactoryBase();
         return this;
     }
     function staticGet_NULL_PICKED_UP_LAYER_FACTORY_BASE() {
-        if (!("PickedUpLayerInterfaceFactoryBase.NULL_PICKED_UP_LAYER_FACTORY_BASE" in ::jstatic)) {
-            ::jstatic["PickedUpLayerInterfaceFactoryBase.NULL_PICKED_UP_LAYER_FACTORY_BASE"] <- null;
-            ::jstatic["PickedUpLayerInterfaceFactoryBase.NULL_PICKED_UP_LAYER_FACTORY_BASE"] <- ::PickedUpLayerInterfaceFactoryBase().jinit_PickedUpLayerInterfaceFactoryBase_0();
+        if (::PickedUpLayerInterfaceFactoryBase.jclinitstate[0] != 3) {
+            ::jclinit(::PickedUpLayerInterfaceFactoryBase);
+            if (!("PickedUpLayerInterfaceFactoryBase.NULL_PICKED_UP_LAYER_FACTORY_BASE" in ::jstatic)) {
+                ::jstatic["PickedUpLayerInterfaceFactoryBase.NULL_PICKED_UP_LAYER_FACTORY_BASE"] <- null;
+                ::jstatic["PickedUpLayerInterfaceFactoryBase.NULL_PICKED_UP_LAYER_FACTORY_BASE"] <- ::PickedUpLayerInterfaceFactoryBase().jinit_PickedUpLayerInterfaceFactoryBase_0();
+            }
         }
         return ::jstatic["PickedUpLayerInterfaceFactoryBase.NULL_PICKED_UP_LAYER_FACTORY_BASE"];
     }
     function staticSet_NULL_PICKED_UP_LAYER_FACTORY_BASE(value) {
+        if (::PickedUpLayerInterfaceFactoryBase.jclinitstate[0] != 3) ::jclinit(::PickedUpLayerInterfaceFactoryBase);
         ::jstatic["PickedUpLayerInterfaceFactoryBase.NULL_PICKED_UP_LAYER_FACTORY_BASE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PickedUpLayerInterfaceFactoryBase, ["NULL_PICKED_UP_LAYER_FACTORY_BASE"]);
+    }
     
 
     function getIconLayer_0() {

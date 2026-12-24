@@ -19,26 +19,36 @@
     static jclassname = "PlatformAssetManager";
     static jpackage = "org.allbinary.logic.system";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PlatformAssetManager"];
 
     function initFields_PlatformAssetManager() {
     }
 
     function jinit_PlatformAssetManager_0() {
+        if (::PlatformAssetManager.jclinitstate[0] != 3) ::jclinit(::PlatformAssetManager);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PlatformAssetManager();
         return this;
     }
     function staticGet_instance() {
-        if (!("PlatformAssetManager.instance" in ::jstatic)) {
-            ::jstatic["PlatformAssetManager.instance"] <- null;
-            ::jstatic["PlatformAssetManager.instance"] <- ::PlatformAssetManager().jinit_PlatformAssetManager_0();
+        if (::PlatformAssetManager.jclinitstate[0] != 3) {
+            ::jclinit(::PlatformAssetManager);
+            if (!("PlatformAssetManager.instance" in ::jstatic)) {
+                ::jstatic["PlatformAssetManager.instance"] <- null;
+                ::jstatic["PlatformAssetManager.instance"] <- ::PlatformAssetManager().jinit_PlatformAssetManager_0();
+            }
         }
         return ::jstatic["PlatformAssetManager.instance"];
     }
     function staticSet_instance(value) {
+        if (::PlatformAssetManager.jclinitstate[0] != 3) ::jclinit(::PlatformAssetManager);
         ::jstatic["PlatformAssetManager.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PlatformAssetManager, ["instance"]);
+    }
     
 
     function getInstance_0() {

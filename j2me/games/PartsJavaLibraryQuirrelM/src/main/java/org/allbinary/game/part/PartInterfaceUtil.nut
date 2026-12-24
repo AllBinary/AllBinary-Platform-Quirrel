@@ -19,26 +19,36 @@
     static jclassname = "PartInterfaceUtil";
     static jpackage = "org.allbinary.game.part";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PartInterfaceUtil"];
 
     function initFields_PartInterfaceUtil() {
     }
 
     function jinit_PartInterfaceUtil_0() {
+        if (::PartInterfaceUtil.jclinitstate[0] != 3) ::jclinit(::PartInterfaceUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PartInterfaceUtil();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("PartInterfaceUtil.SINGLETON" in ::jstatic)) {
-            ::jstatic["PartInterfaceUtil.SINGLETON"] <- null;
-            ::jstatic["PartInterfaceUtil.SINGLETON"] <- ::jnewarray(0, null);
+        if (::PartInterfaceUtil.jclinitstate[0] != 3) {
+            ::jclinit(::PartInterfaceUtil);
+            if (!("PartInterfaceUtil.SINGLETON" in ::jstatic)) {
+                ::jstatic["PartInterfaceUtil.SINGLETON"] <- null;
+                ::jstatic["PartInterfaceUtil.SINGLETON"] <- ::jnewarray(0, null);
+            }
         }
         return ::jstatic["PartInterfaceUtil.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::PartInterfaceUtil.jclinitstate[0] != 3) ::jclinit(::PartInterfaceUtil);
         ::jstatic["PartInterfaceUtil.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PartInterfaceUtil, ["SINGLETON"]);
+    }
     
 
     function getZeroArray_0() {

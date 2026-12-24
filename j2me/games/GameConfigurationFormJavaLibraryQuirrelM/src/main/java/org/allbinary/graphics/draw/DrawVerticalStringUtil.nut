@@ -19,6 +19,7 @@
     static jclassname = "DrawVerticalStringUtil";
     static jpackage = "org.allbinary.graphics.draw";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DrawVerticalStringUtil"];
     EMPTY_STRING = null;
     anchor = 0;
     charHeight = 0;
@@ -34,21 +35,30 @@
     }
 
     function jinit_DrawVerticalStringUtil_0() {
+        if (::DrawVerticalStringUtil.jclinitstate[0] != 3) ::jclinit(::DrawVerticalStringUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DrawVerticalStringUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("DrawVerticalStringUtil.instance" in ::jstatic)) {
-            ::jstatic["DrawVerticalStringUtil.instance"] <- null;
-            ::jstatic["DrawVerticalStringUtil.instance"] <- ::DrawVerticalStringUtil().jinit_DrawVerticalStringUtil_0();
+        if (::DrawVerticalStringUtil.jclinitstate[0] != 3) {
+            ::jclinit(::DrawVerticalStringUtil);
+            if (!("DrawVerticalStringUtil.instance" in ::jstatic)) {
+                ::jstatic["DrawVerticalStringUtil.instance"] <- null;
+                ::jstatic["DrawVerticalStringUtil.instance"] <- ::DrawVerticalStringUtil().jinit_DrawVerticalStringUtil_0();
+            }
         }
         return ::jstatic["DrawVerticalStringUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::DrawVerticalStringUtil.jclinitstate[0] != 3) ::jclinit(::DrawVerticalStringUtil);
         ::jstatic["DrawVerticalStringUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DrawVerticalStringUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

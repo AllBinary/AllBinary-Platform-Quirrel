@@ -19,6 +19,7 @@
     static jclassname = "ImageStrings";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageStrings"];
     PNG = null;
     PNG_EXTENSION = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_ImageStrings_0() {
+        if (::ImageStrings.jclinitstate[0] != 3) ::jclinit(::ImageStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("ImageStrings.instance" in ::jstatic)) {
-            ::jstatic["ImageStrings.instance"] <- null;
-            ::jstatic["ImageStrings.instance"] <- ::ImageStrings().jinit_ImageStrings_0();
+        if (::ImageStrings.jclinitstate[0] != 3) {
+            ::jclinit(::ImageStrings);
+            if (!("ImageStrings.instance" in ::jstatic)) {
+                ::jstatic["ImageStrings.instance"] <- null;
+                ::jstatic["ImageStrings.instance"] <- ::ImageStrings().jinit_ImageStrings_0();
+            }
         }
         return ::jstatic["ImageStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageStrings.jclinitstate[0] != 3) ::jclinit(::ImageStrings);
         ::jstatic["ImageStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

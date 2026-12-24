@@ -19,6 +19,7 @@
     static jclassname = "GameConfiguration";
     static jpackage = "org.allbinary.game.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameConfiguration"];
     name = null;
     defaultValue = null;
     value = null;
@@ -35,19 +36,28 @@
         this.modifiable = ::BooleanFactory.getInstance_0().TRUE;
     }
     function staticGet_MIN_VALUE() {
-        if (!("GameConfiguration.MIN_VALUE" in ::jstatic)) {
-            ::jstatic["GameConfiguration.MIN_VALUE"] <- null;
-            ::jstatic["GameConfiguration.MIN_VALUE"] <- ::Integer.staticGet_MIN_VALUE();
+        if (::GameConfiguration.jclinitstate[0] != 3) {
+            ::jclinit(::GameConfiguration);
+            if (!("GameConfiguration.MIN_VALUE" in ::jstatic)) {
+                ::jstatic["GameConfiguration.MIN_VALUE"] <- null;
+                ::jstatic["GameConfiguration.MIN_VALUE"] <- ::Integer.staticGet_MIN_VALUE();
+            }
         }
         return ::jstatic["GameConfiguration.MIN_VALUE"];
     }
     function staticSet_MIN_VALUE(value) {
+        if (::GameConfiguration.jclinitstate[0] != 3) ::jclinit(::GameConfiguration);
         ::jstatic["GameConfiguration.MIN_VALUE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameConfiguration, ["MIN_VALUE"]);
+    }
     
 
     function jinit_GameConfiguration_4(name, defaultValue, minValue, maxValue) {
+        if (::GameConfiguration.jclinitstate[0] != 3) ::jclinit(::GameConfiguration);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameConfiguration();
         this.setName_1(name);

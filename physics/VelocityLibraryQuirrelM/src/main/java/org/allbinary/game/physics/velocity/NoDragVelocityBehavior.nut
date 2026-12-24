@@ -19,26 +19,36 @@
     static jclassname = "NoDragVelocityBehavior";
     static jpackage = "org.allbinary.game.physics.velocity";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NoDragVelocityBehavior"];
 
     function initFields_NoDragVelocityBehavior() {
     }
 
     function jinit_NoDragVelocityBehavior_0() {
+        if (::NoDragVelocityBehavior.jclinitstate[0] != 3) ::jclinit(::NoDragVelocityBehavior);
         ::VelocityBehaviorBase.jinit_VelocityBehaviorBase_0.call(this);
         this.initFields_NoDragVelocityBehavior();
         return this;
     }
     function staticGet_instance() {
-        if (!("NoDragVelocityBehavior.instance" in ::jstatic)) {
-            ::jstatic["NoDragVelocityBehavior.instance"] <- null;
-            ::jstatic["NoDragVelocityBehavior.instance"] <- ::NoDragVelocityBehavior().jinit_NoDragVelocityBehavior_0();
+        if (::NoDragVelocityBehavior.jclinitstate[0] != 3) {
+            ::jclinit(::NoDragVelocityBehavior);
+            if (!("NoDragVelocityBehavior.instance" in ::jstatic)) {
+                ::jstatic["NoDragVelocityBehavior.instance"] <- null;
+                ::jstatic["NoDragVelocityBehavior.instance"] <- ::NoDragVelocityBehavior().jinit_NoDragVelocityBehavior_0();
+            }
         }
         return ::jstatic["NoDragVelocityBehavior.instance"];
     }
     function staticSet_instance(value) {
+        if (::NoDragVelocityBehavior.jclinitstate[0] != 3) ::jclinit(::NoDragVelocityBehavior);
         ::jstatic["NoDragVelocityBehavior.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoDragVelocityBehavior, ["instance"]);
+    }
 }
 
 

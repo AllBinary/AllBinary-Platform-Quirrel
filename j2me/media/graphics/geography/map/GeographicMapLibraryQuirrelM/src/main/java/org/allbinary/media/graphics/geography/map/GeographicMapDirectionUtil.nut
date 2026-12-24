@@ -19,6 +19,7 @@
     static jclassname = "GeographicMapDirectionUtil";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GeographicMapDirectionUtil"];
     MESSAGE = null;
     ERROR = null;
     EQUAL = null;
@@ -29,16 +30,24 @@
         this.EQUAL = " == ";
     }
     function staticGet_instance() {
-        if (!("GeographicMapDirectionUtil.instance" in ::jstatic)) {
-            ::jstatic["GeographicMapDirectionUtil.instance"] <- null;
-            ::jstatic["GeographicMapDirectionUtil.instance"] <- ::GeographicMapDirectionUtil().jinit_GeographicMapDirectionUtil_0();
+        if (::GeographicMapDirectionUtil.jclinitstate[0] != 3) {
+            ::jclinit(::GeographicMapDirectionUtil);
+            if (!("GeographicMapDirectionUtil.instance" in ::jstatic)) {
+                ::jstatic["GeographicMapDirectionUtil.instance"] <- null;
+                ::jstatic["GeographicMapDirectionUtil.instance"] <- ::GeographicMapDirectionUtil().jinit_GeographicMapDirectionUtil_0();
+            }
         }
         return ::jstatic["GeographicMapDirectionUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::GeographicMapDirectionUtil.jclinitstate[0] != 3) ::jclinit(::GeographicMapDirectionUtil);
         ::jstatic["GeographicMapDirectionUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GeographicMapDirectionUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_GeographicMapDirectionUtil_0() {
+        if (::GeographicMapDirectionUtil.jclinitstate[0] != 3) ::jclinit(::GeographicMapDirectionUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GeographicMapDirectionUtil();
         return this;

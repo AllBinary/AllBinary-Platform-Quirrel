@@ -20,6 +20,7 @@
     static jclassname = "SWTJOGLProcessor";
     static jpackage = "org.allbinary.graphics.threed";
     static jinterfaces = " Runnable ";
+    static jclinitstate = [0, "SWTJOGLProcessor"];
     glHolder = null;
 
     function initFields_SWTJOGLProcessor() {
@@ -27,21 +28,30 @@
     }
 
     function jinit_SWTJOGLProcessor_0() {
+        if (::SWTJOGLProcessor.jclinitstate[0] != 3) ::jclinit(::SWTJOGLProcessor);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SWTJOGLProcessor();
         return this;
     }
     function staticGet_instance() {
-        if (!("SWTJOGLProcessor.instance" in ::jstatic)) {
-            ::jstatic["SWTJOGLProcessor.instance"] <- null;
-            ::jstatic["SWTJOGLProcessor.instance"] <- ::SWTJOGLProcessor().jinit_SWTJOGLProcessor_0();
+        if (::SWTJOGLProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::SWTJOGLProcessor);
+            if (!("SWTJOGLProcessor.instance" in ::jstatic)) {
+                ::jstatic["SWTJOGLProcessor.instance"] <- null;
+                ::jstatic["SWTJOGLProcessor.instance"] <- ::SWTJOGLProcessor().jinit_SWTJOGLProcessor_0();
+            }
         }
         return ::jstatic["SWTJOGLProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::SWTJOGLProcessor.jclinitstate[0] != 3) ::jclinit(::SWTJOGLProcessor);
         ::jstatic["SWTJOGLProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SWTJOGLProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {

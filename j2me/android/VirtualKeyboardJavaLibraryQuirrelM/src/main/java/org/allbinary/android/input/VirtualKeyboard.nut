@@ -19,26 +19,36 @@
     static jclassname = "VirtualKeyboard";
     static jpackage = "org.allbinary.android.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "VirtualKeyboard"];
 
     function initFields_VirtualKeyboard() {
     }
 
     function jinit_VirtualKeyboard_0() {
+        if (::VirtualKeyboard.jclinitstate[0] != 3) ::jclinit(::VirtualKeyboard);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_VirtualKeyboard();
         return this;
     }
     function staticGet_NULL_VIRTUAL_KEYBOARD() {
-        if (!("VirtualKeyboard.NULL_VIRTUAL_KEYBOARD" in ::jstatic)) {
-            ::jstatic["VirtualKeyboard.NULL_VIRTUAL_KEYBOARD"] <- null;
-            ::jstatic["VirtualKeyboard.NULL_VIRTUAL_KEYBOARD"] <- ::VirtualKeyboard().jinit_VirtualKeyboard_0();
+        if (::VirtualKeyboard.jclinitstate[0] != 3) {
+            ::jclinit(::VirtualKeyboard);
+            if (!("VirtualKeyboard.NULL_VIRTUAL_KEYBOARD" in ::jstatic)) {
+                ::jstatic["VirtualKeyboard.NULL_VIRTUAL_KEYBOARD"] <- null;
+                ::jstatic["VirtualKeyboard.NULL_VIRTUAL_KEYBOARD"] <- ::VirtualKeyboard().jinit_VirtualKeyboard_0();
+            }
         }
         return ::jstatic["VirtualKeyboard.NULL_VIRTUAL_KEYBOARD"];
     }
     function staticSet_NULL_VIRTUAL_KEYBOARD(value) {
+        if (::VirtualKeyboard.jclinitstate[0] != 3) ::jclinit(::VirtualKeyboard);
         ::jstatic["VirtualKeyboard.NULL_VIRTUAL_KEYBOARD"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VirtualKeyboard, ["NULL_VIRTUAL_KEYBOARD"]);
+    }
     
 
     function onEvent_1(eventObject) {

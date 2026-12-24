@@ -18,23 +18,33 @@
     static jclassname = "AttackSound";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AttackSound"];
 
     function initFields_AttackSound() {
     }
     function staticGet_soundInterface() {
-        if (!("AttackSound.soundInterface" in ::jstatic)) {
-            ::jstatic["AttackSound.soundInterface"] <- null;
-            ::jstatic["AttackSound.soundInterface"] <- ::AttackSound().jinit_AttackSound_0();
+        if (::AttackSound.jclinitstate[0] != 3) {
+            ::jclinit(::AttackSound);
+            if (!("AttackSound.soundInterface" in ::jstatic)) {
+                ::jstatic["AttackSound.soundInterface"] <- null;
+                ::jstatic["AttackSound.soundInterface"] <- ::AttackSound().jinit_AttackSound_0();
+            }
         }
         return ::jstatic["AttackSound.soundInterface"];
     }
     function staticSet_soundInterface(value) {
+        if (::AttackSound.jclinitstate[0] != 3) ::jclinit(::AttackSound);
         ::jstatic["AttackSound.soundInterface"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AttackSound, ["soundInterface"]);
+    }
     
 
     function jinit_AttackSound_0() {
+        if (::AttackSound.jclinitstate[0] != 3) ::jclinit(::AttackSound);
         ::CompositeSound.jinit_CompositeSound_1.call(this, "resource:/wav/attack.wav");
         this.initFields_AttackSound();
         return this;

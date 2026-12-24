@@ -19,6 +19,7 @@
     static jclassname = "CommonLabels";
     static jpackage = "org.allbinary.string";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CommonLabels"];
     WIDTH_LABEL = null;
     HEIGHT_LABEL = null;
     END_LABEL = null;
@@ -54,21 +55,30 @@
     }
 
     function jinit_CommonLabels_0() {
+        if (::CommonLabels.jclinitstate[0] != 3) ::jclinit(::CommonLabels);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CommonLabels();
         return this;
     }
     function staticGet_instance() {
-        if (!("CommonLabels.instance" in ::jstatic)) {
-            ::jstatic["CommonLabels.instance"] <- null;
-            ::jstatic["CommonLabels.instance"] <- ::CommonLabels().jinit_CommonLabels_0();
+        if (::CommonLabels.jclinitstate[0] != 3) {
+            ::jclinit(::CommonLabels);
+            if (!("CommonLabels.instance" in ::jstatic)) {
+                ::jstatic["CommonLabels.instance"] <- null;
+                ::jstatic["CommonLabels.instance"] <- ::CommonLabels().jinit_CommonLabels_0();
+            }
         }
         return ::jstatic["CommonLabels.instance"];
     }
     function staticSet_instance(value) {
+        if (::CommonLabels.jclinitstate[0] != 3) ::jclinit(::CommonLabels);
         ::jstatic["CommonLabels.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CommonLabels, ["instance"]);
+    }
     
 
     function getInstance_0() {

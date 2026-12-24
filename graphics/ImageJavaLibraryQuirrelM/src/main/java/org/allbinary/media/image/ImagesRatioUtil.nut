@@ -19,6 +19,7 @@
     static jclassname = "ImagesRatioUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImagesRatioUtil"];
     logUtil = null;
     imageUtil = null;
 
@@ -27,16 +28,24 @@
         this.imageUtil = ::ImageUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("ImagesRatioUtil.instance" in ::jstatic)) {
-            ::jstatic["ImagesRatioUtil.instance"] <- null;
-            ::jstatic["ImagesRatioUtil.instance"] <- ::ImagesRatioUtil().jinit_ImagesRatioUtil_0();
+        if (::ImagesRatioUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImagesRatioUtil);
+            if (!("ImagesRatioUtil.instance" in ::jstatic)) {
+                ::jstatic["ImagesRatioUtil.instance"] <- null;
+                ::jstatic["ImagesRatioUtil.instance"] <- ::ImagesRatioUtil().jinit_ImagesRatioUtil_0();
+            }
         }
         return ::jstatic["ImagesRatioUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImagesRatioUtil.jclinitstate[0] != 3) ::jclinit(::ImagesRatioUtil);
         ::jstatic["ImagesRatioUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImagesRatioUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_ImagesRatioUtil_0() {
+        if (::ImagesRatioUtil.jclinitstate[0] != 3) ::jclinit(::ImagesRatioUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImagesRatioUtil();
         return this;

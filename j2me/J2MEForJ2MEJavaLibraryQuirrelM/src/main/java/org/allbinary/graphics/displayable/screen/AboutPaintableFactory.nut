@@ -19,22 +19,31 @@
     static jclassname = "AboutPaintableFactory";
     static jpackage = "org.allbinary.graphics.displayable.screen";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AboutPaintableFactory"];
     paintableArray = null;
 
     function initFields_AboutPaintableFactory() {
         this.paintableArray = [::NullPaintable.getInstance_0()];
     }
     function staticGet_instance() {
-        if (!("AboutPaintableFactory.instance" in ::jstatic)) {
-            ::jstatic["AboutPaintableFactory.instance"] <- null;
-            ::jstatic["AboutPaintableFactory.instance"] <- ::AboutPaintableFactory().jinit_AboutPaintableFactory_0();
+        if (::AboutPaintableFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AboutPaintableFactory);
+            if (!("AboutPaintableFactory.instance" in ::jstatic)) {
+                ::jstatic["AboutPaintableFactory.instance"] <- null;
+                ::jstatic["AboutPaintableFactory.instance"] <- ::AboutPaintableFactory().jinit_AboutPaintableFactory_0();
+            }
         }
         return ::jstatic["AboutPaintableFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AboutPaintableFactory.jclinitstate[0] != 3) ::jclinit(::AboutPaintableFactory);
         ::jstatic["AboutPaintableFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AboutPaintableFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_AboutPaintableFactory_0() {
+        if (::AboutPaintableFactory.jclinitstate[0] != 3) ::jclinit(::AboutPaintableFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AboutPaintableFactory();
         local INFO = ["Built with the", "AllBinary Platform", ::StringUtil.getInstance_0().EMPTY_STRING, "Comments or Questions:", "support@allbinary.com"];

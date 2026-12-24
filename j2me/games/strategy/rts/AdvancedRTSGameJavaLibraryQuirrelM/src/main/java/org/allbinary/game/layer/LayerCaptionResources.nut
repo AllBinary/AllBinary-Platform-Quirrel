@@ -19,22 +19,31 @@
     static jclassname = "LayerCaptionResources";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerCaptionResources"];
     RESOURCE = null;
 
     function initFields_LayerCaptionResources() {
         this.RESOURCE = "/unit_message_bubbled_box.png";
     }
     function staticGet_instance() {
-        if (!("LayerCaptionResources.instance" in ::jstatic)) {
-            ::jstatic["LayerCaptionResources.instance"] <- null;
-            ::jstatic["LayerCaptionResources.instance"] <- ::LayerCaptionResources().jinit_LayerCaptionResources_0();
+        if (::LayerCaptionResources.jclinitstate[0] != 3) {
+            ::jclinit(::LayerCaptionResources);
+            if (!("LayerCaptionResources.instance" in ::jstatic)) {
+                ::jstatic["LayerCaptionResources.instance"] <- null;
+                ::jstatic["LayerCaptionResources.instance"] <- ::LayerCaptionResources().jinit_LayerCaptionResources_0();
+            }
         }
         return ::jstatic["LayerCaptionResources.instance"];
     }
     function staticSet_instance(value) {
+        if (::LayerCaptionResources.jclinitstate[0] != 3) ::jclinit(::LayerCaptionResources);
         ::jstatic["LayerCaptionResources.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LayerCaptionResources, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_LayerCaptionResources_0() {
+        if (::LayerCaptionResources.jclinitstate[0] != 3) ::jclinit(::LayerCaptionResources);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LayerCaptionResources();
         return this;

@@ -19,6 +19,7 @@
     static jclassname = "ExplosionResources";
     static jpackage = "org.allbinary.game.combat.damage";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ExplosionResources"];
     EXPLOSION_90_RESOURCE = null;
     EXPLOSION_60_RESOURCE = null;
     HALF_EXPLOSION_RESOURCE = null;
@@ -31,16 +32,24 @@
         this.THIRD_EXPLOSION_RESOURCE = "/explosion_sprite_15_by_15.png";
     }
     function staticGet_instance() {
-        if (!("ExplosionResources.instance" in ::jstatic)) {
-            ::jstatic["ExplosionResources.instance"] <- null;
-            ::jstatic["ExplosionResources.instance"] <- ::ExplosionResources().jinit_ExplosionResources_0();
+        if (::ExplosionResources.jclinitstate[0] != 3) {
+            ::jclinit(::ExplosionResources);
+            if (!("ExplosionResources.instance" in ::jstatic)) {
+                ::jstatic["ExplosionResources.instance"] <- null;
+                ::jstatic["ExplosionResources.instance"] <- ::ExplosionResources().jinit_ExplosionResources_0();
+            }
         }
         return ::jstatic["ExplosionResources.instance"];
     }
     function staticSet_instance(value) {
+        if (::ExplosionResources.jclinitstate[0] != 3) ::jclinit(::ExplosionResources);
         ::jstatic["ExplosionResources.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ExplosionResources, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_ExplosionResources_0() {
+        if (::ExplosionResources.jclinitstate[0] != 3) ::jclinit(::ExplosionResources);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ExplosionResources();
         return this;

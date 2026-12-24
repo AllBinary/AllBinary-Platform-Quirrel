@@ -19,6 +19,7 @@
     static jclassname = "ShapeTypeFactory";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ShapeTypeFactory"];
     KEY_LINE = null;
     KEY_CIRCLE = null;
     KEY_RECTANGLE = null;
@@ -37,16 +38,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("ShapeTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["ShapeTypeFactory.instance"] <- null;
-            ::jstatic["ShapeTypeFactory.instance"] <- ::ShapeTypeFactory().jinit_ShapeTypeFactory_0();
+        if (::ShapeTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ShapeTypeFactory);
+            if (!("ShapeTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["ShapeTypeFactory.instance"] <- null;
+                ::jstatic["ShapeTypeFactory.instance"] <- ::ShapeTypeFactory().jinit_ShapeTypeFactory_0();
+            }
         }
         return ::jstatic["ShapeTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ShapeTypeFactory.jclinitstate[0] != 3) ::jclinit(::ShapeTypeFactory);
         ::jstatic["ShapeTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ShapeTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -55,6 +64,7 @@
     
 
     function jinit_ShapeTypeFactory_0() {
+        if (::ShapeTypeFactory.jclinitstate[0] != 3) ::jclinit(::ShapeTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ShapeTypeFactory();
         this.LINE = ::ShapeType().jinit_ShapeType_1(this.KEY_LINE);

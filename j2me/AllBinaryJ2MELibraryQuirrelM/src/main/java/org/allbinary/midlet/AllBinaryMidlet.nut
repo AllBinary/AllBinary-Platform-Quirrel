@@ -19,6 +19,7 @@
     static jclassname = "AllBinaryMidlet";
     static jpackage = "org.allbinary.midlet";
     static jinterfaces = " CommandListener ";
+    static jclinitstate = [0, "AllBinaryMidlet"];
     logUtil = null;
     commonStrings = null;
     SET_DISPLAY = null;
@@ -39,19 +40,28 @@
         ;
     }
     function staticGet_NULL_ALLBINARY_MIDLET() {
-        if (!("AllBinaryMidlet.NULL_ALLBINARY_MIDLET" in ::jstatic)) {
-            ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"] <- null;
-            ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::AllBinaryMidlet.jclinitstate[0] != 3) {
+            ::jclinit(::AllBinaryMidlet);
+            if (!("AllBinaryMidlet.NULL_ALLBINARY_MIDLET" in ::jstatic)) {
+                ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"] <- null;
+                ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"];
     }
     function staticSet_NULL_ALLBINARY_MIDLET(value) {
+        if (::AllBinaryMidlet.jclinitstate[0] != 3) ::jclinit(::AllBinaryMidlet);
         ::jstatic["AllBinaryMidlet.NULL_ALLBINARY_MIDLET"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AllBinaryMidlet, ["NULL_ALLBINARY_MIDLET"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::AllBinaryMidlet.jclinitstate[0] != 3) ::jclinit(::AllBinaryMidlet);
         if ((::AllBinaryMidlet.staticGet_NULL_ALLBINARY_MIDLET() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::AllBinaryMidlet.staticSet_NULL_ALLBINARY_MIDLET(::AllBinaryMidlet().jinit_AllBinaryMidlet_0());
         }
@@ -60,6 +70,7 @@
     
 
     function jinit_AllBinaryMidlet_0() {
+        if (::AllBinaryMidlet.jclinitstate[0] != 3) ::jclinit(::AllBinaryMidlet);
         ::MIDlet.jinit_MIDlet_0.call(this);
         this.initFields_AllBinaryMidlet();
         this.logUtil.putF_3(this.commonStrings.CONSTRUCTOR, this, "AllBinaryMidlet::AllBinaryMidlet");

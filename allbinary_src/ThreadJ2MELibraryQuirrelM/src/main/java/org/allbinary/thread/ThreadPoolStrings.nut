@@ -19,6 +19,7 @@
     static jclassname = "ThreadPoolStrings";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ThreadPoolStrings"];
     ADD_TASK = null;
     START_TASK = null;
     COMPLETE_TASK = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_ThreadPoolStrings_0() {
+        if (::ThreadPoolStrings.jclinitstate[0] != 3) ::jclinit(::ThreadPoolStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ThreadPoolStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("ThreadPoolStrings.instance" in ::jstatic)) {
-            ::jstatic["ThreadPoolStrings.instance"] <- null;
-            ::jstatic["ThreadPoolStrings.instance"] <- ::ThreadPoolStrings().jinit_ThreadPoolStrings_0();
+        if (::ThreadPoolStrings.jclinitstate[0] != 3) {
+            ::jclinit(::ThreadPoolStrings);
+            if (!("ThreadPoolStrings.instance" in ::jstatic)) {
+                ::jstatic["ThreadPoolStrings.instance"] <- null;
+                ::jstatic["ThreadPoolStrings.instance"] <- ::ThreadPoolStrings().jinit_ThreadPoolStrings_0();
+            }
         }
         return ::jstatic["ThreadPoolStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::ThreadPoolStrings.jclinitstate[0] != 3) ::jclinit(::ThreadPoolStrings);
         ::jstatic["ThreadPoolStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ThreadPoolStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "CollidableNeverCollideBehaviorFactory";
     static jpackage = "org.allbinary.game.collision";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CollidableNeverCollideBehaviorFactory"];
     instance = null;
 
     function initFields_CollidableNeverCollideBehaviorFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_CollidableNeverCollideBehaviorFactory_0() {
+        if (::CollidableNeverCollideBehaviorFactory.jclinitstate[0] != 3) ::jclinit(::CollidableNeverCollideBehaviorFactory);
         ::CollidableBaseBehaviorFactory.jinit_CollidableBaseBehaviorFactory_0.call(this);
         this.initFields_CollidableNeverCollideBehaviorFactory();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("CollidableNeverCollideBehaviorFactory.instanceC" in ::jstatic)) {
-            ::jstatic["CollidableNeverCollideBehaviorFactory.instanceC"] <- null;
-            ::jstatic["CollidableNeverCollideBehaviorFactory.instanceC"] <- ::CollidableNeverCollideBehaviorFactory().jinit_CollidableNeverCollideBehaviorFactory_0();
+        if (::CollidableNeverCollideBehaviorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CollidableNeverCollideBehaviorFactory);
+            if (!("CollidableNeverCollideBehaviorFactory.instanceC" in ::jstatic)) {
+                ::jstatic["CollidableNeverCollideBehaviorFactory.instanceC"] <- null;
+                ::jstatic["CollidableNeverCollideBehaviorFactory.instanceC"] <- ::CollidableNeverCollideBehaviorFactory().jinit_CollidableNeverCollideBehaviorFactory_0();
+            }
         }
         return ::jstatic["CollidableNeverCollideBehaviorFactory.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::CollidableNeverCollideBehaviorFactory.jclinitstate[0] != 3) ::jclinit(::CollidableNeverCollideBehaviorFactory);
         ::jstatic["CollidableNeverCollideBehaviorFactory.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CollidableNeverCollideBehaviorFactory, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

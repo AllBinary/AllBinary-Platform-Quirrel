@@ -19,20 +19,29 @@
     static jclassname = "TouchButtonFireResource";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TouchButtonFireResource"];
 
     function initFields_TouchButtonFireResource() {
     }
     function staticGet_instance() {
-        if (!("TouchButtonFireResource.instance" in ::jstatic)) {
-            ::jstatic["TouchButtonFireResource.instance"] <- null;
-            ::jstatic["TouchButtonFireResource.instance"] <- ::TouchButtonFireResource().jinit_TouchButtonFireResource_0();
+        if (::TouchButtonFireResource.jclinitstate[0] != 3) {
+            ::jclinit(::TouchButtonFireResource);
+            if (!("TouchButtonFireResource.instance" in ::jstatic)) {
+                ::jstatic["TouchButtonFireResource.instance"] <- null;
+                ::jstatic["TouchButtonFireResource.instance"] <- ::TouchButtonFireResource().jinit_TouchButtonFireResource_0();
+            }
         }
         return ::jstatic["TouchButtonFireResource.instance"];
     }
     function staticSet_instance(value) {
+        if (::TouchButtonFireResource.jclinitstate[0] != 3) ::jclinit(::TouchButtonFireResource);
         ::jstatic["TouchButtonFireResource.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TouchButtonFireResource, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_TouchButtonFireResource_0() {
+        if (::TouchButtonFireResource.jclinitstate[0] != 3) ::jclinit(::TouchButtonFireResource);
         ::TouchButtonResource.jinit_TouchButtonResource_2.call(this, "/touch_button_fire_64_by_64.png", "/touch_button_fire_hint_64_by_64.png");
         this.initFields_TouchButtonFireResource();
         return this;

@@ -20,26 +20,36 @@
     static jclassname = "TsUtil";
     static jpackage = "org.allbinary";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TsUtil"];
 
     function initFields_TsUtil() {
     }
 
     function jinit_TsUtil_0() {
+        if (::TsUtil.jclinitstate[0] != 3) ::jclinit(::TsUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TsUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("TsUtil.instance" in ::jstatic)) {
-            ::jstatic["TsUtil.instance"] <- null;
-            ::jstatic["TsUtil.instance"] <- ::TsUtil().jinit_TsUtil_0();
+        if (::TsUtil.jclinitstate[0] != 3) {
+            ::jclinit(::TsUtil);
+            if (!("TsUtil.instance" in ::jstatic)) {
+                ::jstatic["TsUtil.instance"] <- null;
+                ::jstatic["TsUtil.instance"] <- ::TsUtil().jinit_TsUtil_0();
+            }
         }
         return ::jstatic["TsUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::TsUtil.jclinitstate[0] != 3) ::jclinit(::TsUtil);
         ::jstatic["TsUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TsUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

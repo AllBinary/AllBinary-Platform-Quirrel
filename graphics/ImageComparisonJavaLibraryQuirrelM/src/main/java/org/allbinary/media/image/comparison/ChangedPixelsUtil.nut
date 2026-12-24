@@ -19,67 +19,69 @@
     static jclassname = "ChangedPixelsUtil";
     static jpackage = "org.allbinary.media.image.comparison";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ChangedPixelsUtil"];
 
     function initFields_ChangedPixelsUtil() {
     }
     function staticGet_START_X() {
-        if (!("ChangedPixelsUtil.START_X" in ::jstatic)) {
-            ::jstatic["ChangedPixelsUtil.START_X"] <- 0;
-            ::jstatic["ChangedPixelsUtil.START_X"] <- 0;
-        }
+        if (!("ChangedPixelsUtil.START_X" in ::jstatic)) ::jstatic["ChangedPixelsUtil.START_X"] <- 0;
         return ::jstatic["ChangedPixelsUtil.START_X"];
     }
     function staticSet_START_X(value) {
+        if (::ChangedPixelsUtil.jclinitstate[0] != 3) ::jclinit(::ChangedPixelsUtil);
         ::jstatic["ChangedPixelsUtil.START_X"] <- value;
         return value;
     };
     function staticGet_START_Y() {
-        if (!("ChangedPixelsUtil.START_Y" in ::jstatic)) {
-            ::jstatic["ChangedPixelsUtil.START_Y"] <- 0;
-            ::jstatic["ChangedPixelsUtil.START_Y"] <- 0;
-        }
+        if (!("ChangedPixelsUtil.START_Y" in ::jstatic)) ::jstatic["ChangedPixelsUtil.START_Y"] <- 0;
         return ::jstatic["ChangedPixelsUtil.START_Y"];
     }
     function staticSet_START_Y(value) {
+        if (::ChangedPixelsUtil.jclinitstate[0] != 3) ::jclinit(::ChangedPixelsUtil);
         ::jstatic["ChangedPixelsUtil.START_Y"] <- value;
         return value;
     };
     function staticGet_OFFSET() {
-        if (!("ChangedPixelsUtil.OFFSET" in ::jstatic)) {
-            ::jstatic["ChangedPixelsUtil.OFFSET"] <- 0;
-            ::jstatic["ChangedPixelsUtil.OFFSET"] <- 0;
-        }
+        if (!("ChangedPixelsUtil.OFFSET" in ::jstatic)) ::jstatic["ChangedPixelsUtil.OFFSET"] <- 0;
         return ::jstatic["ChangedPixelsUtil.OFFSET"];
     }
     function staticSet_OFFSET(value) {
+        if (::ChangedPixelsUtil.jclinitstate[0] != 3) ::jclinit(::ChangedPixelsUtil);
         ::jstatic["ChangedPixelsUtil.OFFSET"] <- value;
         return value;
     };
     function staticGet_SCAN_SIZE() {
-        if (!("ChangedPixelsUtil.SCAN_SIZE" in ::jstatic)) {
-            ::jstatic["ChangedPixelsUtil.SCAN_SIZE"] <- 0;
-            ::jstatic["ChangedPixelsUtil.SCAN_SIZE"] <- 0;
-        }
+        if (!("ChangedPixelsUtil.SCAN_SIZE" in ::jstatic)) ::jstatic["ChangedPixelsUtil.SCAN_SIZE"] <- 0;
         return ::jstatic["ChangedPixelsUtil.SCAN_SIZE"];
     }
     function staticSet_SCAN_SIZE(value) {
+        if (::ChangedPixelsUtil.jclinitstate[0] != 3) ::jclinit(::ChangedPixelsUtil);
         ::jstatic["ChangedPixelsUtil.SCAN_SIZE"] <- value;
         return value;
     };
     function staticGet_CLEAR_INT_ARRAY() {
-        if (!("ChangedPixelsUtil.CLEAR_INT_ARRAY" in ::jstatic)) {
-            ::jstatic["ChangedPixelsUtil.CLEAR_INT_ARRAY"] <- null;
-            ::jstatic["ChangedPixelsUtil.CLEAR_INT_ARRAY"] <- ::jnewarray(::jint(1800 * 1600), 0);
+        if (::ChangedPixelsUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ChangedPixelsUtil);
+            if (!("ChangedPixelsUtil.CLEAR_INT_ARRAY" in ::jstatic)) {
+                ::jstatic["ChangedPixelsUtil.CLEAR_INT_ARRAY"] <- null;
+                ::jstatic["ChangedPixelsUtil.CLEAR_INT_ARRAY"] <- ::jnewarray(::jint(1800 * 1600), 0);
+            }
         }
         return ::jstatic["ChangedPixelsUtil.CLEAR_INT_ARRAY"];
     }
     function staticSet_CLEAR_INT_ARRAY(value) {
+        if (::ChangedPixelsUtil.jclinitstate[0] != 3) ::jclinit(::ChangedPixelsUtil);
         ::jstatic["ChangedPixelsUtil.CLEAR_INT_ARRAY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ChangedPixelsUtil, ["START_X", "START_Y", "OFFSET", "SCAN_SIZE", "CLEAR_INT_ARRAY"]);
+    }
     
 
     function jinit_ChangedPixelsUtil_0() {
+        if (::ChangedPixelsUtil.jclinitstate[0] != 3) ::jclinit(::ChangedPixelsUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ChangedPixelsUtil();
         return this;
@@ -87,6 +89,7 @@
     
 
     function generateBufferedImageChacheables_1(imageComparisonInfo) {
+        if (::ChangedPixelsUtil.jclinitstate[0] != 3) ::jclinit(::ChangedPixelsUtil);
         local bufferedImageCacheables = null;
         local originalBufferedImage = imageComparisonInfo.getBufferedImages_0()[0];
         bufferedImageCacheables = ::jnewarray(2, null);

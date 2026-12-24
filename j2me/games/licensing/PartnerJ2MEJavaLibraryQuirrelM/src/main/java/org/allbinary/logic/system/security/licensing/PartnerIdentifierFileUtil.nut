@@ -19,6 +19,7 @@
     static jclassname = "PartnerIdentifierFileUtil";
     static jpackage = "org.allbinary.logic.system.security.licensing";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PartnerIdentifierFileUtil"];
     logUtil = null;
     FILE_NAME = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_PartnerIdentifierFileUtil_0() {
+        if (::PartnerIdentifierFileUtil.jclinitstate[0] != 3) ::jclinit(::PartnerIdentifierFileUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PartnerIdentifierFileUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("PartnerIdentifierFileUtil.instance" in ::jstatic)) {
-            ::jstatic["PartnerIdentifierFileUtil.instance"] <- null;
-            ::jstatic["PartnerIdentifierFileUtil.instance"] <- ::PartnerIdentifierFileUtil().jinit_PartnerIdentifierFileUtil_0();
+        if (::PartnerIdentifierFileUtil.jclinitstate[0] != 3) {
+            ::jclinit(::PartnerIdentifierFileUtil);
+            if (!("PartnerIdentifierFileUtil.instance" in ::jstatic)) {
+                ::jstatic["PartnerIdentifierFileUtil.instance"] <- null;
+                ::jstatic["PartnerIdentifierFileUtil.instance"] <- ::PartnerIdentifierFileUtil().jinit_PartnerIdentifierFileUtil_0();
+            }
         }
         return ::jstatic["PartnerIdentifierFileUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::PartnerIdentifierFileUtil.jclinitstate[0] != 3) ::jclinit(::PartnerIdentifierFileUtil);
         ::jstatic["PartnerIdentifierFileUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PartnerIdentifierFileUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

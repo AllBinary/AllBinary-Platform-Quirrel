@@ -19,20 +19,29 @@
     static jclassname = "CustomMapGeneratorBaseFactory";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CustomMapGeneratorBaseFactory"];
 
     function initFields_CustomMapGeneratorBaseFactory() {
     }
     function staticGet_instance() {
-        if (!("CustomMapGeneratorBaseFactory.instance" in ::jstatic)) {
-            ::jstatic["CustomMapGeneratorBaseFactory.instance"] <- null;
-            ::jstatic["CustomMapGeneratorBaseFactory.instance"] <- ::CustomMapGeneratorBaseFactory().jinit_CustomMapGeneratorBaseFactory_0();
+        if (::CustomMapGeneratorBaseFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CustomMapGeneratorBaseFactory);
+            if (!("CustomMapGeneratorBaseFactory.instance" in ::jstatic)) {
+                ::jstatic["CustomMapGeneratorBaseFactory.instance"] <- null;
+                ::jstatic["CustomMapGeneratorBaseFactory.instance"] <- ::CustomMapGeneratorBaseFactory().jinit_CustomMapGeneratorBaseFactory_0();
+            }
         }
         return ::jstatic["CustomMapGeneratorBaseFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::CustomMapGeneratorBaseFactory.jclinitstate[0] != 3) ::jclinit(::CustomMapGeneratorBaseFactory);
         ::jstatic["CustomMapGeneratorBaseFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CustomMapGeneratorBaseFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_CustomMapGeneratorBaseFactory_0() {
+        if (::CustomMapGeneratorBaseFactory.jclinitstate[0] != 3) ::jclinit(::CustomMapGeneratorBaseFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CustomMapGeneratorBaseFactory();
         return this;

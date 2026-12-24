@@ -5,6 +5,7 @@
     static jclassname = "ArrayUtil";
     static jpackage = "org.allbinary.util";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ArrayUtil"];
     mathUtil = null;
 
     function initFields_ArrayUtil() {
@@ -12,21 +13,30 @@
     }
 
     function jinit_ArrayUtil_0() {
+        if (::ArrayUtil.jclinitstate[0] != 3) ::jclinit(::ArrayUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ArrayUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ArrayUtil.instance" in ::jstatic)) {
-            ::jstatic["ArrayUtil.instance"] <- null;
-            ::jstatic["ArrayUtil.instance"] <- ::ArrayUtil().jinit_ArrayUtil_0();
+        if (::ArrayUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ArrayUtil);
+            if (!("ArrayUtil.instance" in ::jstatic)) {
+                ::jstatic["ArrayUtil.instance"] <- null;
+                ::jstatic["ArrayUtil.instance"] <- ::ArrayUtil().jinit_ArrayUtil_0();
+            }
         }
         return ::jstatic["ArrayUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ArrayUtil.jclinitstate[0] != 3) ::jclinit(::ArrayUtil);
         ::jstatic["ArrayUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ArrayUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -139,7 +149,7 @@
         for (local index = 0; (index < endIndex); index++) {
             stringBuffer.append_1(commonSeps.BRACE_OPEN);
             for (local index2 = 0; (index2 < endIndex2); index2++) {
-                stringBuffer.appendint_1(::jint(twoDimensionalIntArray[index][index2]));
+                stringBuffer.appendint_1(twoDimensionalIntArray[index][index2]);
                 stringBuffer.append_1(commonSeps.COMMA_SEP);
             }
             stringBuffer.append_1(commonSeps.BRACE_CLOSE);

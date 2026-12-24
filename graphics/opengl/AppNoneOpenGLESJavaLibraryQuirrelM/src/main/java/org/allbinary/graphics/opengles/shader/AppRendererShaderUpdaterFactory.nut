@@ -19,6 +19,7 @@
     static jclassname = "AppRendererShaderUpdaterFactory";
     static jpackage = "org.allbinary.graphics.opengles.shader";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AppRendererShaderUpdaterFactory"];
     NULL_SHADER_COMPOSITE_ARRAY = null;
     shaderCompositeArray = null;
     shaderOpenGLProcessorArray = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_AppRendererShaderUpdaterFactory_0() {
+        if (::AppRendererShaderUpdaterFactory.jclinitstate[0] != 3) ::jclinit(::AppRendererShaderUpdaterFactory);
         ::ShaderUpdater.jinit_ShaderUpdater_0.call(this);
         this.initFields_AppRendererShaderUpdaterFactory();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("AppRendererShaderUpdaterFactory.instanceC" in ::jstatic)) {
-            ::jstatic["AppRendererShaderUpdaterFactory.instanceC"] <- null;
-            ::jstatic["AppRendererShaderUpdaterFactory.instanceC"] <- ::AppRendererShaderUpdaterFactory().jinit_AppRendererShaderUpdaterFactory_0();
+        if (::AppRendererShaderUpdaterFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AppRendererShaderUpdaterFactory);
+            if (!("AppRendererShaderUpdaterFactory.instanceC" in ::jstatic)) {
+                ::jstatic["AppRendererShaderUpdaterFactory.instanceC"] <- null;
+                ::jstatic["AppRendererShaderUpdaterFactory.instanceC"] <- ::AppRendererShaderUpdaterFactory().jinit_AppRendererShaderUpdaterFactory_0();
+            }
         }
         return ::jstatic["AppRendererShaderUpdaterFactory.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::AppRendererShaderUpdaterFactory.jclinitstate[0] != 3) ::jclinit(::AppRendererShaderUpdaterFactory);
         ::jstatic["AppRendererShaderUpdaterFactory.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AppRendererShaderUpdaterFactory, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

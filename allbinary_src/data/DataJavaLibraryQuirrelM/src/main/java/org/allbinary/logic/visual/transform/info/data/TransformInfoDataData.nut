@@ -19,6 +19,7 @@
     static jclassname = "TransformInfoDataData";
     static jpackage = "org.allbinary.logic.visual.transform.info.data";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TransformInfoDataData"];
     UNCRYPTED_EXTENSION = null;
     ENCRYPTED_EXTENSION = null;
 
@@ -27,16 +28,24 @@
         this.ENCRYPTED_EXTENSION = ::CommonDataFileStrings.getInstance_0().ENCRYPTED_EXTENSION;
     }
     function staticGet_instance() {
-        if (!("TransformInfoDataData.instance" in ::jstatic)) {
-            ::jstatic["TransformInfoDataData.instance"] <- null;
-            ::jstatic["TransformInfoDataData.instance"] <- ::TransformInfoDataData().jinit_TransformInfoDataData_0();
+        if (::TransformInfoDataData.jclinitstate[0] != 3) {
+            ::jclinit(::TransformInfoDataData);
+            if (!("TransformInfoDataData.instance" in ::jstatic)) {
+                ::jstatic["TransformInfoDataData.instance"] <- null;
+                ::jstatic["TransformInfoDataData.instance"] <- ::TransformInfoDataData().jinit_TransformInfoDataData_0();
+            }
         }
         return ::jstatic["TransformInfoDataData.instance"];
     }
     function staticSet_instance(value) {
+        if (::TransformInfoDataData.jclinitstate[0] != 3) ::jclinit(::TransformInfoDataData);
         ::jstatic["TransformInfoDataData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TransformInfoDataData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_TransformInfoDataData_0() {
+        if (::TransformInfoDataData.jclinitstate[0] != 3) ::jclinit(::TransformInfoDataData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformInfoDataData();
         return this;

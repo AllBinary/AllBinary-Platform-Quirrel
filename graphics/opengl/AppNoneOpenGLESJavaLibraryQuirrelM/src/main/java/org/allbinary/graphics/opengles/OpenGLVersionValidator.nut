@@ -19,6 +19,7 @@
     static jclassname = "OpenGLVersionValidator";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLVersionValidator"];
     EGL_CONTEXT_CLIENT_VERSION_VALUE = 0;
 
     function initFields_OpenGLVersionValidator() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_OpenGLVersionValidator_0() {
+        if (::OpenGLVersionValidator.jclinitstate[0] != 3) ::jclinit(::OpenGLVersionValidator);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OpenGLVersionValidator();
         return this;
     }
     function staticGet_instance() {
-        if (!("OpenGLVersionValidator.instance" in ::jstatic)) {
-            ::jstatic["OpenGLVersionValidator.instance"] <- null;
-            ::jstatic["OpenGLVersionValidator.instance"] <- ::OpenGLVersionValidator().jinit_OpenGLVersionValidator_0();
+        if (::OpenGLVersionValidator.jclinitstate[0] != 3) {
+            ::jclinit(::OpenGLVersionValidator);
+            if (!("OpenGLVersionValidator.instance" in ::jstatic)) {
+                ::jstatic["OpenGLVersionValidator.instance"] <- null;
+                ::jstatic["OpenGLVersionValidator.instance"] <- ::OpenGLVersionValidator().jinit_OpenGLVersionValidator_0();
+            }
         }
         return ::jstatic["OpenGLVersionValidator.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLVersionValidator.jclinitstate[0] != 3) ::jclinit(::OpenGLVersionValidator);
         ::jstatic["OpenGLVersionValidator.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OpenGLVersionValidator, ["instance"]);
+    }
     
 
     function getInstance_0() {

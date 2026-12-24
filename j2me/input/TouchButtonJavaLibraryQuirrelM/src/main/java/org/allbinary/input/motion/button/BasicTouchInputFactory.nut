@@ -19,6 +19,7 @@
     static jclassname = "BasicTouchInputFactory";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicTouchInputFactory"];
     logUtil = null;
     SPECIAL_BUTTON_SEVEN_TESTING_ONLY = null;
     SPECIAL_BUTTON_EIGHT_TESTING_ONLY = null;
@@ -55,19 +56,28 @@
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("BasicTouchInputFactory.instance" in ::jstatic)) {
-            ::jstatic["BasicTouchInputFactory.instance"] <- null;
-            ::jstatic["BasicTouchInputFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::BasicTouchInputFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BasicTouchInputFactory);
+            if (!("BasicTouchInputFactory.instance" in ::jstatic)) {
+                ::jstatic["BasicTouchInputFactory.instance"] <- null;
+                ::jstatic["BasicTouchInputFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["BasicTouchInputFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicTouchInputFactory.jclinitstate[0] != 3) ::jclinit(::BasicTouchInputFactory);
         ::jstatic["BasicTouchInputFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicTouchInputFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::BasicTouchInputFactory.jclinitstate[0] != 3) ::jclinit(::BasicTouchInputFactory);
         if ((::BasicTouchInputFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::BasicTouchInputFactory.staticSet_instance(::BasicTouchInputFactory().jinit_BasicTouchInputFactory_0());
         }
@@ -76,6 +86,7 @@
     
 
     function jinit_BasicTouchInputFactory_0() {
+        if (::BasicTouchInputFactory.jclinitstate[0] != 3) ::jclinit(::BasicTouchInputFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicTouchInputFactory();
         local MAX = ::InputFactory.getInstance_0().MAX;

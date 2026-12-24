@@ -19,23 +19,33 @@
     static jclassname = "LogConfigTypes";
     static jpackage = "org.allbinary.logic.communication.log.config.type";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LogConfigTypes"];
 
     function initFields_LogConfigTypes() {
     }
     function staticGet_LOGGING() {
-        if (!("LogConfigTypes.LOGGING" in ::jstatic)) {
-            ::jstatic["LogConfigTypes.LOGGING"] <- null;
-            ::jstatic["LogConfigTypes.LOGGING"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+        if (::LogConfigTypes.jclinitstate[0] != 3) {
+            ::jclinit(::LogConfigTypes);
+            if (!("LogConfigTypes.LOGGING" in ::jstatic)) {
+                ::jstatic["LogConfigTypes.LOGGING"] <- null;
+                ::jstatic["LogConfigTypes.LOGGING"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+            }
         }
         return ::jstatic["LogConfigTypes.LOGGING"];
     }
     function staticSet_LOGGING(value) {
+        if (::LogConfigTypes.jclinitstate[0] != 3) ::jclinit(::LogConfigTypes);
         ::jstatic["LogConfigTypes.LOGGING"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LogConfigTypes, ["LOGGING"]);
+    }
     
 
     function jinit_LogConfigTypes_0() {
+        if (::LogConfigTypes.jclinitstate[0] != 3) ::jclinit(::LogConfigTypes);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LogConfigTypes();
         return this;

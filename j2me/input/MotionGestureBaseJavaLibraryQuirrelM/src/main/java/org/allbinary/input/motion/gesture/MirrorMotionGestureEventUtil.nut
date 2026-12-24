@@ -19,25 +19,35 @@
     static jclassname = "MirrorMotionGestureEventUtil";
     static jpackage = "org.allbinary.input.motion.gesture";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MirrorMotionGestureEventUtil"];
     motionEventCircularPool = null;
 
     function initFields_MirrorMotionGestureEventUtil() {
         ;
     }
     function staticGet_instance() {
-        if (!("MirrorMotionGestureEventUtil.instance" in ::jstatic)) {
-            ::jstatic["MirrorMotionGestureEventUtil.instance"] <- null;
-            ::jstatic["MirrorMotionGestureEventUtil.instance"] <- ::MirrorMotionGestureEventUtil().jinit_MirrorMotionGestureEventUtil_0();
+        if (::MirrorMotionGestureEventUtil.jclinitstate[0] != 3) {
+            ::jclinit(::MirrorMotionGestureEventUtil);
+            if (!("MirrorMotionGestureEventUtil.instance" in ::jstatic)) {
+                ::jstatic["MirrorMotionGestureEventUtil.instance"] <- null;
+                ::jstatic["MirrorMotionGestureEventUtil.instance"] <- ::MirrorMotionGestureEventUtil().jinit_MirrorMotionGestureEventUtil_0();
+            }
         }
         return ::jstatic["MirrorMotionGestureEventUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::MirrorMotionGestureEventUtil.jclinitstate[0] != 3) ::jclinit(::MirrorMotionGestureEventUtil);
         ::jstatic["MirrorMotionGestureEventUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MirrorMotionGestureEventUtil, ["instance"]);
+    }
     
 
     function jinit_MirrorMotionGestureEventUtil_0() {
+        if (::MirrorMotionGestureEventUtil.jclinitstate[0] != 3) ::jclinit(::MirrorMotionGestureEventUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MirrorMotionGestureEventUtil();
         this.motionEventCircularPool = ::MotionEventCircularPool.createPool_1(::Integer.staticGet_MAX_VALUE());

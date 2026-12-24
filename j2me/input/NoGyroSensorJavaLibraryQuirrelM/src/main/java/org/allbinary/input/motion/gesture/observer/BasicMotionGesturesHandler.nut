@@ -19,20 +19,29 @@
     static jclassname = "BasicMotionGesturesHandler";
     static jpackage = "org.allbinary.input.motion.gesture.observer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicMotionGesturesHandler"];
 
     function initFields_BasicMotionGesturesHandler() {
     }
     function staticGet_SINGLETON() {
-        if (!("BasicMotionGesturesHandler.SINGLETON" in ::jstatic)) {
-            ::jstatic["BasicMotionGesturesHandler.SINGLETON"] <- null;
-            ::jstatic["BasicMotionGesturesHandler.SINGLETON"] <- ::BasicMotionGesturesHandler().jinit_BasicMotionGesturesHandler_0();
+        if (::BasicMotionGesturesHandler.jclinitstate[0] != 3) {
+            ::jclinit(::BasicMotionGesturesHandler);
+            if (!("BasicMotionGesturesHandler.SINGLETON" in ::jstatic)) {
+                ::jstatic["BasicMotionGesturesHandler.SINGLETON"] <- null;
+                ::jstatic["BasicMotionGesturesHandler.SINGLETON"] <- ::BasicMotionGesturesHandler().jinit_BasicMotionGesturesHandler_0();
+            }
         }
         return ::jstatic["BasicMotionGesturesHandler.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::BasicMotionGesturesHandler.jclinitstate[0] != 3) ::jclinit(::BasicMotionGesturesHandler);
         ::jstatic["BasicMotionGesturesHandler.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicMotionGesturesHandler, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_BasicMotionGesturesHandler_0() {
+        if (::BasicMotionGesturesHandler.jclinitstate[0] != 3) ::jclinit(::BasicMotionGesturesHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_BasicMotionGesturesHandler();
         return this;

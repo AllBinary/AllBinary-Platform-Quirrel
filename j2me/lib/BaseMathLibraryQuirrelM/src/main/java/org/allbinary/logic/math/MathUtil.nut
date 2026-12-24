@@ -5,6 +5,7 @@
     static jclassname = "MathUtil";
     static jpackage = "org.allbinary.logic.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MathUtil"];
     ACCURACY = 0;
 
     function initFields_MathUtil() {
@@ -12,21 +13,30 @@
     }
 
     function jinit_MathUtil_0() {
+        if (::MathUtil.jclinitstate[0] != 3) ::jclinit(::MathUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MathUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("MathUtil.instance" in ::jstatic)) {
-            ::jstatic["MathUtil.instance"] <- null;
-            ::jstatic["MathUtil.instance"] <- ::MathUtil().jinit_MathUtil_0();
+        if (::MathUtil.jclinitstate[0] != 3) {
+            ::jclinit(::MathUtil);
+            if (!("MathUtil.instance" in ::jstatic)) {
+                ::jstatic["MathUtil.instance"] <- null;
+                ::jstatic["MathUtil.instance"] <- ::MathUtil().jinit_MathUtil_0();
+            }
         }
         return ::jstatic["MathUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::MathUtil.jclinitstate[0] != 3) ::jclinit(::MathUtil);
         ::jstatic["MathUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MathUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

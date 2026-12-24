@@ -19,6 +19,7 @@
     static jclassname = "ImageModifierUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageModifierUtil"];
     logUtil = null;
     imageCopyUtil = null;
     features = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_ImageModifierUtil_0() {
+        if (::ImageModifierUtil.jclinitstate[0] != 3) ::jclinit(::ImageModifierUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageModifierUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ImageModifierUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageModifierUtil.instance"] <- null;
-            ::jstatic["ImageModifierUtil.instance"] <- ::ImageModifierUtil().jinit_ImageModifierUtil_0();
+        if (::ImageModifierUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImageModifierUtil);
+            if (!("ImageModifierUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageModifierUtil.instance"] <- null;
+                ::jstatic["ImageModifierUtil.instance"] <- ::ImageModifierUtil().jinit_ImageModifierUtil_0();
+            }
         }
         return ::jstatic["ImageModifierUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageModifierUtil.jclinitstate[0] != 3) ::jclinit(::ImageModifierUtil);
         ::jstatic["ImageModifierUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageModifierUtil, ["instance"]);
+    }
     
 
     function getInstanceOrCreate_0() {
@@ -79,9 +89,9 @@
             for (local index = 0; (index < width); index++) {
                 for (local index2 = 0; (index2 < height); index2++) {
                     index3 = ::jint((::jint(index2 * imageData.bytesPerLine)) + (::jint(index * 4)));
-                    rx = (((imageData.data[index3] & 0xFF)) << 16);
-                    gx = (((imageData.data[::jint(index3 + 1)] & 0xFF)) << 8);
-                    bx = ((imageData.data[::jint(index3 + 2)] & 0xFF));
+                    rx = ::jint(((::jint(imageData.data[index3]) & 0xFF)) << (16 & 31));
+                    gx = ::jint(((::jint(imageData.data[::jint(index3 + 1)]) & 0xFF)) << (8 & 31));
+                    bx = ((::jint(imageData.data[::jint(index3 + 2)]) & 0xFF));
                     if ((((rx != 0) || (gx != 0)) || (bx != 0))) {
                         imageData.data[index3] = ::jbyte(r);
                         imageData.data[::jint(index3 + 1)] = ::jbyte(g);
@@ -123,9 +133,9 @@
         if ((imageData.depth == 24)) {
             local size = imageData.data.len();
             for (local index = 0; (index < size); index += (index <= 2147483643 ? 4 : 4 - 4294967296)) {
-                rx = (((imageData.data[index] & 0xFF)) << 16);
-                gx = (((imageData.data[::jint(index + 1)] & 0xFF)) << 8);
-                bx = ((imageData.data[::jint(index + 2)] & 0xFF));
+                rx = ::jint(((::jint(imageData.data[index]) & 0xFF)) << (16 & 31));
+                gx = ::jint(((::jint(imageData.data[::jint(index + 1)]) & 0xFF)) << (8 & 31));
+                bx = ((::jint(imageData.data[::jint(index + 2)]) & 0xFF));
                 rx = ::jd2i(::jtofloat(rx * r));
                 gx = ::jd2i(::jtofloat(gx * g));
                 bx = ::jd2i(::jtofloat(bx * b));

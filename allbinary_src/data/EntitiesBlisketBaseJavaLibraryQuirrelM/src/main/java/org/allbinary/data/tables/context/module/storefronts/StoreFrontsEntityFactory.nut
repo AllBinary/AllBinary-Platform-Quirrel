@@ -19,22 +19,31 @@
     static jclassname = "StoreFrontsEntityFactory";
     static jpackage = "org.allbinary.data.tables.context.module.storefronts";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StoreFrontsEntityFactory"];
     logUtil = null;
 
     function initFields_StoreFrontsEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("StoreFrontsEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["StoreFrontsEntityFactory.instance"] <- null;
-            ::jstatic["StoreFrontsEntityFactory.instance"] <- ::StoreFrontsEntityFactory().jinit_StoreFrontsEntityFactory_0();
+        if (::StoreFrontsEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::StoreFrontsEntityFactory);
+            if (!("StoreFrontsEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["StoreFrontsEntityFactory.instance"] <- null;
+                ::jstatic["StoreFrontsEntityFactory.instance"] <- ::StoreFrontsEntityFactory().jinit_StoreFrontsEntityFactory_0();
+            }
         }
         return ::jstatic["StoreFrontsEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::StoreFrontsEntityFactory.jclinitstate[0] != 3) ::jclinit(::StoreFrontsEntityFactory);
         ::jstatic["StoreFrontsEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StoreFrontsEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_StoreFrontsEntityFactory_0() {
+        if (::StoreFrontsEntityFactory.jclinitstate[0] != 3) ::jclinit(::StoreFrontsEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StoreFrontsEntityFactory();
         return this;

@@ -19,26 +19,36 @@
     static jclassname = "SimpleShaderInitializer";
     static jpackage = "org.allbinary.graphics.opengles.shader";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SimpleShaderInitializer"];
 
     function initFields_SimpleShaderInitializer() {
     }
 
     function jinit_SimpleShaderInitializer_0() {
+        if (::SimpleShaderInitializer.jclinitstate[0] != 3) ::jclinit(::SimpleShaderInitializer);
         ::ShaderInitializer.jinit_ShaderInitializer_0.call(this);
         this.initFields_SimpleShaderInitializer();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("SimpleShaderInitializer.instanceC" in ::jstatic)) {
-            ::jstatic["SimpleShaderInitializer.instanceC"] <- null;
-            ::jstatic["SimpleShaderInitializer.instanceC"] <- ::SimpleShaderInitializer().jinit_SimpleShaderInitializer_0();
+        if (::SimpleShaderInitializer.jclinitstate[0] != 3) {
+            ::jclinit(::SimpleShaderInitializer);
+            if (!("SimpleShaderInitializer.instanceC" in ::jstatic)) {
+                ::jstatic["SimpleShaderInitializer.instanceC"] <- null;
+                ::jstatic["SimpleShaderInitializer.instanceC"] <- ::SimpleShaderInitializer().jinit_SimpleShaderInitializer_0();
+            }
         }
         return ::jstatic["SimpleShaderInitializer.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::SimpleShaderInitializer.jclinitstate[0] != 3) ::jclinit(::SimpleShaderInitializer);
         ::jstatic["SimpleShaderInitializer.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SimpleShaderInitializer, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

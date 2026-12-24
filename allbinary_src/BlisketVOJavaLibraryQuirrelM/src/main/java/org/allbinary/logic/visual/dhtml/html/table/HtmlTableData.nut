@@ -19,6 +19,7 @@
     static jclassname = "HtmlTableData";
     static jpackage = "org.allbinary.logic.visual.dhtml.html.table";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HtmlTableData"];
     LEFT = null;
     RIGHT = null;
     NONE = null;
@@ -48,21 +49,30 @@
     }
 
     function jinit_HtmlTableData_0() {
+        if (::HtmlTableData.jclinitstate[0] != 3) ::jclinit(::HtmlTableData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HtmlTableData();
         return this;
     }
     function staticGet_instance() {
-        if (!("HtmlTableData.instance" in ::jstatic)) {
-            ::jstatic["HtmlTableData.instance"] <- null;
-            ::jstatic["HtmlTableData.instance"] <- ::HtmlTableData().jinit_HtmlTableData_0();
+        if (::HtmlTableData.jclinitstate[0] != 3) {
+            ::jclinit(::HtmlTableData);
+            if (!("HtmlTableData.instance" in ::jstatic)) {
+                ::jstatic["HtmlTableData.instance"] <- null;
+                ::jstatic["HtmlTableData.instance"] <- ::HtmlTableData().jinit_HtmlTableData_0();
+            }
         }
         return ::jstatic["HtmlTableData.instance"];
     }
     function staticSet_instance(value) {
+        if (::HtmlTableData.jclinitstate[0] != 3) ::jclinit(::HtmlTableData);
         ::jstatic["HtmlTableData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HtmlTableData, ["instance"]);
+    }
     
 
     function getInstance_0() {

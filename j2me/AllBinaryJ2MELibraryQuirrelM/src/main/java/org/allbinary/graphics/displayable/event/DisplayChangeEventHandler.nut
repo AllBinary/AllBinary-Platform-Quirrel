@@ -19,20 +19,29 @@
     static jclassname = "DisplayChangeEventHandler";
     static jpackage = "org.allbinary.graphics.displayable.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DisplayChangeEventHandler"];
 
     function initFields_DisplayChangeEventHandler() {
     }
     function staticGet_SINGLETON() {
-        if (!("DisplayChangeEventHandler.SINGLETON" in ::jstatic)) {
-            ::jstatic["DisplayChangeEventHandler.SINGLETON"] <- null;
-            ::jstatic["DisplayChangeEventHandler.SINGLETON"] <- ::DisplayChangeEventHandler().jinit_DisplayChangeEventHandler_0();
+        if (::DisplayChangeEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::DisplayChangeEventHandler);
+            if (!("DisplayChangeEventHandler.SINGLETON" in ::jstatic)) {
+                ::jstatic["DisplayChangeEventHandler.SINGLETON"] <- null;
+                ::jstatic["DisplayChangeEventHandler.SINGLETON"] <- ::DisplayChangeEventHandler().jinit_DisplayChangeEventHandler_0();
+            }
         }
         return ::jstatic["DisplayChangeEventHandler.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::DisplayChangeEventHandler.jclinitstate[0] != 3) ::jclinit(::DisplayChangeEventHandler);
         ::jstatic["DisplayChangeEventHandler.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DisplayChangeEventHandler, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_DisplayChangeEventHandler_0() {
+        if (::DisplayChangeEventHandler.jclinitstate[0] != 3) ::jclinit(::DisplayChangeEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_DisplayChangeEventHandler();
         return this;

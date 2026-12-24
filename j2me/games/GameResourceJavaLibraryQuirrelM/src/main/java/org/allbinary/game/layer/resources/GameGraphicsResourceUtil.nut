@@ -19,6 +19,7 @@
     static jclassname = "GameGraphicsResourceUtil";
     static jpackage = "org.allbinary.game.layer.resources";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameGraphicsResourceUtil"];
     logUtil = null;
     SPRITE = null;
     QUARTER = null;
@@ -31,19 +32,28 @@
         this.name = ::StringUtil.getInstance_0().EMPTY_STRING;
     }
     function staticGet_instance() {
-        if (!("GameGraphicsResourceUtil.instance" in ::jstatic)) {
-            ::jstatic["GameGraphicsResourceUtil.instance"] <- null;
-            ::jstatic["GameGraphicsResourceUtil.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::GameGraphicsResourceUtil.jclinitstate[0] != 3) {
+            ::jclinit(::GameGraphicsResourceUtil);
+            if (!("GameGraphicsResourceUtil.instance" in ::jstatic)) {
+                ::jstatic["GameGraphicsResourceUtil.instance"] <- null;
+                ::jstatic["GameGraphicsResourceUtil.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["GameGraphicsResourceUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameGraphicsResourceUtil.jclinitstate[0] != 3) ::jclinit(::GameGraphicsResourceUtil);
         ::jstatic["GameGraphicsResourceUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameGraphicsResourceUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::GameGraphicsResourceUtil.jclinitstate[0] != 3) ::jclinit(::GameGraphicsResourceUtil);
         if ((::GameGraphicsResourceUtil.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::GameGraphicsResourceUtil.staticSet_instance(::GameGraphicsResourceUtil().jinit_GameGraphicsResourceUtil_0());
         }
@@ -52,6 +62,7 @@
     
 
     function jinit_GameGraphicsResourceUtil_0() {
+        if (::GameGraphicsResourceUtil.jclinitstate[0] != 3) ::jclinit(::GameGraphicsResourceUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameGraphicsResourceUtil();
         try {

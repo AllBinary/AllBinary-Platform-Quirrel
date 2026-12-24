@@ -20,6 +20,7 @@
     static jclassname = "BasicGeographicMapUtil";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicGeographicMapUtil"];
     logUtil = null;
 
     function initFields_BasicGeographicMapUtil() {
@@ -27,21 +28,30 @@
     }
 
     function jinit_BasicGeographicMapUtil_0() {
+        if (::BasicGeographicMapUtil.jclinitstate[0] != 3) ::jclinit(::BasicGeographicMapUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicGeographicMapUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("BasicGeographicMapUtil.instance" in ::jstatic)) {
-            ::jstatic["BasicGeographicMapUtil.instance"] <- null;
-            ::jstatic["BasicGeographicMapUtil.instance"] <- ::BasicGeographicMapUtil().jinit_BasicGeographicMapUtil_0();
+        if (::BasicGeographicMapUtil.jclinitstate[0] != 3) {
+            ::jclinit(::BasicGeographicMapUtil);
+            if (!("BasicGeographicMapUtil.instance" in ::jstatic)) {
+                ::jstatic["BasicGeographicMapUtil.instance"] <- null;
+                ::jstatic["BasicGeographicMapUtil.instance"] <- ::BasicGeographicMapUtil().jinit_BasicGeographicMapUtil_0();
+            }
         }
         return ::jstatic["BasicGeographicMapUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicGeographicMapUtil.jclinitstate[0] != 3) ::jclinit(::BasicGeographicMapUtil);
         ::jstatic["BasicGeographicMapUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicGeographicMapUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

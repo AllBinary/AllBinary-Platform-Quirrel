@@ -19,26 +19,36 @@
     static jclassname = "Waypoint2LogHelper";
     static jpackage = "org.allbinary.game.layer.waypoint";
     static jinterfaces = " ";
+    static jclinitstate = [0, "Waypoint2LogHelper"];
 
     function initFields_Waypoint2LogHelper() {
     }
 
     function jinit_Waypoint2LogHelper_0() {
+        if (::Waypoint2LogHelper.jclinitstate[0] != 3) ::jclinit(::Waypoint2LogHelper);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Waypoint2LogHelper();
         return this;
     }
     function staticGet_instance() {
-        if (!("Waypoint2LogHelper.instance" in ::jstatic)) {
-            ::jstatic["Waypoint2LogHelper.instance"] <- null;
-            ::jstatic["Waypoint2LogHelper.instance"] <- ::Waypoint2LogHelper().jinit_Waypoint2LogHelper_0();
+        if (::Waypoint2LogHelper.jclinitstate[0] != 3) {
+            ::jclinit(::Waypoint2LogHelper);
+            if (!("Waypoint2LogHelper.instance" in ::jstatic)) {
+                ::jstatic["Waypoint2LogHelper.instance"] <- null;
+                ::jstatic["Waypoint2LogHelper.instance"] <- ::Waypoint2LogHelper().jinit_Waypoint2LogHelper_0();
+            }
         }
         return ::jstatic["Waypoint2LogHelper.instance"];
     }
     function staticSet_instance(value) {
+        if (::Waypoint2LogHelper.jclinitstate[0] != 3) ::jclinit(::Waypoint2LogHelper);
         ::jstatic["Waypoint2LogHelper.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Waypoint2LogHelper, ["instance"]);
+    }
     
 
     function getInstance_0() {

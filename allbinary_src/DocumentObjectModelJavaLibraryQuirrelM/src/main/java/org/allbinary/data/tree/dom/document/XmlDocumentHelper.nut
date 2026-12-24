@@ -19,6 +19,7 @@
     static jclassname = "XmlDocumentHelper";
     static jpackage = "org.allbinary.data.tree.dom.document";
     static jinterfaces = " ";
+    static jclinitstate = [0, "XmlDocumentHelper"];
     logUtil = null;
     INDENT_NUMBER = null;
     indent = 0;
@@ -31,16 +32,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("XmlDocumentHelper.instance" in ::jstatic)) {
-            ::jstatic["XmlDocumentHelper.instance"] <- null;
-            ::jstatic["XmlDocumentHelper.instance"] <- ::XmlDocumentHelper().jinit_XmlDocumentHelper_0();
+        if (::XmlDocumentHelper.jclinitstate[0] != 3) {
+            ::jclinit(::XmlDocumentHelper);
+            if (!("XmlDocumentHelper.instance" in ::jstatic)) {
+                ::jstatic["XmlDocumentHelper.instance"] <- null;
+                ::jstatic["XmlDocumentHelper.instance"] <- ::XmlDocumentHelper().jinit_XmlDocumentHelper_0();
+            }
         }
         return ::jstatic["XmlDocumentHelper.instance"];
     }
     function staticSet_instance(value) {
+        if (::XmlDocumentHelper.jclinitstate[0] != 3) ::jclinit(::XmlDocumentHelper);
         ::jstatic["XmlDocumentHelper.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::XmlDocumentHelper, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_XmlDocumentHelper_0() {
+        if (::XmlDocumentHelper.jclinitstate[0] != 3) ::jclinit(::XmlDocumentHelper);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_XmlDocumentHelper();
         this.init_2(4, true);
@@ -109,6 +119,7 @@
     
 
     function toString_1(document) {
+        if (::XmlDocumentHelper.jclinitstate[0] != 3) ::jclinit(::XmlDocumentHelper);
         try {
             local domSource = ::DOMSource().jinit_DOMSource_1(document);
             local byteArrayOutputStream = ::ByteArrayOutputStream().jinit_ByteArrayOutputStream_0();

@@ -19,26 +19,36 @@
     static jclassname = "LinePathAnimation";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LinePathAnimation"];
 
     function initFields_LinePathAnimation() {
     }
 
     function jinit_LinePathAnimation_0() {
+        if (::LinePathAnimation.jclinitstate[0] != 3) ::jclinit(::LinePathAnimation);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LinePathAnimation();
         return this;
     }
     function staticGet_instance() {
-        if (!("LinePathAnimation.instance" in ::jstatic)) {
-            ::jstatic["LinePathAnimation.instance"] <- null;
-            ::jstatic["LinePathAnimation.instance"] <- ::LinePathAnimation().jinit_LinePathAnimation_0();
+        if (::LinePathAnimation.jclinitstate[0] != 3) {
+            ::jclinit(::LinePathAnimation);
+            if (!("LinePathAnimation.instance" in ::jstatic)) {
+                ::jstatic["LinePathAnimation.instance"] <- null;
+                ::jstatic["LinePathAnimation.instance"] <- ::LinePathAnimation().jinit_LinePathAnimation_0();
+            }
         }
         return ::jstatic["LinePathAnimation.instance"];
     }
     function staticSet_instance(value) {
+        if (::LinePathAnimation.jclinitstate[0] != 3) ::jclinit(::LinePathAnimation);
         ::jstatic["LinePathAnimation.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LinePathAnimation, ["instance"]);
+    }
     
 
     function getInstance_0() {

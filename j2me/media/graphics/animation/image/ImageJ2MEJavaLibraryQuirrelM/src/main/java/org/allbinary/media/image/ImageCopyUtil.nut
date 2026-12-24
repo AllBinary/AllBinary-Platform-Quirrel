@@ -19,6 +19,7 @@
     static jclassname = "ImageCopyUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageCopyUtil"];
     logUtil = null;
     commonStrings = null;
     imageCreationUtil = null;
@@ -37,16 +38,24 @@
         this.NO_COPY = "J2ME does not need to copy images after initial loading";
     }
     function staticGet_instance() {
-        if (!("ImageCopyUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageCopyUtil.instance"] <- null;
-            ::jstatic["ImageCopyUtil.instance"] <- ::ImageCopyUtil().jinit_ImageCopyUtil_0();
+        if (::ImageCopyUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImageCopyUtil);
+            if (!("ImageCopyUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageCopyUtil.instance"] <- null;
+                ::jstatic["ImageCopyUtil.instance"] <- ::ImageCopyUtil().jinit_ImageCopyUtil_0();
+            }
         }
         return ::jstatic["ImageCopyUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageCopyUtil.jclinitstate[0] != 3) ::jclinit(::ImageCopyUtil);
         ::jstatic["ImageCopyUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageCopyUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -55,6 +64,7 @@
     
 
     function jinit_ImageCopyUtil_0() {
+        if (::ImageCopyUtil.jclinitstate[0] != 3) ::jclinit(::ImageCopyUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageCopyUtil();
         return this;

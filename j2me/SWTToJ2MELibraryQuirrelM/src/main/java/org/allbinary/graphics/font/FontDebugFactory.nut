@@ -19,26 +19,36 @@
     static jclassname = "FontDebugFactory";
     static jpackage = "org.allbinary.graphics.font";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FontDebugFactory"];
 
     function initFields_FontDebugFactory() {
     }
 
     function jinit_FontDebugFactory_0() {
+        if (::FontDebugFactory.jclinitstate[0] != 3) ::jclinit(::FontDebugFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FontDebugFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("FontDebugFactory.instance" in ::jstatic)) {
-            ::jstatic["FontDebugFactory.instance"] <- null;
-            ::jstatic["FontDebugFactory.instance"] <- ::FontDebugFactory().jinit_FontDebugFactory_0();
+        if (::FontDebugFactory.jclinitstate[0] != 3) {
+            ::jclinit(::FontDebugFactory);
+            if (!("FontDebugFactory.instance" in ::jstatic)) {
+                ::jstatic["FontDebugFactory.instance"] <- null;
+                ::jstatic["FontDebugFactory.instance"] <- ::FontDebugFactory().jinit_FontDebugFactory_0();
+            }
         }
         return ::jstatic["FontDebugFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::FontDebugFactory.jclinitstate[0] != 3) ::jclinit(::FontDebugFactory);
         ::jstatic["FontDebugFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FontDebugFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

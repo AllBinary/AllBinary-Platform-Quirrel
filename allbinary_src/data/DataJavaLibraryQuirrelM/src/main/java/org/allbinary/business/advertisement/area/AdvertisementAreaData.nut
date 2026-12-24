@@ -19,6 +19,7 @@
     static jclassname = "AdvertisementAreaData";
     static jpackage = "org.allbinary.business.advertisement.area";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AdvertisementAreaData"];
     NAME = null;
     DESCRIPTION = null;
     CONSTRAINTS = null;
@@ -29,16 +30,24 @@
         this.CONSTRAINTS = "ADVERTISEMENT_CONSTRAINTS";
     }
     function staticGet_instance() {
-        if (!("AdvertisementAreaData.instance" in ::jstatic)) {
-            ::jstatic["AdvertisementAreaData.instance"] <- null;
-            ::jstatic["AdvertisementAreaData.instance"] <- ::AdvertisementAreaData().jinit_AdvertisementAreaData_0();
+        if (::AdvertisementAreaData.jclinitstate[0] != 3) {
+            ::jclinit(::AdvertisementAreaData);
+            if (!("AdvertisementAreaData.instance" in ::jstatic)) {
+                ::jstatic["AdvertisementAreaData.instance"] <- null;
+                ::jstatic["AdvertisementAreaData.instance"] <- ::AdvertisementAreaData().jinit_AdvertisementAreaData_0();
+            }
         }
         return ::jstatic["AdvertisementAreaData.instance"];
     }
     function staticSet_instance(value) {
+        if (::AdvertisementAreaData.jclinitstate[0] != 3) ::jclinit(::AdvertisementAreaData);
         ::jstatic["AdvertisementAreaData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AdvertisementAreaData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_AdvertisementAreaData_0() {
+        if (::AdvertisementAreaData.jclinitstate[0] != 3) ::jclinit(::AdvertisementAreaData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AdvertisementAreaData();
         return this;

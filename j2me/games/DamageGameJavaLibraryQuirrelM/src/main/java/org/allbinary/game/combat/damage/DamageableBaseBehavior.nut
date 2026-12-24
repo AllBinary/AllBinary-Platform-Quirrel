@@ -19,26 +19,36 @@
     static jclassname = "DamageableBaseBehavior";
     static jpackage = "org.allbinary.game.combat.damage";
     static jinterfaces = " DamageableInterface ";
+    static jclinitstate = [0, "DamageableBaseBehavior"];
 
     function initFields_DamageableBaseBehavior() {
     }
 
     function jinit_DamageableBaseBehavior_0() {
+        if (::DamageableBaseBehavior.jclinitstate[0] != 3) ::jclinit(::DamageableBaseBehavior);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DamageableBaseBehavior();
         return this;
     }
     function staticGet_instance() {
-        if (!("DamageableBaseBehavior.instance" in ::jstatic)) {
-            ::jstatic["DamageableBaseBehavior.instance"] <- null;
-            ::jstatic["DamageableBaseBehavior.instance"] <- ::DamageableBaseBehavior().jinit_DamageableBaseBehavior_0();
+        if (::DamageableBaseBehavior.jclinitstate[0] != 3) {
+            ::jclinit(::DamageableBaseBehavior);
+            if (!("DamageableBaseBehavior.instance" in ::jstatic)) {
+                ::jstatic["DamageableBaseBehavior.instance"] <- null;
+                ::jstatic["DamageableBaseBehavior.instance"] <- ::DamageableBaseBehavior().jinit_DamageableBaseBehavior_0();
+            }
         }
         return ::jstatic["DamageableBaseBehavior.instance"];
     }
     function staticSet_instance(value) {
+        if (::DamageableBaseBehavior.jclinitstate[0] != 3) ::jclinit(::DamageableBaseBehavior);
         ::jstatic["DamageableBaseBehavior.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DamageableBaseBehavior, ["instance"]);
+    }
     
 
     function getInstance_0() {

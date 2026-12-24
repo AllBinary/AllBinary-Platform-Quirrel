@@ -19,22 +19,31 @@
     static jclassname = "SubDirectory";
     static jpackage = "org.allbinary.logic.io.file.directory";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SubDirectory"];
     directory = null;
 
     function initFields_SubDirectory() {
         this.directory = ::Directory.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("SubDirectory.instance" in ::jstatic)) {
-            ::jstatic["SubDirectory.instance"] <- null;
-            ::jstatic["SubDirectory.instance"] <- ::SubDirectory().jinit_SubDirectory_0();
+        if (::SubDirectory.jclinitstate[0] != 3) {
+            ::jclinit(::SubDirectory);
+            if (!("SubDirectory.instance" in ::jstatic)) {
+                ::jstatic["SubDirectory.instance"] <- null;
+                ::jstatic["SubDirectory.instance"] <- ::SubDirectory().jinit_SubDirectory_0();
+            }
         }
         return ::jstatic["SubDirectory.instance"];
     }
     function staticSet_instance(value) {
+        if (::SubDirectory.jclinitstate[0] != 3) ::jclinit(::SubDirectory);
         ::jstatic["SubDirectory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SubDirectory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_SubDirectory_0() {
+        if (::SubDirectory.jclinitstate[0] != 3) ::jclinit(::SubDirectory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SubDirectory();
         return this;
@@ -69,6 +79,7 @@
     
 
     function toString_1(files) {
+        if (::SubDirectory.jclinitstate[0] != 3) ::jclinit(::SubDirectory);
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();
         local NEW_LINE = ::CommonSeps.getInstance_0().NEW_LINE;
         local size = files.size_0();

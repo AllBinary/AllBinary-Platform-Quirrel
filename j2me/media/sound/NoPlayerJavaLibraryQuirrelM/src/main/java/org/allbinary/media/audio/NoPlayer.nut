@@ -19,23 +19,33 @@
     static jclassname = "NoPlayer";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NoPlayer"];
 
     function initFields_NoPlayer() {
     }
     function staticGet_NO_PLAYER() {
-        if (!("NoPlayer.NO_PLAYER" in ::jstatic)) {
-            ::jstatic["NoPlayer.NO_PLAYER"] <- null;
-            ::jstatic["NoPlayer.NO_PLAYER"] <- ::NoPlayer().jinit_NoPlayer_0();
+        if (::NoPlayer.jclinitstate[0] != 3) {
+            ::jclinit(::NoPlayer);
+            if (!("NoPlayer.NO_PLAYER" in ::jstatic)) {
+                ::jstatic["NoPlayer.NO_PLAYER"] <- null;
+                ::jstatic["NoPlayer.NO_PLAYER"] <- ::NoPlayer().jinit_NoPlayer_0();
+            }
         }
         return ::jstatic["NoPlayer.NO_PLAYER"];
     }
     function staticSet_NO_PLAYER(value) {
+        if (::NoPlayer.jclinitstate[0] != 3) ::jclinit(::NoPlayer);
         ::jstatic["NoPlayer.NO_PLAYER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoPlayer, ["NO_PLAYER"]);
+    }
     
 
     function jinit_NoPlayer_0() {
+        if (::NoPlayer.jclinitstate[0] != 3) ::jclinit(::NoPlayer);
         ::BasicPlayer.jinit_BasicPlayer_0.call(this);
         this.initFields_NoPlayer();
         return this;

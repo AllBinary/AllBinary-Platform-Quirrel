@@ -20,6 +20,7 @@
     static jclassname = "FileUtil";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileUtil"];
     logUtil = null;
     directory = null;
     logConfigTypeFactory = null;
@@ -40,16 +41,24 @@
         this.WRITE_METHOD = "write";
     }
     function staticGet_instance() {
-        if (!("FileUtil.instance" in ::jstatic)) {
-            ::jstatic["FileUtil.instance"] <- null;
-            ::jstatic["FileUtil.instance"] <- ::FileUtil().jinit_FileUtil_0();
+        if (::FileUtil.jclinitstate[0] != 3) {
+            ::jclinit(::FileUtil);
+            if (!("FileUtil.instance" in ::jstatic)) {
+                ::jstatic["FileUtil.instance"] <- null;
+                ::jstatic["FileUtil.instance"] <- ::FileUtil().jinit_FileUtil_0();
+            }
         }
         return ::jstatic["FileUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::FileUtil.jclinitstate[0] != 3) ::jclinit(::FileUtil);
         ::jstatic["FileUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -58,6 +67,7 @@
     
 
     function jinit_FileUtil_0() {
+        if (::FileUtil.jclinitstate[0] != 3) ::jclinit(::FileUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileUtil();
         return this;
@@ -325,6 +335,7 @@
     
 
     function getNewDirectory_1(fromFile) {
+        if (::FileUtil.jclinitstate[0] != 3) ::jclinit(::FileUtil);
         local newDirectory = fromFile.getPath_0();
         local separatorChar = ::FilePathData.getInstance_0().PATH_START;
         if (::AbIOSystem.getInstance_0().isType_1("com.vobject.appengine.java.io")) {

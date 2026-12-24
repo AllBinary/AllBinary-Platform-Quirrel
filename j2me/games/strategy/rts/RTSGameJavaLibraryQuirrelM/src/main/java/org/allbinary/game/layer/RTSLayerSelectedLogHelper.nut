@@ -19,6 +19,7 @@
     static jclassname = "RTSLayerSelectedLogHelper";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RTSLayerSelectedLogHelper"];
     logUtil = null;
     commonSeps = null;
     positionStrings = null;
@@ -32,21 +33,30 @@
     }
 
     function jinit_RTSLayerSelectedLogHelper_0() {
+        if (::RTSLayerSelectedLogHelper.jclinitstate[0] != 3) ::jclinit(::RTSLayerSelectedLogHelper);
         ::RTSLayerLogHelper.jinit_RTSLayerLogHelper_0.call(this);
         this.initFields_RTSLayerSelectedLogHelper();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("RTSLayerSelectedLogHelper.instanceC" in ::jstatic)) {
-            ::jstatic["RTSLayerSelectedLogHelper.instanceC"] <- null;
-            ::jstatic["RTSLayerSelectedLogHelper.instanceC"] <- ::RTSLayerSelectedLogHelper().jinit_RTSLayerSelectedLogHelper_0();
+        if (::RTSLayerSelectedLogHelper.jclinitstate[0] != 3) {
+            ::jclinit(::RTSLayerSelectedLogHelper);
+            if (!("RTSLayerSelectedLogHelper.instanceC" in ::jstatic)) {
+                ::jstatic["RTSLayerSelectedLogHelper.instanceC"] <- null;
+                ::jstatic["RTSLayerSelectedLogHelper.instanceC"] <- ::RTSLayerSelectedLogHelper().jinit_RTSLayerSelectedLogHelper_0();
+            }
         }
         return ::jstatic["RTSLayerSelectedLogHelper.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::RTSLayerSelectedLogHelper.jclinitstate[0] != 3) ::jclinit(::RTSLayerSelectedLogHelper);
         ::jstatic["RTSLayerSelectedLogHelper.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RTSLayerSelectedLogHelper, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

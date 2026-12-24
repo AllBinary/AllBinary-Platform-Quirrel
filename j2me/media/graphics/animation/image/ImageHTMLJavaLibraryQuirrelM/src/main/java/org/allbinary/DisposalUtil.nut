@@ -19,26 +19,36 @@
     static jclassname = "DisposalUtil";
     static jpackage = "org.allbinary";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DisposalUtil"];
 
     function initFields_DisposalUtil() {
     }
 
     function jinit_DisposalUtil_0() {
+        if (::DisposalUtil.jclinitstate[0] != 3) ::jclinit(::DisposalUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_DisposalUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("DisposalUtil.instance" in ::jstatic)) {
-            ::jstatic["DisposalUtil.instance"] <- null;
-            ::jstatic["DisposalUtil.instance"] <- ::DisposalUtil().jinit_DisposalUtil_0();
+        if (::DisposalUtil.jclinitstate[0] != 3) {
+            ::jclinit(::DisposalUtil);
+            if (!("DisposalUtil.instance" in ::jstatic)) {
+                ::jstatic["DisposalUtil.instance"] <- null;
+                ::jstatic["DisposalUtil.instance"] <- ::DisposalUtil().jinit_DisposalUtil_0();
+            }
         }
         return ::jstatic["DisposalUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::DisposalUtil.jclinitstate[0] != 3) ::jclinit(::DisposalUtil);
         ::jstatic["DisposalUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DisposalUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

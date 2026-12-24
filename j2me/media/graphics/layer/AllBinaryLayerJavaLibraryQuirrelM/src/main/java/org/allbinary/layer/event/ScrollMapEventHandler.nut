@@ -19,23 +19,33 @@
     static jclassname = "ScrollMapEventHandler";
     static jpackage = "org.allbinary.layer.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ScrollMapEventHandler"];
 
     function initFields_ScrollMapEventHandler() {
     }
     function staticGet_SINGLETON() {
-        if (!("ScrollMapEventHandler.SINGLETON" in ::jstatic)) {
-            ::jstatic["ScrollMapEventHandler.SINGLETON"] <- null;
-            ::jstatic["ScrollMapEventHandler.SINGLETON"] <- ::ScrollMapEventHandler().jinit_ScrollMapEventHandler_0();
+        if (::ScrollMapEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::ScrollMapEventHandler);
+            if (!("ScrollMapEventHandler.SINGLETON" in ::jstatic)) {
+                ::jstatic["ScrollMapEventHandler.SINGLETON"] <- null;
+                ::jstatic["ScrollMapEventHandler.SINGLETON"] <- ::ScrollMapEventHandler().jinit_ScrollMapEventHandler_0();
+            }
         }
         return ::jstatic["ScrollMapEventHandler.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::ScrollMapEventHandler.jclinitstate[0] != 3) ::jclinit(::ScrollMapEventHandler);
         ::jstatic["ScrollMapEventHandler.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ScrollMapEventHandler, ["SINGLETON"]);
+    }
     
 
     function jinit_ScrollMapEventHandler_0() {
+        if (::ScrollMapEventHandler.jclinitstate[0] != 3) ::jclinit(::ScrollMapEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_ScrollMapEventHandler();
         return this;

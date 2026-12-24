@@ -19,25 +19,28 @@
     static jclassname = "BufferedImagePoolSingleton";
     static jpackage = "org.allbinary.media.image.cache";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BufferedImagePoolSingleton"];
 
     function initFields_BufferedImagePoolSingleton() {
     }
     function staticGet_poolInterface() {
-        ::jclinit(::BufferedImagePoolSingleton);
-        if (!("BufferedImagePoolSingleton.poolInterface" in ::jstatic)) {
-            ::jstatic["BufferedImagePoolSingleton.poolInterface"] <- null;
-            ::jstatic["BufferedImagePoolSingleton.poolInterface"] <- null;
+        if (::BufferedImagePoolSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::BufferedImagePoolSingleton);
+            if (!("BufferedImagePoolSingleton.poolInterface" in ::jstatic)) {
+                ::jstatic["BufferedImagePoolSingleton.poolInterface"] <- null;
+                ::jstatic["BufferedImagePoolSingleton.poolInterface"] <- null;
+            }
         }
         return ::jstatic["BufferedImagePoolSingleton.poolInterface"];
     }
     function staticSet_poolInterface(value) {
-        ::jclinit(::BufferedImagePoolSingleton);
+        if (::BufferedImagePoolSingleton.jclinitstate[0] != 3) ::jclinit(::BufferedImagePoolSingleton);
         ::jstatic["BufferedImagePoolSingleton.poolInterface"] <- value;
         return value;
     };
-    
 
     function jstaticinit() {
+        ::jstaticfields(::BufferedImagePoolSingleton, ["poolInterface"]);
         {
         local logUtil = ::LogUtil.getInstance_0();
         local commonStrings = ::CommonStrings.getInstance_0();
@@ -59,8 +62,10 @@
         }
     }
     
+    
 
     function jinit_BufferedImagePoolSingleton_0() {
+        if (::BufferedImagePoolSingleton.jclinitstate[0] != 3) ::jclinit(::BufferedImagePoolSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BufferedImagePoolSingleton();
         return this;

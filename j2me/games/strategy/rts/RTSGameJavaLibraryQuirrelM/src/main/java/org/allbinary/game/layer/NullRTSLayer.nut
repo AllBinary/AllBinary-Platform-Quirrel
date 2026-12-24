@@ -19,26 +19,36 @@
     static jclassname = "NullRTSLayer";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " RTSPlayerLayerInterface ";
+    static jclinitstate = [0, "NullRTSLayer"];
 
     function initFields_NullRTSLayer() {
     }
 
     function jinit_NullRTSLayer_0() {
+        if (::NullRTSLayer.jclinitstate[0] != 3) ::jclinit(::NullRTSLayer);
         ::NullPathFindingLayer.jinit_NullPathFindingLayer_0.call(this);
         this.initFields_NullRTSLayer();
         return this;
     }
     function staticGet_NULL_RTS_LAYER() {
-        if (!("NullRTSLayer.NULL_RTS_LAYER" in ::jstatic)) {
-            ::jstatic["NullRTSLayer.NULL_RTS_LAYER"] <- null;
-            ::jstatic["NullRTSLayer.NULL_RTS_LAYER"] <- ::NullRTSLayer().jinit_NullRTSLayer_0();
+        if (::NullRTSLayer.jclinitstate[0] != 3) {
+            ::jclinit(::NullRTSLayer);
+            if (!("NullRTSLayer.NULL_RTS_LAYER" in ::jstatic)) {
+                ::jstatic["NullRTSLayer.NULL_RTS_LAYER"] <- null;
+                ::jstatic["NullRTSLayer.NULL_RTS_LAYER"] <- ::NullRTSLayer().jinit_NullRTSLayer_0();
+            }
         }
         return ::jstatic["NullRTSLayer.NULL_RTS_LAYER"];
     }
     function staticSet_NULL_RTS_LAYER(value) {
+        if (::NullRTSLayer.jclinitstate[0] != 3) ::jclinit(::NullRTSLayer);
         ::jstatic["NullRTSLayer.NULL_RTS_LAYER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullRTSLayer, ["NULL_RTS_LAYER"]);
+    }
     
 
     function getName_0() {

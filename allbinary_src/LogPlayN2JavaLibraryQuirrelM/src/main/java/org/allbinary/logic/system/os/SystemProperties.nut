@@ -19,6 +19,7 @@
     static jclassname = "SystemProperties";
     static jpackage = "org.allbinary.logic.system.os";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SystemProperties"];
     OS_NAME = null;
     OS_ARCH = null;
     OS_VERSION = null;
@@ -29,16 +30,24 @@
         this.OS_VERSION = "os.version";
     }
     function staticGet_instance() {
-        if (!("SystemProperties.instance" in ::jstatic)) {
-            ::jstatic["SystemProperties.instance"] <- null;
-            ::jstatic["SystemProperties.instance"] <- ::SystemProperties().jinit_SystemProperties_0();
+        if (::SystemProperties.jclinitstate[0] != 3) {
+            ::jclinit(::SystemProperties);
+            if (!("SystemProperties.instance" in ::jstatic)) {
+                ::jstatic["SystemProperties.instance"] <- null;
+                ::jstatic["SystemProperties.instance"] <- ::SystemProperties().jinit_SystemProperties_0();
+            }
         }
         return ::jstatic["SystemProperties.instance"];
     }
     function staticSet_instance(value) {
+        if (::SystemProperties.jclinitstate[0] != 3) ::jclinit(::SystemProperties);
         ::jstatic["SystemProperties.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SystemProperties, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_SystemProperties_0() {
+        if (::SystemProperties.jclinitstate[0] != 3) ::jclinit(::SystemProperties);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SystemProperties();
         return this;

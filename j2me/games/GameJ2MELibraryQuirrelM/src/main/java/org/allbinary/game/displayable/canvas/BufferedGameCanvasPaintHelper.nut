@@ -57,7 +57,7 @@
 
     function process_0() {
         local myCanvas = (this.gameCanvas);
-        myCanvas.draw_1(this.offScreenImage[this.circularIndexUtil.getIndex_0()].getGraphics_0());
+        myCanvas.draw_1_jGraphics_(this.offScreenImage[this.circularIndexUtil.getIndex_0()].getGraphics_0());
         this.circularIndexUtil.next_0();
         this.drawCircularIndexUtil.next_0();
     }

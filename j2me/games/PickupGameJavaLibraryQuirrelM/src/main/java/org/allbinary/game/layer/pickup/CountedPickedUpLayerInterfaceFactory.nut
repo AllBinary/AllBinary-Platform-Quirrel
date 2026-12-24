@@ -19,25 +19,35 @@
     static jclassname = "CountedPickedUpLayerInterfaceFactory";
     static jpackage = "org.allbinary.game.layer.pickup";
     static jinterfaces = " CountedPickedUpLayerInterfaceFactoryInterface ";
+    static jclinitstate = [0, "CountedPickedUpLayerInterfaceFactory"];
     id = 0;
 
     function initFields_CountedPickedUpLayerInterfaceFactory() {
         ;
     }
     function staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY() {
-        if (!("CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY" in ::jstatic)) {
-            ::jstatic["CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY"] <- null;
-            ::jstatic["CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY"] <- ::CountedPickedUpLayerInterfaceFactory().jinit_CountedPickedUpLayerInterfaceFactory_3(::PickedUpLayerTypeFactory.getInstance_0().NONE, ::IconLayer.staticGet_NULL_ICON_LAYER(), ::NullAnimationFactory.getFactoryInstance_0().getInstance_1(0));
+        if (::CountedPickedUpLayerInterfaceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CountedPickedUpLayerInterfaceFactory);
+            if (!("CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY" in ::jstatic)) {
+                ::jstatic["CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY"] <- null;
+                ::jstatic["CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY"] <- ::CountedPickedUpLayerInterfaceFactory().jinit_CountedPickedUpLayerInterfaceFactory_3(::PickedUpLayerTypeFactory.getInstance_0().NONE, ::IconLayer.staticGet_NULL_ICON_LAYER(), ::NullAnimationFactory.getFactoryInstance_0().getInstance_1(0));
+            }
         }
         return ::jstatic["CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY"];
     }
     function staticSet_NULL_COUNTED_PICKUP_LAYER_FACTORY(value) {
+        if (::CountedPickedUpLayerInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::CountedPickedUpLayerInterfaceFactory);
         ::jstatic["CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CountedPickedUpLayerInterfaceFactory, ["NULL_COUNTED_PICKUP_LAYER_FACTORY"]);
+    }
     
 
     function jinit_CountedPickedUpLayerInterfaceFactory_3(pickeUpLayerType, iconLayer, animationInterface) {
+        if (::CountedPickedUpLayerInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::CountedPickedUpLayerInterfaceFactory);
         ::PickedUpLayerInterfaceFactory.jinit_PickedUpLayerInterfaceFactory_3.call(this, pickeUpLayerType, iconLayer, animationInterface);
         this.initFields_CountedPickedUpLayerInterfaceFactory();
         local list = ::CountedPickedUpLayerInterfaceFactoryPool.getInstance_0().getList_0();

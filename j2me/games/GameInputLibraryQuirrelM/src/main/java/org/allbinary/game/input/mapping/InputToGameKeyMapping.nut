@@ -19,6 +19,7 @@
     static jclassname = "InputToGameKeyMapping";
     static jpackage = "org.allbinary.game.input.mapping";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InputToGameKeyMapping"];
     gameKeyFactory = null;
     mappedGameKeys = null;
     platformToGameKeyMapping = null;
@@ -31,19 +32,28 @@
         this.negativePlatformToGameKeyMapping = ::jnewarray(0, null);
     }
     function staticGet_instance() {
-        if (!("InputToGameKeyMapping.instance" in ::jstatic)) {
-            ::jstatic["InputToGameKeyMapping.instance"] <- null;
-            ::jstatic["InputToGameKeyMapping.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::InputToGameKeyMapping.jclinitstate[0] != 3) {
+            ::jclinit(::InputToGameKeyMapping);
+            if (!("InputToGameKeyMapping.instance" in ::jstatic)) {
+                ::jstatic["InputToGameKeyMapping.instance"] <- null;
+                ::jstatic["InputToGameKeyMapping.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["InputToGameKeyMapping.instance"];
     }
     function staticSet_instance(value) {
+        if (::InputToGameKeyMapping.jclinitstate[0] != 3) ::jclinit(::InputToGameKeyMapping);
         ::jstatic["InputToGameKeyMapping.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InputToGameKeyMapping, ["instance"]);
+    }
     
 
     function getNullInstance_0() {
+        if (::InputToGameKeyMapping.jclinitstate[0] != 3) ::jclinit(::InputToGameKeyMapping);
         if ((::InputToGameKeyMapping.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::InputToGameKeyMapping.staticSet_instance(::InputToGameKeyMapping().jinit_InputToGameKeyMapping_0());
         }
@@ -52,6 +62,7 @@
     
 
     function jinit_InputToGameKeyMapping_0() {
+        if (::InputToGameKeyMapping.jclinitstate[0] != 3) ::jclinit(::InputToGameKeyMapping);
         ::InputMapping.jinit_InputMapping_0.call(this);
         this.initFields_InputToGameKeyMapping();
         this.logUtil.putF_3(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);

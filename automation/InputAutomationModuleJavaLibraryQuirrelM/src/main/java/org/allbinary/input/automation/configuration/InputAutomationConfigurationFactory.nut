@@ -19,6 +19,7 @@
     static jclassname = "InputAutomationConfigurationFactory";
     static jpackage = "org.allbinary.input.automation.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InputAutomationConfigurationFactory"];
     logUtil = null;
     inputAutomationConfiguration = null;
 
@@ -27,16 +28,24 @@
         this.inputAutomationConfiguration = null;
     }
     function staticGet_instance() {
-        if (!("InputAutomationConfigurationFactory.instance" in ::jstatic)) {
-            ::jstatic["InputAutomationConfigurationFactory.instance"] <- null;
-            ::jstatic["InputAutomationConfigurationFactory.instance"] <- ::InputAutomationConfigurationFactory().jinit_InputAutomationConfigurationFactory_0();
+        if (::InputAutomationConfigurationFactory.jclinitstate[0] != 3) {
+            ::jclinit(::InputAutomationConfigurationFactory);
+            if (!("InputAutomationConfigurationFactory.instance" in ::jstatic)) {
+                ::jstatic["InputAutomationConfigurationFactory.instance"] <- null;
+                ::jstatic["InputAutomationConfigurationFactory.instance"] <- ::InputAutomationConfigurationFactory().jinit_InputAutomationConfigurationFactory_0();
+            }
         }
         return ::jstatic["InputAutomationConfigurationFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::InputAutomationConfigurationFactory.jclinitstate[0] != 3) ::jclinit(::InputAutomationConfigurationFactory);
         ::jstatic["InputAutomationConfigurationFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InputAutomationConfigurationFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_InputAutomationConfigurationFactory_0() {
+        if (::InputAutomationConfigurationFactory.jclinitstate[0] != 3) ::jclinit(::InputAutomationConfigurationFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InputAutomationConfigurationFactory();
         return this;

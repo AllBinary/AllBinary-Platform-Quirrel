@@ -19,6 +19,7 @@
     static jclassname = "SqlConnectionPool";
     static jpackage = "org.allbinary.logic.communication.sql.connection.pool";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SqlConnectionPool"];
     logUtil = null;
     stdUtil = null;
     connectionHashMap = null;
@@ -49,16 +50,24 @@
         this.METHOD_ADD = "add()";
     }
     function staticGet_instance() {
-        if (!("SqlConnectionPool.instance" in ::jstatic)) {
-            ::jstatic["SqlConnectionPool.instance"] <- null;
-            ::jstatic["SqlConnectionPool.instance"] <- ::SqlConnectionPool().jinit_SqlConnectionPool_0();
+        if (::SqlConnectionPool.jclinitstate[0] != 3) {
+            ::jclinit(::SqlConnectionPool);
+            if (!("SqlConnectionPool.instance" in ::jstatic)) {
+                ::jstatic["SqlConnectionPool.instance"] <- null;
+                ::jstatic["SqlConnectionPool.instance"] <- ::SqlConnectionPool().jinit_SqlConnectionPool_0();
+            }
         }
         return ::jstatic["SqlConnectionPool.instance"];
     }
     function staticSet_instance(value) {
+        if (::SqlConnectionPool.jclinitstate[0] != 3) ::jclinit(::SqlConnectionPool);
         ::jstatic["SqlConnectionPool.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SqlConnectionPool, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -67,6 +76,7 @@
     
 
     function jinit_SqlConnectionPool_0() {
+        if (::SqlConnectionPool.jclinitstate[0] != 3) ::jclinit(::SqlConnectionPool);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SqlConnectionPool();
         return this;

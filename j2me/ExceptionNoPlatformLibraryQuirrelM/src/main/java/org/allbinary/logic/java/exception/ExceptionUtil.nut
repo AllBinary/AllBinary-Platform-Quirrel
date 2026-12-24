@@ -20,22 +20,31 @@
     static jclassname = "ExceptionUtil";
     static jpackage = "org.allbinary.logic.java.exception";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ExceptionUtil"];
     PRETEND_EXCEPTION = null;
 
     function initFields_ExceptionUtil() {
         this.PRETEND_EXCEPTION = ::Exception().jinit_Exception_1("Not Really An Exception");
     }
     function staticGet_instance() {
-        if (!("ExceptionUtil.instance" in ::jstatic)) {
-            ::jstatic["ExceptionUtil.instance"] <- null;
-            ::jstatic["ExceptionUtil.instance"] <- ::ExceptionUtil().jinit_ExceptionUtil_0();
+        if (::ExceptionUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ExceptionUtil);
+            if (!("ExceptionUtil.instance" in ::jstatic)) {
+                ::jstatic["ExceptionUtil.instance"] <- null;
+                ::jstatic["ExceptionUtil.instance"] <- ::ExceptionUtil().jinit_ExceptionUtil_0();
+            }
         }
         return ::jstatic["ExceptionUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ExceptionUtil.jclinitstate[0] != 3) ::jclinit(::ExceptionUtil);
         ::jstatic["ExceptionUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ExceptionUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -44,6 +53,7 @@
     
 
     function jinit_ExceptionUtil_0() {
+        if (::ExceptionUtil.jclinitstate[0] != 3) ::jclinit(::ExceptionUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ExceptionUtil();
         return this;

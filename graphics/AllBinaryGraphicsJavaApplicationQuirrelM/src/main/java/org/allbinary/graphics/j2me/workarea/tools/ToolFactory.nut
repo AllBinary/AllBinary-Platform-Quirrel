@@ -19,6 +19,7 @@
     static jclassname = "ToolFactory";
     static jpackage = "org.allbinary.graphics.j2me.workarea.tools";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ToolFactory"];
     logUtil = null;
     commonStrings = null;
     selectedTool = null;
@@ -34,21 +35,30 @@
     }
 
     function jinit_ToolFactory_0() {
+        if (::ToolFactory.jclinitstate[0] != 3) ::jclinit(::ToolFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ToolFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ToolFactory.instance" in ::jstatic)) {
-            ::jstatic["ToolFactory.instance"] <- null;
-            ::jstatic["ToolFactory.instance"] <- ::ToolFactory().jinit_ToolFactory_0();
+        if (::ToolFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ToolFactory);
+            if (!("ToolFactory.instance" in ::jstatic)) {
+                ::jstatic["ToolFactory.instance"] <- null;
+                ::jstatic["ToolFactory.instance"] <- ::ToolFactory().jinit_ToolFactory_0();
+            }
         }
         return ::jstatic["ToolFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ToolFactory.jclinitstate[0] != 3) ::jclinit(::ToolFactory);
         ::jstatic["ToolFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ToolFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

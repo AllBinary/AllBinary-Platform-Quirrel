@@ -19,20 +19,29 @@
     static jclassname = "Directory";
     static jpackage = "org.allbinary.logic.io.file.directory";
     static jinterfaces = " ";
+    static jclinitstate = [0, "Directory"];
 
     function initFields_Directory() {
     }
     function staticGet_instance() {
-        if (!("Directory.instance" in ::jstatic)) {
-            ::jstatic["Directory.instance"] <- null;
-            ::jstatic["Directory.instance"] <- ::Directory().jinit_Directory_0();
+        if (::Directory.jclinitstate[0] != 3) {
+            ::jclinit(::Directory);
+            if (!("Directory.instance" in ::jstatic)) {
+                ::jstatic["Directory.instance"] <- null;
+                ::jstatic["Directory.instance"] <- ::Directory().jinit_Directory_0();
+            }
         }
         return ::jstatic["Directory.instance"];
     }
     function staticSet_instance(value) {
+        if (::Directory.jclinitstate[0] != 3) ::jclinit(::Directory);
         ::jstatic["Directory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Directory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_Directory_0() {
+        if (::Directory.jclinitstate[0] != 3) ::jclinit(::Directory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Directory();
         return this;

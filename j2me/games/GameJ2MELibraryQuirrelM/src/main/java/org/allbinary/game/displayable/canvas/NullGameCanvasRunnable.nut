@@ -19,6 +19,7 @@
     static jclassname = "NullGameCanvasRunnable";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " GameCanvasRunnableInterface ";
+    static jclinitstate = [0, "NullGameCanvasRunnable"];
     gameStateFactory = null;
 
     function initFields_NullGameCanvasRunnable() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_NullGameCanvasRunnable_0() {
+        if (::NullGameCanvasRunnable.jclinitstate[0] != 3) ::jclinit(::NullGameCanvasRunnable);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullGameCanvasRunnable();
         return this;
     }
     function staticGet_NULL_GAME_CANVAS_RUNNABLE() {
-        if (!("NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE" in ::jstatic)) {
-            ::jstatic["NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE"] <- null;
-            ::jstatic["NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE"] <- ::NullGameCanvasRunnable().jinit_NullGameCanvasRunnable_0();
+        if (::NullGameCanvasRunnable.jclinitstate[0] != 3) {
+            ::jclinit(::NullGameCanvasRunnable);
+            if (!("NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE" in ::jstatic)) {
+                ::jstatic["NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE"] <- null;
+                ::jstatic["NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE"] <- ::NullGameCanvasRunnable().jinit_NullGameCanvasRunnable_0();
+            }
         }
         return ::jstatic["NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE"];
     }
     function staticSet_NULL_GAME_CANVAS_RUNNABLE(value) {
+        if (::NullGameCanvasRunnable.jclinitstate[0] != 3) ::jclinit(::NullGameCanvasRunnable);
         ::jstatic["NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullGameCanvasRunnable, ["NULL_GAME_CANVAS_RUNNABLE"]);
+    }
     
 
     function getTitle_0() {

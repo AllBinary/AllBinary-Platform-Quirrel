@@ -19,6 +19,7 @@
     static jclassname = "UnitWaypointBehavior2";
     static jpackage = "org.allbinary.game.layer.unit";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UnitWaypointBehavior2"];
     logUtil = null;
     unitWaypointStrings = null;
     basicColorFactory = null;
@@ -55,41 +56,46 @@
         this.buildingSteeringVisitor = ::UnitWaypointBehavior2_BuildingSteeringVisitor().jinit_UnitWaypointBehavior2_BuildingSteeringVisitor_1(this);
     }
     function staticGet_runningWaypointPathList() {
-        if (!("UnitWaypointBehavior2.runningWaypointPathList" in ::jstatic)) {
-            ::jstatic["UnitWaypointBehavior2.runningWaypointPathList"] <- null;
-            ::jstatic["UnitWaypointBehavior2.runningWaypointPathList"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+        if (::UnitWaypointBehavior2.jclinitstate[0] != 3) {
+            ::jclinit(::UnitWaypointBehavior2);
+            if (!("UnitWaypointBehavior2.runningWaypointPathList" in ::jstatic)) {
+                ::jstatic["UnitWaypointBehavior2.runningWaypointPathList"] <- null;
+                ::jstatic["UnitWaypointBehavior2.runningWaypointPathList"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+            }
         }
         return ::jstatic["UnitWaypointBehavior2.runningWaypointPathList"];
     }
     function staticSet_runningWaypointPathList(value) {
+        if (::UnitWaypointBehavior2.jclinitstate[0] != 3) ::jclinit(::UnitWaypointBehavior2);
         ::jstatic["UnitWaypointBehavior2.runningWaypointPathList"] <- value;
         return value;
     };
     function staticGet_TARGET_DISTANCE() {
-        if (!("UnitWaypointBehavior2.TARGET_DISTANCE" in ::jstatic)) {
-            ::jstatic["UnitWaypointBehavior2.TARGET_DISTANCE"] <- null;
-            ::jstatic["UnitWaypointBehavior2.TARGET_DISTANCE"] <- "Target Distance";
-        }
+        if (!("UnitWaypointBehavior2.TARGET_DISTANCE" in ::jstatic)) ::jstatic["UnitWaypointBehavior2.TARGET_DISTANCE"] <- "Target Distance";
         return ::jstatic["UnitWaypointBehavior2.TARGET_DISTANCE"];
     }
     function staticSet_TARGET_DISTANCE(value) {
+        if (::UnitWaypointBehavior2.jclinitstate[0] != 3) ::jclinit(::UnitWaypointBehavior2);
         ::jstatic["UnitWaypointBehavior2.TARGET_DISTANCE"] <- value;
         return value;
     };
     function staticGet_TARGET_LAYER() {
-        if (!("UnitWaypointBehavior2.TARGET_LAYER" in ::jstatic)) {
-            ::jstatic["UnitWaypointBehavior2.TARGET_LAYER"] <- null;
-            ::jstatic["UnitWaypointBehavior2.TARGET_LAYER"] <- "Target Layer";
-        }
+        if (!("UnitWaypointBehavior2.TARGET_LAYER" in ::jstatic)) ::jstatic["UnitWaypointBehavior2.TARGET_LAYER"] <- "Target Layer";
         return ::jstatic["UnitWaypointBehavior2.TARGET_LAYER"];
     }
     function staticSet_TARGET_LAYER(value) {
+        if (::UnitWaypointBehavior2.jclinitstate[0] != 3) ::jclinit(::UnitWaypointBehavior2);
         ::jstatic["UnitWaypointBehavior2.TARGET_LAYER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UnitWaypointBehavior2, ["runningWaypointPathList", "TARGET_DISTANCE", "TARGET_LAYER"]);
+    }
     
 
     function jinit_UnitWaypointBehavior2_2(ownerAdvancedRTSGameLayer, fakeWaypoint) {
+        if (::UnitWaypointBehavior2.jclinitstate[0] != 3) ::jclinit(::UnitWaypointBehavior2);
         ::UnitWaypointBehavior.jinit_UnitWaypointBehavior_2.call(this, ownerAdvancedRTSGameLayer, fakeWaypoint);
         this.initFields_UnitWaypointBehavior2();
         this.progressTimeDelayHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(5000);

@@ -19,20 +19,29 @@
     static jclassname = "HardwareFactory";
     static jpackage = "org.allbinary.logic.system.hardware";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HardwareFactory"];
 
     function initFields_HardwareFactory() {
     }
     function staticGet_instance() {
-        if (!("HardwareFactory.instance" in ::jstatic)) {
-            ::jstatic["HardwareFactory.instance"] <- null;
-            ::jstatic["HardwareFactory.instance"] <- ::HardwareFactory().jinit_HardwareFactory_0();
+        if (::HardwareFactory.jclinitstate[0] != 3) {
+            ::jclinit(::HardwareFactory);
+            if (!("HardwareFactory.instance" in ::jstatic)) {
+                ::jstatic["HardwareFactory.instance"] <- null;
+                ::jstatic["HardwareFactory.instance"] <- ::HardwareFactory().jinit_HardwareFactory_0();
+            }
         }
         return ::jstatic["HardwareFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::HardwareFactory.jclinitstate[0] != 3) ::jclinit(::HardwareFactory);
         ::jstatic["HardwareFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HardwareFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_HardwareFactory_0() {
+        if (::HardwareFactory.jclinitstate[0] != 3) ::jclinit(::HardwareFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HardwareFactory();
         return this;
@@ -48,6 +58,7 @@
     
 
     function getInstance_1(os) {
+        if (::HardwareFactory.jclinitstate[0] != 3) ::jclinit(::HardwareFactory);
         try {
             local operatingSystems = ::OperatingSystems.getInstance_0();
             if ((::jcall(::jcall(os, "getName_0"), "compareTo_1", operatingSystems.LINUX) == 0)) {

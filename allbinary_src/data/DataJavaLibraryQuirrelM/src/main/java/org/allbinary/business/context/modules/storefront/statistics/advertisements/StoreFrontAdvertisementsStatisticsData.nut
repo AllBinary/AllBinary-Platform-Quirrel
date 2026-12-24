@@ -19,22 +19,31 @@
     static jclassname = "StoreFrontAdvertisementsStatisticsData";
     static jpackage = "org.allbinary.business.context.modules.storefront.statistics.advertisements";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StoreFrontAdvertisementsStatisticsData"];
     NAME = null;
 
     function initFields_StoreFrontAdvertisementsStatisticsData() {
         this.NAME = "STOREFRONT_ADVERTISEMENTS_STATISTICS_NAME";
     }
     function staticGet_instance() {
-        if (!("StoreFrontAdvertisementsStatisticsData.instance" in ::jstatic)) {
-            ::jstatic["StoreFrontAdvertisementsStatisticsData.instance"] <- null;
-            ::jstatic["StoreFrontAdvertisementsStatisticsData.instance"] <- ::StoreFrontAdvertisementsStatisticsData().jinit_StoreFrontAdvertisementsStatisticsData_0();
+        if (::StoreFrontAdvertisementsStatisticsData.jclinitstate[0] != 3) {
+            ::jclinit(::StoreFrontAdvertisementsStatisticsData);
+            if (!("StoreFrontAdvertisementsStatisticsData.instance" in ::jstatic)) {
+                ::jstatic["StoreFrontAdvertisementsStatisticsData.instance"] <- null;
+                ::jstatic["StoreFrontAdvertisementsStatisticsData.instance"] <- ::StoreFrontAdvertisementsStatisticsData().jinit_StoreFrontAdvertisementsStatisticsData_0();
+            }
         }
         return ::jstatic["StoreFrontAdvertisementsStatisticsData.instance"];
     }
     function staticSet_instance(value) {
+        if (::StoreFrontAdvertisementsStatisticsData.jclinitstate[0] != 3) ::jclinit(::StoreFrontAdvertisementsStatisticsData);
         ::jstatic["StoreFrontAdvertisementsStatisticsData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StoreFrontAdvertisementsStatisticsData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_StoreFrontAdvertisementsStatisticsData_0() {
+        if (::StoreFrontAdvertisementsStatisticsData.jclinitstate[0] != 3) ::jclinit(::StoreFrontAdvertisementsStatisticsData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StoreFrontAdvertisementsStatisticsData();
         return this;

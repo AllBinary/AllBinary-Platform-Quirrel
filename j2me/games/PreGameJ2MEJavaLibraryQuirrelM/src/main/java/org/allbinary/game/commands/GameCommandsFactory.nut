@@ -19,6 +19,7 @@
     static jclassname = "GameCommandsFactory";
     static jpackage = "org.allbinary.game.commands";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameCommandsFactory"];
     TOGGLE_FULLSCREEN = null;
     TOGGLE_KEYBOARD = null;
     SET_MENU_DISPLAYABLE = null;
@@ -77,19 +78,28 @@
         this.BUY_COMMAND = ::Command().jinit_Command_4("BUY", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 1);
     }
     function staticGet_instance() {
-        if (!("GameCommandsFactory.instance" in ::jstatic)) {
-            ::jstatic["GameCommandsFactory.instance"] <- null;
-            ::jstatic["GameCommandsFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::GameCommandsFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameCommandsFactory);
+            if (!("GameCommandsFactory.instance" in ::jstatic)) {
+                ::jstatic["GameCommandsFactory.instance"] <- null;
+                ::jstatic["GameCommandsFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["GameCommandsFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameCommandsFactory.jclinitstate[0] != 3) ::jclinit(::GameCommandsFactory);
         ::jstatic["GameCommandsFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameCommandsFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::GameCommandsFactory.jclinitstate[0] != 3) ::jclinit(::GameCommandsFactory);
         if ((::GameCommandsFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::GameCommandsFactory.staticSet_instance(::GameCommandsFactory().jinit_GameCommandsFactory_0());
         }
@@ -98,6 +108,7 @@
     
 
     function jinit_GameCommandsFactory_0() {
+        if (::GameCommandsFactory.jclinitstate[0] != 3) ::jclinit(::GameCommandsFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameCommandsFactory();
         return this;

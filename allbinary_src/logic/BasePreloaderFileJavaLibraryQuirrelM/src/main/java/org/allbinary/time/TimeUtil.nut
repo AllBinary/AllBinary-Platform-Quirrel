@@ -19,37 +19,51 @@
     static jclassname = "TimeUtil";
     static jpackage = "org.allbinary.time";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TimeUtil"];
 
     function initFields_TimeUtil() {
     }
 
     function jinit_TimeUtil_0() {
+        if (::TimeUtil.jclinitstate[0] != 3) ::jclinit(::TimeUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TimeUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("TimeUtil.instance" in ::jstatic)) {
-            ::jstatic["TimeUtil.instance"] <- null;
-            ::jstatic["TimeUtil.instance"] <- ::TimeUtil().jinit_TimeUtil_0();
+        if (::TimeUtil.jclinitstate[0] != 3) {
+            ::jclinit(::TimeUtil);
+            if (!("TimeUtil.instance" in ::jstatic)) {
+                ::jstatic["TimeUtil.instance"] <- null;
+                ::jstatic["TimeUtil.instance"] <- ::TimeUtil().jinit_TimeUtil_0();
+            }
         }
         return ::jstatic["TimeUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::TimeUtil.jclinitstate[0] != 3) ::jclinit(::TimeUtil);
         ::jstatic["TimeUtil.instance"] <- value;
         return value;
     };
     function staticGet_calendar() {
-        if (!("TimeUtil.calendar" in ::jstatic)) {
-            ::jstatic["TimeUtil.calendar"] <- null;
-            ::jstatic["TimeUtil.calendar"] <- ::Calendar.getInstance_0();
+        if (::TimeUtil.jclinitstate[0] != 3) {
+            ::jclinit(::TimeUtil);
+            if (!("TimeUtil.calendar" in ::jstatic)) {
+                ::jstatic["TimeUtil.calendar"] <- null;
+                ::jstatic["TimeUtil.calendar"] <- ::Calendar.getInstance_0();
+            }
         }
         return ::jstatic["TimeUtil.calendar"];
     }
     function staticSet_calendar(value) {
+        if (::TimeUtil.jclinitstate[0] != 3) ::jclinit(::TimeUtil);
         ::jstatic["TimeUtil.calendar"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TimeUtil, ["instance", "calendar"]);
+    }
     
 
     function getInstance_0() {

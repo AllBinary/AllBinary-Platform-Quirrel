@@ -19,6 +19,7 @@
     static jclassname = "LogConfigData";
     static jpackage = "org.allbinary.logic.communication.log.config";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LogConfigData"];
     NAME = null;
     DESCRIPTION = null;
     FILE = null;
@@ -29,16 +30,24 @@
         this.FILE = "LOG_CONFIG_FILE";
     }
     function staticGet_instance() {
-        if (!("LogConfigData.instance" in ::jstatic)) {
-            ::jstatic["LogConfigData.instance"] <- null;
-            ::jstatic["LogConfigData.instance"] <- ::LogConfigData().jinit_LogConfigData_0();
+        if (::LogConfigData.jclinitstate[0] != 3) {
+            ::jclinit(::LogConfigData);
+            if (!("LogConfigData.instance" in ::jstatic)) {
+                ::jstatic["LogConfigData.instance"] <- null;
+                ::jstatic["LogConfigData.instance"] <- ::LogConfigData().jinit_LogConfigData_0();
+            }
         }
         return ::jstatic["LogConfigData.instance"];
     }
     function staticSet_instance(value) {
+        if (::LogConfigData.jclinitstate[0] != 3) ::jclinit(::LogConfigData);
         ::jstatic["LogConfigData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LogConfigData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_LogConfigData_0() {
+        if (::LogConfigData.jclinitstate[0] != 3) ::jclinit(::LogConfigData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LogConfigData();
         return this;

@@ -19,6 +19,7 @@
     static jclassname = "CommandUriAction";
     static jpackage = "org.allbinary.content";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CommandUriAction"];
     logUtil = null;
     hashtable = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_CommandUriAction_0() {
+        if (::CommandUriAction.jclinitstate[0] != 3) ::jclinit(::CommandUriAction);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CommandUriAction();
         return this;
     }
     function staticGet_instance() {
-        if (!("CommandUriAction.instance" in ::jstatic)) {
-            ::jstatic["CommandUriAction.instance"] <- null;
-            ::jstatic["CommandUriAction.instance"] <- ::CommandUriAction().jinit_CommandUriAction_0();
+        if (::CommandUriAction.jclinitstate[0] != 3) {
+            ::jclinit(::CommandUriAction);
+            if (!("CommandUriAction.instance" in ::jstatic)) {
+                ::jstatic["CommandUriAction.instance"] <- null;
+                ::jstatic["CommandUriAction.instance"] <- ::CommandUriAction().jinit_CommandUriAction_0();
+            }
         }
         return ::jstatic["CommandUriAction.instance"];
     }
     function staticSet_instance(value) {
+        if (::CommandUriAction.jclinitstate[0] != 3) ::jclinit(::CommandUriAction);
         ::jstatic["CommandUriAction.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CommandUriAction, ["instance"]);
+    }
     
 
     function getInstance_0() {

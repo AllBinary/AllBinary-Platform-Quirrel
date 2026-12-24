@@ -20,6 +20,7 @@
     static jclassname = "TrueTypeFontUtil";
     static jpackage = "org.allbinary.emulator.device";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TrueTypeFontUtil"];
     logUtil = null;
     preResourceImageUtil = null;
     realFontSize = 0;
@@ -32,16 +33,24 @@
         this.fontImage = ::OpenGLESImage.staticGet_NULL_OPENGL_IMAGE();
     }
     function staticGet_instance() {
-        if (!("TrueTypeFontUtil.instance" in ::jstatic)) {
-            ::jstatic["TrueTypeFontUtil.instance"] <- null;
-            ::jstatic["TrueTypeFontUtil.instance"] <- ::TrueTypeFontUtil().jinit_TrueTypeFontUtil_0();
+        if (::TrueTypeFontUtil.jclinitstate[0] != 3) {
+            ::jclinit(::TrueTypeFontUtil);
+            if (!("TrueTypeFontUtil.instance" in ::jstatic)) {
+                ::jstatic["TrueTypeFontUtil.instance"] <- null;
+                ::jstatic["TrueTypeFontUtil.instance"] <- ::TrueTypeFontUtil().jinit_TrueTypeFontUtil_0();
+            }
         }
         return ::jstatic["TrueTypeFontUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::TrueTypeFontUtil.jclinitstate[0] != 3) ::jclinit(::TrueTypeFontUtil);
         ::jstatic["TrueTypeFontUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TrueTypeFontUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -50,6 +59,7 @@
     
 
     function jinit_TrueTypeFontUtil_0() {
+        if (::TrueTypeFontUtil.jclinitstate[0] != 3) ::jclinit(::TrueTypeFontUtil);
         ::TrueTypeFontUtilBase.jinit_TrueTypeFontUtilBase_1.call(this, 1);
         this.initFields_TrueTypeFontUtil();
         return this;

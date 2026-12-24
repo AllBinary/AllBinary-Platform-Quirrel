@@ -19,6 +19,7 @@
     static jclassname = "CheatGameInputProcessor";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CheatGameInputProcessor"];
     PROCESS_GAME = null;
     gameCanvas = null;
     gameKeyFactory = null;
@@ -29,19 +30,28 @@
         this.gameKeyFactory = ::GameKeyFactory.getInstance_0();
     }
     function staticGet_inputProcessor() {
-        if (!("CheatGameInputProcessor.inputProcessor" in ::jstatic)) {
-            ::jstatic["CheatGameInputProcessor.inputProcessor"] <- null;
-            ::jstatic["CheatGameInputProcessor.inputProcessor"] <- ::SpecialGameInputFactory.staticGet_NO_SPECIAL_GAME_INPUT();
+        if (::CheatGameInputProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::CheatGameInputProcessor);
+            if (!("CheatGameInputProcessor.inputProcessor" in ::jstatic)) {
+                ::jstatic["CheatGameInputProcessor.inputProcessor"] <- null;
+                ::jstatic["CheatGameInputProcessor.inputProcessor"] <- ::SpecialGameInputFactory.staticGet_NO_SPECIAL_GAME_INPUT();
+            }
         }
         return ::jstatic["CheatGameInputProcessor.inputProcessor"];
     }
     function staticSet_inputProcessor(value) {
+        if (::CheatGameInputProcessor.jclinitstate[0] != 3) ::jclinit(::CheatGameInputProcessor);
         ::jstatic["CheatGameInputProcessor.inputProcessor"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CheatGameInputProcessor, ["inputProcessor"]);
+    }
     
 
     function jinit_CheatGameInputProcessor_1(gameCanvas) {
+        if (::CheatGameInputProcessor.jclinitstate[0] != 3) ::jclinit(::CheatGameInputProcessor);
         ::PlayerGameInput.jinit_PlayerGameInput_3.call(this, ::BasicArrayListD().jinit_BasicArrayListD_0(), ::BasicArrayListD().jinit_BasicArrayListD_0(), ::jint(-1));
         this.initFields_CheatGameInputProcessor();
         this.gameCanvas = gameCanvas;

@@ -19,20 +19,29 @@
     static jclassname = "HttpRequestUtil";
     static jpackage = "org.allbinary.logic.communication.http.request";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HttpRequestUtil"];
 
     function initFields_HttpRequestUtil() {
     }
     function staticGet_instance() {
-        if (!("HttpRequestUtil.instance" in ::jstatic)) {
-            ::jstatic["HttpRequestUtil.instance"] <- null;
-            ::jstatic["HttpRequestUtil.instance"] <- ::HttpRequestUtil().jinit_HttpRequestUtil_0();
+        if (::HttpRequestUtil.jclinitstate[0] != 3) {
+            ::jclinit(::HttpRequestUtil);
+            if (!("HttpRequestUtil.instance" in ::jstatic)) {
+                ::jstatic["HttpRequestUtil.instance"] <- null;
+                ::jstatic["HttpRequestUtil.instance"] <- ::HttpRequestUtil().jinit_HttpRequestUtil_0();
+            }
         }
         return ::jstatic["HttpRequestUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::HttpRequestUtil.jclinitstate[0] != 3) ::jclinit(::HttpRequestUtil);
         ::jstatic["HttpRequestUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HttpRequestUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_HttpRequestUtil_0() {
+        if (::HttpRequestUtil.jclinitstate[0] != 3) ::jclinit(::HttpRequestUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HttpRequestUtil();
         return this;

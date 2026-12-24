@@ -19,6 +19,7 @@
     static jclassname = "UserName";
     static jpackage = "org.allbinary.business.user.username";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UserName"];
     logUtil = null;
     userName = null;
 
@@ -27,16 +28,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("UserName.instance" in ::jstatic)) {
-            ::jstatic["UserName.instance"] <- null;
-            ::jstatic["UserName.instance"] <- ::UserName().jinit_UserName_0();
+        if (::UserName.jclinitstate[0] != 3) {
+            ::jclinit(::UserName);
+            if (!("UserName.instance" in ::jstatic)) {
+                ::jstatic["UserName.instance"] <- null;
+                ::jstatic["UserName.instance"] <- ::UserName().jinit_UserName_0();
+            }
         }
         return ::jstatic["UserName.instance"];
     }
     function staticSet_instance(value) {
+        if (::UserName.jclinitstate[0] != 3) ::jclinit(::UserName);
         ::jstatic["UserName.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UserName, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_UserName_0() {
+        if (::UserName.jclinitstate[0] != 3) ::jclinit(::UserName);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_UserName();
         return this;
@@ -52,6 +62,7 @@
     
 
     function jinit_UserName_1(hashMap) {
+        if (::UserName.jclinitstate[0] != 3) ::jclinit(::UserName);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_UserName();
         this.userName = hashMap.get_1(::UserData.staticGet_USERNAME());
@@ -113,6 +124,7 @@
     
 
     function getValidationInfo_1(aUserName) {
+        if (::UserName.jclinitstate[0] != 3) ::jclinit(::UserName);
         if (!::StringValidationUtil.getInstance_0().isValidRequired_3(aUserName, 5, ::UserData.staticGet_MAXLEN())) {
             return "Please enter a User Name with more than 5 characters.<br/>";
         }

@@ -19,6 +19,7 @@
     static jclassname = "SystemHardwareFactory";
     static jpackage = "org.allbinary.logic.system.hardware";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SystemHardwareFactory"];
     logUtil = null;
     commonStrings = null;
     hardwareInterface = null;
@@ -29,16 +30,24 @@
         this.hardwareInterface = ::NoHardware.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("SystemHardwareFactory.instance" in ::jstatic)) {
-            ::jstatic["SystemHardwareFactory.instance"] <- null;
-            ::jstatic["SystemHardwareFactory.instance"] <- ::SystemHardwareFactory().jinit_SystemHardwareFactory_0();
+        if (::SystemHardwareFactory.jclinitstate[0] != 3) {
+            ::jclinit(::SystemHardwareFactory);
+            if (!("SystemHardwareFactory.instance" in ::jstatic)) {
+                ::jstatic["SystemHardwareFactory.instance"] <- null;
+                ::jstatic["SystemHardwareFactory.instance"] <- ::SystemHardwareFactory().jinit_SystemHardwareFactory_0();
+            }
         }
         return ::jstatic["SystemHardwareFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::SystemHardwareFactory.jclinitstate[0] != 3) ::jclinit(::SystemHardwareFactory);
         ::jstatic["SystemHardwareFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SystemHardwareFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_SystemHardwareFactory_0() {
+        if (::SystemHardwareFactory.jclinitstate[0] != 3) ::jclinit(::SystemHardwareFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SystemHardwareFactory();
         return this;
@@ -73,6 +83,7 @@
     
 
     function static_toString_0() {
+        if (::SystemHardwareFactory.jclinitstate[0] != 3) ::jclinit(::SystemHardwareFactory);
         local systemHardwareFactory = ::SystemHardwareFactory.getInstance_0();
         local osBuffer = ::StringMaker().jinit_StringMaker_0();
         osBuffer.append_1("Hardware Info: \n");

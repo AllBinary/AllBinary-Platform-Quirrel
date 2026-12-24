@@ -19,26 +19,36 @@
     static jclassname = "InventoryItemViewParentTagHelper";
     static jpackage = "admin.taghelpers";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InventoryItemViewParentTagHelper"];
 
     function initFields_InventoryItemViewParentTagHelper() {
     }
 
     function jinit_InventoryItemViewParentTagHelper_0() {
+        if (::InventoryItemViewParentTagHelper.jclinitstate[0] != 3) ::jclinit(::InventoryItemViewParentTagHelper);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InventoryItemViewParentTagHelper();
         return this;
     }
     function staticGet_instance() {
-        if (!("InventoryItemViewParentTagHelper.instance" in ::jstatic)) {
-            ::jstatic["InventoryItemViewParentTagHelper.instance"] <- null;
-            ::jstatic["InventoryItemViewParentTagHelper.instance"] <- ::InventoryItemViewParentTagHelper().jinit_InventoryItemViewParentTagHelper_0();
+        if (::InventoryItemViewParentTagHelper.jclinitstate[0] != 3) {
+            ::jclinit(::InventoryItemViewParentTagHelper);
+            if (!("InventoryItemViewParentTagHelper.instance" in ::jstatic)) {
+                ::jstatic["InventoryItemViewParentTagHelper.instance"] <- null;
+                ::jstatic["InventoryItemViewParentTagHelper.instance"] <- ::InventoryItemViewParentTagHelper().jinit_InventoryItemViewParentTagHelper_0();
+            }
         }
         return ::jstatic["InventoryItemViewParentTagHelper.instance"];
     }
     function staticSet_instance(value) {
+        if (::InventoryItemViewParentTagHelper.jclinitstate[0] != 3) ::jclinit(::InventoryItemViewParentTagHelper);
         ::jstatic["InventoryItemViewParentTagHelper.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InventoryItemViewParentTagHelper, ["instance"]);
+    }
     
 
     function getInstance_0() {

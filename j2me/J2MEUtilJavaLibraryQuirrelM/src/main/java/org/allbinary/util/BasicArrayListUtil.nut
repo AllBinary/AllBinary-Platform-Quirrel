@@ -19,6 +19,7 @@
     static jclassname = "BasicArrayListUtil";
     static jpackage = "org.allbinary.util";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicArrayListUtil"];
     NULL_ARRAY_OF_ARRAY = null;
     myRandomFactory = null;
     immutableInstance = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_BasicArrayListUtil_0() {
+        if (::BasicArrayListUtil.jclinitstate[0] != 3) ::jclinit(::BasicArrayListUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicArrayListUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("BasicArrayListUtil.instance" in ::jstatic)) {
-            ::jstatic["BasicArrayListUtil.instance"] <- null;
-            ::jstatic["BasicArrayListUtil.instance"] <- ::BasicArrayListUtil().jinit_BasicArrayListUtil_0();
+        if (::BasicArrayListUtil.jclinitstate[0] != 3) {
+            ::jclinit(::BasicArrayListUtil);
+            if (!("BasicArrayListUtil.instance" in ::jstatic)) {
+                ::jstatic["BasicArrayListUtil.instance"] <- null;
+                ::jstatic["BasicArrayListUtil.instance"] <- ::BasicArrayListUtil().jinit_BasicArrayListUtil_0();
+            }
         }
         return ::jstatic["BasicArrayListUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicArrayListUtil.jclinitstate[0] != 3) ::jclinit(::BasicArrayListUtil);
         ::jstatic["BasicArrayListUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicArrayListUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -98,6 +108,7 @@
     
 
     function main_1(args) {
+        if (::BasicArrayListUtil.jclinitstate[0] != 3) ::jclinit(::BasicArrayListUtil);
         local commonPhoneStrings = ::CommonPhoneStrings.getInstance_0();
         local list = ::BasicArrayListD().jinit_BasicArrayListD_0();
         list.add_1(commonPhoneStrings.ONE);

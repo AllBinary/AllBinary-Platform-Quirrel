@@ -19,6 +19,7 @@
     static jclassname = "ThemeData";
     static jpackage = "org.allbinary.logic.visual.theme";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ThemeData"];
     NAME = null;
     PATH = null;
     PREVIEW_IMAGE_NAME = null;
@@ -31,16 +32,24 @@
         this.PREVIEW_IMAGE_PATH = "THEME_PREVIEW_IMAGE_PATH";
     }
     function staticGet_instance() {
-        if (!("ThemeData.instance" in ::jstatic)) {
-            ::jstatic["ThemeData.instance"] <- null;
-            ::jstatic["ThemeData.instance"] <- ::ThemeData().jinit_ThemeData_0();
+        if (::ThemeData.jclinitstate[0] != 3) {
+            ::jclinit(::ThemeData);
+            if (!("ThemeData.instance" in ::jstatic)) {
+                ::jstatic["ThemeData.instance"] <- null;
+                ::jstatic["ThemeData.instance"] <- ::ThemeData().jinit_ThemeData_0();
+            }
         }
         return ::jstatic["ThemeData.instance"];
     }
     function staticSet_instance(value) {
+        if (::ThemeData.jclinitstate[0] != 3) ::jclinit(::ThemeData);
         ::jstatic["ThemeData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ThemeData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_ThemeData_0() {
+        if (::ThemeData.jclinitstate[0] != 3) ::jclinit(::ThemeData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ThemeData();
         return this;

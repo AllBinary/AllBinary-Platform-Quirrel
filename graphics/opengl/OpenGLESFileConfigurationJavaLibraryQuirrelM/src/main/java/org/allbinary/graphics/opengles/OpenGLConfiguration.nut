@@ -19,6 +19,7 @@
     static jclassname = "OpenGLConfiguration";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLConfiguration"];
     logUtil = null;
     FILE = null;
     commonStrings = null;
@@ -41,19 +42,28 @@
         this.versionSelector = ::OpenGLFeatureFactory.getInstance_0().OPENGL_AUTO_SELECT;
     }
     function staticGet_instance() {
-        if (!("OpenGLConfiguration.instance" in ::jstatic)) {
-            ::jstatic["OpenGLConfiguration.instance"] <- null;
-            ::jstatic["OpenGLConfiguration.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::OpenGLConfiguration.jclinitstate[0] != 3) {
+            ::jclinit(::OpenGLConfiguration);
+            if (!("OpenGLConfiguration.instance" in ::jstatic)) {
+                ::jstatic["OpenGLConfiguration.instance"] <- null;
+                ::jstatic["OpenGLConfiguration.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["OpenGLConfiguration.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLConfiguration.jclinitstate[0] != 3) ::jclinit(::OpenGLConfiguration);
         ::jstatic["OpenGLConfiguration.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OpenGLConfiguration, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::OpenGLConfiguration.jclinitstate[0] != 3) ::jclinit(::OpenGLConfiguration);
         if ((::OpenGLConfiguration.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::OpenGLConfiguration.staticSet_instance(::OpenGLConfiguration().jinit_OpenGLConfiguration_0());
         }
@@ -62,6 +72,7 @@
     
 
     function jinit_OpenGLConfiguration_0() {
+        if (::OpenGLConfiguration.jclinitstate[0] != 3) ::jclinit(::OpenGLConfiguration);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OpenGLConfiguration();
         try {

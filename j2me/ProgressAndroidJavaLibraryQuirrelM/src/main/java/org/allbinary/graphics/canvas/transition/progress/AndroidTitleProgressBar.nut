@@ -43,8 +43,7 @@
     }
     
 
-    function init_1(activity) {
-        if (activity != null && !::jinstanceof(activity, "ProgressActivityInterface")) return ::ProgressCanvas.init_1.call(this, activity);
+    function init_1_jProgressActivityInterface_(activity) {
         this.progressActivity = activity;
     }
     

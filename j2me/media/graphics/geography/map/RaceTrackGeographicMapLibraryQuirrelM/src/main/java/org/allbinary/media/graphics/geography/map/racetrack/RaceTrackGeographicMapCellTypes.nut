@@ -19,6 +19,7 @@
     static jclassname = "RaceTrackGeographicMapCellTypes";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RaceTrackGeographicMapCellTypes"];
     BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = null;
     BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = null;
     TOP_LEFT_TURN_ROAD_CELL_TYPE = null;
@@ -39,16 +40,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("RaceTrackGeographicMapCellTypes.instance" in ::jstatic)) {
-            ::jstatic["RaceTrackGeographicMapCellTypes.instance"] <- null;
-            ::jstatic["RaceTrackGeographicMapCellTypes.instance"] <- ::RaceTrackGeographicMapCellTypes().jinit_RaceTrackGeographicMapCellTypes_0();
+        if (::RaceTrackGeographicMapCellTypes.jclinitstate[0] != 3) {
+            ::jclinit(::RaceTrackGeographicMapCellTypes);
+            if (!("RaceTrackGeographicMapCellTypes.instance" in ::jstatic)) {
+                ::jstatic["RaceTrackGeographicMapCellTypes.instance"] <- null;
+                ::jstatic["RaceTrackGeographicMapCellTypes.instance"] <- ::RaceTrackGeographicMapCellTypes().jinit_RaceTrackGeographicMapCellTypes_0();
+            }
         }
         return ::jstatic["RaceTrackGeographicMapCellTypes.instance"];
     }
     function staticSet_instance(value) {
+        if (::RaceTrackGeographicMapCellTypes.jclinitstate[0] != 3) ::jclinit(::RaceTrackGeographicMapCellTypes);
         ::jstatic["RaceTrackGeographicMapCellTypes.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RaceTrackGeographicMapCellTypes, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -57,6 +66,7 @@
     
 
     function jinit_RaceTrackGeographicMapCellTypes_0() {
+        if (::RaceTrackGeographicMapCellTypes.jclinitstate[0] != 3) ::jclinit(::RaceTrackGeographicMapCellTypes);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RaceTrackGeographicMapCellTypes();
         this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = ::RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Bottom Left Turn", 1, 1, 0);

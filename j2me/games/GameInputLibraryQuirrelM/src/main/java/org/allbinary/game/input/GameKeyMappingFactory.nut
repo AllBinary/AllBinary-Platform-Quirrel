@@ -19,25 +19,35 @@
     static jclassname = "GameKeyMappingFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameKeyMappingFactory"];
     intKeyToGameKey = null;
 
     function initFields_GameKeyMappingFactory() {
         this.intKeyToGameKey = ::jnewarray(::InputFactory.getInstance_0().MAX, null);
     }
     function staticGet_instance() {
-        if (!("GameKeyMappingFactory.instance" in ::jstatic)) {
-            ::jstatic["GameKeyMappingFactory.instance"] <- null;
-            ::jstatic["GameKeyMappingFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::GameKeyMappingFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameKeyMappingFactory);
+            if (!("GameKeyMappingFactory.instance" in ::jstatic)) {
+                ::jstatic["GameKeyMappingFactory.instance"] <- null;
+                ::jstatic["GameKeyMappingFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["GameKeyMappingFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameKeyMappingFactory.jclinitstate[0] != 3) ::jclinit(::GameKeyMappingFactory);
         ::jstatic["GameKeyMappingFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameKeyMappingFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::GameKeyMappingFactory.jclinitstate[0] != 3) ::jclinit(::GameKeyMappingFactory);
         if ((::GameKeyMappingFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::GameKeyMappingFactory.staticSet_instance(::GameKeyMappingFactory().jinit_GameKeyMappingFactory_0());
         }
@@ -46,6 +56,7 @@
     
 
     function jinit_GameKeyMappingFactory_0() {
+        if (::GameKeyMappingFactory.jclinitstate[0] != 3) ::jclinit(::GameKeyMappingFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameKeyMappingFactory();
         local gameKeyFactory = ::GameKeyFactory.getInstance_0();

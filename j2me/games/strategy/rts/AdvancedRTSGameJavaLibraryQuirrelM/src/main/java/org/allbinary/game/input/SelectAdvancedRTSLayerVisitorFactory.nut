@@ -19,20 +19,29 @@
     static jclassname = "SelectAdvancedRTSLayerVisitorFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " SelectRTSLayerVisitorFactoryInterface ";
+    static jclinitstate = [0, "SelectAdvancedRTSLayerVisitorFactory"];
 
     function initFields_SelectAdvancedRTSLayerVisitorFactory() {
     }
     function staticGet_instance() {
-        if (!("SelectAdvancedRTSLayerVisitorFactory.instance" in ::jstatic)) {
-            ::jstatic["SelectAdvancedRTSLayerVisitorFactory.instance"] <- null;
-            ::jstatic["SelectAdvancedRTSLayerVisitorFactory.instance"] <- ::SelectAdvancedRTSLayerVisitorFactory().jinit_SelectAdvancedRTSLayerVisitorFactory_0();
+        if (::SelectAdvancedRTSLayerVisitorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::SelectAdvancedRTSLayerVisitorFactory);
+            if (!("SelectAdvancedRTSLayerVisitorFactory.instance" in ::jstatic)) {
+                ::jstatic["SelectAdvancedRTSLayerVisitorFactory.instance"] <- null;
+                ::jstatic["SelectAdvancedRTSLayerVisitorFactory.instance"] <- ::SelectAdvancedRTSLayerVisitorFactory().jinit_SelectAdvancedRTSLayerVisitorFactory_0();
+            }
         }
         return ::jstatic["SelectAdvancedRTSLayerVisitorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::SelectAdvancedRTSLayerVisitorFactory.jclinitstate[0] != 3) ::jclinit(::SelectAdvancedRTSLayerVisitorFactory);
         ::jstatic["SelectAdvancedRTSLayerVisitorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SelectAdvancedRTSLayerVisitorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_SelectAdvancedRTSLayerVisitorFactory_0() {
+        if (::SelectAdvancedRTSLayerVisitorFactory.jclinitstate[0] != 3) ::jclinit(::SelectAdvancedRTSLayerVisitorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SelectAdvancedRTSLayerVisitorFactory();
         return this;

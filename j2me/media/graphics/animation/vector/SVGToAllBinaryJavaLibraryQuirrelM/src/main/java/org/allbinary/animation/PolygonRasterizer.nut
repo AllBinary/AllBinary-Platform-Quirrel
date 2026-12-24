@@ -5,26 +5,36 @@
     static jclassname = "PolygonRasterizer";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PolygonRasterizer"];
 
     function initFields_PolygonRasterizer() {
     }
 
     function jinit_PolygonRasterizer_0() {
+        if (::PolygonRasterizer.jclinitstate[0] != 3) ::jclinit(::PolygonRasterizer);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PolygonRasterizer();
         return this;
     }
     function staticGet_instance() {
-        if (!("PolygonRasterizer.instance" in ::jstatic)) {
-            ::jstatic["PolygonRasterizer.instance"] <- null;
-            ::jstatic["PolygonRasterizer.instance"] <- ::PolygonRasterizer().jinit_PolygonRasterizer_0();
+        if (::PolygonRasterizer.jclinitstate[0] != 3) {
+            ::jclinit(::PolygonRasterizer);
+            if (!("PolygonRasterizer.instance" in ::jstatic)) {
+                ::jstatic["PolygonRasterizer.instance"] <- null;
+                ::jstatic["PolygonRasterizer.instance"] <- ::PolygonRasterizer().jinit_PolygonRasterizer_0();
+            }
         }
         return ::jstatic["PolygonRasterizer.instance"];
     }
     function staticSet_instance(value) {
+        if (::PolygonRasterizer.jclinitstate[0] != 3) ::jclinit(::PolygonRasterizer);
         ::jstatic["PolygonRasterizer.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PolygonRasterizer, ["instance"]);
+    }
     
 
     function getInstance_0() {

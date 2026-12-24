@@ -19,23 +19,33 @@
     static jclassname = "GameKey";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameKey"];
 
     function initFields_GameKey() {
     }
     function staticGet_NULL_GAME_KEY() {
-        if (!("GameKey.NULL_GAME_KEY" in ::jstatic)) {
-            ::jstatic["GameKey.NULL_GAME_KEY"] <- null;
-            ::jstatic["GameKey.NULL_GAME_KEY"] <- ::GameKey().jinit_GameKey_2(::jint(-1), ::StringUtil.getInstance_0().NULL_STRING);
+        if (::GameKey.jclinitstate[0] != 3) {
+            ::jclinit(::GameKey);
+            if (!("GameKey.NULL_GAME_KEY" in ::jstatic)) {
+                ::jstatic["GameKey.NULL_GAME_KEY"] <- null;
+                ::jstatic["GameKey.NULL_GAME_KEY"] <- ::GameKey().jinit_GameKey_2(::jint(-1), ::StringUtil.getInstance_0().NULL_STRING);
+            }
         }
         return ::jstatic["GameKey.NULL_GAME_KEY"];
     }
     function staticSet_NULL_GAME_KEY(value) {
+        if (::GameKey.jclinitstate[0] != 3) ::jclinit(::GameKey);
         ::jstatic["GameKey.NULL_GAME_KEY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameKey, ["NULL_GAME_KEY"]);
+    }
     
 
     function jinit_GameKey_2(key, name) {
+        if (::GameKey.jclinitstate[0] != 3) ::jclinit(::GameKey);
         ::Input.jinit_Input_2.call(this, key, name);
         this.initFields_GameKey();
         return this;

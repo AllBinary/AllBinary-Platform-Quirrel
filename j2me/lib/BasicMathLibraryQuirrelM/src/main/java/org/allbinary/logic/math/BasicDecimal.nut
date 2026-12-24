@@ -19,6 +19,7 @@
     static jclassname = "BasicDecimal";
     static jpackage = "org.allbinary.logic.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicDecimal"];
     units = 0;
     scaled = 0;
     factor = 0;
@@ -31,24 +32,34 @@
         this.factorValue = ::ScaleFactorFactory.getInstance_0().DEFAULT_SCALE_VALUE;
     }
     function staticGet_ZERO_BIGDECIMAL() {
-        if (!("BasicDecimal.ZERO_BIGDECIMAL" in ::jstatic)) {
-            ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"] <- null;
-            ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"] <- ::BasicDecimal().jinit_BasicDecimal_1(0);
+        if (::BasicDecimal.jclinitstate[0] != 3) {
+            ::jclinit(::BasicDecimal);
+            if (!("BasicDecimal.ZERO_BIGDECIMAL" in ::jstatic)) {
+                ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"] <- null;
+                ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"] <- ::BasicDecimal().jinit_BasicDecimal_1(0);
+            }
         }
         return ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"];
     }
     function staticSet_ZERO_BIGDECIMAL(value) {
+        if (::BasicDecimal.jclinitstate[0] != 3) ::jclinit(::BasicDecimal);
         ::jstatic["BasicDecimal.ZERO_BIGDECIMAL"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicDecimal, ["ZERO_BIGDECIMAL"]);
+    }
     
 
     function createBigDecimal_1(bigDecimal) {
+        if (::BasicDecimal.jclinitstate[0] != 3) ::jclinit(::BasicDecimal);
         return ::BasicDecimal().jinit_BasicDecimal_1(bigDecimal.getUnscaled_0());
     }
     
 
     function jinit_BasicDecimal_1(units) {
+        if (::BasicDecimal.jclinitstate[0] != 3) ::jclinit(::BasicDecimal);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicDecimal();
         this.units = units;

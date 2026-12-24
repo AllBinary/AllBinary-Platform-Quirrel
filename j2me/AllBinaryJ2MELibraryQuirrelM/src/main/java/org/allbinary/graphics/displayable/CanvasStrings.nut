@@ -19,6 +19,7 @@
     static jclassname = "CanvasStrings";
     static jpackage = "org.allbinary.graphics.displayable";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CanvasStrings"];
     CONSTRUCTOR = null;
     PAUSE = null;
     UN_PAUSE = null;
@@ -60,21 +61,30 @@
     }
 
     function jinit_CanvasStrings_0() {
+        if (::CanvasStrings.jclinitstate[0] != 3) ::jclinit(::CanvasStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CanvasStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("CanvasStrings.instance" in ::jstatic)) {
-            ::jstatic["CanvasStrings.instance"] <- null;
-            ::jstatic["CanvasStrings.instance"] <- ::CanvasStrings().jinit_CanvasStrings_0();
+        if (::CanvasStrings.jclinitstate[0] != 3) {
+            ::jclinit(::CanvasStrings);
+            if (!("CanvasStrings.instance" in ::jstatic)) {
+                ::jstatic["CanvasStrings.instance"] <- null;
+                ::jstatic["CanvasStrings.instance"] <- ::CanvasStrings().jinit_CanvasStrings_0();
+            }
         }
         return ::jstatic["CanvasStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::CanvasStrings.jclinitstate[0] != 3) ::jclinit(::CanvasStrings);
         ::jstatic["CanvasStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CanvasStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

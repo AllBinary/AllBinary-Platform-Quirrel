@@ -19,25 +19,35 @@
     static jclassname = "FeaturedResourceRelativeRelationshipFactory";
     static jpackage = "org.allbinary.game.resource";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FeaturedResourceRelativeRelationshipFactory"];
     basicArrayListUtil = null;
 
     function initFields_FeaturedResourceRelativeRelationshipFactory() {
         this.basicArrayListUtil = ::BasicArrayListUtil.getInstance_0();
     }
     function staticGet_INSTANCE() {
-        if (!("FeaturedResourceRelativeRelationshipFactory.INSTANCE" in ::jstatic)) {
-            ::jstatic["FeaturedResourceRelativeRelationshipFactory.INSTANCE"] <- null;
-            ::jstatic["FeaturedResourceRelativeRelationshipFactory.INSTANCE"] <- ::FeaturedResourceRelativeRelationshipFactory().jinit_FeaturedResourceRelativeRelationshipFactory_0();
+        if (::FeaturedResourceRelativeRelationshipFactory.jclinitstate[0] != 3) {
+            ::jclinit(::FeaturedResourceRelativeRelationshipFactory);
+            if (!("FeaturedResourceRelativeRelationshipFactory.INSTANCE" in ::jstatic)) {
+                ::jstatic["FeaturedResourceRelativeRelationshipFactory.INSTANCE"] <- null;
+                ::jstatic["FeaturedResourceRelativeRelationshipFactory.INSTANCE"] <- ::FeaturedResourceRelativeRelationshipFactory().jinit_FeaturedResourceRelativeRelationshipFactory_0();
+            }
         }
         return ::jstatic["FeaturedResourceRelativeRelationshipFactory.INSTANCE"];
     }
     function staticSet_INSTANCE(value) {
+        if (::FeaturedResourceRelativeRelationshipFactory.jclinitstate[0] != 3) ::jclinit(::FeaturedResourceRelativeRelationshipFactory);
         ::jstatic["FeaturedResourceRelativeRelationshipFactory.INSTANCE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FeaturedResourceRelativeRelationshipFactory, ["INSTANCE"]);
+    }
     
 
     function jinit_FeaturedResourceRelativeRelationshipFactory_0() {
+        if (::FeaturedResourceRelativeRelationshipFactory.jclinitstate[0] != 3) ::jclinit(::FeaturedResourceRelativeRelationshipFactory);
         ::FeaturedResourceFactory.jinit_FeaturedResourceFactory_0.call(this);
         this.initFields_FeaturedResourceRelativeRelationshipFactory();
         return this;

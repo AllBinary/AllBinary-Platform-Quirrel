@@ -19,6 +19,7 @@
     static jclassname = "AdvertisementData";
     static jpackage = "org.allbinary.business.advertisement";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AdvertisementData"];
     NAME = null;
     DESCRIPTION = null;
 
@@ -27,16 +28,24 @@
         this.DESCRIPTION = "ADVERTISEMENT_DESCRIPTION";
     }
     function staticGet_instance() {
-        if (!("AdvertisementData.instance" in ::jstatic)) {
-            ::jstatic["AdvertisementData.instance"] <- null;
-            ::jstatic["AdvertisementData.instance"] <- ::AdvertisementData().jinit_AdvertisementData_0();
+        if (::AdvertisementData.jclinitstate[0] != 3) {
+            ::jclinit(::AdvertisementData);
+            if (!("AdvertisementData.instance" in ::jstatic)) {
+                ::jstatic["AdvertisementData.instance"] <- null;
+                ::jstatic["AdvertisementData.instance"] <- ::AdvertisementData().jinit_AdvertisementData_0();
+            }
         }
         return ::jstatic["AdvertisementData.instance"];
     }
     function staticSet_instance(value) {
+        if (::AdvertisementData.jclinitstate[0] != 3) ::jclinit(::AdvertisementData);
         ::jstatic["AdvertisementData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AdvertisementData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_AdvertisementData_0() {
+        if (::AdvertisementData.jclinitstate[0] != 3) ::jclinit(::AdvertisementData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AdvertisementData();
         return this;

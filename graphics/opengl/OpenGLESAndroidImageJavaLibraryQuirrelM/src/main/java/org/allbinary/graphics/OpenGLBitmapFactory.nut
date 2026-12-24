@@ -5,6 +5,7 @@
     static jclassname = "OpenGLBitmapFactory";
     static jpackage = "org.allbinary.graphics";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLBitmapFactory"];
     ARGB_8888 = null;
 
     function initFields_OpenGLBitmapFactory() {
@@ -12,21 +13,30 @@
     }
 
     function jinit_OpenGLBitmapFactory_0() {
+        if (::OpenGLBitmapFactory.jclinitstate[0] != 3) ::jclinit(::OpenGLBitmapFactory);
         ::PlatformBitmapBaseFactory.jinit_PlatformBitmapBaseFactory_0.call(this);
         this.initFields_OpenGLBitmapFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("OpenGLBitmapFactory.instance" in ::jstatic)) {
-            ::jstatic["OpenGLBitmapFactory.instance"] <- null;
-            ::jstatic["OpenGLBitmapFactory.instance"] <- ::OpenGLBitmapFactory().jinit_OpenGLBitmapFactory_0();
+        if (::OpenGLBitmapFactory.jclinitstate[0] != 3) {
+            ::jclinit(::OpenGLBitmapFactory);
+            if (!("OpenGLBitmapFactory.instance" in ::jstatic)) {
+                ::jstatic["OpenGLBitmapFactory.instance"] <- null;
+                ::jstatic["OpenGLBitmapFactory.instance"] <- ::OpenGLBitmapFactory().jinit_OpenGLBitmapFactory_0();
+            }
         }
         return ::jstatic["OpenGLBitmapFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLBitmapFactory.jclinitstate[0] != 3) ::jclinit(::OpenGLBitmapFactory);
         ::jstatic["OpenGLBitmapFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OpenGLBitmapFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

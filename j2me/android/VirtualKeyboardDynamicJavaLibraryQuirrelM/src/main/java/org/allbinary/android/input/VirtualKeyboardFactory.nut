@@ -19,29 +19,40 @@
     static jclassname = "VirtualKeyboardFactory";
     static jpackage = "org.allbinary.android.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "VirtualKeyboardFactory"];
 
     function initFields_VirtualKeyboardFactory() {
     }
 
     function jinit_VirtualKeyboardFactory_0() {
+        if (::VirtualKeyboardFactory.jclinitstate[0] != 3) ::jclinit(::VirtualKeyboardFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_VirtualKeyboardFactory();
         return this;
     }
     function staticGet_virtualKeyboard() {
-        if (!("VirtualKeyboardFactory.virtualKeyboard" in ::jstatic)) {
-            ::jstatic["VirtualKeyboardFactory.virtualKeyboard"] <- null;
-            ::jstatic["VirtualKeyboardFactory.virtualKeyboard"] <- ::VirtualKeyboard.staticGet_NULL_VIRTUAL_KEYBOARD();
+        if (::VirtualKeyboardFactory.jclinitstate[0] != 3) {
+            ::jclinit(::VirtualKeyboardFactory);
+            if (!("VirtualKeyboardFactory.virtualKeyboard" in ::jstatic)) {
+                ::jstatic["VirtualKeyboardFactory.virtualKeyboard"] <- null;
+                ::jstatic["VirtualKeyboardFactory.virtualKeyboard"] <- ::VirtualKeyboard.staticGet_NULL_VIRTUAL_KEYBOARD();
+            }
         }
         return ::jstatic["VirtualKeyboardFactory.virtualKeyboard"];
     }
     function staticSet_virtualKeyboard(value) {
+        if (::VirtualKeyboardFactory.jclinitstate[0] != 3) ::jclinit(::VirtualKeyboardFactory);
         ::jstatic["VirtualKeyboardFactory.virtualKeyboard"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VirtualKeyboardFactory, ["virtualKeyboard"]);
+    }
     
 
     function init_1(activity) {
+        if (::VirtualKeyboardFactory.jclinitstate[0] != 3) ::jclinit(::VirtualKeyboardFactory);
         local SDK_VERSION = ::AndroidInfoFactory.getInstance_0().getVersion_0();
         if ((SDK_VERSION <= 2)) {
             ::VirtualKeyboardFactory.staticSet_virtualKeyboard(::VirtualKeyboardAPI1().jinit_VirtualKeyboardAPI1_1(activity));

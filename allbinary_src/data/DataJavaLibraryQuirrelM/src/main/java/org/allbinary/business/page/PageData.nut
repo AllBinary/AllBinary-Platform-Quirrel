@@ -19,22 +19,31 @@
     static jclassname = "PageData";
     static jpackage = "org.allbinary.business.page";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PageData"];
     NAME = null;
 
     function initFields_PageData() {
         this.NAME = "PAGE_NAME";
     }
     function staticGet_instance() {
-        if (!("PageData.instance" in ::jstatic)) {
-            ::jstatic["PageData.instance"] <- null;
-            ::jstatic["PageData.instance"] <- ::PageData().jinit_PageData_0();
+        if (::PageData.jclinitstate[0] != 3) {
+            ::jclinit(::PageData);
+            if (!("PageData.instance" in ::jstatic)) {
+                ::jstatic["PageData.instance"] <- null;
+                ::jstatic["PageData.instance"] <- ::PageData().jinit_PageData_0();
+            }
         }
         return ::jstatic["PageData.instance"];
     }
     function staticSet_instance(value) {
+        if (::PageData.jclinitstate[0] != 3) ::jclinit(::PageData);
         ::jstatic["PageData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PageData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_PageData_0() {
+        if (::PageData.jclinitstate[0] != 3) ::jclinit(::PageData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PageData();
         return this;

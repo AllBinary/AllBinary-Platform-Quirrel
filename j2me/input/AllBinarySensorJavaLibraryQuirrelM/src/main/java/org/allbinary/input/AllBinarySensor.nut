@@ -19,6 +19,7 @@
     static jclassname = "AllBinarySensor";
     static jpackage = "org.allbinary.input";
     static jinterfaces = " AllBinarySensorListener ";
+    static jclinitstate = [0, "AllBinarySensor"];
     logUtil = null;
     commonStrings = null;
 
@@ -27,30 +28,43 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
     }
     function staticGet_NULL_ALLBINARY_SENSOR() {
-        if (!("AllBinarySensor.NULL_ALLBINARY_SENSOR" in ::jstatic)) {
-            ::jstatic["AllBinarySensor.NULL_ALLBINARY_SENSOR"] <- null;
-            ::jstatic["AllBinarySensor.NULL_ALLBINARY_SENSOR"] <- ::AllBinarySensor().jinit_AllBinarySensor_0();
+        if (::AllBinarySensor.jclinitstate[0] != 3) {
+            ::jclinit(::AllBinarySensor);
+            if (!("AllBinarySensor.NULL_ALLBINARY_SENSOR" in ::jstatic)) {
+                ::jstatic["AllBinarySensor.NULL_ALLBINARY_SENSOR"] <- null;
+                ::jstatic["AllBinarySensor.NULL_ALLBINARY_SENSOR"] <- ::AllBinarySensor().jinit_AllBinarySensor_0();
+            }
         }
         return ::jstatic["AllBinarySensor.NULL_ALLBINARY_SENSOR"];
     }
     function staticSet_NULL_ALLBINARY_SENSOR(value) {
+        if (::AllBinarySensor.jclinitstate[0] != 3) ::jclinit(::AllBinarySensor);
         ::jstatic["AllBinarySensor.NULL_ALLBINARY_SENSOR"] <- value;
         return value;
     };
     function staticGet_max() {
-        if (!("AllBinarySensor.max" in ::jstatic)) {
-            ::jstatic["AllBinarySensor.max"] <- 0;
-            ::jstatic["AllBinarySensor.max"] <- 100;
+        if (::AllBinarySensor.jclinitstate[0] != 3) {
+            ::jclinit(::AllBinarySensor);
+            if (!("AllBinarySensor.max" in ::jstatic)) {
+                ::jstatic["AllBinarySensor.max"] <- 0;
+                ::jstatic["AllBinarySensor.max"] <- 100;
+            }
         }
         return ::jstatic["AllBinarySensor.max"];
     }
     function staticSet_max(value) {
+        if (::AllBinarySensor.jclinitstate[0] != 3) ::jclinit(::AllBinarySensor);
         ::jstatic["AllBinarySensor.max"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AllBinarySensor, ["NULL_ALLBINARY_SENSOR", "max"]);
+    }
     
 
     function jinit_AllBinarySensor_0() {
+        if (::AllBinarySensor.jclinitstate[0] != 3) ::jclinit(::AllBinarySensor);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AllBinarySensor();
         return this;
@@ -66,6 +80,7 @@
     
 
     function setMax_1(max) {
+        if (::AllBinarySensor.jclinitstate[0] != 3) ::jclinit(::AllBinarySensor);
         ::AllBinarySensor.staticSet_max(max);
     }
     

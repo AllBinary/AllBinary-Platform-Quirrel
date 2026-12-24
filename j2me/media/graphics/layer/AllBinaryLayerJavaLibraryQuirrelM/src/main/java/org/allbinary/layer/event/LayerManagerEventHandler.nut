@@ -19,6 +19,7 @@
     static jclassname = "LayerManagerEventHandler";
     static jpackage = "org.allbinary.layer.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerManagerEventHandler"];
     list = null;
     CREATE = null;
     DELETE = null;
@@ -29,16 +30,24 @@
         this.DELETE = "Delete";
     }
     function staticGet_instance() {
-        if (!("LayerManagerEventHandler.instance" in ::jstatic)) {
-            ::jstatic["LayerManagerEventHandler.instance"] <- null;
-            ::jstatic["LayerManagerEventHandler.instance"] <- ::LayerManagerEventHandler().jinit_LayerManagerEventHandler_0();
+        if (::LayerManagerEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::LayerManagerEventHandler);
+            if (!("LayerManagerEventHandler.instance" in ::jstatic)) {
+                ::jstatic["LayerManagerEventHandler.instance"] <- null;
+                ::jstatic["LayerManagerEventHandler.instance"] <- ::LayerManagerEventHandler().jinit_LayerManagerEventHandler_0();
+            }
         }
         return ::jstatic["LayerManagerEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::LayerManagerEventHandler.jclinitstate[0] != 3) ::jclinit(::LayerManagerEventHandler);
         ::jstatic["LayerManagerEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LayerManagerEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_LayerManagerEventHandler_0() {
+        if (::LayerManagerEventHandler.jclinitstate[0] != 3) ::jclinit(::LayerManagerEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_LayerManagerEventHandler();
         return this;

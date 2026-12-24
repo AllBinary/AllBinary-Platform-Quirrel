@@ -50,7 +50,7 @@
         for (local index = 0; (index < array_.len()); index++) {
             stringBuffer.append_1("{");
             for (local index2 = 0; (index2 < array_[index].len()); index2++) {
-                stringBuffer.appendint_1(::jint(array_[index][index2]));
+                stringBuffer.appendint_1(array_[index][index2]);
                 if ((index2 < ::jint(array_[index].len() - 1))) {
                     stringBuffer.append_1(", ");
                 }
@@ -72,7 +72,7 @@
             for (local index2 = 0; (index2 < array_[index].len()); index2++) {
                 stringBuffer.append_1("{");
                 for (local index3 = 0; (index3 < array_[index][index2].len()); index3++) {
-                    stringBuffer.appendint_1(::jint(array_[index][index2][index3]));
+                    stringBuffer.appendint_1(array_[index][index2][index3]);
                     if ((index3 < ::jint(array_[index][index2].len() - 1))) {
                         stringBuffer.append_1(", ");
                     }

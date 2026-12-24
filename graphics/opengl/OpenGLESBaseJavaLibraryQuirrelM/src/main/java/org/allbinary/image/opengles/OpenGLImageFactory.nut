@@ -19,26 +19,36 @@
     static jclassname = "OpenGLImageFactory";
     static jpackage = "org.allbinary.image.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLImageFactory"];
 
     function initFields_OpenGLImageFactory() {
     }
 
     function jinit_OpenGLImageFactory_0() {
+        if (::OpenGLImageFactory.jclinitstate[0] != 3) ::jclinit(::OpenGLImageFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OpenGLImageFactory();
         return this;
     }
     function staticGet_NULL_OPENGL_IMAGE_FACTORY() {
-        if (!("OpenGLImageFactory.NULL_OPENGL_IMAGE_FACTORY" in ::jstatic)) {
-            ::jstatic["OpenGLImageFactory.NULL_OPENGL_IMAGE_FACTORY"] <- null;
-            ::jstatic["OpenGLImageFactory.NULL_OPENGL_IMAGE_FACTORY"] <- ::OpenGLImageFactory().jinit_OpenGLImageFactory_0();
+        if (::OpenGLImageFactory.jclinitstate[0] != 3) {
+            ::jclinit(::OpenGLImageFactory);
+            if (!("OpenGLImageFactory.NULL_OPENGL_IMAGE_FACTORY" in ::jstatic)) {
+                ::jstatic["OpenGLImageFactory.NULL_OPENGL_IMAGE_FACTORY"] <- null;
+                ::jstatic["OpenGLImageFactory.NULL_OPENGL_IMAGE_FACTORY"] <- ::OpenGLImageFactory().jinit_OpenGLImageFactory_0();
+            }
         }
         return ::jstatic["OpenGLImageFactory.NULL_OPENGL_IMAGE_FACTORY"];
     }
     function staticSet_NULL_OPENGL_IMAGE_FACTORY(value) {
+        if (::OpenGLImageFactory.jclinitstate[0] != 3) ::jclinit(::OpenGLImageFactory);
         ::jstatic["OpenGLImageFactory.NULL_OPENGL_IMAGE_FACTORY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OpenGLImageFactory, ["NULL_OPENGL_IMAGE_FACTORY"]);
+    }
     
 
     function getInstance_3(image, bitmapFactory, textureFactory) {

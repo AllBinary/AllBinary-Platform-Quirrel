@@ -19,144 +19,180 @@
     static jclassname = "FileLog";
     static jpackage = "org.allbinary.log";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileLog"];
 
     function initFields_FileLog() {
     }
     function staticGet_stringUtil() {
-        if (!("FileLog.stringUtil" in ::jstatic)) {
-            ::jstatic["FileLog.stringUtil"] <- null;
-            ::jstatic["FileLog.stringUtil"] <- ::StringUtil.getInstance_0();
+        if (::FileLog.jclinitstate[0] != 3) {
+            ::jclinit(::FileLog);
+            if (!("FileLog.stringUtil" in ::jstatic)) {
+                ::jstatic["FileLog.stringUtil"] <- null;
+                ::jstatic["FileLog.stringUtil"] <- ::StringUtil.getInstance_0();
+            }
         }
         return ::jstatic["FileLog.stringUtil"];
     }
     function staticSet_stringUtil(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.stringUtil"] <- value;
         return value;
     };
     function staticGet_logLength() {
-        if (!("FileLog.logLength" in ::jstatic)) {
-            ::jstatic["FileLog.logLength"] <- 0;
-            ::jstatic["FileLog.logLength"] <- 33000000;
-        }
+        if (!("FileLog.logLength" in ::jstatic)) ::jstatic["FileLog.logLength"] <- 33000000;
         return ::jstatic["FileLog.logLength"];
     }
     function staticSet_logLength(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.logLength"] <- value;
         return value;
     };
     function staticGet_logPath() {
-        if (!("FileLog.logPath" in ::jstatic)) {
-            ::jstatic["FileLog.logPath"] <- null;
-            ::jstatic["FileLog.logPath"] <- "g:\\log\\";
-        }
+        if (!("FileLog.logPath" in ::jstatic)) ::jstatic["FileLog.logPath"] <- "g:\\log\\";
         return ::jstatic["FileLog.logPath"];
     }
     function staticSet_logPath(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.logPath"] <- value;
         return value;
     };
     function staticGet_extension() {
-        if (!("FileLog.extension" in ::jstatic)) {
-            ::jstatic["FileLog.extension"] <- null;
-            ::jstatic["FileLog.extension"] <- ::jnewstring("dat");
+        if (::FileLog.jclinitstate[0] != 3) {
+            ::jclinit(::FileLog);
+            if (!("FileLog.extension" in ::jstatic)) {
+                ::jstatic["FileLog.extension"] <- null;
+                ::jstatic["FileLog.extension"] <- ::jnewstring("dat");
+            }
         }
         return ::jstatic["FileLog.extension"];
     }
     function staticSet_extension(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.extension"] <- value;
         return value;
     };
     function staticGet_fileName() {
-        if (!("FileLog.fileName" in ::jstatic)) {
-            ::jstatic["FileLog.fileName"] <- null;
-            ::jstatic["FileLog.fileName"] <- ::jnewstring(("log." + ::FileLog.staticGet_extension()));
+        if (::FileLog.jclinitstate[0] != 3) {
+            ::jclinit(::FileLog);
+            if (!("FileLog.fileName" in ::jstatic)) {
+                ::jstatic["FileLog.fileName"] <- null;
+                ::jstatic["FileLog.fileName"] <- ::jnewstring(("log." + ::FileLog.staticGet_extension()));
+            }
         }
         return ::jstatic["FileLog.fileName"];
     }
     function staticSet_fileName(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.fileName"] <- value;
         return value;
     };
     function staticGet_backupFileName() {
-        if (!("FileLog.backupFileName" in ::jstatic)) {
-            ::jstatic["FileLog.backupFileName"] <- null;
-            ::jstatic["FileLog.backupFileName"] <- ::jcall(::FileLog.staticGet_fileName(), "concat_1", ".bak");
+        if (::FileLog.jclinitstate[0] != 3) {
+            ::jclinit(::FileLog);
+            if (!("FileLog.backupFileName" in ::jstatic)) {
+                ::jstatic["FileLog.backupFileName"] <- null;
+                ::jstatic["FileLog.backupFileName"] <- ::jcall(::FileLog.staticGet_fileName(), "concat_1", ".bak");
+            }
         }
         return ::jstatic["FileLog.backupFileName"];
     }
     function staticSet_backupFileName(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.backupFileName"] <- value;
         return value;
     };
     function staticGet_ORG_ALLBINARY() {
-        if (!("FileLog.ORG_ALLBINARY" in ::jstatic)) {
-            ::jstatic["FileLog.ORG_ALLBINARY"] <- null;
-            ::jstatic["FileLog.ORG_ALLBINARY"] <- "org.allbinary: ";
-        }
+        if (!("FileLog.ORG_ALLBINARY" in ::jstatic)) ::jstatic["FileLog.ORG_ALLBINARY"] <- "org.allbinary: ";
         return ::jstatic["FileLog.ORG_ALLBINARY"];
     }
     function staticSet_ORG_ALLBINARY(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.ORG_ALLBINARY"] <- value;
         return value;
     };
     function staticGet_firstTime() {
-        if (!("FileLog.firstTime" in ::jstatic)) {
-            ::jstatic["FileLog.firstTime"] <- false;
-            ::jstatic["FileLog.firstTime"] <- true;
+        if (::FileLog.jclinitstate[0] != 3) {
+            ::jclinit(::FileLog);
+            if (!("FileLog.firstTime" in ::jstatic)) {
+                ::jstatic["FileLog.firstTime"] <- false;
+                ::jstatic["FileLog.firstTime"] <- true;
+            }
         }
         return ::jstatic["FileLog.firstTime"];
     }
     function staticSet_firstTime(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.firstTime"] <- value;
         return value;
     };
     function staticGet_logFile() {
-        if (!("FileLog.logFile" in ::jstatic)) {
-            ::jstatic["FileLog.logFile"] <- null;
-            ::jstatic["FileLog.logFile"] <- ::File().jinit_File_2(::FileLog.staticGet_logPath(), ::FileLog.staticGet_fileName());
+        if (::FileLog.jclinitstate[0] != 3) {
+            ::jclinit(::FileLog);
+            if (!("FileLog.logFile" in ::jstatic)) {
+                ::jstatic["FileLog.logFile"] <- null;
+                ::jstatic["FileLog.logFile"] <- ::File().jinit_File_2(::FileLog.staticGet_logPath(), ::FileLog.staticGet_fileName());
+            }
         }
         return ::jstatic["FileLog.logFile"];
     }
     function staticSet_logFile(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.logFile"] <- value;
         return value;
     };
     function staticGet_logFileBak() {
-        if (!("FileLog.logFileBak" in ::jstatic)) {
-            ::jstatic["FileLog.logFileBak"] <- null;
-            ::jstatic["FileLog.logFileBak"] <- null;
+        if (::FileLog.jclinitstate[0] != 3) {
+            ::jclinit(::FileLog);
+            if (!("FileLog.logFileBak" in ::jstatic)) {
+                ::jstatic["FileLog.logFileBak"] <- null;
+                ::jstatic["FileLog.logFileBak"] <- null;
+            }
         }
         return ::jstatic["FileLog.logFileBak"];
     }
     function staticSet_logFileBak(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.logFileBak"] <- value;
         return value;
     };
     function staticGet_fileOut() {
-        if (!("FileLog.fileOut" in ::jstatic)) {
-            ::jstatic["FileLog.fileOut"] <- null;
-            ::jstatic["FileLog.fileOut"] <- null;
+        if (::FileLog.jclinitstate[0] != 3) {
+            ::jclinit(::FileLog);
+            if (!("FileLog.fileOut" in ::jstatic)) {
+                ::jstatic["FileLog.fileOut"] <- null;
+                ::jstatic["FileLog.fileOut"] <- null;
+            }
         }
         return ::jstatic["FileLog.fileOut"];
     }
     function staticSet_fileOut(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.fileOut"] <- value;
         return value;
     };
     function staticGet_backupIndex() {
-        if (!("FileLog.backupIndex" in ::jstatic)) {
-            ::jstatic["FileLog.backupIndex"] <- 0;
-            ::jstatic["FileLog.backupIndex"] <- 0;
+        if (::FileLog.jclinitstate[0] != 3) {
+            ::jclinit(::FileLog);
+            if (!("FileLog.backupIndex" in ::jstatic)) {
+                ::jstatic["FileLog.backupIndex"] <- 0;
+                ::jstatic["FileLog.backupIndex"] <- 0;
+            }
         }
         return ::jstatic["FileLog.backupIndex"];
     }
     function staticSet_backupIndex(value) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::jstatic["FileLog.backupIndex"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileLog, ["stringUtil", "logLength", "logPath", "extension", "fileName", "backupFileName", "ORG_ALLBINARY", "firstTime", "logFile", "logFileBak", "fileOut", "backupIndex"]);
+    }
     
 
     function jinit_FileLog_0() {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileLog();
         return this;
@@ -164,6 +200,7 @@
     
 
     function createLogFile_0() {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         try {
             ::FileLog.staticSet_logFile(::File().jinit_File_2(::FileLog.staticGet_logPath(), ::FileLog.staticGet_fileName()));
             if (!::FileLog.staticGet_firstTime()) {
@@ -190,6 +227,7 @@
     
 
     function createLogFileBackup_0() {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         try {
             local stringMaker = ::StringMaker().jinit_StringMaker_0();
             ::FileLog.staticSet_logFileBak(::File().jinit_File_2(::FileLog.staticGet_logPath(), ::jcall(stringMaker.append_1(::FileLog.staticGet_backupFileName()).append_1(::CommonSeps.getInstance_0().PERIOD).appendint_1(::FileLog.staticGet_backupIndex()), "toString_0")));
@@ -226,12 +264,14 @@
 
     // jquirrel overload: String Any String
     function put_3(specialMessage, anyType, functionName) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         return ::FileLog.put_4(specialMessage, anyType, functionName, null);
     }
     
 
     // jquirrel overload: String Any String Throwable
     function put_4_jo1(specialMessage, anyType, functionName, exception) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         try {
             if ((::FileLog.staticGet_firstTime() == true)) {
                 ::FileLog.createLogFileBackup_0();
@@ -278,6 +318,7 @@
 
     // jquirrel overload: String String String Exception
     function put_4_jo2(specialMessage, className, functionName, exception) {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         try {
             if ((::FileLog.staticGet_firstTime() == true)) {
                 ::FileLog.createLogFileBackup_0();
@@ -321,6 +362,7 @@
     
 
     function getFilePath_0() {
+        if (::FileLog.jclinitstate[0] != 3) ::jclinit(::FileLog);
         return (::FileLog.staticGet_logPath() + ::FileLog.staticGet_fileName());
     }
 }

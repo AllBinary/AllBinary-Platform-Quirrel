@@ -19,6 +19,7 @@
     static jclassname = "Visitor";
     static jpackage = "org.allbinary.logic.util.visitor";
     static jinterfaces = " VisitorInterface ";
+    static jclinitstate = [0, "Visitor"];
     nullUtil = null;
 
     function initFields_Visitor() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_Visitor_0() {
+        if (::Visitor.jclinitstate[0] != 3) ::jclinit(::Visitor);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Visitor();
         return this;
     }
     function staticGet_instance() {
-        if (!("Visitor.instance" in ::jstatic)) {
-            ::jstatic["Visitor.instance"] <- null;
-            ::jstatic["Visitor.instance"] <- ::Visitor().jinit_Visitor_0();
+        if (::Visitor.jclinitstate[0] != 3) {
+            ::jclinit(::Visitor);
+            if (!("Visitor.instance" in ::jstatic)) {
+                ::jstatic["Visitor.instance"] <- null;
+                ::jstatic["Visitor.instance"] <- ::Visitor().jinit_Visitor_0();
+            }
         }
         return ::jstatic["Visitor.instance"];
     }
     function staticSet_instance(value) {
+        if (::Visitor.jclinitstate[0] != 3) ::jclinit(::Visitor);
         ::jstatic["Visitor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Visitor, ["instance"]);
+    }
     
 
     function visit_1(anyType) {

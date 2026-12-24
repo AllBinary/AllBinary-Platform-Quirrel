@@ -19,26 +19,36 @@
     static jclassname = "AnalogInputBuilder";
     static jpackage = "org.allbinary.game.layer.special";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AnalogInputBuilder"];
 
     function initFields_AnalogInputBuilder() {
     }
 
     function jinit_AnalogInputBuilder_0() {
+        if (::AnalogInputBuilder.jclinitstate[0] != 3) ::jclinit(::AnalogInputBuilder);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AnalogInputBuilder();
         return this;
     }
     function staticGet_instance() {
-        if (!("AnalogInputBuilder.instance" in ::jstatic)) {
-            ::jstatic["AnalogInputBuilder.instance"] <- null;
-            ::jstatic["AnalogInputBuilder.instance"] <- ::AnalogInputBuilder().jinit_AnalogInputBuilder_0();
+        if (::AnalogInputBuilder.jclinitstate[0] != 3) {
+            ::jclinit(::AnalogInputBuilder);
+            if (!("AnalogInputBuilder.instance" in ::jstatic)) {
+                ::jstatic["AnalogInputBuilder.instance"] <- null;
+                ::jstatic["AnalogInputBuilder.instance"] <- ::AnalogInputBuilder().jinit_AnalogInputBuilder_0();
+            }
         }
         return ::jstatic["AnalogInputBuilder.instance"];
     }
     function staticSet_instance(value) {
+        if (::AnalogInputBuilder.jclinitstate[0] != 3) ::jclinit(::AnalogInputBuilder);
         ::jstatic["AnalogInputBuilder.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AnalogInputBuilder, ["instance"]);
+    }
     
 
     function getInstance_0() {

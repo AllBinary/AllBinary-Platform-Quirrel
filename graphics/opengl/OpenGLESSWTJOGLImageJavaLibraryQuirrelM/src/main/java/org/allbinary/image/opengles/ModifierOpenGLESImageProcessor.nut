@@ -19,26 +19,36 @@
     static jclassname = "ModifierOpenGLESImageProcessor";
     static jpackage = "org.allbinary.image.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ModifierOpenGLESImageProcessor"];
 
     function initFields_ModifierOpenGLESImageProcessor() {
     }
 
     function jinit_ModifierOpenGLESImageProcessor_0() {
+        if (::ModifierOpenGLESImageProcessor.jclinitstate[0] != 3) ::jclinit(::ModifierOpenGLESImageProcessor);
         ::OpenGLESImageProcessor.jinit_OpenGLESImageProcessor_0.call(this);
         this.initFields_ModifierOpenGLESImageProcessor();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("ModifierOpenGLESImageProcessor.instanceC" in ::jstatic)) {
-            ::jstatic["ModifierOpenGLESImageProcessor.instanceC"] <- null;
-            ::jstatic["ModifierOpenGLESImageProcessor.instanceC"] <- ::ModifierOpenGLESImageProcessor().jinit_ModifierOpenGLESImageProcessor_0();
+        if (::ModifierOpenGLESImageProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::ModifierOpenGLESImageProcessor);
+            if (!("ModifierOpenGLESImageProcessor.instanceC" in ::jstatic)) {
+                ::jstatic["ModifierOpenGLESImageProcessor.instanceC"] <- null;
+                ::jstatic["ModifierOpenGLESImageProcessor.instanceC"] <- ::ModifierOpenGLESImageProcessor().jinit_ModifierOpenGLESImageProcessor_0();
+            }
         }
         return ::jstatic["ModifierOpenGLESImageProcessor.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::ModifierOpenGLESImageProcessor.jclinitstate[0] != 3) ::jclinit(::ModifierOpenGLESImageProcessor);
         ::jstatic["ModifierOpenGLESImageProcessor.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ModifierOpenGLESImageProcessor, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

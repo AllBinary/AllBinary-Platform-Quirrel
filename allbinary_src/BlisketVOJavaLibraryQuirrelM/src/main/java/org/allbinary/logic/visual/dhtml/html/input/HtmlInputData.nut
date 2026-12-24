@@ -19,6 +19,7 @@
     static jclassname = "HtmlInputData";
     static jpackage = "org.allbinary.logic.visual.dhtml.html.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HtmlInputData"];
     TEXT = null;
     RADIO = null;
     CHECKBOX = null;
@@ -42,21 +43,30 @@
     }
 
     function jinit_HtmlInputData_0() {
+        if (::HtmlInputData.jclinitstate[0] != 3) ::jclinit(::HtmlInputData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HtmlInputData();
         return this;
     }
     function staticGet_instance() {
-        if (!("HtmlInputData.instance" in ::jstatic)) {
-            ::jstatic["HtmlInputData.instance"] <- null;
-            ::jstatic["HtmlInputData.instance"] <- ::HtmlInputData().jinit_HtmlInputData_0();
+        if (::HtmlInputData.jclinitstate[0] != 3) {
+            ::jclinit(::HtmlInputData);
+            if (!("HtmlInputData.instance" in ::jstatic)) {
+                ::jstatic["HtmlInputData.instance"] <- null;
+                ::jstatic["HtmlInputData.instance"] <- ::HtmlInputData().jinit_HtmlInputData_0();
+            }
         }
         return ::jstatic["HtmlInputData.instance"];
     }
     function staticSet_instance(value) {
+        if (::HtmlInputData.jclinitstate[0] != 3) ::jclinit(::HtmlInputData);
         ::jstatic["HtmlInputData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HtmlInputData, ["instance"]);
+    }
     
 
     function getInstance_0() {

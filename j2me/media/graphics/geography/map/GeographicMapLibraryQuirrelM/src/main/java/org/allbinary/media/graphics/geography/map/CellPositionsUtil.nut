@@ -19,6 +19,7 @@
     static jclassname = "CellPositionsUtil";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CellPositionsUtil"];
     reusableSingleThreadedSurroundingList = null;
     surroundArray = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_CellPositionsUtil_0() {
+        if (::CellPositionsUtil.jclinitstate[0] != 3) ::jclinit(::CellPositionsUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CellPositionsUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("CellPositionsUtil.instance" in ::jstatic)) {
-            ::jstatic["CellPositionsUtil.instance"] <- null;
-            ::jstatic["CellPositionsUtil.instance"] <- ::CellPositionsUtil().jinit_CellPositionsUtil_0();
+        if (::CellPositionsUtil.jclinitstate[0] != 3) {
+            ::jclinit(::CellPositionsUtil);
+            if (!("CellPositionsUtil.instance" in ::jstatic)) {
+                ::jstatic["CellPositionsUtil.instance"] <- null;
+                ::jstatic["CellPositionsUtil.instance"] <- ::CellPositionsUtil().jinit_CellPositionsUtil_0();
+            }
         }
         return ::jstatic["CellPositionsUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::CellPositionsUtil.jclinitstate[0] != 3) ::jclinit(::CellPositionsUtil);
         ::jstatic["CellPositionsUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CellPositionsUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -91,8 +101,8 @@
         local row = 0;
         local column = 0;
         for (local index = 0; (index < 8); index++) {
-            column = (layerGeographicMapCellPosition.getColumn_0() + this.surroundArray[index][0]);
-            row = (layerGeographicMapCellPosition.getRow_0() + this.surroundArray[index][1]);
+            column = ::jint(layerGeographicMapCellPosition.getColumn_0() + this.surroundArray[index][0]);
+            row = ::jint(layerGeographicMapCellPosition.getRow_0() + this.surroundArray[index][1]);
             if (tiledLayer.isOnTileLayer_2(column, row)) {
                 local geographicMapCellPosition = geographicMapCellPositionFactory.getAt_2(column, row);
                 reusableSurroundingList.add_1(geographicMapCellPosition);

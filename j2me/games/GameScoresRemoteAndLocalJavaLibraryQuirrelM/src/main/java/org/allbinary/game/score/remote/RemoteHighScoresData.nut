@@ -19,6 +19,7 @@
     static jclassname = "RemoteHighScoresData";
     static jpackage = "org.allbinary.game.score.remote";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RemoteHighScoresData"];
     HIGH_SCORES = null;
     CUSTOMER_USER_NAME = null;
     DISPLAY_NAME = null;
@@ -36,21 +37,30 @@
     }
 
     function jinit_RemoteHighScoresData_0() {
+        if (::RemoteHighScoresData.jclinitstate[0] != 3) ::jclinit(::RemoteHighScoresData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RemoteHighScoresData();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("RemoteHighScoresData.SINGLETON" in ::jstatic)) {
-            ::jstatic["RemoteHighScoresData.SINGLETON"] <- null;
-            ::jstatic["RemoteHighScoresData.SINGLETON"] <- ::RemoteHighScoresData().jinit_RemoteHighScoresData_0();
+        if (::RemoteHighScoresData.jclinitstate[0] != 3) {
+            ::jclinit(::RemoteHighScoresData);
+            if (!("RemoteHighScoresData.SINGLETON" in ::jstatic)) {
+                ::jstatic["RemoteHighScoresData.SINGLETON"] <- null;
+                ::jstatic["RemoteHighScoresData.SINGLETON"] <- ::RemoteHighScoresData().jinit_RemoteHighScoresData_0();
+            }
         }
         return ::jstatic["RemoteHighScoresData.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::RemoteHighScoresData.jclinitstate[0] != 3) ::jclinit(::RemoteHighScoresData);
         ::jstatic["RemoteHighScoresData.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RemoteHighScoresData, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

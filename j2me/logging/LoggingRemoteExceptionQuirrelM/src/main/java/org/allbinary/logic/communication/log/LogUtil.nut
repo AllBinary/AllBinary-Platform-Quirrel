@@ -20,6 +20,7 @@
     static jclassname = "LogUtil";
     static jpackage = "org.allbinary.logic.communication.log";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LogUtil"];
     MESSAGE = null;
     isFirstException = false;
     timeDelayHelper = null;
@@ -34,16 +35,24 @@
         this.stringBuffer = ::StringMaker().jinit_StringMaker_0();
     }
     function staticGet_instance() {
-        if (!("LogUtil.instance" in ::jstatic)) {
-            ::jstatic["LogUtil.instance"] <- null;
-            ::jstatic["LogUtil.instance"] <- ::LogUtil().jinit_LogUtil_0();
+        if (::LogUtil.jclinitstate[0] != 3) {
+            ::jclinit(::LogUtil);
+            if (!("LogUtil.instance" in ::jstatic)) {
+                ::jstatic["LogUtil.instance"] <- null;
+                ::jstatic["LogUtil.instance"] <- ::LogUtil().jinit_LogUtil_0();
+            }
         }
         return ::jstatic["LogUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LogUtil.jclinitstate[0] != 3) ::jclinit(::LogUtil);
         ::jstatic["LogUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LogUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -52,6 +61,7 @@
     
 
     function jinit_LogUtil_0() {
+        if (::LogUtil.jclinitstate[0] != 3) ::jclinit(::LogUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LogUtil();
         return this;

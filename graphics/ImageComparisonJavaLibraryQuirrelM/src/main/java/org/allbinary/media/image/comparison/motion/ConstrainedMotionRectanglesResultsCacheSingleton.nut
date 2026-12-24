@@ -19,27 +19,30 @@
     static jclassname = "ConstrainedMotionRectanglesResultsCacheSingleton";
     static jpackage = "org.allbinary.media.image.comparison.motion";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ConstrainedMotionRectanglesResultsCacheSingleton"];
     logUtil = null;
 
     function initFields_ConstrainedMotionRectanglesResultsCacheSingleton() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_cacheInterface() {
-        ::jclinit(::ConstrainedMotionRectanglesResultsCacheSingleton);
-        if (!("ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface" in ::jstatic)) {
-            ::jstatic["ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface"] <- null;
-            ::jstatic["ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface"] <- null;
+        if (::ConstrainedMotionRectanglesResultsCacheSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::ConstrainedMotionRectanglesResultsCacheSingleton);
+            if (!("ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface" in ::jstatic)) {
+                ::jstatic["ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface"] <- null;
+                ::jstatic["ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface"] <- null;
+            }
         }
         return ::jstatic["ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface"];
     }
     function staticSet_cacheInterface(value) {
-        ::jclinit(::ConstrainedMotionRectanglesResultsCacheSingleton);
+        if (::ConstrainedMotionRectanglesResultsCacheSingleton.jclinitstate[0] != 3) ::jclinit(::ConstrainedMotionRectanglesResultsCacheSingleton);
         ::jstatic["ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface"] <- value;
         return value;
     };
-    
 
     function jstaticinit() {
+        ::jstaticfields(::ConstrainedMotionRectanglesResultsCacheSingleton, ["cacheInterface"]);
         {
         local logUtil = ::LogUtil.getInstance_0();
         local commonStrings = ::CommonStrings.getInstance_0();
@@ -61,8 +64,10 @@
         }
     }
     
+    
 
     function jinit_ConstrainedMotionRectanglesResultsCacheSingleton_0() {
+        if (::ConstrainedMotionRectanglesResultsCacheSingleton.jclinitstate[0] != 3) ::jclinit(::ConstrainedMotionRectanglesResultsCacheSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ConstrainedMotionRectanglesResultsCacheSingleton();
         return this;

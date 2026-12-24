@@ -19,22 +19,31 @@
     static jclassname = "TransformInfoObjectConfigGeneratorFactory";
     static jpackage = "org.allbinary.logic.visual.transform.info.objectConfig.generator";
     static jinterfaces = " TransformInfoObjectConfigGeneratorFactoryInterface ";
+    static jclinitstate = [0, "TransformInfoObjectConfigGeneratorFactory"];
     logUtil = null;
 
     function initFields_TransformInfoObjectConfigGeneratorFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("TransformInfoObjectConfigGeneratorFactory.instance" in ::jstatic)) {
-            ::jstatic["TransformInfoObjectConfigGeneratorFactory.instance"] <- null;
-            ::jstatic["TransformInfoObjectConfigGeneratorFactory.instance"] <- ::TransformInfoObjectConfigGeneratorFactory().jinit_TransformInfoObjectConfigGeneratorFactory_0();
+        if (::TransformInfoObjectConfigGeneratorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::TransformInfoObjectConfigGeneratorFactory);
+            if (!("TransformInfoObjectConfigGeneratorFactory.instance" in ::jstatic)) {
+                ::jstatic["TransformInfoObjectConfigGeneratorFactory.instance"] <- null;
+                ::jstatic["TransformInfoObjectConfigGeneratorFactory.instance"] <- ::TransformInfoObjectConfigGeneratorFactory().jinit_TransformInfoObjectConfigGeneratorFactory_0();
+            }
         }
         return ::jstatic["TransformInfoObjectConfigGeneratorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TransformInfoObjectConfigGeneratorFactory.jclinitstate[0] != 3) ::jclinit(::TransformInfoObjectConfigGeneratorFactory);
         ::jstatic["TransformInfoObjectConfigGeneratorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TransformInfoObjectConfigGeneratorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_TransformInfoObjectConfigGeneratorFactory_0() {
+        if (::TransformInfoObjectConfigGeneratorFactory.jclinitstate[0] != 3) ::jclinit(::TransformInfoObjectConfigGeneratorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformInfoObjectConfigGeneratorFactory();
         return this;

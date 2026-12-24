@@ -19,6 +19,7 @@
     static jclassname = "UpgradableRTSLayerHudPaintable";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UpgradableRTSLayerHudPaintable"];
     PERCENT = null;
     rtsLayer = null;
     costY = 0;
@@ -47,16 +48,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("UpgradableRTSLayerHudPaintable.instance" in ::jstatic)) {
-            ::jstatic["UpgradableRTSLayerHudPaintable.instance"] <- null;
-            ::jstatic["UpgradableRTSLayerHudPaintable.instance"] <- ::UpgradableRTSLayerHudPaintable().jinit_UpgradableRTSLayerHudPaintable_0();
+        if (::UpgradableRTSLayerHudPaintable.jclinitstate[0] != 3) {
+            ::jclinit(::UpgradableRTSLayerHudPaintable);
+            if (!("UpgradableRTSLayerHudPaintable.instance" in ::jstatic)) {
+                ::jstatic["UpgradableRTSLayerHudPaintable.instance"] <- null;
+                ::jstatic["UpgradableRTSLayerHudPaintable.instance"] <- ::UpgradableRTSLayerHudPaintable().jinit_UpgradableRTSLayerHudPaintable_0();
+            }
         }
         return ::jstatic["UpgradableRTSLayerHudPaintable.instance"];
     }
     function staticSet_instance(value) {
+        if (::UpgradableRTSLayerHudPaintable.jclinitstate[0] != 3) ::jclinit(::UpgradableRTSLayerHudPaintable);
         ::jstatic["UpgradableRTSLayerHudPaintable.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UpgradableRTSLayerHudPaintable, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -65,6 +74,7 @@
     
 
     function jinit_UpgradableRTSLayerHudPaintable_0() {
+        if (::UpgradableRTSLayerHudPaintable.jclinitstate[0] != 3) ::jclinit(::UpgradableRTSLayerHudPaintable);
         ::SelectionHudPaintable.jinit_SelectionHudPaintable_0.call(this);
         this.initFields_UpgradableRTSLayerHudPaintable();
         return this;

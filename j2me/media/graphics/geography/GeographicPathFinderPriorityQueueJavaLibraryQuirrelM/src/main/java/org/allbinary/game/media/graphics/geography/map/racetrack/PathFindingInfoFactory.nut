@@ -20,6 +20,7 @@
     static jclassname = "PathFindingInfoFactory";
     static jpackage = "org.allbinary.game.media.graphics.geography.map.racetrack";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PathFindingInfoFactory"];
     pathFindingInfo = null;
     pathFinder = null;
 
@@ -28,27 +29,39 @@
         ;
     }
     function staticGet_instance() {
-        if (!("PathFindingInfoFactory.instance" in ::jstatic)) {
-            ::jstatic["PathFindingInfoFactory.instance"] <- null;
-            ::jstatic["PathFindingInfoFactory.instance"] <- ::PathFindingInfoFactory().jinit_PathFindingInfoFactory_0();
+        if (::PathFindingInfoFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PathFindingInfoFactory);
+            if (!("PathFindingInfoFactory.instance" in ::jstatic)) {
+                ::jstatic["PathFindingInfoFactory.instance"] <- null;
+                ::jstatic["PathFindingInfoFactory.instance"] <- ::PathFindingInfoFactory().jinit_PathFindingInfoFactory_0();
+            }
         }
         return ::jstatic["PathFindingInfoFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PathFindingInfoFactory.jclinitstate[0] != 3) ::jclinit(::PathFindingInfoFactory);
         ::jstatic["PathFindingInfoFactory.instance"] <- value;
         return value;
     };
     function staticGet_MAX() {
-        if (!("PathFindingInfoFactory.MAX" in ::jstatic)) {
-            ::jstatic["PathFindingInfoFactory.MAX"] <- 0;
-            ::jstatic["PathFindingInfoFactory.MAX"] <- 32768;
+        if (::PathFindingInfoFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PathFindingInfoFactory);
+            if (!("PathFindingInfoFactory.MAX" in ::jstatic)) {
+                ::jstatic["PathFindingInfoFactory.MAX"] <- 0;
+                ::jstatic["PathFindingInfoFactory.MAX"] <- 32768;
+            }
         }
         return ::jstatic["PathFindingInfoFactory.MAX"];
     }
     function staticSet_MAX(value) {
+        if (::PathFindingInfoFactory.jclinitstate[0] != 3) ::jclinit(::PathFindingInfoFactory);
         ::jstatic["PathFindingInfoFactory.MAX"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PathFindingInfoFactory, ["instance", "MAX"]);
+    }
     
 
     function getInstance_0() {
@@ -57,11 +70,13 @@
     
 
     function initMax_1(max) {
+        if (::PathFindingInfoFactory.jclinitstate[0] != 3) ::jclinit(::PathFindingInfoFactory);
         ::PathFindingInfoFactory.staticSet_MAX(max);
     }
     
 
     function jinit_PathFindingInfoFactory_0() {
+        if (::PathFindingInfoFactory.jclinitstate[0] != 3) ::jclinit(::PathFindingInfoFactory);
         ::BasePathFindingInfoFactory.jinit_BasePathFindingInfoFactory_0.call(this);
         this.initFields_PathFindingInfoFactory();
         this.pathFindingInfo = ::PathFindingInfo().jinit_PathFindingInfo_3(::PathFindingNodeCostInfoFactory().jinit_PathFindingNodeCostInfoFactory_1(::PathFindingInfoFactory.staticGet_MAX()), ::BasicArrayListS().jinit_BasicArrayListS_1(1), ::BasicArrayListS().jinit_BasicArrayListS_1(1));

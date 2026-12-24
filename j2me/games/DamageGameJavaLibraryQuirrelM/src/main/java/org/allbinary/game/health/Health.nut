@@ -19,6 +19,7 @@
     static jclassname = "Health";
     static jpackage = "org.allbinary.game.health";
     static jinterfaces = " HealthInterface ";
+    static jclinitstate = [0, "Health"];
     health = 0;
     maxHealth = 0;
     healthListenerInterface = null;
@@ -29,52 +30,55 @@
         this.healthListenerInterface = ::NullHealthListener.staticGet_NULL_HEALTH_LISTENER();
     }
     function staticGet_NULL_HEALTH() {
-        if (!("Health.NULL_HEALTH" in ::jstatic)) {
-            ::jstatic["Health.NULL_HEALTH"] <- null;
-            ::jstatic["Health.NULL_HEALTH"] <- ::Health().jinit_Health_1(0);
+        if (::Health.jclinitstate[0] != 3) {
+            ::jclinit(::Health);
+            if (!("Health.NULL_HEALTH" in ::jstatic)) {
+                ::jstatic["Health.NULL_HEALTH"] <- null;
+                ::jstatic["Health.NULL_HEALTH"] <- ::Health().jinit_Health_1(0);
+            }
         }
         return ::jstatic["Health.NULL_HEALTH"];
     }
     function staticSet_NULL_HEALTH(value) {
+        if (::Health.jclinitstate[0] != 3) ::jclinit(::Health);
         ::jstatic["Health.NULL_HEALTH"] <- value;
         return value;
     };
     function staticGet_NAME() {
-        if (!("Health.NAME" in ::jstatic)) {
-            ::jstatic["Health.NAME"] <- null;
-            ::jstatic["Health.NAME"] <- "Health Resource";
-        }
+        if (!("Health.NAME" in ::jstatic)) ::jstatic["Health.NAME"] <- "Health Resource";
         return ::jstatic["Health.NAME"];
     }
     function staticSet_NAME(value) {
+        if (::Health.jclinitstate[0] != 3) ::jclinit(::Health);
         ::jstatic["Health.NAME"] <- value;
         return value;
     };
     function staticGet_HEALTH_LABEL() {
-        if (!("Health.HEALTH_LABEL" in ::jstatic)) {
-            ::jstatic["Health.HEALTH_LABEL"] <- null;
-            ::jstatic["Health.HEALTH_LABEL"] <- "Health: ";
-        }
+        if (!("Health.HEALTH_LABEL" in ::jstatic)) ::jstatic["Health.HEALTH_LABEL"] <- "Health: ";
         return ::jstatic["Health.HEALTH_LABEL"];
     }
     function staticSet_HEALTH_LABEL(value) {
+        if (::Health.jclinitstate[0] != 3) ::jclinit(::Health);
         ::jstatic["Health.HEALTH_LABEL"] <- value;
         return value;
     };
     function staticGet_MAX_HEALTH_LABEL() {
-        if (!("Health.MAX_HEALTH_LABEL" in ::jstatic)) {
-            ::jstatic["Health.MAX_HEALTH_LABEL"] <- null;
-            ::jstatic["Health.MAX_HEALTH_LABEL"] <- " Max: ";
-        }
+        if (!("Health.MAX_HEALTH_LABEL" in ::jstatic)) ::jstatic["Health.MAX_HEALTH_LABEL"] <- " Max: ";
         return ::jstatic["Health.MAX_HEALTH_LABEL"];
     }
     function staticSet_MAX_HEALTH_LABEL(value) {
+        if (::Health.jclinitstate[0] != 3) ::jclinit(::Health);
         ::jstatic["Health.MAX_HEALTH_LABEL"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Health, ["NULL_HEALTH", "NAME", "HEALTH_LABEL", "MAX_HEALTH_LABEL"]);
+    }
     
 
     function jinit_Health_1(maxHealth) {
+        if (::Health.jclinitstate[0] != 3) ::jclinit(::Health);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Health();
         this.setMaxHealth_1(maxHealth);

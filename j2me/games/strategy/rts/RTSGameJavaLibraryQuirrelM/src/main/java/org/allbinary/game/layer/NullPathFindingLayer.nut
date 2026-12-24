@@ -19,26 +19,36 @@
     static jclassname = "NullPathFindingLayer";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " PathFindingLayerInterface ";
+    static jclinitstate = [0, "NullPathFindingLayer"];
 
     function initFields_NullPathFindingLayer() {
     }
 
     function jinit_NullPathFindingLayer_0() {
+        if (::NullPathFindingLayer.jclinitstate[0] != 3) ::jclinit(::NullPathFindingLayer);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullPathFindingLayer();
         return this;
     }
     function staticGet_NULL_PATH_FINDING_LAYER() {
-        if (!("NullPathFindingLayer.NULL_PATH_FINDING_LAYER" in ::jstatic)) {
-            ::jstatic["NullPathFindingLayer.NULL_PATH_FINDING_LAYER"] <- null;
-            ::jstatic["NullPathFindingLayer.NULL_PATH_FINDING_LAYER"] <- ::NullPathFindingLayer().jinit_NullPathFindingLayer_0();
+        if (::NullPathFindingLayer.jclinitstate[0] != 3) {
+            ::jclinit(::NullPathFindingLayer);
+            if (!("NullPathFindingLayer.NULL_PATH_FINDING_LAYER" in ::jstatic)) {
+                ::jstatic["NullPathFindingLayer.NULL_PATH_FINDING_LAYER"] <- null;
+                ::jstatic["NullPathFindingLayer.NULL_PATH_FINDING_LAYER"] <- ::NullPathFindingLayer().jinit_NullPathFindingLayer_0();
+            }
         }
         return ::jstatic["NullPathFindingLayer.NULL_PATH_FINDING_LAYER"];
     }
     function staticSet_NULL_PATH_FINDING_LAYER(value) {
+        if (::NullPathFindingLayer.jclinitstate[0] != 3) ::jclinit(::NullPathFindingLayer);
         ::jstatic["NullPathFindingLayer.NULL_PATH_FINDING_LAYER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullPathFindingLayer, ["NULL_PATH_FINDING_LAYER"]);
+    }
     
 
     function getName_0() {

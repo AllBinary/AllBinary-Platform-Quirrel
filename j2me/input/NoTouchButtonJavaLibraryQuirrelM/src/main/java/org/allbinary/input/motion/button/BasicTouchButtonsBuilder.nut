@@ -19,6 +19,7 @@
     static jclassname = "BasicTouchButtonsBuilder";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicTouchButtonsBuilder"];
     logUtil = null;
 
     function initFields_BasicTouchButtonsBuilder() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_BasicTouchButtonsBuilder_0() {
+        if (::BasicTouchButtonsBuilder.jclinitstate[0] != 3) ::jclinit(::BasicTouchButtonsBuilder);
         ::BaseTouchInput.jinit_BaseTouchInput_0.call(this);
         this.initFields_BasicTouchButtonsBuilder();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("BasicTouchButtonsBuilder.SINGLETON" in ::jstatic)) {
-            ::jstatic["BasicTouchButtonsBuilder.SINGLETON"] <- null;
-            ::jstatic["BasicTouchButtonsBuilder.SINGLETON"] <- ::BasicTouchButtonsBuilder().jinit_BasicTouchButtonsBuilder_0();
+        if (::BasicTouchButtonsBuilder.jclinitstate[0] != 3) {
+            ::jclinit(::BasicTouchButtonsBuilder);
+            if (!("BasicTouchButtonsBuilder.SINGLETON" in ::jstatic)) {
+                ::jstatic["BasicTouchButtonsBuilder.SINGLETON"] <- null;
+                ::jstatic["BasicTouchButtonsBuilder.SINGLETON"] <- ::BasicTouchButtonsBuilder().jinit_BasicTouchButtonsBuilder_0();
+            }
         }
         return ::jstatic["BasicTouchButtonsBuilder.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::BasicTouchButtonsBuilder.jclinitstate[0] != 3) ::jclinit(::BasicTouchButtonsBuilder);
         ::jstatic["BasicTouchButtonsBuilder.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicTouchButtonsBuilder, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

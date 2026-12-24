@@ -19,6 +19,7 @@
     static jclassname = "TestingInputSingleton";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " GameInputInterface ";
+    static jclinitstate = [0, "TestingInputSingleton"];
     inputProcessorArray = null;
     testInputPaintable = null;
 
@@ -27,16 +28,24 @@
         this.testInputPaintable = ::NullPaintable.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("TestingInputSingleton.instance" in ::jstatic)) {
-            ::jstatic["TestingInputSingleton.instance"] <- null;
-            ::jstatic["TestingInputSingleton.instance"] <- ::TestingInputSingleton().jinit_TestingInputSingleton_0();
+        if (::TestingInputSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::TestingInputSingleton);
+            if (!("TestingInputSingleton.instance" in ::jstatic)) {
+                ::jstatic["TestingInputSingleton.instance"] <- null;
+                ::jstatic["TestingInputSingleton.instance"] <- ::TestingInputSingleton().jinit_TestingInputSingleton_0();
+            }
         }
         return ::jstatic["TestingInputSingleton.instance"];
     }
     function staticSet_instance(value) {
+        if (::TestingInputSingleton.jclinitstate[0] != 3) ::jclinit(::TestingInputSingleton);
         ::jstatic["TestingInputSingleton.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TestingInputSingleton, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_TestingInputSingleton_0() {
+        if (::TestingInputSingleton.jclinitstate[0] != 3) ::jclinit(::TestingInputSingleton);
         ::AllBinaryGameLayer.jinit_AllBinaryGameLayer_3.call(this, ::StringUtil.getInstance_0().EMPTY_STRING, ::RectangleFactory.staticGet_SINGLETON(), ::ViewPosition.getInstanceD_0());
         this.initFields_TestingInputSingleton();
         ::GameInputProcessorUtil.init_1(this.inputProcessorArray);

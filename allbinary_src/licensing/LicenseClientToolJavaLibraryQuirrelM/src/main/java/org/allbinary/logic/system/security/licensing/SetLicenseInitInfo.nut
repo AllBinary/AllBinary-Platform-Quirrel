@@ -19,25 +19,35 @@
     static jclassname = "SetLicenseInitInfo";
     static jpackage = "org.allbinary.logic.system.security.licensing";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SetLicenseInitInfo"];
     vector = null;
 
     function initFields_SetLicenseInitInfo() {
         this.vector = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_stdinput() {
-        if (!("SetLicenseInitInfo.stdinput" in ::jstatic)) {
-            ::jstatic["SetLicenseInitInfo.stdinput"] <- null;
-            ::jstatic["SetLicenseInitInfo.stdinput"] <- ::BufferedReader().jinit_BufferedReader_1(::InputStreamReader().jinit_InputStreamReader_1(::System.staticGet_in()));
+        if (::SetLicenseInitInfo.jclinitstate[0] != 3) {
+            ::jclinit(::SetLicenseInitInfo);
+            if (!("SetLicenseInitInfo.stdinput" in ::jstatic)) {
+                ::jstatic["SetLicenseInitInfo.stdinput"] <- null;
+                ::jstatic["SetLicenseInitInfo.stdinput"] <- ::BufferedReader().jinit_BufferedReader_1(::InputStreamReader().jinit_InputStreamReader_1(::System.staticGet_in()));
+            }
         }
         return ::jstatic["SetLicenseInitInfo.stdinput"];
     }
     function staticSet_stdinput(value) {
+        if (::SetLicenseInitInfo.jclinitstate[0] != 3) ::jclinit(::SetLicenseInitInfo);
         ::jstatic["SetLicenseInitInfo.stdinput"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SetLicenseInitInfo, ["stdinput"]);
+    }
     
 
     function jinit_SetLicenseInitInfo_1(options) {
+        if (::SetLicenseInitInfo.jclinitstate[0] != 3) ::jclinit(::SetLicenseInitInfo);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SetLicenseInitInfo();
         ::LicenseInitInfoUtil.getInstance_0().setFilePath_1((::PrintLicenseInitInfo.staticGet_PATH() + ::PATH_GLOBALS.getInstance_0().INIT_PATH));
@@ -88,6 +98,7 @@
     
 
     function main_1(args) {
+        if (::SetLicenseInitInfo.jclinitstate[0] != 3) ::jclinit(::SetLicenseInitInfo);
         local initInfo = ::SetLicenseInitInfo().jinit_SetLicenseInitInfo_1(args);
         initInfo.createNewLicenseInitInfo_1(::BasicArrayListD().jinit_BasicArrayListD_0());
     }

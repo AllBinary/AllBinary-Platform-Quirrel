@@ -19,6 +19,7 @@
     static jclassname = "OperatingSystemFactory";
     static jpackage = "org.allbinary.logic.system.os";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OperatingSystemFactory"];
     logUtil = null;
     commonStrings = null;
     genericOperatingSystem = null;
@@ -31,16 +32,24 @@
         this.hasDetected = false;
     }
     function staticGet_instance() {
-        if (!("OperatingSystemFactory.instance" in ::jstatic)) {
-            ::jstatic["OperatingSystemFactory.instance"] <- null;
-            ::jstatic["OperatingSystemFactory.instance"] <- ::OperatingSystemFactory().jinit_OperatingSystemFactory_0();
+        if (::OperatingSystemFactory.jclinitstate[0] != 3) {
+            ::jclinit(::OperatingSystemFactory);
+            if (!("OperatingSystemFactory.instance" in ::jstatic)) {
+                ::jstatic["OperatingSystemFactory.instance"] <- null;
+                ::jstatic["OperatingSystemFactory.instance"] <- ::OperatingSystemFactory().jinit_OperatingSystemFactory_0();
+            }
         }
         return ::jstatic["OperatingSystemFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::OperatingSystemFactory.jclinitstate[0] != 3) ::jclinit(::OperatingSystemFactory);
         ::jstatic["OperatingSystemFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OperatingSystemFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -49,6 +58,7 @@
     
 
     function jinit_OperatingSystemFactory_0() {
+        if (::OperatingSystemFactory.jclinitstate[0] != 3) ::jclinit(::OperatingSystemFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OperatingSystemFactory();
         return this;

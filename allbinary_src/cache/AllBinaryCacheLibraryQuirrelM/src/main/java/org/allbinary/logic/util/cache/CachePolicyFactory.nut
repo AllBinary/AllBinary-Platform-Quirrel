@@ -19,6 +19,7 @@
     static jclassname = "CachePolicyFactory";
     static jpackage = "org.allbinary.logic.util.cache";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CachePolicyFactory"];
     NAME = null;
     MAX_TIME_THOUSAND_MAX = null;
     THIRTY_MINUTES_TEN_THOUSAND_MAX = null;
@@ -38,21 +39,30 @@
     }
 
     function jinit_CachePolicyFactory_0() {
+        if (::CachePolicyFactory.jclinitstate[0] != 3) ::jclinit(::CachePolicyFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CachePolicyFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("CachePolicyFactory.instance" in ::jstatic)) {
-            ::jstatic["CachePolicyFactory.instance"] <- null;
-            ::jstatic["CachePolicyFactory.instance"] <- ::CachePolicyFactory().jinit_CachePolicyFactory_0();
+        if (::CachePolicyFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CachePolicyFactory);
+            if (!("CachePolicyFactory.instance" in ::jstatic)) {
+                ::jstatic["CachePolicyFactory.instance"] <- null;
+                ::jstatic["CachePolicyFactory.instance"] <- ::CachePolicyFactory().jinit_CachePolicyFactory_0();
+            }
         }
         return ::jstatic["CachePolicyFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::CachePolicyFactory.jclinitstate[0] != 3) ::jclinit(::CachePolicyFactory);
         ::jstatic["CachePolicyFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CachePolicyFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

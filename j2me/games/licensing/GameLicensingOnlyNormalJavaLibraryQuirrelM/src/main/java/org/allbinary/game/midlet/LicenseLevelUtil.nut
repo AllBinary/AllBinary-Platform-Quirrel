@@ -19,26 +19,36 @@
     static jclassname = "LicenseLevelUtil";
     static jpackage = "org.allbinary.game.midlet";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LicenseLevelUtil"];
 
     function initFields_LicenseLevelUtil() {
     }
 
     function jinit_LicenseLevelUtil_0() {
+        if (::LicenseLevelUtil.jclinitstate[0] != 3) ::jclinit(::LicenseLevelUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LicenseLevelUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("LicenseLevelUtil.instance" in ::jstatic)) {
-            ::jstatic["LicenseLevelUtil.instance"] <- null;
-            ::jstatic["LicenseLevelUtil.instance"] <- ::LicenseLevelUtil().jinit_LicenseLevelUtil_0();
+        if (::LicenseLevelUtil.jclinitstate[0] != 3) {
+            ::jclinit(::LicenseLevelUtil);
+            if (!("LicenseLevelUtil.instance" in ::jstatic)) {
+                ::jstatic["LicenseLevelUtil.instance"] <- null;
+                ::jstatic["LicenseLevelUtil.instance"] <- ::LicenseLevelUtil().jinit_LicenseLevelUtil_0();
+            }
         }
         return ::jstatic["LicenseLevelUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LicenseLevelUtil.jclinitstate[0] != 3) ::jclinit(::LicenseLevelUtil);
         ::jstatic["LicenseLevelUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LicenseLevelUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

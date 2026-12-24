@@ -19,6 +19,7 @@
     static jclassname = "TransformTemplateCustomizerUtil";
     static jpackage = "org.allbinary.logic.visual.transform.template.util";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TransformTemplateCustomizerUtil"];
     logUtil = null;
     CUSTOMIZER_NAME = null;
     BODY_VIEWNAMEKEY = null;
@@ -41,16 +42,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("TransformTemplateCustomizerUtil.instance" in ::jstatic)) {
-            ::jstatic["TransformTemplateCustomizerUtil.instance"] <- null;
-            ::jstatic["TransformTemplateCustomizerUtil.instance"] <- ::TransformTemplateCustomizerUtil().jinit_TransformTemplateCustomizerUtil_0();
+        if (::TransformTemplateCustomizerUtil.jclinitstate[0] != 3) {
+            ::jclinit(::TransformTemplateCustomizerUtil);
+            if (!("TransformTemplateCustomizerUtil.instance" in ::jstatic)) {
+                ::jstatic["TransformTemplateCustomizerUtil.instance"] <- null;
+                ::jstatic["TransformTemplateCustomizerUtil.instance"] <- ::TransformTemplateCustomizerUtil().jinit_TransformTemplateCustomizerUtil_0();
+            }
         }
         return ::jstatic["TransformTemplateCustomizerUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::TransformTemplateCustomizerUtil.jclinitstate[0] != 3) ::jclinit(::TransformTemplateCustomizerUtil);
         ::jstatic["TransformTemplateCustomizerUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TransformTemplateCustomizerUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -59,6 +68,7 @@
     
 
     function jinit_TransformTemplateCustomizerUtil_0() {
+        if (::TransformTemplateCustomizerUtil.jclinitstate[0] != 3) ::jclinit(::TransformTemplateCustomizerUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformTemplateCustomizerUtil();
         local commonStrings = ::CommonStrings.getInstance_0();

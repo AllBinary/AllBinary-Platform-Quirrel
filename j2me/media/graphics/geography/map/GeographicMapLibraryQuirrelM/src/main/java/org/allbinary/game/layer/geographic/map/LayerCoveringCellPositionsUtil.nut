@@ -19,6 +19,7 @@
     static jclassname = "LayerCoveringCellPositionsUtil";
     static jpackage = "org.allbinary.game.layer.geographic.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerCoveringCellPositionsUtil"];
     cellPositionsUtil = null;
 
     function initFields_LayerCoveringCellPositionsUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_LayerCoveringCellPositionsUtil_0() {
+        if (::LayerCoveringCellPositionsUtil.jclinitstate[0] != 3) ::jclinit(::LayerCoveringCellPositionsUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LayerCoveringCellPositionsUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("LayerCoveringCellPositionsUtil.instance" in ::jstatic)) {
-            ::jstatic["LayerCoveringCellPositionsUtil.instance"] <- null;
-            ::jstatic["LayerCoveringCellPositionsUtil.instance"] <- ::LayerCoveringCellPositionsUtil().jinit_LayerCoveringCellPositionsUtil_0();
+        if (::LayerCoveringCellPositionsUtil.jclinitstate[0] != 3) {
+            ::jclinit(::LayerCoveringCellPositionsUtil);
+            if (!("LayerCoveringCellPositionsUtil.instance" in ::jstatic)) {
+                ::jstatic["LayerCoveringCellPositionsUtil.instance"] <- null;
+                ::jstatic["LayerCoveringCellPositionsUtil.instance"] <- ::LayerCoveringCellPositionsUtil().jinit_LayerCoveringCellPositionsUtil_0();
+            }
         }
         return ::jstatic["LayerCoveringCellPositionsUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LayerCoveringCellPositionsUtil.jclinitstate[0] != 3) ::jclinit(::LayerCoveringCellPositionsUtil);
         ::jstatic["LayerCoveringCellPositionsUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LayerCoveringCellPositionsUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

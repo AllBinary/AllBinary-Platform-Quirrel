@@ -19,20 +19,29 @@
     static jclassname = "TouchButtonGenericActionResource";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TouchButtonGenericActionResource"];
 
     function initFields_TouchButtonGenericActionResource() {
     }
     function staticGet_instance() {
-        if (!("TouchButtonGenericActionResource.instance" in ::jstatic)) {
-            ::jstatic["TouchButtonGenericActionResource.instance"] <- null;
-            ::jstatic["TouchButtonGenericActionResource.instance"] <- ::TouchButtonGenericActionResource().jinit_TouchButtonGenericActionResource_0();
+        if (::TouchButtonGenericActionResource.jclinitstate[0] != 3) {
+            ::jclinit(::TouchButtonGenericActionResource);
+            if (!("TouchButtonGenericActionResource.instance" in ::jstatic)) {
+                ::jstatic["TouchButtonGenericActionResource.instance"] <- null;
+                ::jstatic["TouchButtonGenericActionResource.instance"] <- ::TouchButtonGenericActionResource().jinit_TouchButtonGenericActionResource_0();
+            }
         }
         return ::jstatic["TouchButtonGenericActionResource.instance"];
     }
     function staticSet_instance(value) {
+        if (::TouchButtonGenericActionResource.jclinitstate[0] != 3) ::jclinit(::TouchButtonGenericActionResource);
         ::jstatic["TouchButtonGenericActionResource.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TouchButtonGenericActionResource, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_TouchButtonGenericActionResource_0() {
+        if (::TouchButtonGenericActionResource.jclinitstate[0] != 3) ::jclinit(::TouchButtonGenericActionResource);
         ::TouchButtonResource.jinit_TouchButtonResource_2.call(this, "/touch_button_generic_action_64_by_64.png", "/touch_button_generic_action_hint_64_by_64.png");
         this.initFields_TouchButtonGenericActionResource();
         return this;

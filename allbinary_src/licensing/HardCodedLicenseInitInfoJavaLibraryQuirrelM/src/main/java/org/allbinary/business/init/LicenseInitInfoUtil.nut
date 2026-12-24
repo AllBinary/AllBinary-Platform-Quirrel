@@ -19,6 +19,7 @@
     static jclassname = "LicenseInitInfoUtil";
     static jpackage = "org.allbinary.business.init";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LicenseInitInfoUtil"];
     INITFILENAME = null;
     ABOUT = null;
     PRIVACY_POLICY = null;
@@ -31,16 +32,24 @@
         this.OFFICIAL_ALLBINARY_SERVICES_SERVER = "https://services.allbinary.com/LicServ/serverssl.php";
     }
     function staticGet_instance() {
-        if (!("LicenseInitInfoUtil.instance" in ::jstatic)) {
-            ::jstatic["LicenseInitInfoUtil.instance"] <- null;
-            ::jstatic["LicenseInitInfoUtil.instance"] <- ::LicenseInitInfoUtil().jinit_LicenseInitInfoUtil_0();
+        if (::LicenseInitInfoUtil.jclinitstate[0] != 3) {
+            ::jclinit(::LicenseInitInfoUtil);
+            if (!("LicenseInitInfoUtil.instance" in ::jstatic)) {
+                ::jstatic["LicenseInitInfoUtil.instance"] <- null;
+                ::jstatic["LicenseInitInfoUtil.instance"] <- ::LicenseInitInfoUtil().jinit_LicenseInitInfoUtil_0();
+            }
         }
         return ::jstatic["LicenseInitInfoUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LicenseInitInfoUtil.jclinitstate[0] != 3) ::jclinit(::LicenseInitInfoUtil);
         ::jstatic["LicenseInitInfoUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LicenseInitInfoUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@
     
 
     function jinit_LicenseInitInfoUtil_0() {
+        if (::LicenseInitInfoUtil.jclinitstate[0] != 3) ::jclinit(::LicenseInitInfoUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LicenseInitInfoUtil();
         return this;

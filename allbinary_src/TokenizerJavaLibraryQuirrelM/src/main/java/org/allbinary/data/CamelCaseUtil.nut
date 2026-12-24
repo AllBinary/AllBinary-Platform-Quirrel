@@ -19,6 +19,7 @@
     static jclassname = "CamelCaseUtil";
     static jpackage = "org.allbinary.data";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CamelCaseUtil"];
     commonSeps = null;
 
     function initFields_CamelCaseUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_CamelCaseUtil_0() {
+        if (::CamelCaseUtil.jclinitstate[0] != 3) ::jclinit(::CamelCaseUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CamelCaseUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("CamelCaseUtil.instance" in ::jstatic)) {
-            ::jstatic["CamelCaseUtil.instance"] <- null;
-            ::jstatic["CamelCaseUtil.instance"] <- ::CamelCaseUtil().jinit_CamelCaseUtil_0();
+        if (::CamelCaseUtil.jclinitstate[0] != 3) {
+            ::jclinit(::CamelCaseUtil);
+            if (!("CamelCaseUtil.instance" in ::jstatic)) {
+                ::jstatic["CamelCaseUtil.instance"] <- null;
+                ::jstatic["CamelCaseUtil.instance"] <- ::CamelCaseUtil().jinit_CamelCaseUtil_0();
+            }
         }
         return ::jstatic["CamelCaseUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::CamelCaseUtil.jclinitstate[0] != 3) ::jclinit(::CamelCaseUtil);
         ::jstatic["CamelCaseUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CamelCaseUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

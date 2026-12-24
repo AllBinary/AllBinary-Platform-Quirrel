@@ -19,6 +19,7 @@
     static jclassname = "SpriteSplitterUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SpriteSplitterUtil"];
     logUtil = null;
     commonSeps = null;
     commonStrings = null;
@@ -42,21 +43,30 @@
     }
 
     function jinit_SpriteSplitterUtil_0() {
+        if (::SpriteSplitterUtil.jclinitstate[0] != 3) ::jclinit(::SpriteSplitterUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SpriteSplitterUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("SpriteSplitterUtil.instance" in ::jstatic)) {
-            ::jstatic["SpriteSplitterUtil.instance"] <- null;
-            ::jstatic["SpriteSplitterUtil.instance"] <- ::SpriteSplitterUtil().jinit_SpriteSplitterUtil_0();
+        if (::SpriteSplitterUtil.jclinitstate[0] != 3) {
+            ::jclinit(::SpriteSplitterUtil);
+            if (!("SpriteSplitterUtil.instance" in ::jstatic)) {
+                ::jstatic["SpriteSplitterUtil.instance"] <- null;
+                ::jstatic["SpriteSplitterUtil.instance"] <- ::SpriteSplitterUtil().jinit_SpriteSplitterUtil_0();
+            }
         }
         return ::jstatic["SpriteSplitterUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::SpriteSplitterUtil.jclinitstate[0] != 3) ::jclinit(::SpriteSplitterUtil);
         ::jstatic["SpriteSplitterUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SpriteSplitterUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,23 +19,33 @@
     static jclassname = "DropWeaponSound";
     static jpackage = "org.allbinary.ag.weapon.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DropWeaponSound"];
 
     function initFields_DropWeaponSound() {
     }
     function staticGet_soundInterface() {
-        if (!("DropWeaponSound.soundInterface" in ::jstatic)) {
-            ::jstatic["DropWeaponSound.soundInterface"] <- null;
-            ::jstatic["DropWeaponSound.soundInterface"] <- ::DropWeaponSound().jinit_DropWeaponSound_0();
+        if (::DropWeaponSound.jclinitstate[0] != 3) {
+            ::jclinit(::DropWeaponSound);
+            if (!("DropWeaponSound.soundInterface" in ::jstatic)) {
+                ::jstatic["DropWeaponSound.soundInterface"] <- null;
+                ::jstatic["DropWeaponSound.soundInterface"] <- ::DropWeaponSound().jinit_DropWeaponSound_0();
+            }
         }
         return ::jstatic["DropWeaponSound.soundInterface"];
     }
     function staticSet_soundInterface(value) {
+        if (::DropWeaponSound.jclinitstate[0] != 3) ::jclinit(::DropWeaponSound);
         ::jstatic["DropWeaponSound.soundInterface"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DropWeaponSound, ["soundInterface"]);
+    }
     
 
     function jinit_DropWeaponSound_0() {
+        if (::DropWeaponSound.jclinitstate[0] != 3) ::jclinit(::DropWeaponSound);
         ::CompositeSound.jinit_CompositeSound_1.call(this, "resource:/wav/mine.wav");
         this.initFields_DropWeaponSound();
         return this;

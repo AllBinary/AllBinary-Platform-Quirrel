@@ -19,6 +19,7 @@
     static jclassname = "GameKeyEventHandler";
     static jpackage = "org.allbinary.game.input.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameKeyEventHandler"];
     logUtil = null;
     commonStrings = null;
     pressGameKeyEventHandler = null;
@@ -34,21 +35,30 @@
     }
 
     function jinit_GameKeyEventHandler_0() {
+        if (::GameKeyEventHandler.jclinitstate[0] != 3) ::jclinit(::GameKeyEventHandler);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameKeyEventHandler();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameKeyEventHandler.instance" in ::jstatic)) {
-            ::jstatic["GameKeyEventHandler.instance"] <- null;
-            ::jstatic["GameKeyEventHandler.instance"] <- ::GameKeyEventHandler().jinit_GameKeyEventHandler_0();
+        if (::GameKeyEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::GameKeyEventHandler);
+            if (!("GameKeyEventHandler.instance" in ::jstatic)) {
+                ::jstatic["GameKeyEventHandler.instance"] <- null;
+                ::jstatic["GameKeyEventHandler.instance"] <- ::GameKeyEventHandler().jinit_GameKeyEventHandler_0();
+            }
         }
         return ::jstatic["GameKeyEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameKeyEventHandler.jclinitstate[0] != 3) ::jclinit(::GameKeyEventHandler);
         ::jstatic["GameKeyEventHandler.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameKeyEventHandler, ["instance"]);
+    }
     
 
     function getInstance_0() {

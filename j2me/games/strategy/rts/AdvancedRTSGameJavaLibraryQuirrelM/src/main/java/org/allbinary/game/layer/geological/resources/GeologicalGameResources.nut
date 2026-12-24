@@ -19,23 +19,33 @@
     static jclassname = "GeologicalGameResources";
     static jpackage = "org.allbinary.game.layer.geological.resources";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GeologicalGameResources"];
 
     function initFields_GeologicalGameResources() {
     }
     function staticGet_instance() {
-        if (!("GeologicalGameResources.instance" in ::jstatic)) {
-            ::jstatic["GeologicalGameResources.instance"] <- null;
-            ::jstatic["GeologicalGameResources.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::GeologicalGameResources.jclinitstate[0] != 3) {
+            ::jclinit(::GeologicalGameResources);
+            if (!("GeologicalGameResources.instance" in ::jstatic)) {
+                ::jstatic["GeologicalGameResources.instance"] <- null;
+                ::jstatic["GeologicalGameResources.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["GeologicalGameResources.instance"];
     }
     function staticSet_instance(value) {
+        if (::GeologicalGameResources.jclinitstate[0] != 3) ::jclinit(::GeologicalGameResources);
         ::jstatic["GeologicalGameResources.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GeologicalGameResources, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::GeologicalGameResources.jclinitstate[0] != 3) ::jclinit(::GeologicalGameResources);
         if ((::GeologicalGameResources.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::GeologicalGameResources.staticSet_instance(::GeologicalGameResources().jinit_GeologicalGameResources_0());
         }
@@ -44,6 +54,7 @@
     
 
     function jinit_GeologicalGameResources_0() {
+        if (::GeologicalGameResources.jclinitstate[0] != 3) ::jclinit(::GeologicalGameResources);
         ::BasicGameResources.jinit_BasicGameResources_0.call(this);
         this.initFields_GeologicalGameResources();
         local ROOT = "/resource";

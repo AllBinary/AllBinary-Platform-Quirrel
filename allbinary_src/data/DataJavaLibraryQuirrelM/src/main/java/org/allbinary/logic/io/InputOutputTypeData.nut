@@ -19,6 +19,7 @@
     static jclassname = "InputOutputTypeData";
     static jpackage = "org.allbinary.logic.io";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InputOutputTypeData"];
     NAME = null;
     FILE = null;
     RESPONSE = null;
@@ -45,16 +46,24 @@
         this.DEFAULT_FRAGMENT = this.JSP_FRAGMENT;
     }
     function staticGet_instance() {
-        if (!("InputOutputTypeData.instance" in ::jstatic)) {
-            ::jstatic["InputOutputTypeData.instance"] <- null;
-            ::jstatic["InputOutputTypeData.instance"] <- ::InputOutputTypeData().jinit_InputOutputTypeData_0();
+        if (::InputOutputTypeData.jclinitstate[0] != 3) {
+            ::jclinit(::InputOutputTypeData);
+            if (!("InputOutputTypeData.instance" in ::jstatic)) {
+                ::jstatic["InputOutputTypeData.instance"] <- null;
+                ::jstatic["InputOutputTypeData.instance"] <- ::InputOutputTypeData().jinit_InputOutputTypeData_0();
+            }
         }
         return ::jstatic["InputOutputTypeData.instance"];
     }
     function staticSet_instance(value) {
+        if (::InputOutputTypeData.jclinitstate[0] != 3) ::jclinit(::InputOutputTypeData);
         ::jstatic["InputOutputTypeData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InputOutputTypeData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -63,6 +72,7 @@
     
 
     function jinit_InputOutputTypeData_0() {
+        if (::InputOutputTypeData.jclinitstate[0] != 3) ::jclinit(::InputOutputTypeData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InputOutputTypeData();
         return this;

@@ -19,22 +19,31 @@
     static jclassname = "CssPropertyValueData";
     static jpackage = "org.allbinary.logic.visual.dhtml.style.css.property";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CssPropertyValueData"];
     NAME = null;
 
     function initFields_CssPropertyValueData() {
         this.NAME = "CSS_PROPERTY_VALUE";
     }
     function staticGet_instance() {
-        if (!("CssPropertyValueData.instance" in ::jstatic)) {
-            ::jstatic["CssPropertyValueData.instance"] <- null;
-            ::jstatic["CssPropertyValueData.instance"] <- ::CssPropertyValueData().jinit_CssPropertyValueData_0();
+        if (::CssPropertyValueData.jclinitstate[0] != 3) {
+            ::jclinit(::CssPropertyValueData);
+            if (!("CssPropertyValueData.instance" in ::jstatic)) {
+                ::jstatic["CssPropertyValueData.instance"] <- null;
+                ::jstatic["CssPropertyValueData.instance"] <- ::CssPropertyValueData().jinit_CssPropertyValueData_0();
+            }
         }
         return ::jstatic["CssPropertyValueData.instance"];
     }
     function staticSet_instance(value) {
+        if (::CssPropertyValueData.jclinitstate[0] != 3) ::jclinit(::CssPropertyValueData);
         ::jstatic["CssPropertyValueData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CssPropertyValueData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_CssPropertyValueData_0() {
+        if (::CssPropertyValueData.jclinitstate[0] != 3) ::jclinit(::CssPropertyValueData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CssPropertyValueData();
         return this;

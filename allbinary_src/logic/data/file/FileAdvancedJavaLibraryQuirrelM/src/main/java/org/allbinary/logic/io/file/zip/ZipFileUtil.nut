@@ -19,6 +19,7 @@
     static jclassname = "ZipFileUtil";
     static jpackage = "org.allbinary.logic.io.file.zip";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ZipFileUtil"];
     logUtil = null;
     commonStrings = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_ZipFileUtil_0() {
+        if (::ZipFileUtil.jclinitstate[0] != 3) ::jclinit(::ZipFileUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ZipFileUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ZipFileUtil.instance" in ::jstatic)) {
-            ::jstatic["ZipFileUtil.instance"] <- null;
-            ::jstatic["ZipFileUtil.instance"] <- ::ZipFileUtil().jinit_ZipFileUtil_0();
+        if (::ZipFileUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ZipFileUtil);
+            if (!("ZipFileUtil.instance" in ::jstatic)) {
+                ::jstatic["ZipFileUtil.instance"] <- null;
+                ::jstatic["ZipFileUtil.instance"] <- ::ZipFileUtil().jinit_ZipFileUtil_0();
+            }
         }
         return ::jstatic["ZipFileUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ZipFileUtil.jclinitstate[0] != 3) ::jclinit(::ZipFileUtil);
         ::jstatic["ZipFileUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ZipFileUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

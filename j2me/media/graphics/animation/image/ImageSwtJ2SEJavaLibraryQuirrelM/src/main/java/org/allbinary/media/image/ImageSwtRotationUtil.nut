@@ -19,6 +19,7 @@
     static jclassname = "ImageSwtRotationUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageSwtRotationUtil"];
     logUtil = null;
     commonStrings = null;
     imageUtil = null;
@@ -35,16 +36,24 @@
         this.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored";
     }
     function staticGet_instance() {
-        if (!("ImageSwtRotationUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageSwtRotationUtil.instance"] <- null;
-            ::jstatic["ImageSwtRotationUtil.instance"] <- ::ImageSwtRotationUtil().jinit_ImageSwtRotationUtil_0();
+        if (::ImageSwtRotationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImageSwtRotationUtil);
+            if (!("ImageSwtRotationUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageSwtRotationUtil.instance"] <- null;
+                ::jstatic["ImageSwtRotationUtil.instance"] <- ::ImageSwtRotationUtil().jinit_ImageSwtRotationUtil_0();
+            }
         }
         return ::jstatic["ImageSwtRotationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageSwtRotationUtil.jclinitstate[0] != 3) ::jclinit(::ImageSwtRotationUtil);
         ::jstatic["ImageSwtRotationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageSwtRotationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -53,6 +62,7 @@
     
 
     function jinit_ImageSwtRotationUtil_0() {
+        if (::ImageSwtRotationUtil.jclinitstate[0] != 3) ::jclinit(::ImageSwtRotationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageSwtRotationUtil();
         return this;

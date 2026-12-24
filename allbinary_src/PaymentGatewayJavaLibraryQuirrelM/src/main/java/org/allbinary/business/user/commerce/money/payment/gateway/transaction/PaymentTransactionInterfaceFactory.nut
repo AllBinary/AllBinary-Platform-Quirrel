@@ -19,22 +19,31 @@
     static jclassname = "PaymentTransactionInterfaceFactory";
     static jpackage = "org.allbinary.business.user.commerce.money.payment.gateway.transaction";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PaymentTransactionInterfaceFactory"];
     logUtil = null;
 
     function initFields_PaymentTransactionInterfaceFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("PaymentTransactionInterfaceFactory.instance" in ::jstatic)) {
-            ::jstatic["PaymentTransactionInterfaceFactory.instance"] <- null;
-            ::jstatic["PaymentTransactionInterfaceFactory.instance"] <- ::PaymentTransactionInterfaceFactory().jinit_PaymentTransactionInterfaceFactory_0();
+        if (::PaymentTransactionInterfaceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::PaymentTransactionInterfaceFactory);
+            if (!("PaymentTransactionInterfaceFactory.instance" in ::jstatic)) {
+                ::jstatic["PaymentTransactionInterfaceFactory.instance"] <- null;
+                ::jstatic["PaymentTransactionInterfaceFactory.instance"] <- ::PaymentTransactionInterfaceFactory().jinit_PaymentTransactionInterfaceFactory_0();
+            }
         }
         return ::jstatic["PaymentTransactionInterfaceFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::PaymentTransactionInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::PaymentTransactionInterfaceFactory);
         ::jstatic["PaymentTransactionInterfaceFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PaymentTransactionInterfaceFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_PaymentTransactionInterfaceFactory_0() {
+        if (::PaymentTransactionInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::PaymentTransactionInterfaceFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PaymentTransactionInterfaceFactory();
         return this;

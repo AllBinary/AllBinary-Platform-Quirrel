@@ -19,6 +19,7 @@
     static jclassname = "CharArrayFactory";
     static jpackage = "org.allbinary.logic.java.character";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CharArrayFactory"];
     zeroCharArray = null;
 
     function initFields_CharArrayFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_CharArrayFactory_0() {
+        if (::CharArrayFactory.jclinitstate[0] != 3) ::jclinit(::CharArrayFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CharArrayFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("CharArrayFactory.instance" in ::jstatic)) {
-            ::jstatic["CharArrayFactory.instance"] <- null;
-            ::jstatic["CharArrayFactory.instance"] <- ::CharArrayFactory().jinit_CharArrayFactory_0();
+        if (::CharArrayFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CharArrayFactory);
+            if (!("CharArrayFactory.instance" in ::jstatic)) {
+                ::jstatic["CharArrayFactory.instance"] <- null;
+                ::jstatic["CharArrayFactory.instance"] <- ::CharArrayFactory().jinit_CharArrayFactory_0();
+            }
         }
         return ::jstatic["CharArrayFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::CharArrayFactory.jclinitstate[0] != 3) ::jclinit(::CharArrayFactory);
         ::jstatic["CharArrayFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CharArrayFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,22 +19,31 @@
     static jclassname = "TransformInfoPropertiesFactory";
     static jpackage = "org.allbinary.logic.visual.transform.info";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TransformInfoPropertiesFactory"];
     logUtil = null;
 
     function initFields_TransformInfoPropertiesFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("TransformInfoPropertiesFactory.instance" in ::jstatic)) {
-            ::jstatic["TransformInfoPropertiesFactory.instance"] <- null;
-            ::jstatic["TransformInfoPropertiesFactory.instance"] <- ::TransformInfoPropertiesFactory().jinit_TransformInfoPropertiesFactory_0();
+        if (::TransformInfoPropertiesFactory.jclinitstate[0] != 3) {
+            ::jclinit(::TransformInfoPropertiesFactory);
+            if (!("TransformInfoPropertiesFactory.instance" in ::jstatic)) {
+                ::jstatic["TransformInfoPropertiesFactory.instance"] <- null;
+                ::jstatic["TransformInfoPropertiesFactory.instance"] <- ::TransformInfoPropertiesFactory().jinit_TransformInfoPropertiesFactory_0();
+            }
         }
         return ::jstatic["TransformInfoPropertiesFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TransformInfoPropertiesFactory.jclinitstate[0] != 3) ::jclinit(::TransformInfoPropertiesFactory);
         ::jstatic["TransformInfoPropertiesFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TransformInfoPropertiesFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_TransformInfoPropertiesFactory_0() {
+        if (::TransformInfoPropertiesFactory.jclinitstate[0] != 3) ::jclinit(::TransformInfoPropertiesFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformInfoPropertiesFactory();
         return this;

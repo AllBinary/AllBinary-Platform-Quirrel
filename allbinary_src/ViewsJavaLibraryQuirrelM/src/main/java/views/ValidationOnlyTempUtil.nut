@@ -20,22 +20,31 @@
     static jclassname = "ValidationOnlyTempUtil";
     static jpackage = "views";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ValidationOnlyTempUtil"];
     logUtil = null;
 
     function initFields_ValidationOnlyTempUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("ValidationOnlyTempUtil.instance" in ::jstatic)) {
-            ::jstatic["ValidationOnlyTempUtil.instance"] <- null;
-            ::jstatic["ValidationOnlyTempUtil.instance"] <- ::ValidationOnlyTempUtil().jinit_ValidationOnlyTempUtil_0();
+        if (::ValidationOnlyTempUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ValidationOnlyTempUtil);
+            if (!("ValidationOnlyTempUtil.instance" in ::jstatic)) {
+                ::jstatic["ValidationOnlyTempUtil.instance"] <- null;
+                ::jstatic["ValidationOnlyTempUtil.instance"] <- ::ValidationOnlyTempUtil().jinit_ValidationOnlyTempUtil_0();
+            }
         }
         return ::jstatic["ValidationOnlyTempUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ValidationOnlyTempUtil.jclinitstate[0] != 3) ::jclinit(::ValidationOnlyTempUtil);
         ::jstatic["ValidationOnlyTempUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ValidationOnlyTempUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -44,6 +53,7 @@
     
 
     function jinit_ValidationOnlyTempUtil_0() {
+        if (::ValidationOnlyTempUtil.jclinitstate[0] != 3) ::jclinit(::ValidationOnlyTempUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ValidationOnlyTempUtil();
         return this;

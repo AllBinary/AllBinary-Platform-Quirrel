@@ -19,26 +19,36 @@
     static jclassname = "NullClip";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " Clip ";
+    static jclinitstate = [0, "NullClip"];
 
     function initFields_NullClip() {
     }
 
     function jinit_NullClip_0() {
+        if (::NullClip.jclinitstate[0] != 3) ::jclinit(::NullClip);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullClip();
         return this;
     }
     function staticGet_NULL_CONTROL() {
-        if (!("NullClip.NULL_CONTROL" in ::jstatic)) {
-            ::jstatic["NullClip.NULL_CONTROL"] <- null;
-            ::jstatic["NullClip.NULL_CONTROL"] <- ::NullJ2SEControl().jinit_NullJ2SEControl_1(::BooleanControl.staticGet_Type().MUTE);
+        if (::NullClip.jclinitstate[0] != 3) {
+            ::jclinit(::NullClip);
+            if (!("NullClip.NULL_CONTROL" in ::jstatic)) {
+                ::jstatic["NullClip.NULL_CONTROL"] <- null;
+                ::jstatic["NullClip.NULL_CONTROL"] <- ::NullJ2SEControl().jinit_NullJ2SEControl_1(::BooleanControl.staticGet_Type().MUTE);
+            }
         }
         return ::jstatic["NullClip.NULL_CONTROL"];
     }
     function staticSet_NULL_CONTROL(value) {
+        if (::NullClip.jclinitstate[0] != 3) ::jclinit(::NullClip);
         ::jstatic["NullClip.NULL_CONTROL"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullClip, ["NULL_CONTROL"]);
+    }
     
 
     function open_4(format, data, offset, bufferSize) {

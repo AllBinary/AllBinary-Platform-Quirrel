@@ -19,6 +19,7 @@
     static jclassname = "StatusFactory";
     static jpackage = "org.allbinary.graphics.j2me";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StatusFactory"];
     logUtil = null;
     SETSTATUS = null;
     STATUS_LABEL = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_StatusFactory_0() {
+        if (::StatusFactory.jclinitstate[0] != 3) ::jclinit(::StatusFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StatusFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("StatusFactory.instance" in ::jstatic)) {
-            ::jstatic["StatusFactory.instance"] <- null;
-            ::jstatic["StatusFactory.instance"] <- ::StatusFactory().jinit_StatusFactory_0();
+        if (::StatusFactory.jclinitstate[0] != 3) {
+            ::jclinit(::StatusFactory);
+            if (!("StatusFactory.instance" in ::jstatic)) {
+                ::jstatic["StatusFactory.instance"] <- null;
+                ::jstatic["StatusFactory.instance"] <- ::StatusFactory().jinit_StatusFactory_0();
+            }
         }
         return ::jstatic["StatusFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::StatusFactory.jclinitstate[0] != 3) ::jclinit(::StatusFactory);
         ::jstatic["StatusFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StatusFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

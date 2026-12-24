@@ -19,22 +19,31 @@
     static jclassname = "J2MEKeyFactory";
     static jpackage = "org.allbinary.game.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "J2MEKeyFactory"];
     gameKeyFactory = null;
 
     function initFields_J2MEKeyFactory() {
         this.gameKeyFactory = ::GameKeyFactory.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("J2MEKeyFactory.instance" in ::jstatic)) {
-            ::jstatic["J2MEKeyFactory.instance"] <- null;
-            ::jstatic["J2MEKeyFactory.instance"] <- ::J2MEKeyFactory().jinit_J2MEKeyFactory_0();
+        if (::J2MEKeyFactory.jclinitstate[0] != 3) {
+            ::jclinit(::J2MEKeyFactory);
+            if (!("J2MEKeyFactory.instance" in ::jstatic)) {
+                ::jstatic["J2MEKeyFactory.instance"] <- null;
+                ::jstatic["J2MEKeyFactory.instance"] <- ::J2MEKeyFactory().jinit_J2MEKeyFactory_0();
+            }
         }
         return ::jstatic["J2MEKeyFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::J2MEKeyFactory.jclinitstate[0] != 3) ::jclinit(::J2MEKeyFactory);
         ::jstatic["J2MEKeyFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::J2MEKeyFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_J2MEKeyFactory_0() {
+        if (::J2MEKeyFactory.jclinitstate[0] != 3) ::jclinit(::J2MEKeyFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_J2MEKeyFactory();
         return this;

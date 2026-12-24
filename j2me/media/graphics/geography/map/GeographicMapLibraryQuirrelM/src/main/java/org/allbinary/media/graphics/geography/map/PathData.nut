@@ -19,6 +19,7 @@
     static jclassname = "PathData";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PathData"];
     OFFSET = 0;
 
     function initFields_PathData() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_PathData_0() {
+        if (::PathData.jclinitstate[0] != 3) ::jclinit(::PathData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PathData();
         return this;
     }
     function staticGet_instance() {
-        if (!("PathData.instance" in ::jstatic)) {
-            ::jstatic["PathData.instance"] <- null;
-            ::jstatic["PathData.instance"] <- ::PathData().jinit_PathData_0();
+        if (::PathData.jclinitstate[0] != 3) {
+            ::jclinit(::PathData);
+            if (!("PathData.instance" in ::jstatic)) {
+                ::jstatic["PathData.instance"] <- null;
+                ::jstatic["PathData.instance"] <- ::PathData().jinit_PathData_0();
+            }
         }
         return ::jstatic["PathData.instance"];
     }
     function staticSet_instance(value) {
+        if (::PathData.jclinitstate[0] != 3) ::jclinit(::PathData);
         ::jstatic["PathData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PathData, ["instance"]);
+    }
     
 
     function getInstance_0() {

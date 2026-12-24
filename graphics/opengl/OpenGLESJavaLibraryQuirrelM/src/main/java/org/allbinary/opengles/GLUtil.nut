@@ -19,6 +19,7 @@
     static jclassname = "GLUtil";
     static jpackage = "org.allbinary.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GLUtil"];
     BYTES_PER_FLOAT = 0;
     NULL_FLOAT_BUFFER = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_GLUtil_0() {
+        if (::GLUtil.jclinitstate[0] != 3) ::jclinit(::GLUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GLUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("GLUtil.instance" in ::jstatic)) {
-            ::jstatic["GLUtil.instance"] <- null;
-            ::jstatic["GLUtil.instance"] <- ::GLUtil().jinit_GLUtil_0();
+        if (::GLUtil.jclinitstate[0] != 3) {
+            ::jclinit(::GLUtil);
+            if (!("GLUtil.instance" in ::jstatic)) {
+                ::jstatic["GLUtil.instance"] <- null;
+                ::jstatic["GLUtil.instance"] <- ::GLUtil().jinit_GLUtil_0();
+            }
         }
         return ::jstatic["GLUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::GLUtil.jclinitstate[0] != 3) ::jclinit(::GLUtil);
         ::jstatic["GLUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GLUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

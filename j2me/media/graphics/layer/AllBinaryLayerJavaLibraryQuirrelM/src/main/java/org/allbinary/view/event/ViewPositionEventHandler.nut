@@ -19,22 +19,31 @@
     static jclassname = "ViewPositionEventHandler";
     static jpackage = "org.allbinary.view.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ViewPositionEventHandler"];
     list = null;
 
     function initFields_ViewPositionEventHandler() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_SINGLETON() {
-        if (!("ViewPositionEventHandler.SINGLETON" in ::jstatic)) {
-            ::jstatic["ViewPositionEventHandler.SINGLETON"] <- null;
-            ::jstatic["ViewPositionEventHandler.SINGLETON"] <- ::ViewPositionEventHandler().jinit_ViewPositionEventHandler_0();
+        if (::ViewPositionEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::ViewPositionEventHandler);
+            if (!("ViewPositionEventHandler.SINGLETON" in ::jstatic)) {
+                ::jstatic["ViewPositionEventHandler.SINGLETON"] <- null;
+                ::jstatic["ViewPositionEventHandler.SINGLETON"] <- ::ViewPositionEventHandler().jinit_ViewPositionEventHandler_0();
+            }
         }
         return ::jstatic["ViewPositionEventHandler.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::ViewPositionEventHandler.jclinitstate[0] != 3) ::jclinit(::ViewPositionEventHandler);
         ::jstatic["ViewPositionEventHandler.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ViewPositionEventHandler, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_ViewPositionEventHandler_0() {
+        if (::ViewPositionEventHandler.jclinitstate[0] != 3) ::jclinit(::ViewPositionEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_ViewPositionEventHandler();
         return this;

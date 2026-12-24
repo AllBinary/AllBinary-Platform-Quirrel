@@ -19,6 +19,7 @@
     static jclassname = "RaceTrackGeographicMapCellTypeFactory";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RaceTrackGeographicMapCellTypeFactory"];
     EMPTY_CELL_TYPE = null;
     EASY_CELL_TYPE = null;
     BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = null;
@@ -45,16 +46,24 @@
         this.FINISH_LINE_ROAD_CELL_TYPE = ::GeographicMapCellType.staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE();
     }
     function staticGet_instanceC() {
-        if (!("RaceTrackGeographicMapCellTypeFactory.instanceC" in ::jstatic)) {
-            ::jstatic["RaceTrackGeographicMapCellTypeFactory.instanceC"] <- null;
-            ::jstatic["RaceTrackGeographicMapCellTypeFactory.instanceC"] <- ::RaceTrackGeographicMapCellTypeFactory().jinit_RaceTrackGeographicMapCellTypeFactory_0();
+        if (::RaceTrackGeographicMapCellTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::RaceTrackGeographicMapCellTypeFactory);
+            if (!("RaceTrackGeographicMapCellTypeFactory.instanceC" in ::jstatic)) {
+                ::jstatic["RaceTrackGeographicMapCellTypeFactory.instanceC"] <- null;
+                ::jstatic["RaceTrackGeographicMapCellTypeFactory.instanceC"] <- ::RaceTrackGeographicMapCellTypeFactory().jinit_RaceTrackGeographicMapCellTypeFactory_0();
+            }
         }
         return ::jstatic["RaceTrackGeographicMapCellTypeFactory.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::RaceTrackGeographicMapCellTypeFactory.jclinitstate[0] != 3) ::jclinit(::RaceTrackGeographicMapCellTypeFactory);
         ::jstatic["RaceTrackGeographicMapCellTypeFactory.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RaceTrackGeographicMapCellTypeFactory, ["instanceC"]);
+    }
     
 
     function getInstance_0() {
@@ -63,6 +72,7 @@
     
 
     function jinit_RaceTrackGeographicMapCellTypeFactory_0() {
+        if (::RaceTrackGeographicMapCellTypeFactory.jclinitstate[0] != 3) ::jclinit(::RaceTrackGeographicMapCellTypeFactory);
         ::GeographicMapCellTypeFactory.jinit_GeographicMapCellTypeFactory_0.call(this);
         this.initFields_RaceTrackGeographicMapCellTypeFactory();
         local raceTrackGeographicMapCellTypes = ::RaceTrackGeographicMapCellTypes.getInstance_0();

@@ -20,26 +20,36 @@
     static jclassname = "GameStatisticsFactory";
     static jpackage = "org.allbinary.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameStatisticsFactory"];
 
     function initFields_GameStatisticsFactory() {
     }
 
     function jinit_GameStatisticsFactory_0() {
+        if (::GameStatisticsFactory.jclinitstate[0] != 3) ::jclinit(::GameStatisticsFactory);
         ::BaseGameStatistics.jinit_BaseGameStatistics_0.call(this);
         this.initFields_GameStatisticsFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameStatisticsFactory.instance" in ::jstatic)) {
-            ::jstatic["GameStatisticsFactory.instance"] <- null;
-            ::jstatic["GameStatisticsFactory.instance"] <- ::GameStatisticsFactory().jinit_GameStatisticsFactory_0();
+        if (::GameStatisticsFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameStatisticsFactory);
+            if (!("GameStatisticsFactory.instance" in ::jstatic)) {
+                ::jstatic["GameStatisticsFactory.instance"] <- null;
+                ::jstatic["GameStatisticsFactory.instance"] <- ::GameStatisticsFactory().jinit_GameStatisticsFactory_0();
+            }
         }
         return ::jstatic["GameStatisticsFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameStatisticsFactory.jclinitstate[0] != 3) ::jclinit(::GameStatisticsFactory);
         ::jstatic["GameStatisticsFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameStatisticsFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

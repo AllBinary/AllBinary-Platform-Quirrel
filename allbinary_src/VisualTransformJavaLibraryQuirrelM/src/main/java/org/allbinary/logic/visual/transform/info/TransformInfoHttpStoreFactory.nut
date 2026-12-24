@@ -19,20 +19,29 @@
     static jclassname = "TransformInfoHttpStoreFactory";
     static jpackage = "org.allbinary.logic.visual.transform.info";
     static jinterfaces = " TransformInfoFactoryInterface ";
+    static jclinitstate = [0, "TransformInfoHttpStoreFactory"];
 
     function initFields_TransformInfoHttpStoreFactory() {
     }
     function staticGet_instance() {
-        if (!("TransformInfoHttpStoreFactory.instance" in ::jstatic)) {
-            ::jstatic["TransformInfoHttpStoreFactory.instance"] <- null;
-            ::jstatic["TransformInfoHttpStoreFactory.instance"] <- ::TransformInfoHttpStoreFactory().jinit_TransformInfoHttpStoreFactory_0();
+        if (::TransformInfoHttpStoreFactory.jclinitstate[0] != 3) {
+            ::jclinit(::TransformInfoHttpStoreFactory);
+            if (!("TransformInfoHttpStoreFactory.instance" in ::jstatic)) {
+                ::jstatic["TransformInfoHttpStoreFactory.instance"] <- null;
+                ::jstatic["TransformInfoHttpStoreFactory.instance"] <- ::TransformInfoHttpStoreFactory().jinit_TransformInfoHttpStoreFactory_0();
+            }
         }
         return ::jstatic["TransformInfoHttpStoreFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::TransformInfoHttpStoreFactory.jclinitstate[0] != 3) ::jclinit(::TransformInfoHttpStoreFactory);
         ::jstatic["TransformInfoHttpStoreFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TransformInfoHttpStoreFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_TransformInfoHttpStoreFactory_0() {
+        if (::TransformInfoHttpStoreFactory.jclinitstate[0] != 3) ::jclinit(::TransformInfoHttpStoreFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TransformInfoHttpStoreFactory();
         return this;

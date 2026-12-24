@@ -19,26 +19,36 @@
     static jclassname = "ThrustAIVisitorFactory";
     static jpackage = "org.allbinary.game.ag.ai";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ThrustAIVisitorFactory"];
 
     function initFields_ThrustAIVisitorFactory() {
     }
 
     function jinit_ThrustAIVisitorFactory_0() {
+        if (::ThrustAIVisitorFactory.jclinitstate[0] != 3) ::jclinit(::ThrustAIVisitorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ThrustAIVisitorFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ThrustAIVisitorFactory.instance" in ::jstatic)) {
-            ::jstatic["ThrustAIVisitorFactory.instance"] <- null;
-            ::jstatic["ThrustAIVisitorFactory.instance"] <- ::ThrustAIVisitor().jinit_ThrustAIVisitor_0();
+        if (::ThrustAIVisitorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ThrustAIVisitorFactory);
+            if (!("ThrustAIVisitorFactory.instance" in ::jstatic)) {
+                ::jstatic["ThrustAIVisitorFactory.instance"] <- null;
+                ::jstatic["ThrustAIVisitorFactory.instance"] <- ::ThrustAIVisitor().jinit_ThrustAIVisitor_0();
+            }
         }
         return ::jstatic["ThrustAIVisitorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ThrustAIVisitorFactory.jclinitstate[0] != 3) ::jclinit(::ThrustAIVisitorFactory);
         ::jstatic["ThrustAIVisitorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ThrustAIVisitorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

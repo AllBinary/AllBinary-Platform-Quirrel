@@ -19,6 +19,7 @@
     static jclassname = "BuildingInfoHudPaintable";
     static jpackage = "org.allbinary.game.layer.building";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BuildingInfoHudPaintable"];
     logUtil = null;
     HEALTH = null;
     productivityHud = null;
@@ -39,16 +40,24 @@
         this.currentHealth = 0;
     }
     function staticGet_instance() {
-        if (!("BuildingInfoHudPaintable.instance" in ::jstatic)) {
-            ::jstatic["BuildingInfoHudPaintable.instance"] <- null;
-            ::jstatic["BuildingInfoHudPaintable.instance"] <- ::BuildingInfoHudPaintable().jinit_BuildingInfoHudPaintable_0();
+        if (::BuildingInfoHudPaintable.jclinitstate[0] != 3) {
+            ::jclinit(::BuildingInfoHudPaintable);
+            if (!("BuildingInfoHudPaintable.instance" in ::jstatic)) {
+                ::jstatic["BuildingInfoHudPaintable.instance"] <- null;
+                ::jstatic["BuildingInfoHudPaintable.instance"] <- ::BuildingInfoHudPaintable().jinit_BuildingInfoHudPaintable_0();
+            }
         }
         return ::jstatic["BuildingInfoHudPaintable.instance"];
     }
     function staticSet_instance(value) {
+        if (::BuildingInfoHudPaintable.jclinitstate[0] != 3) ::jclinit(::BuildingInfoHudPaintable);
         ::jstatic["BuildingInfoHudPaintable.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BuildingInfoHudPaintable, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -57,6 +66,7 @@
     
 
     function jinit_BuildingInfoHudPaintable_0() {
+        if (::BuildingInfoHudPaintable.jclinitstate[0] != 3) ::jclinit(::BuildingInfoHudPaintable);
         ::SelectionHudPaintable.jinit_SelectionHudPaintable_0.call(this);
         this.initFields_BuildingInfoHudPaintable();
         local numberStringHudFactory = ::NumberStringHudFactory.getInstance_0();

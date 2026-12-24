@@ -19,6 +19,7 @@
     static jclassname = "FrameLog";
     static jpackage = "org.allbinary.input.automation.log";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FrameLog"];
     frame = null;
     infoStringBuffer = null;
     actionsStringBuffer = null;
@@ -29,41 +30,58 @@
         this.actionsStringBuffer = ::StringMaker().jinit_StringMaker_0();
     }
     function staticGet_frameBytes() {
-        if (!("FrameLog.frameBytes" in ::jstatic)) {
-            ::jstatic["FrameLog.frameBytes"] <- null;
-            ::jstatic["FrameLog.frameBytes"] <- ::jcall(::jnewstring("Frame: "), "getBytes_0");
+        if (::FrameLog.jclinitstate[0] != 3) {
+            ::jclinit(::FrameLog);
+            if (!("FrameLog.frameBytes" in ::jstatic)) {
+                ::jstatic["FrameLog.frameBytes"] <- null;
+                ::jstatic["FrameLog.frameBytes"] <- ::jcall(::jnewstring("Frame: "), "getBytes_0");
+            }
         }
         return ::jstatic["FrameLog.frameBytes"];
     }
     function staticSet_frameBytes(value) {
+        if (::FrameLog.jclinitstate[0] != 3) ::jclinit(::FrameLog);
         ::jstatic["FrameLog.frameBytes"] <- value;
         return value;
     };
     function staticGet_info() {
-        if (!("FrameLog.info" in ::jstatic)) {
-            ::jstatic["FrameLog.info"] <- null;
-            ::jstatic["FrameLog.info"] <- ::jcall(::jnewstring("Info: \n"), "getBytes_0");
+        if (::FrameLog.jclinitstate[0] != 3) {
+            ::jclinit(::FrameLog);
+            if (!("FrameLog.info" in ::jstatic)) {
+                ::jstatic["FrameLog.info"] <- null;
+                ::jstatic["FrameLog.info"] <- ::jcall(::jnewstring("Info: \n"), "getBytes_0");
+            }
         }
         return ::jstatic["FrameLog.info"];
     }
     function staticSet_info(value) {
+        if (::FrameLog.jclinitstate[0] != 3) ::jclinit(::FrameLog);
         ::jstatic["FrameLog.info"] <- value;
         return value;
     };
     function staticGet_actions() {
-        if (!("FrameLog.actions" in ::jstatic)) {
-            ::jstatic["FrameLog.actions"] <- null;
-            ::jstatic["FrameLog.actions"] <- ::jcall(::jnewstring("Actions: \n"), "getBytes_0");
+        if (::FrameLog.jclinitstate[0] != 3) {
+            ::jclinit(::FrameLog);
+            if (!("FrameLog.actions" in ::jstatic)) {
+                ::jstatic["FrameLog.actions"] <- null;
+                ::jstatic["FrameLog.actions"] <- ::jcall(::jnewstring("Actions: \n"), "getBytes_0");
+            }
         }
         return ::jstatic["FrameLog.actions"];
     }
     function staticSet_actions(value) {
+        if (::FrameLog.jclinitstate[0] != 3) ::jclinit(::FrameLog);
         ::jstatic["FrameLog.actions"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FrameLog, ["frameBytes", "info", "actions"]);
+    }
     
 
     function jinit_FrameLog_1(frame) {
+        if (::FrameLog.jclinitstate[0] != 3) ::jclinit(::FrameLog);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FrameLog();
         this.frame = frame;

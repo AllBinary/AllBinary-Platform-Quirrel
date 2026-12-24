@@ -19,26 +19,36 @@
     static jclassname = "AnimationFrameToImageUtil";
     static jpackage = "org.allbinary.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AnimationFrameToImageUtil"];
 
     function initFields_AnimationFrameToImageUtil() {
     }
 
     function jinit_AnimationFrameToImageUtil_0() {
+        if (::AnimationFrameToImageUtil.jclinitstate[0] != 3) ::jclinit(::AnimationFrameToImageUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AnimationFrameToImageUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("AnimationFrameToImageUtil.instance" in ::jstatic)) {
-            ::jstatic["AnimationFrameToImageUtil.instance"] <- null;
-            ::jstatic["AnimationFrameToImageUtil.instance"] <- ::AnimationFrameToImageUtil().jinit_AnimationFrameToImageUtil_0();
+        if (::AnimationFrameToImageUtil.jclinitstate[0] != 3) {
+            ::jclinit(::AnimationFrameToImageUtil);
+            if (!("AnimationFrameToImageUtil.instance" in ::jstatic)) {
+                ::jstatic["AnimationFrameToImageUtil.instance"] <- null;
+                ::jstatic["AnimationFrameToImageUtil.instance"] <- ::AnimationFrameToImageUtil().jinit_AnimationFrameToImageUtil_0();
+            }
         }
         return ::jstatic["AnimationFrameToImageUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::AnimationFrameToImageUtil.jclinitstate[0] != 3) ::jclinit(::AnimationFrameToImageUtil);
         ::jstatic["AnimationFrameToImageUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AnimationFrameToImageUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

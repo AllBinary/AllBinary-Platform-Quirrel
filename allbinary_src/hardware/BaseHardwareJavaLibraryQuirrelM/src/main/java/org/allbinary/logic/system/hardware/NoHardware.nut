@@ -19,26 +19,36 @@
     static jclassname = "NoHardware";
     static jpackage = "org.allbinary.logic.system.hardware";
     static jinterfaces = " HardwareInterface ";
+    static jclinitstate = [0, "NoHardware"];
 
     function initFields_NoHardware() {
     }
 
     function jinit_NoHardware_0() {
+        if (::NoHardware.jclinitstate[0] != 3) ::jclinit(::NoHardware);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NoHardware();
         return this;
     }
     function staticGet_instance() {
-        if (!("NoHardware.instance" in ::jstatic)) {
-            ::jstatic["NoHardware.instance"] <- null;
-            ::jstatic["NoHardware.instance"] <- ::NoHardware().jinit_NoHardware_0();
+        if (::NoHardware.jclinitstate[0] != 3) {
+            ::jclinit(::NoHardware);
+            if (!("NoHardware.instance" in ::jstatic)) {
+                ::jstatic["NoHardware.instance"] <- null;
+                ::jstatic["NoHardware.instance"] <- ::NoHardware().jinit_NoHardware_0();
+            }
         }
         return ::jstatic["NoHardware.instance"];
     }
     function staticSet_instance(value) {
+        if (::NoHardware.jclinitstate[0] != 3) ::jclinit(::NoHardware);
         ::jstatic["NoHardware.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoHardware, ["instance"]);
+    }
     
 
     function getInstance_0() {

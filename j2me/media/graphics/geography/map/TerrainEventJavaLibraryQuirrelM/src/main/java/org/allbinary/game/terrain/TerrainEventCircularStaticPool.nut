@@ -19,6 +19,7 @@
     static jclassname = "TerrainEventCircularStaticPool";
     static jpackage = "org.allbinary.game.terrain";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TerrainEventCircularStaticPool"];
     EVENT_POOL = null;
 
     function initFields_TerrainEventCircularStaticPool() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_TerrainEventCircularStaticPool_0() {
+        if (::TerrainEventCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::TerrainEventCircularStaticPool);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TerrainEventCircularStaticPool();
         return this;
     }
     function staticGet_instance() {
-        if (!("TerrainEventCircularStaticPool.instance" in ::jstatic)) {
-            ::jstatic["TerrainEventCircularStaticPool.instance"] <- null;
-            ::jstatic["TerrainEventCircularStaticPool.instance"] <- ::TerrainEventCircularStaticPool().jinit_TerrainEventCircularStaticPool_0();
+        if (::TerrainEventCircularStaticPool.jclinitstate[0] != 3) {
+            ::jclinit(::TerrainEventCircularStaticPool);
+            if (!("TerrainEventCircularStaticPool.instance" in ::jstatic)) {
+                ::jstatic["TerrainEventCircularStaticPool.instance"] <- null;
+                ::jstatic["TerrainEventCircularStaticPool.instance"] <- ::TerrainEventCircularStaticPool().jinit_TerrainEventCircularStaticPool_0();
+            }
         }
         return ::jstatic["TerrainEventCircularStaticPool.instance"];
     }
     function staticSet_instance(value) {
+        if (::TerrainEventCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::TerrainEventCircularStaticPool);
         ::jstatic["TerrainEventCircularStaticPool.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TerrainEventCircularStaticPool, ["instance"]);
+    }
     
 
     function getInstance_0() {

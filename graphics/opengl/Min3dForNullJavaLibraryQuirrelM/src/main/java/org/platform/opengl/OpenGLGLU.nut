@@ -5,26 +5,36 @@
     static jclassname = "OpenGLGLU";
     static jpackage = "org.platform.opengl";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLGLU"];
 
     function initFields_OpenGLGLU() {
     }
 
     function jinit_OpenGLGLU_0() {
+        if (::OpenGLGLU.jclinitstate[0] != 3) ::jclinit(::OpenGLGLU);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OpenGLGLU();
         return this;
     }
     function staticGet_instance() {
-        if (!("OpenGLGLU.instance" in ::jstatic)) {
-            ::jstatic["OpenGLGLU.instance"] <- null;
-            ::jstatic["OpenGLGLU.instance"] <- ::OpenGLGLU().jinit_OpenGLGLU_0();
+        if (::OpenGLGLU.jclinitstate[0] != 3) {
+            ::jclinit(::OpenGLGLU);
+            if (!("OpenGLGLU.instance" in ::jstatic)) {
+                ::jstatic["OpenGLGLU.instance"] <- null;
+                ::jstatic["OpenGLGLU.instance"] <- ::OpenGLGLU().jinit_OpenGLGLU_0();
+            }
         }
         return ::jstatic["OpenGLGLU.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLGLU.jclinitstate[0] != 3) ::jclinit(::OpenGLGLU);
         ::jstatic["OpenGLGLU.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OpenGLGLU, ["instance"]);
+    }
     
 
     function getInstance_0() {

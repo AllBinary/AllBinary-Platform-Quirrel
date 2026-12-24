@@ -19,6 +19,7 @@
     static jclassname = "Direction";
     static jpackage = "org.allbinary.direction";
     static jinterfaces = " ";
+    static jclinitstate = [0, "Direction"];
     name = null;
     otherName = null;
     value = 0;
@@ -31,19 +32,28 @@
         ;
     }
     function staticGet_directionArray() {
-        if (!("Direction.directionArray" in ::jstatic)) {
-            ::jstatic["Direction.directionArray"] <- null;
-            ::jstatic["Direction.directionArray"] <- ::jnewarray(13, null);
+        if (::Direction.jclinitstate[0] != 3) {
+            ::jclinit(::Direction);
+            if (!("Direction.directionArray" in ::jstatic)) {
+                ::jstatic["Direction.directionArray"] <- null;
+                ::jstatic["Direction.directionArray"] <- ::jnewarray(13, null);
+            }
         }
         return ::jstatic["Direction.directionArray"];
     }
     function staticSet_directionArray(value) {
+        if (::Direction.jclinitstate[0] != 3) ::jclinit(::Direction);
         ::jstatic["Direction.directionArray"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Direction, ["directionArray"]);
+    }
     
 
     function jinit_Direction_4(name, otherName, value, frameFactor) {
+        if (::Direction.jclinitstate[0] != 3) ::jclinit(::Direction);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Direction();
         this.name = name;
@@ -56,6 +66,7 @@
     
 
     function getInstance_1(direction) {
+        if (::Direction.jclinitstate[0] != 3) ::jclinit(::Direction);
         return ::Direction.staticGet_directionArray()[direction];
     }
     

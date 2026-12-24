@@ -19,22 +19,31 @@
     static jclassname = "WindowsOperatingSystemFactory";
     static jpackage = "org.allbinary.logic.system.os.windows";
     static jinterfaces = " ";
+    static jclinitstate = [0, "WindowsOperatingSystemFactory"];
     logUtil = null;
 
     function initFields_WindowsOperatingSystemFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("WindowsOperatingSystemFactory.instance" in ::jstatic)) {
-            ::jstatic["WindowsOperatingSystemFactory.instance"] <- null;
-            ::jstatic["WindowsOperatingSystemFactory.instance"] <- ::WindowsOperatingSystemFactory().jinit_WindowsOperatingSystemFactory_0();
+        if (::WindowsOperatingSystemFactory.jclinitstate[0] != 3) {
+            ::jclinit(::WindowsOperatingSystemFactory);
+            if (!("WindowsOperatingSystemFactory.instance" in ::jstatic)) {
+                ::jstatic["WindowsOperatingSystemFactory.instance"] <- null;
+                ::jstatic["WindowsOperatingSystemFactory.instance"] <- ::WindowsOperatingSystemFactory().jinit_WindowsOperatingSystemFactory_0();
+            }
         }
         return ::jstatic["WindowsOperatingSystemFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::WindowsOperatingSystemFactory.jclinitstate[0] != 3) ::jclinit(::WindowsOperatingSystemFactory);
         ::jstatic["WindowsOperatingSystemFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::WindowsOperatingSystemFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_WindowsOperatingSystemFactory_0() {
+        if (::WindowsOperatingSystemFactory.jclinitstate[0] != 3) ::jclinit(::WindowsOperatingSystemFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_WindowsOperatingSystemFactory();
         return this;

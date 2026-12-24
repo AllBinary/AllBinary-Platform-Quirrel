@@ -19,6 +19,7 @@
     static jclassname = "MediaPlayerUtil";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MediaPlayerUtil"];
     logUtil = null;
 
     function initFields_MediaPlayerUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_MediaPlayerUtil_0() {
+        if (::MediaPlayerUtil.jclinitstate[0] != 3) ::jclinit(::MediaPlayerUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MediaPlayerUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("MediaPlayerUtil.instance" in ::jstatic)) {
-            ::jstatic["MediaPlayerUtil.instance"] <- null;
-            ::jstatic["MediaPlayerUtil.instance"] <- ::MediaPlayerUtil().jinit_MediaPlayerUtil_0();
+        if (::MediaPlayerUtil.jclinitstate[0] != 3) {
+            ::jclinit(::MediaPlayerUtil);
+            if (!("MediaPlayerUtil.instance" in ::jstatic)) {
+                ::jstatic["MediaPlayerUtil.instance"] <- null;
+                ::jstatic["MediaPlayerUtil.instance"] <- ::MediaPlayerUtil().jinit_MediaPlayerUtil_0();
+            }
         }
         return ::jstatic["MediaPlayerUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::MediaPlayerUtil.jclinitstate[0] != 3) ::jclinit(::MediaPlayerUtil);
         ::jstatic["MediaPlayerUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MediaPlayerUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

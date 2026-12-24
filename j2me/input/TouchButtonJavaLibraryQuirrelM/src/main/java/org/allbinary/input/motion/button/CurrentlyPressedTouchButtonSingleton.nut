@@ -19,22 +19,31 @@
     static jclassname = "CurrentlyPressedTouchButtonSingleton";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CurrentlyPressedTouchButtonSingleton"];
     list = null;
 
     function initFields_CurrentlyPressedTouchButtonSingleton() {
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("CurrentlyPressedTouchButtonSingleton.instance" in ::jstatic)) {
-            ::jstatic["CurrentlyPressedTouchButtonSingleton.instance"] <- null;
-            ::jstatic["CurrentlyPressedTouchButtonSingleton.instance"] <- ::CurrentlyPressedTouchButtonSingleton().jinit_CurrentlyPressedTouchButtonSingleton_0();
+        if (::CurrentlyPressedTouchButtonSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::CurrentlyPressedTouchButtonSingleton);
+            if (!("CurrentlyPressedTouchButtonSingleton.instance" in ::jstatic)) {
+                ::jstatic["CurrentlyPressedTouchButtonSingleton.instance"] <- null;
+                ::jstatic["CurrentlyPressedTouchButtonSingleton.instance"] <- ::CurrentlyPressedTouchButtonSingleton().jinit_CurrentlyPressedTouchButtonSingleton_0();
+            }
         }
         return ::jstatic["CurrentlyPressedTouchButtonSingleton.instance"];
     }
     function staticSet_instance(value) {
+        if (::CurrentlyPressedTouchButtonSingleton.jclinitstate[0] != 3) ::jclinit(::CurrentlyPressedTouchButtonSingleton);
         ::jstatic["CurrentlyPressedTouchButtonSingleton.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CurrentlyPressedTouchButtonSingleton, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_CurrentlyPressedTouchButtonSingleton_0() {
+        if (::CurrentlyPressedTouchButtonSingleton.jclinitstate[0] != 3) ::jclinit(::CurrentlyPressedTouchButtonSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CurrentlyPressedTouchButtonSingleton();
         return this;

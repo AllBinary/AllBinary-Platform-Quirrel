@@ -19,6 +19,7 @@
     static jclassname = "LicenseRegistrationTextBox";
     static jpackage = "org.allbinary.game.displayable.screen";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LicenseRegistrationTextBox"];
     logUtil = null;
     pleaseWaitPaintable = null;
     paintable = null;
@@ -29,30 +30,43 @@
         this.paintable = ::NullPaintable.getInstance_0();
     }
     function staticGet_DISPLAY_COMMAND() {
-        if (!("LicenseRegistrationTextBox.DISPLAY_COMMAND" in ::jstatic)) {
-            ::jstatic["LicenseRegistrationTextBox.DISPLAY_COMMAND"] <- null;
-            ::jstatic["LicenseRegistrationTextBox.DISPLAY_COMMAND"] <- ::Command().jinit_Command_4("Register", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 3);
+        if (::LicenseRegistrationTextBox.jclinitstate[0] != 3) {
+            ::jclinit(::LicenseRegistrationTextBox);
+            if (!("LicenseRegistrationTextBox.DISPLAY_COMMAND" in ::jstatic)) {
+                ::jstatic["LicenseRegistrationTextBox.DISPLAY_COMMAND"] <- null;
+                ::jstatic["LicenseRegistrationTextBox.DISPLAY_COMMAND"] <- ::Command().jinit_Command_4("Register", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 3);
+            }
         }
         return ::jstatic["LicenseRegistrationTextBox.DISPLAY_COMMAND"];
     }
     function staticSet_DISPLAY_COMMAND(value) {
+        if (::LicenseRegistrationTextBox.jclinitstate[0] != 3) ::jclinit(::LicenseRegistrationTextBox);
         ::jstatic["LicenseRegistrationTextBox.DISPLAY_COMMAND"] <- value;
         return value;
     };
     function staticGet_SUBMIT_COMMAND() {
-        if (!("LicenseRegistrationTextBox.SUBMIT_COMMAND" in ::jstatic)) {
-            ::jstatic["LicenseRegistrationTextBox.SUBMIT_COMMAND"] <- null;
-            ::jstatic["LicenseRegistrationTextBox.SUBMIT_COMMAND"] <- ::Command().jinit_Command_4("Submit", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 3);
+        if (::LicenseRegistrationTextBox.jclinitstate[0] != 3) {
+            ::jclinit(::LicenseRegistrationTextBox);
+            if (!("LicenseRegistrationTextBox.SUBMIT_COMMAND" in ::jstatic)) {
+                ::jstatic["LicenseRegistrationTextBox.SUBMIT_COMMAND"] <- null;
+                ::jstatic["LicenseRegistrationTextBox.SUBMIT_COMMAND"] <- ::Command().jinit_Command_4("Submit", ::StringUtil.getInstance_0().EMPTY_STRING, ::Command.staticGet_SCREEN(), 3);
+            }
         }
         return ::jstatic["LicenseRegistrationTextBox.SUBMIT_COMMAND"];
     }
     function staticSet_SUBMIT_COMMAND(value) {
+        if (::LicenseRegistrationTextBox.jclinitstate[0] != 3) ::jclinit(::LicenseRegistrationTextBox);
         ::jstatic["LicenseRegistrationTextBox.SUBMIT_COMMAND"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LicenseRegistrationTextBox, ["DISPLAY_COMMAND", "SUBMIT_COMMAND"]);
+    }
     
 
     function jinit_LicenseRegistrationTextBox_3(cmdListener, backgrounBasicColor, foregroundBasicColor) {
+        if (::LicenseRegistrationTextBox.jclinitstate[0] != 3) ::jclinit(::LicenseRegistrationTextBox);
         ::CustomTextBox.jinit_CustomTextBox_8.call(this, cmdListener, "Enter Registration Code:", ::StringUtil.getInstance_0().EMPTY_STRING, 60, ::TextField.staticGet_ANY(), ::Font.getDefaultFont_0(), backgrounBasicColor, foregroundBasicColor);
         this.initFields_LicenseRegistrationTextBox();
         return this;

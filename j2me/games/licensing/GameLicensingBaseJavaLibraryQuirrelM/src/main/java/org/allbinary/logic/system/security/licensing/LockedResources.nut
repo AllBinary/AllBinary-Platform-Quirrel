@@ -19,6 +19,7 @@
     static jclassname = "LockedResources";
     static jpackage = "org.allbinary.logic.system.security.licensing";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LockedResources"];
     LOCKED_DEMO_GAME_FEATURE_RESOURCE = null;
 
     function initFields_LockedResources() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_LockedResources_0() {
+        if (::LockedResources.jclinitstate[0] != 3) ::jclinit(::LockedResources);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LockedResources();
         return this;
     }
     function staticGet_instance() {
-        if (!("LockedResources.instance" in ::jstatic)) {
-            ::jstatic["LockedResources.instance"] <- null;
-            ::jstatic["LockedResources.instance"] <- ::LockedResources().jinit_LockedResources_0();
+        if (::LockedResources.jclinitstate[0] != 3) {
+            ::jclinit(::LockedResources);
+            if (!("LockedResources.instance" in ::jstatic)) {
+                ::jstatic["LockedResources.instance"] <- null;
+                ::jstatic["LockedResources.instance"] <- ::LockedResources().jinit_LockedResources_0();
+            }
         }
         return ::jstatic["LockedResources.instance"];
     }
     function staticSet_instance(value) {
+        if (::LockedResources.jclinitstate[0] != 3) ::jclinit(::LockedResources);
         ::jstatic["LockedResources.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LockedResources, ["instance"]);
+    }
     
 
     function getInstance_0() {

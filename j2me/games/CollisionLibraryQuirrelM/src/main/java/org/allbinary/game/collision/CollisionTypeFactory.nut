@@ -19,6 +19,7 @@
     static jclassname = "CollisionTypeFactory";
     static jpackage = "org.allbinary.game.collision";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CollisionTypeFactory"];
     NONE = null;
     DAMAGE = null;
     PICKUP = null;
@@ -32,21 +33,30 @@
     }
 
     function jinit_CollisionTypeFactory_0() {
+        if (::CollisionTypeFactory.jclinitstate[0] != 3) ::jclinit(::CollisionTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CollisionTypeFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("CollisionTypeFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["CollisionTypeFactory.SINGLETON"] <- null;
-            ::jstatic["CollisionTypeFactory.SINGLETON"] <- ::CollisionTypeFactory().jinit_CollisionTypeFactory_0();
+        if (::CollisionTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CollisionTypeFactory);
+            if (!("CollisionTypeFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["CollisionTypeFactory.SINGLETON"] <- null;
+                ::jstatic["CollisionTypeFactory.SINGLETON"] <- ::CollisionTypeFactory().jinit_CollisionTypeFactory_0();
+            }
         }
         return ::jstatic["CollisionTypeFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::CollisionTypeFactory.jclinitstate[0] != 3) ::jclinit(::CollisionTypeFactory);
         ::jstatic["CollisionTypeFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CollisionTypeFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

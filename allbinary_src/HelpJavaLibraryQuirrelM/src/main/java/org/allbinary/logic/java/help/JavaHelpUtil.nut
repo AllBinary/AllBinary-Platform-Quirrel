@@ -19,6 +19,7 @@
     static jclassname = "JavaHelpUtil";
     static jpackage = "org.allbinary.logic.java.help";
     static jinterfaces = " ";
+    static jclinitstate = [0, "JavaHelpUtil"];
     logUtil = null;
     point = null;
     dimension = null;
@@ -33,16 +34,24 @@
         this.commonStrings = ::CommonStrings.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("JavaHelpUtil.instance" in ::jstatic)) {
-            ::jstatic["JavaHelpUtil.instance"] <- null;
-            ::jstatic["JavaHelpUtil.instance"] <- ::JavaHelpUtil().jinit_JavaHelpUtil_0();
+        if (::JavaHelpUtil.jclinitstate[0] != 3) {
+            ::jclinit(::JavaHelpUtil);
+            if (!("JavaHelpUtil.instance" in ::jstatic)) {
+                ::jstatic["JavaHelpUtil.instance"] <- null;
+                ::jstatic["JavaHelpUtil.instance"] <- ::JavaHelpUtil().jinit_JavaHelpUtil_0();
+            }
         }
         return ::jstatic["JavaHelpUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::JavaHelpUtil.jclinitstate[0] != 3) ::jclinit(::JavaHelpUtil);
         ::jstatic["JavaHelpUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::JavaHelpUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@
     
 
     function jinit_JavaHelpUtil_0() {
+        if (::JavaHelpUtil.jclinitstate[0] != 3) ::jclinit(::JavaHelpUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_JavaHelpUtil();
         return this;
@@ -119,6 +129,7 @@
     
 
     function main_1(args) {
+        if (::JavaHelpUtil.jclinitstate[0] != 3) ::jclinit(::JavaHelpUtil);
         try {
             local javaHelpUtil = ::JavaHelpUtil.getInstance_0();
             javaHelpUtil.show_1(javaHelpUtil.getHelpSet_1("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"));

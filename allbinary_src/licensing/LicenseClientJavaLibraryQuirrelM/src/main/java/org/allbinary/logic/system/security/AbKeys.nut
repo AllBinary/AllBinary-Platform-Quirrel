@@ -19,22 +19,31 @@
     static jclassname = "AbKeys";
     static jpackage = "org.allbinary.logic.system.security";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbKeys"];
     logUtil = null;
 
     function initFields_AbKeys() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("AbKeys.instance" in ::jstatic)) {
-            ::jstatic["AbKeys.instance"] <- null;
-            ::jstatic["AbKeys.instance"] <- ::AbKeys().jinit_AbKeys_0();
+        if (::AbKeys.jclinitstate[0] != 3) {
+            ::jclinit(::AbKeys);
+            if (!("AbKeys.instance" in ::jstatic)) {
+                ::jstatic["AbKeys.instance"] <- null;
+                ::jstatic["AbKeys.instance"] <- ::AbKeys().jinit_AbKeys_0();
+            }
         }
         return ::jstatic["AbKeys.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbKeys.jclinitstate[0] != 3) ::jclinit(::AbKeys);
         ::jstatic["AbKeys.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbKeys, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_AbKeys_0() {
+        if (::AbKeys.jclinitstate[0] != 3) ::jclinit(::AbKeys);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbKeys();
         return this;

@@ -19,6 +19,7 @@
     static jclassname = "GDLazyResources";
     static jpackage = "org.allbinary.game.gd.resource";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GDLazyResources"];
     imageResourceWidthArray = null;
     imageResourceHeightArray = null;
     requiredResourcesBeforeLoadingArray = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_GDLazyResources_0() {
+        if (::GDLazyResources.jclinitstate[0] != 3) ::jclinit(::GDLazyResources);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GDLazyResources();
         return this;
     }
     function staticGet_instance() {
-        if (!("GDLazyResources.instance" in ::jstatic)) {
-            ::jstatic["GDLazyResources.instance"] <- null;
-            ::jstatic["GDLazyResources.instance"] <- ::GDLazyResources().jinit_GDLazyResources_0();
+        if (::GDLazyResources.jclinitstate[0] != 3) {
+            ::jclinit(::GDLazyResources);
+            if (!("GDLazyResources.instance" in ::jstatic)) {
+                ::jstatic["GDLazyResources.instance"] <- null;
+                ::jstatic["GDLazyResources.instance"] <- ::GDLazyResources().jinit_GDLazyResources_0();
+            }
         }
         return ::jstatic["GDLazyResources.instance"];
     }
     function staticSet_instance(value) {
+        if (::GDLazyResources.jclinitstate[0] != 3) ::jclinit(::GDLazyResources);
         ::jstatic["GDLazyResources.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GDLazyResources, ["instance"]);
+    }
     
 
     function getInstance_0() {

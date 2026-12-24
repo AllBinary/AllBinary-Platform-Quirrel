@@ -19,6 +19,7 @@
     static jclassname = "CanvasExpandUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CanvasExpandUtil"];
     logUtil = null;
     stringUtil = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_CanvasExpandUtil_0() {
+        if (::CanvasExpandUtil.jclinitstate[0] != 3) ::jclinit(::CanvasExpandUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CanvasExpandUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("CanvasExpandUtil.instance" in ::jstatic)) {
-            ::jstatic["CanvasExpandUtil.instance"] <- null;
-            ::jstatic["CanvasExpandUtil.instance"] <- ::CanvasExpandUtil().jinit_CanvasExpandUtil_0();
+        if (::CanvasExpandUtil.jclinitstate[0] != 3) {
+            ::jclinit(::CanvasExpandUtil);
+            if (!("CanvasExpandUtil.instance" in ::jstatic)) {
+                ::jstatic["CanvasExpandUtil.instance"] <- null;
+                ::jstatic["CanvasExpandUtil.instance"] <- ::CanvasExpandUtil().jinit_CanvasExpandUtil_0();
+            }
         }
         return ::jstatic["CanvasExpandUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::CanvasExpandUtil.jclinitstate[0] != 3) ::jclinit(::CanvasExpandUtil);
         ::jstatic["CanvasExpandUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CanvasExpandUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

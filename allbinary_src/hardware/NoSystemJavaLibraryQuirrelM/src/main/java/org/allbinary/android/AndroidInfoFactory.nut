@@ -19,6 +19,7 @@
     static jclassname = "AndroidInfoFactory";
     static jpackage = "org.allbinary.android";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AndroidInfoFactory"];
     version = 0;
 
     function initFields_AndroidInfoFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_AndroidInfoFactory_0() {
+        if (::AndroidInfoFactory.jclinitstate[0] != 3) ::jclinit(::AndroidInfoFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AndroidInfoFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("AndroidInfoFactory.instance" in ::jstatic)) {
-            ::jstatic["AndroidInfoFactory.instance"] <- null;
-            ::jstatic["AndroidInfoFactory.instance"] <- ::AndroidInfoFactory().jinit_AndroidInfoFactory_0();
+        if (::AndroidInfoFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AndroidInfoFactory);
+            if (!("AndroidInfoFactory.instance" in ::jstatic)) {
+                ::jstatic["AndroidInfoFactory.instance"] <- null;
+                ::jstatic["AndroidInfoFactory.instance"] <- ::AndroidInfoFactory().jinit_AndroidInfoFactory_0();
+            }
         }
         return ::jstatic["AndroidInfoFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AndroidInfoFactory.jclinitstate[0] != 3) ::jclinit(::AndroidInfoFactory);
         ::jstatic["AndroidInfoFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AndroidInfoFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

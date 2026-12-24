@@ -19,6 +19,7 @@
     static jclassname = "GeographicMapCellTypeFactory";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GeographicMapCellTypeFactory"];
     logUtil = null;
     geographicMapCellTypeArray = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_GeographicMapCellTypeFactory_0() {
+        if (::GeographicMapCellTypeFactory.jclinitstate[0] != 3) ::jclinit(::GeographicMapCellTypeFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GeographicMapCellTypeFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("GeographicMapCellTypeFactory.instance" in ::jstatic)) {
-            ::jstatic["GeographicMapCellTypeFactory.instance"] <- null;
-            ::jstatic["GeographicMapCellTypeFactory.instance"] <- ::GeographicMapCellTypeFactory().jinit_GeographicMapCellTypeFactory_0();
+        if (::GeographicMapCellTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GeographicMapCellTypeFactory);
+            if (!("GeographicMapCellTypeFactory.instance" in ::jstatic)) {
+                ::jstatic["GeographicMapCellTypeFactory.instance"] <- null;
+                ::jstatic["GeographicMapCellTypeFactory.instance"] <- ::GeographicMapCellTypeFactory().jinit_GeographicMapCellTypeFactory_0();
+            }
         }
         return ::jstatic["GeographicMapCellTypeFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GeographicMapCellTypeFactory.jclinitstate[0] != 3) ::jclinit(::GeographicMapCellTypeFactory);
         ::jstatic["GeographicMapCellTypeFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GeographicMapCellTypeFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

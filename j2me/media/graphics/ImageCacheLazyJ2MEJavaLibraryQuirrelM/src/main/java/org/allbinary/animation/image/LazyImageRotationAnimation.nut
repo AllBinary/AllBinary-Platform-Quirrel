@@ -59,7 +59,7 @@
         imageCache.add_1(this);
         this.scaleProperties = scaleProperties;
         this.NULL_INDEX_ANIMATION = ::NullRotationAnimationFactory.getFactoryInstance_0().getInstance_1(0);
-        ::LazyImageRotationAnimation_ActualRotationAnimation <- class(::RotationAnimation) {
+        local jlocalouter_LazyImageRotationAnimation_ActualRotationAnimation = this; ::LazyImageRotationAnimation_ActualRotationAnimation <- class(::RotationAnimation) {
     static jclassname = "LazyImageRotationAnimation_ActualRotationAnimation";
     static jpackage = "org.allbinary.animation.image";
     static jinterfaces = " ";
@@ -73,7 +73,7 @@
             
 
             function jinit_LazyImageRotationAnimation_ActualRotationAnimation_1(lazyImageRotationAnimation) {
-                ::RotationAnimation.jinit_RotationAnimation_3.call(this, ::AngleInfo.getInstance_1(::AngleFactory.getInstance_0().QUARTER_TOTAL_ANGLE), ::CircularIndexUtil.createInstance_1(4), this.animationBehavior);
+                ::RotationAnimation.jinit_RotationAnimation_3.call(this, ::AngleInfo.getInstance_1(::AngleFactory.getInstance_0().QUARTER_TOTAL_ANGLE), ::CircularIndexUtil.createInstance_1(4), animationBehavior);
                 this.initFields_LazyImageRotationAnimation_ActualRotationAnimation();
                 this.lazyImageRotationAnimation = lazyImageRotationAnimation;
                 return this;

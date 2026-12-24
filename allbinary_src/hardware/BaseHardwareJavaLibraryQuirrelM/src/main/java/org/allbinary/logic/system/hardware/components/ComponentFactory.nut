@@ -19,6 +19,7 @@
     static jclassname = "ComponentFactory";
     static jpackage = "org.allbinary.logic.system.hardware.components";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ComponentFactory"];
     VGA = null;
     IDE = null;
     SCSI = null;
@@ -50,21 +51,30 @@
     }
 
     function jinit_ComponentFactory_0() {
+        if (::ComponentFactory.jclinitstate[0] != 3) ::jclinit(::ComponentFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ComponentFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ComponentFactory.instance" in ::jstatic)) {
-            ::jstatic["ComponentFactory.instance"] <- null;
-            ::jstatic["ComponentFactory.instance"] <- ::ComponentFactory().jinit_ComponentFactory_0();
+        if (::ComponentFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ComponentFactory);
+            if (!("ComponentFactory.instance" in ::jstatic)) {
+                ::jstatic["ComponentFactory.instance"] <- null;
+                ::jstatic["ComponentFactory.instance"] <- ::ComponentFactory().jinit_ComponentFactory_0();
+            }
         }
         return ::jstatic["ComponentFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ComponentFactory.jclinitstate[0] != 3) ::jclinit(::ComponentFactory);
         ::jstatic["ComponentFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ComponentFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

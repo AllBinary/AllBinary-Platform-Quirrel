@@ -19,6 +19,7 @@
     static jclassname = "MediaDataFactory";
     static jpackage = "org.allbinary.logic.visual.media";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MediaDataFactory"];
     AVI = null;
     BMP = null;
     CEL = null;
@@ -64,21 +65,30 @@
     }
 
     function jinit_MediaDataFactory_0() {
+        if (::MediaDataFactory.jclinitstate[0] != 3) ::jclinit(::MediaDataFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MediaDataFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("MediaDataFactory.instance" in ::jstatic)) {
-            ::jstatic["MediaDataFactory.instance"] <- null;
-            ::jstatic["MediaDataFactory.instance"] <- ::MediaDataFactory().jinit_MediaDataFactory_0();
+        if (::MediaDataFactory.jclinitstate[0] != 3) {
+            ::jclinit(::MediaDataFactory);
+            if (!("MediaDataFactory.instance" in ::jstatic)) {
+                ::jstatic["MediaDataFactory.instance"] <- null;
+                ::jstatic["MediaDataFactory.instance"] <- ::MediaDataFactory().jinit_MediaDataFactory_0();
+            }
         }
         return ::jstatic["MediaDataFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::MediaDataFactory.jclinitstate[0] != 3) ::jclinit(::MediaDataFactory);
         ::jstatic["MediaDataFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MediaDataFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

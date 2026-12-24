@@ -19,6 +19,7 @@
     static jclassname = "LayerInterfaceFactory";
     static jpackage = "org.allbinary.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerInterfaceFactory"];
     logUtil = null;
     list = null;
     HASHTABLE_LABEL = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_LayerInterfaceFactory_0() {
+        if (::LayerInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::LayerInterfaceFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LayerInterfaceFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("LayerInterfaceFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["LayerInterfaceFactory.SINGLETON"] <- null;
-            ::jstatic["LayerInterfaceFactory.SINGLETON"] <- ::LayerInterfaceFactory().jinit_LayerInterfaceFactory_0();
+        if (::LayerInterfaceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::LayerInterfaceFactory);
+            if (!("LayerInterfaceFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["LayerInterfaceFactory.SINGLETON"] <- null;
+                ::jstatic["LayerInterfaceFactory.SINGLETON"] <- ::LayerInterfaceFactory().jinit_LayerInterfaceFactory_0();
+            }
         }
         return ::jstatic["LayerInterfaceFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::LayerInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::LayerInterfaceFactory);
         ::jstatic["LayerInterfaceFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LayerInterfaceFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

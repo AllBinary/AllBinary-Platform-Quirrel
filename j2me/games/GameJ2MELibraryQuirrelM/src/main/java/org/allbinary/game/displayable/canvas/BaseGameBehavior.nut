@@ -19,26 +19,36 @@
     static jclassname = "BaseGameBehavior";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BaseGameBehavior"];
 
     function initFields_BaseGameBehavior() {
     }
 
     function jinit_BaseGameBehavior_0() {
+        if (::BaseGameBehavior.jclinitstate[0] != 3) ::jclinit(::BaseGameBehavior);
         ::DemoGameBehavior.jinit_DemoGameBehavior_0.call(this);
         this.initFields_BaseGameBehavior();
         return this;
     }
     function staticGet_instanceC() {
-        if (!("BaseGameBehavior.instanceC" in ::jstatic)) {
-            ::jstatic["BaseGameBehavior.instanceC"] <- null;
-            ::jstatic["BaseGameBehavior.instanceC"] <- ::BaseGameBehavior().jinit_BaseGameBehavior_0();
+        if (::BaseGameBehavior.jclinitstate[0] != 3) {
+            ::jclinit(::BaseGameBehavior);
+            if (!("BaseGameBehavior.instanceC" in ::jstatic)) {
+                ::jstatic["BaseGameBehavior.instanceC"] <- null;
+                ::jstatic["BaseGameBehavior.instanceC"] <- ::BaseGameBehavior().jinit_BaseGameBehavior_0();
+            }
         }
         return ::jstatic["BaseGameBehavior.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::BaseGameBehavior.jclinitstate[0] != 3) ::jclinit(::BaseGameBehavior);
         ::jstatic["BaseGameBehavior.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BaseGameBehavior, ["instanceC"]);
+    }
     
 
     function getInstance_0() {

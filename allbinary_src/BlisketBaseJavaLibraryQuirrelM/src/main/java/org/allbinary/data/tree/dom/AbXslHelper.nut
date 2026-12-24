@@ -19,26 +19,36 @@
     static jclassname = "AbXslHelper";
     static jpackage = "org.allbinary.data.tree.dom";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AbXslHelper"];
 
     function initFields_AbXslHelper() {
     }
 
     function jinit_AbXslHelper_0() {
+        if (::AbXslHelper.jclinitstate[0] != 3) ::jclinit(::AbXslHelper);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AbXslHelper();
         return this;
     }
     function staticGet_instance() {
-        if (!("AbXslHelper.instance" in ::jstatic)) {
-            ::jstatic["AbXslHelper.instance"] <- null;
-            ::jstatic["AbXslHelper.instance"] <- ::AbXslHelper().jinit_AbXslHelper_0();
+        if (::AbXslHelper.jclinitstate[0] != 3) {
+            ::jclinit(::AbXslHelper);
+            if (!("AbXslHelper.instance" in ::jstatic)) {
+                ::jstatic["AbXslHelper.instance"] <- null;
+                ::jstatic["AbXslHelper.instance"] <- ::AbXslHelper().jinit_AbXslHelper_0();
+            }
         }
         return ::jstatic["AbXslHelper.instance"];
     }
     function staticSet_instance(value) {
+        if (::AbXslHelper.jclinitstate[0] != 3) ::jclinit(::AbXslHelper);
         ::jstatic["AbXslHelper.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AbXslHelper, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "AllBinaryLayer";
     static jpackage = "org.allbinary.layer";
     static jinterfaces = " LayerInterface ";
+    static jclinitstate = [0, "AllBinaryLayer"];
     viewPositionEvent = null;
     halfWidth = 0;
     halfHeight = 0;
@@ -33,30 +34,37 @@
         this.viewPosition = ::ViewPositionBase.staticGet_NULL_VIEW_POSITION();
     }
     function staticGet_NULL_ALLBINARY_LAYER() {
-        if (!("AllBinaryLayer.NULL_ALLBINARY_LAYER" in ::jstatic)) {
-            ::jstatic["AllBinaryLayer.NULL_ALLBINARY_LAYER"] <- null;
-            ::jstatic["AllBinaryLayer.NULL_ALLBINARY_LAYER"] <- ::AllBinaryLayer().jinit_AllBinaryLayer_3(::StringUtil.getInstance_0().EMPTY_STRING, ::RectangleFactory.staticGet_SINGLETON(), ::ViewPositionBase.staticGet_NULL_VIEW_POSITION());
+        if (::AllBinaryLayer.jclinitstate[0] != 3) {
+            ::jclinit(::AllBinaryLayer);
+            if (!("AllBinaryLayer.NULL_ALLBINARY_LAYER" in ::jstatic)) {
+                ::jstatic["AllBinaryLayer.NULL_ALLBINARY_LAYER"] <- null;
+                ::jstatic["AllBinaryLayer.NULL_ALLBINARY_LAYER"] <- ::AllBinaryLayer().jinit_AllBinaryLayer_3(::StringUtil.getInstance_0().EMPTY_STRING, ::RectangleFactory.staticGet_SINGLETON(), ::ViewPositionBase.staticGet_NULL_VIEW_POSITION());
+            }
         }
         return ::jstatic["AllBinaryLayer.NULL_ALLBINARY_LAYER"];
     }
     function staticSet_NULL_ALLBINARY_LAYER(value) {
+        if (::AllBinaryLayer.jclinitstate[0] != 3) ::jclinit(::AllBinaryLayer);
         ::jstatic["AllBinaryLayer.NULL_ALLBINARY_LAYER"] <- value;
         return value;
     };
     function staticGet_TYPE() {
-        if (!("AllBinaryLayer.TYPE" in ::jstatic)) {
-            ::jstatic["AllBinaryLayer.TYPE"] <- null;
-            ::jstatic["AllBinaryLayer.TYPE"] <- "Type: ";
-        }
+        if (!("AllBinaryLayer.TYPE" in ::jstatic)) ::jstatic["AllBinaryLayer.TYPE"] <- "Type: ";
         return ::jstatic["AllBinaryLayer.TYPE"];
     }
     function staticSet_TYPE(value) {
+        if (::AllBinaryLayer.jclinitstate[0] != 3) ::jclinit(::AllBinaryLayer);
         ::jstatic["AllBinaryLayer.TYPE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AllBinaryLayer, ["NULL_ALLBINARY_LAYER", "TYPE"]);
+    }
     
 
     function jinit_AllBinaryLayer_3(name, rectangle, viewPosition) {
+        if (::AllBinaryLayer.jclinitstate[0] != 3) ::jclinit(::AllBinaryLayer);
         ::Layer.jinit_Layer_2.call(this, rectangle.getWidth_0(), rectangle.getHeight_0());
         this.initFields_AllBinaryLayer();
         local localName = null;

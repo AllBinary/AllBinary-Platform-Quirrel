@@ -19,23 +19,33 @@
     static jclassname = "FeaturedAnimationInterfaceFactoryInterfaceFactory";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FeaturedAnimationInterfaceFactoryInterfaceFactory"];
 
     function initFields_FeaturedAnimationInterfaceFactoryInterfaceFactory() {
     }
     function staticGet_INSTANCE() {
-        if (!("FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE" in ::jstatic)) {
-            ::jstatic["FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE"] <- null;
-            ::jstatic["FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE"] <- ::FeaturedAnimationInterfaceFactoryInterfaceFactory().jinit_FeaturedAnimationInterfaceFactoryInterfaceFactory_0();
+        if (::FeaturedAnimationInterfaceFactoryInterfaceFactory.jclinitstate[0] != 3) {
+            ::jclinit(::FeaturedAnimationInterfaceFactoryInterfaceFactory);
+            if (!("FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE" in ::jstatic)) {
+                ::jstatic["FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE"] <- null;
+                ::jstatic["FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE"] <- ::FeaturedAnimationInterfaceFactoryInterfaceFactory().jinit_FeaturedAnimationInterfaceFactoryInterfaceFactory_0();
+            }
         }
         return ::jstatic["FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE"];
     }
     function staticSet_INSTANCE(value) {
+        if (::FeaturedAnimationInterfaceFactoryInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::FeaturedAnimationInterfaceFactoryInterfaceFactory);
         ::jstatic["FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FeaturedAnimationInterfaceFactoryInterfaceFactory, ["INSTANCE"]);
+    }
     
 
     function jinit_FeaturedAnimationInterfaceFactoryInterfaceFactory_0() {
+        if (::FeaturedAnimationInterfaceFactoryInterfaceFactory.jclinitstate[0] != 3) ::jclinit(::FeaturedAnimationInterfaceFactoryInterfaceFactory);
         ::FeaturedResourceFactory.jinit_FeaturedResourceFactory_0.call(this);
         this.initFields_FeaturedAnimationInterfaceFactoryInterfaceFactory();
         return this;

@@ -19,20 +19,29 @@
     static jclassname = "TextureAttributePointerOpenGLProcessor";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TextureAttributePointerOpenGLProcessor"];
 
     function initFields_TextureAttributePointerOpenGLProcessor() {
     }
     function staticGet_instance() {
-        if (!("TextureAttributePointerOpenGLProcessor.instance" in ::jstatic)) {
-            ::jstatic["TextureAttributePointerOpenGLProcessor.instance"] <- null;
-            ::jstatic["TextureAttributePointerOpenGLProcessor.instance"] <- ::TextureAttributePointerOpenGLProcessor().jinit_TextureAttributePointerOpenGLProcessor_0();
+        if (::TextureAttributePointerOpenGLProcessor.jclinitstate[0] != 3) {
+            ::jclinit(::TextureAttributePointerOpenGLProcessor);
+            if (!("TextureAttributePointerOpenGLProcessor.instance" in ::jstatic)) {
+                ::jstatic["TextureAttributePointerOpenGLProcessor.instance"] <- null;
+                ::jstatic["TextureAttributePointerOpenGLProcessor.instance"] <- ::TextureAttributePointerOpenGLProcessor().jinit_TextureAttributePointerOpenGLProcessor_0();
+            }
         }
         return ::jstatic["TextureAttributePointerOpenGLProcessor.instance"];
     }
     function staticSet_instance(value) {
+        if (::TextureAttributePointerOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::TextureAttributePointerOpenGLProcessor);
         ::jstatic["TextureAttributePointerOpenGLProcessor.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TextureAttributePointerOpenGLProcessor, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_TextureAttributePointerOpenGLProcessor_0() {
+        if (::TextureAttributePointerOpenGLProcessor.jclinitstate[0] != 3) ::jclinit(::TextureAttributePointerOpenGLProcessor);
         ::ObjectThreedOpenGLProcessor.jinit_ObjectThreedOpenGLProcessor_0.call(this);
         this.initFields_TextureAttributePointerOpenGLProcessor();
         return this;

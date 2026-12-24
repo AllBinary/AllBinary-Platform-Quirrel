@@ -19,22 +19,31 @@
     static jclassname = "SpecialItemsEntityFactory";
     static jpackage = "org.allbinary.data.tables.user.commerce.inventory.item.special";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SpecialItemsEntityFactory"];
     logUtil = null;
 
     function initFields_SpecialItemsEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("SpecialItemsEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["SpecialItemsEntityFactory.instance"] <- null;
-            ::jstatic["SpecialItemsEntityFactory.instance"] <- ::SpecialItemsEntityFactory().jinit_SpecialItemsEntityFactory_0();
+        if (::SpecialItemsEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::SpecialItemsEntityFactory);
+            if (!("SpecialItemsEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["SpecialItemsEntityFactory.instance"] <- null;
+                ::jstatic["SpecialItemsEntityFactory.instance"] <- ::SpecialItemsEntityFactory().jinit_SpecialItemsEntityFactory_0();
+            }
         }
         return ::jstatic["SpecialItemsEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::SpecialItemsEntityFactory.jclinitstate[0] != 3) ::jclinit(::SpecialItemsEntityFactory);
         ::jstatic["SpecialItemsEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SpecialItemsEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_SpecialItemsEntityFactory_0() {
+        if (::SpecialItemsEntityFactory.jclinitstate[0] != 3) ::jclinit(::SpecialItemsEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SpecialItemsEntityFactory();
         return this;

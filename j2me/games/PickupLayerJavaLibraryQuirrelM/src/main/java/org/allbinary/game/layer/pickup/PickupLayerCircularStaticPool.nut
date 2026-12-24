@@ -19,23 +19,33 @@
     static jclassname = "PickupLayerCircularStaticPool";
     static jpackage = "org.allbinary.game.layer.pickup";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PickupLayerCircularStaticPool"];
 
     function initFields_PickupLayerCircularStaticPool() {
     }
     function staticGet_SINGLETON() {
-        if (!("PickupLayerCircularStaticPool.SINGLETON" in ::jstatic)) {
-            ::jstatic["PickupLayerCircularStaticPool.SINGLETON"] <- null;
-            ::jstatic["PickupLayerCircularStaticPool.SINGLETON"] <- ::PickupLayerCircularStaticPool().jinit_PickupLayerCircularStaticPool_0();
+        if (::PickupLayerCircularStaticPool.jclinitstate[0] != 3) {
+            ::jclinit(::PickupLayerCircularStaticPool);
+            if (!("PickupLayerCircularStaticPool.SINGLETON" in ::jstatic)) {
+                ::jstatic["PickupLayerCircularStaticPool.SINGLETON"] <- null;
+                ::jstatic["PickupLayerCircularStaticPool.SINGLETON"] <- ::PickupLayerCircularStaticPool().jinit_PickupLayerCircularStaticPool_0();
+            }
         }
         return ::jstatic["PickupLayerCircularStaticPool.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::PickupLayerCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::PickupLayerCircularStaticPool);
         ::jstatic["PickupLayerCircularStaticPool.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PickupLayerCircularStaticPool, ["SINGLETON"]);
+    }
     
 
     function jinit_PickupLayerCircularStaticPool_0() {
+        if (::PickupLayerCircularStaticPool.jclinitstate[0] != 3) ::jclinit(::PickupLayerCircularStaticPool);
         ::AllBinaryLayerCircularPool.jinit_AllBinaryLayerCircularPool_0.call(this);
         this.initFields_PickupLayerCircularStaticPool();
         return this;

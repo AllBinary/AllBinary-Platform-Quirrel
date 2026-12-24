@@ -19,23 +19,33 @@
     static jclassname = "JavaHelpSetNotifier";
     static jpackage = "org.allbinary.logic.java.help";
     static jinterfaces = " ";
+    static jclinitstate = [0, "JavaHelpSetNotifier"];
 
     function initFields_JavaHelpSetNotifier() {
     }
     function staticGet_vector() {
-        if (!("JavaHelpSetNotifier.vector" in ::jstatic)) {
-            ::jstatic["JavaHelpSetNotifier.vector"] <- null;
-            ::jstatic["JavaHelpSetNotifier.vector"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+        if (::JavaHelpSetNotifier.jclinitstate[0] != 3) {
+            ::jclinit(::JavaHelpSetNotifier);
+            if (!("JavaHelpSetNotifier.vector" in ::jstatic)) {
+                ::jstatic["JavaHelpSetNotifier.vector"] <- null;
+                ::jstatic["JavaHelpSetNotifier.vector"] <- ::BasicArrayListD().jinit_BasicArrayListD_0();
+            }
         }
         return ::jstatic["JavaHelpSetNotifier.vector"];
     }
     function staticSet_vector(value) {
+        if (::JavaHelpSetNotifier.jclinitstate[0] != 3) ::jclinit(::JavaHelpSetNotifier);
         ::jstatic["JavaHelpSetNotifier.vector"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::JavaHelpSetNotifier, ["vector"]);
+    }
     
 
     function jinit_JavaHelpSetNotifier_0() {
+        if (::JavaHelpSetNotifier.jclinitstate[0] != 3) ::jclinit(::JavaHelpSetNotifier);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_JavaHelpSetNotifier();
         return this;
@@ -48,6 +58,7 @@
     
 
     function isNotified_1(helpSet) {
+        if (::JavaHelpSetNotifier.jclinitstate[0] != 3) ::jclinit(::JavaHelpSetNotifier);
         local isNotified = false;
         local url = helpSet.getHelpSetURL_0();
         local size = ::JavaHelpSetNotifier.staticGet_vector().size_0();

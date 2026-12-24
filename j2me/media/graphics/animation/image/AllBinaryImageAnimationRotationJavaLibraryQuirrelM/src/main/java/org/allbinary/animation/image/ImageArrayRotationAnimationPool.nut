@@ -19,23 +19,33 @@
     static jclassname = "ImageArrayRotationAnimationPool";
     static jpackage = "org.allbinary.animation.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageArrayRotationAnimationPool"];
 
     function initFields_ImageArrayRotationAnimationPool() {
     }
     function staticGet_IMAGE_ROTATION_ANIMATION_POOL() {
-        if (!("ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL" in ::jstatic)) {
-            ::jstatic["ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL"] <- null;
-            ::jstatic["ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL"] <- ::ImageArrayRotationAnimationPool().jinit_ImageArrayRotationAnimationPool_1(::ImageArrayRotationAnimationCacheableInterfaceFactory().jinit_ImageArrayRotationAnimationCacheableInterfaceFactory_0());
+        if (::ImageArrayRotationAnimationPool.jclinitstate[0] != 3) {
+            ::jclinit(::ImageArrayRotationAnimationPool);
+            if (!("ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL" in ::jstatic)) {
+                ::jstatic["ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL"] <- null;
+                ::jstatic["ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL"] <- ::ImageArrayRotationAnimationPool().jinit_ImageArrayRotationAnimationPool_1(::ImageArrayRotationAnimationCacheableInterfaceFactory().jinit_ImageArrayRotationAnimationCacheableInterfaceFactory_0());
+            }
         }
         return ::jstatic["ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL"];
     }
     function staticSet_IMAGE_ROTATION_ANIMATION_POOL(value) {
+        if (::ImageArrayRotationAnimationPool.jclinitstate[0] != 3) ::jclinit(::ImageArrayRotationAnimationPool);
         ::jstatic["ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageArrayRotationAnimationPool, ["IMAGE_ROTATION_ANIMATION_POOL"]);
+    }
     
 
     function jinit_ImageArrayRotationAnimationPool_1(cacheableInterfaceFactoryInterface) {
+        if (::ImageArrayRotationAnimationPool.jclinitstate[0] != 3) ::jclinit(::ImageArrayRotationAnimationPool);
         ::BasicArrayListResetablePool.jinit_BasicArrayListResetablePool_1.call(this, cacheableInterfaceFactoryInterface);
         this.initFields_ImageArrayRotationAnimationPool();
         return this;

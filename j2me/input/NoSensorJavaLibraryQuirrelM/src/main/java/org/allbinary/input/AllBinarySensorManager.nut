@@ -19,6 +19,7 @@
     static jclassname = "AllBinarySensorManager";
     static jpackage = "org.allbinary.input";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AllBinarySensorManager"];
     logUtil = null;
     commonStrings = null;
     ORIENTATION_SENSOR_INPUT = null;
@@ -33,19 +34,28 @@
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("AllBinarySensorManager.instance" in ::jstatic)) {
-            ::jstatic["AllBinarySensorManager.instance"] <- null;
-            ::jstatic["AllBinarySensorManager.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::AllBinarySensorManager.jclinitstate[0] != 3) {
+            ::jclinit(::AllBinarySensorManager);
+            if (!("AllBinarySensorManager.instance" in ::jstatic)) {
+                ::jstatic["AllBinarySensorManager.instance"] <- null;
+                ::jstatic["AllBinarySensorManager.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["AllBinarySensorManager.instance"];
     }
     function staticSet_instance(value) {
+        if (::AllBinarySensorManager.jclinitstate[0] != 3) ::jclinit(::AllBinarySensorManager);
         ::jstatic["AllBinarySensorManager.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AllBinarySensorManager, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::AllBinarySensorManager.jclinitstate[0] != 3) ::jclinit(::AllBinarySensorManager);
         if ((::AllBinarySensorManager.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::AllBinarySensorManager.staticSet_instance(::AllBinarySensorManager().jinit_AllBinarySensorManager_0());
         }
@@ -54,6 +64,7 @@
     
 
     function jinit_AllBinarySensorManager_0() {
+        if (::AllBinarySensorManager.jclinitstate[0] != 3) ::jclinit(::AllBinarySensorManager);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AllBinarySensorManager();
         try {

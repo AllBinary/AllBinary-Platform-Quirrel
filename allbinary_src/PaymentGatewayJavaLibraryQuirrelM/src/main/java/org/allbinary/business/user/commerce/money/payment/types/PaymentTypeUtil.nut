@@ -19,6 +19,7 @@
     static jclassname = "PaymentTypeUtil";
     static jpackage = "org.allbinary.business.user.commerce.money.payment.types";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PaymentTypeUtil"];
     logUtil = null;
     commonStrings = null;
     PAYMENTGATEWAYFILEPATHSTRING = null;
@@ -35,24 +36,27 @@
         this.paymentTypeVector = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        ::jclinit(::PaymentTypeUtil);
-        if (!("PaymentTypeUtil.instance" in ::jstatic)) {
-            ::jstatic["PaymentTypeUtil.instance"] <- null;
-            ::jstatic["PaymentTypeUtil.instance"] <- ::PaymentTypeUtil().jinit_PaymentTypeUtil_0();
+        if (::PaymentTypeUtil.jclinitstate[0] != 3) {
+            ::jclinit(::PaymentTypeUtil);
+            if (!("PaymentTypeUtil.instance" in ::jstatic)) {
+                ::jstatic["PaymentTypeUtil.instance"] <- null;
+                ::jstatic["PaymentTypeUtil.instance"] <- ::PaymentTypeUtil().jinit_PaymentTypeUtil_0();
+            }
         }
         return ::jstatic["PaymentTypeUtil.instance"];
     }
     function staticSet_instance(value) {
-        ::jclinit(::PaymentTypeUtil);
+        if (::PaymentTypeUtil.jclinitstate[0] != 3) ::jclinit(::PaymentTypeUtil);
         ::jstatic["PaymentTypeUtil.instance"] <- value;
         return value;
     };
-    
 
     function jstaticinit() {
+        ::jstaticfields(::PaymentTypeUtil, ["instance"]);
         {
         }
     }
+    
     
 
     function getInstance_0() {
@@ -61,6 +65,7 @@
     
 
     function jinit_PaymentTypeUtil_0() {
+        if (::PaymentTypeUtil.jclinitstate[0] != 3) ::jclinit(::PaymentTypeUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PaymentTypeUtil();
         local stringBuffer = ::StringMaker().jinit_StringMaker_0();

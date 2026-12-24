@@ -19,6 +19,7 @@
     static jclassname = "GameKeyEvent";
     static jpackage = "org.allbinary.game.input.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameKeyEvent"];
     sourceId = 0;
     repeated = false;
     key = 0;
@@ -33,24 +34,34 @@
         ;
     }
     function staticGet_NONE() {
-        if (!("GameKeyEvent.NONE" in ::jstatic)) {
-            ::jstatic["GameKeyEvent.NONE"] <- null;
-            ::jstatic["GameKeyEvent.NONE"] <- ::GameKeyEvent().jinit_GameKeyEvent_6(::NullUtil.getInstance_0().NULL_OBJECT, ::jint(-1), ::jint(-1), ::jint(-1), ::jint(-1), false);
+        if (::GameKeyEvent.jclinitstate[0] != 3) {
+            ::jclinit(::GameKeyEvent);
+            if (!("GameKeyEvent.NONE" in ::jstatic)) {
+                ::jstatic["GameKeyEvent.NONE"] <- null;
+                ::jstatic["GameKeyEvent.NONE"] <- ::GameKeyEvent().jinit_GameKeyEvent_6(::NullUtil.getInstance_0().NULL_OBJECT, ::jint(-1), ::jint(-1), ::jint(-1), ::jint(-1), false);
+            }
         }
         return ::jstatic["GameKeyEvent.NONE"];
     }
     function staticSet_NONE(value) {
+        if (::GameKeyEvent.jclinitstate[0] != 3) ::jclinit(::GameKeyEvent);
         ::jstatic["GameKeyEvent.NONE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameKeyEvent, ["NONE"]);
+    }
     
 
     function createEvent_3(anyType, sourceId, key) {
+        if (::GameKeyEvent.jclinitstate[0] != 3) ::jclinit(::GameKeyEvent);
         return ::GameKeyEvent().jinit_GameKeyEvent_6(anyType, sourceId, 0, 0, key, false);
     }
     
 
     function jinit_GameKeyEvent_6(anyType, sourceId, originalKey, gameActionKey, key, repeated) {
+        if (::GameKeyEvent.jclinitstate[0] != 3) ::jclinit(::GameKeyEvent);
         ::AllBinaryEventObject.jinit_AllBinaryEventObject_1.call(this, anyType);
         this.initFields_GameKeyEvent();
         this.sourceId = sourceId;

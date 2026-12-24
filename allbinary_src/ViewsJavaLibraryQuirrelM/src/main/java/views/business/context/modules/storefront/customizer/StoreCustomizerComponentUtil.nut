@@ -19,22 +19,31 @@
     static jclassname = "StoreCustomizerComponentUtil";
     static jpackage = "views.business.context.modules.storefront.customizer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "StoreCustomizerComponentUtil"];
     logUtil = null;
 
     function initFields_StoreCustomizerComponentUtil() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("StoreCustomizerComponentUtil.instance" in ::jstatic)) {
-            ::jstatic["StoreCustomizerComponentUtil.instance"] <- null;
-            ::jstatic["StoreCustomizerComponentUtil.instance"] <- ::StoreCustomizerComponentUtil().jinit_StoreCustomizerComponentUtil_0();
+        if (::StoreCustomizerComponentUtil.jclinitstate[0] != 3) {
+            ::jclinit(::StoreCustomizerComponentUtil);
+            if (!("StoreCustomizerComponentUtil.instance" in ::jstatic)) {
+                ::jstatic["StoreCustomizerComponentUtil.instance"] <- null;
+                ::jstatic["StoreCustomizerComponentUtil.instance"] <- ::StoreCustomizerComponentUtil().jinit_StoreCustomizerComponentUtil_0();
+            }
         }
         return ::jstatic["StoreCustomizerComponentUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::StoreCustomizerComponentUtil.jclinitstate[0] != 3) ::jclinit(::StoreCustomizerComponentUtil);
         ::jstatic["StoreCustomizerComponentUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::StoreCustomizerComponentUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_StoreCustomizerComponentUtil_0() {
+        if (::StoreCustomizerComponentUtil.jclinitstate[0] != 3) ::jclinit(::StoreCustomizerComponentUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_StoreCustomizerComponentUtil();
         return this;

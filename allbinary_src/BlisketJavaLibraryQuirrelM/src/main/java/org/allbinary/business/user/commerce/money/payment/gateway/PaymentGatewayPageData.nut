@@ -19,6 +19,7 @@
     static jclassname = "PaymentGatewayPageData";
     static jpackage = "org.allbinary.business.user.commerce.money.payment.gateway";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PaymentGatewayPageData"];
     MAKEPAYMENT = null;
     CHECKOUT = null;
     SHIPPING = null;
@@ -41,63 +42,76 @@
         ;
     }
     function staticGet_EXTENSION() {
-        if (!("PaymentGatewayPageData.EXTENSION" in ::jstatic)) {
-            ::jstatic["PaymentGatewayPageData.EXTENSION"] <- null;
-            ::jstatic["PaymentGatewayPageData.EXTENSION"] <- ".jsp";
-        }
+        if (!("PaymentGatewayPageData.EXTENSION" in ::jstatic)) ::jstatic["PaymentGatewayPageData.EXTENSION"] <- ".jsp";
         return ::jstatic["PaymentGatewayPageData.EXTENSION"];
     }
     function staticSet_EXTENSION(value) {
+        if (::PaymentGatewayPageData.jclinitstate[0] != 3) ::jclinit(::PaymentGatewayPageData);
         ::jstatic["PaymentGatewayPageData.EXTENSION"] <- value;
         return value;
     };
     function staticGet_NAME() {
-        if (!("PaymentGatewayPageData.NAME" in ::jstatic)) {
-            ::jstatic["PaymentGatewayPageData.NAME"] <- null;
-            ::jstatic["PaymentGatewayPageData.NAME"] <- ::StringUtil.getInstance_0().EMPTY_STRING;
+        if (::PaymentGatewayPageData.jclinitstate[0] != 3) {
+            ::jclinit(::PaymentGatewayPageData);
+            if (!("PaymentGatewayPageData.NAME" in ::jstatic)) {
+                ::jstatic["PaymentGatewayPageData.NAME"] <- null;
+                ::jstatic["PaymentGatewayPageData.NAME"] <- ::StringUtil.getInstance_0().EMPTY_STRING;
+            }
         }
         return ::jstatic["PaymentGatewayPageData.NAME"];
     }
     function staticSet_NAME(value) {
+        if (::PaymentGatewayPageData.jclinitstate[0] != 3) ::jclinit(::PaymentGatewayPageData);
         ::jstatic["PaymentGatewayPageData.NAME"] <- value;
         return value;
     };
     function staticGet_FORWARDMAKEPAYMENT() {
-        if (!("PaymentGatewayPageData.FORWARDMAKEPAYMENT" in ::jstatic)) {
-            ::jstatic["PaymentGatewayPageData.FORWARDMAKEPAYMENT"] <- null;
-            ::jstatic["PaymentGatewayPageData.FORWARDMAKEPAYMENT"] <- "MakePayment.jsp";
-        }
+        if (!("PaymentGatewayPageData.FORWARDMAKEPAYMENT" in ::jstatic)) ::jstatic["PaymentGatewayPageData.FORWARDMAKEPAYMENT"] <- "MakePayment.jsp";
         return ::jstatic["PaymentGatewayPageData.FORWARDMAKEPAYMENT"];
     }
     function staticSet_FORWARDMAKEPAYMENT(value) {
+        if (::PaymentGatewayPageData.jclinitstate[0] != 3) ::jclinit(::PaymentGatewayPageData);
         ::jstatic["PaymentGatewayPageData.FORWARDMAKEPAYMENT"] <- value;
         return value;
     };
     function staticGet_PAYMENTOPTIONS() {
-        if (!("PaymentGatewayPageData.PAYMENTOPTIONS" in ::jstatic)) {
-            ::jstatic["PaymentGatewayPageData.PAYMENTOPTIONS"] <- null;
-            ::jstatic["PaymentGatewayPageData.PAYMENTOPTIONS"] <- ("PaymentOptions" + ::PaymentGatewayPageData.staticGet_EXTENSION());
+        if (::PaymentGatewayPageData.jclinitstate[0] != 3) {
+            ::jclinit(::PaymentGatewayPageData);
+            if (!("PaymentGatewayPageData.PAYMENTOPTIONS" in ::jstatic)) {
+                ::jstatic["PaymentGatewayPageData.PAYMENTOPTIONS"] <- null;
+                ::jstatic["PaymentGatewayPageData.PAYMENTOPTIONS"] <- ("PaymentOptions" + ::PaymentGatewayPageData.staticGet_EXTENSION());
+            }
         }
         return ::jstatic["PaymentGatewayPageData.PAYMENTOPTIONS"];
     }
     function staticSet_PAYMENTOPTIONS(value) {
+        if (::PaymentGatewayPageData.jclinitstate[0] != 3) ::jclinit(::PaymentGatewayPageData);
         ::jstatic["PaymentGatewayPageData.PAYMENTOPTIONS"] <- value;
         return value;
     };
     function staticGet_STARTCHECKOUT() {
-        if (!("PaymentGatewayPageData.STARTCHECKOUT" in ::jstatic)) {
-            ::jstatic["PaymentGatewayPageData.STARTCHECKOUT"] <- null;
-            ::jstatic["PaymentGatewayPageData.STARTCHECKOUT"] <- ("StartCheckout" + ::PaymentGatewayPageData.staticGet_EXTENSION());
+        if (::PaymentGatewayPageData.jclinitstate[0] != 3) {
+            ::jclinit(::PaymentGatewayPageData);
+            if (!("PaymentGatewayPageData.STARTCHECKOUT" in ::jstatic)) {
+                ::jstatic["PaymentGatewayPageData.STARTCHECKOUT"] <- null;
+                ::jstatic["PaymentGatewayPageData.STARTCHECKOUT"] <- ("StartCheckout" + ::PaymentGatewayPageData.staticGet_EXTENSION());
+            }
         }
         return ::jstatic["PaymentGatewayPageData.STARTCHECKOUT"];
     }
     function staticSet_STARTCHECKOUT(value) {
+        if (::PaymentGatewayPageData.jclinitstate[0] != 3) ::jclinit(::PaymentGatewayPageData);
         ::jstatic["PaymentGatewayPageData.STARTCHECKOUT"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PaymentGatewayPageData, ["EXTENSION", "NAME", "FORWARDMAKEPAYMENT", "PAYMENTOPTIONS", "STARTCHECKOUT"]);
+    }
     
 
     function jinit_PaymentGatewayPageData_2(location, paymentMethod) {
+        if (::PaymentGatewayPageData.jclinitstate[0] != 3) ::jclinit(::PaymentGatewayPageData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PaymentGatewayPageData();
         local paymentMethodString = (::PaymentGatewayPageData.staticGet_NAME() + paymentMethod);

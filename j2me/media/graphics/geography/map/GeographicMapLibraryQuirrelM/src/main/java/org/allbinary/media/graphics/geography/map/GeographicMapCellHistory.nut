@@ -19,6 +19,7 @@
     static jclassname = "GeographicMapCellHistory";
     static jpackage = "org.allbinary.media.graphics.geography.map";
     static jinterfaces = " UpdateMyFontInterface ";
+    static jclinitstate = [0, "GeographicMapCellHistory"];
     logUtil = null;
     booleanFactory = null;
     list = null;
@@ -45,19 +46,28 @@
         this.RED = ::jcall(::BasicColorFactory.getInstance_0().RED, "intValue_0");
     }
     function staticGet_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY() {
-        if (!("GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY" in ::jstatic)) {
-            ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"] <- null;
-            ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"] <- ::jnewarray(0, null);
+        if (::GeographicMapCellHistory.jclinitstate[0] != 3) {
+            ::jclinit(::GeographicMapCellHistory);
+            if (!("GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY" in ::jstatic)) {
+                ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"] <- null;
+                ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"] <- ::jnewarray(0, null);
+            }
         }
         return ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"];
     }
     function staticSet_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(value) {
+        if (::GeographicMapCellHistory.jclinitstate[0] != 3) ::jclinit(::GeographicMapCellHistory);
         ::jstatic["GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GeographicMapCellHistory, ["NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY"]);
+    }
     
 
     function jinit_GeographicMapCellHistory_0() {
+        if (::GeographicMapCellHistory.jclinitstate[0] != 3) ::jclinit(::GeographicMapCellHistory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GeographicMapCellHistory();
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();

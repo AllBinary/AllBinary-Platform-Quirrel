@@ -19,6 +19,7 @@
     static jclassname = "ShaderManager";
     static jpackage = "org.allbinary.graphics.opengles.shader";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ShaderManager"];
     commonStrings = null;
     LOAD_SHADER = null;
     __VERSION__ = null;
@@ -33,16 +34,24 @@
         ;
     }
     function staticGet_instance() {
-        if (!("ShaderManager.instance" in ::jstatic)) {
-            ::jstatic["ShaderManager.instance"] <- null;
-            ::jstatic["ShaderManager.instance"] <- ::ShaderManager().jinit_ShaderManager_2(::jint(-1), ::jint(-1));
+        if (::ShaderManager.jclinitstate[0] != 3) {
+            ::jclinit(::ShaderManager);
+            if (!("ShaderManager.instance" in ::jstatic)) {
+                ::jstatic["ShaderManager.instance"] <- null;
+                ::jstatic["ShaderManager.instance"] <- ::ShaderManager().jinit_ShaderManager_2(::jint(-1), ::jint(-1));
+            }
         }
         return ::jstatic["ShaderManager.instance"];
     }
     function staticSet_instance(value) {
+        if (::ShaderManager.jclinitstate[0] != 3) ::jclinit(::ShaderManager);
         ::jstatic["ShaderManager.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ShaderManager, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@
     
 
     function jinit_ShaderManager_2(GL_VERTEX_SHADER, GL_FRAGMENT_SHADER) {
+        if (::ShaderManager.jclinitstate[0] != 3) ::jclinit(::ShaderManager);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ShaderManager();
         this.GL_VERTEX_SHADER = GL_VERTEX_SHADER;

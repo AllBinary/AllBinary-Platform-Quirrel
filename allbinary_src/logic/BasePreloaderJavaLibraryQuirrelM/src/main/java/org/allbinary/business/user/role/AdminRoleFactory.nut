@@ -19,6 +19,7 @@
     static jclassname = "AdminRoleFactory";
     static jpackage = "org.allbinary.business.user.role";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AdminRoleFactory"];
     adminRoles = null;
     storeAdminRoles = null;
     storeManagementRoles = null;
@@ -45,16 +46,24 @@
         this.webManagementRoles = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_instance() {
-        if (!("AdminRoleFactory.instance" in ::jstatic)) {
-            ::jstatic["AdminRoleFactory.instance"] <- null;
-            ::jstatic["AdminRoleFactory.instance"] <- ::AdminRoleFactory().jinit_AdminRoleFactory_0();
+        if (::AdminRoleFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AdminRoleFactory);
+            if (!("AdminRoleFactory.instance" in ::jstatic)) {
+                ::jstatic["AdminRoleFactory.instance"] <- null;
+                ::jstatic["AdminRoleFactory.instance"] <- ::AdminRoleFactory().jinit_AdminRoleFactory_0();
+            }
         }
         return ::jstatic["AdminRoleFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AdminRoleFactory.jclinitstate[0] != 3) ::jclinit(::AdminRoleFactory);
         ::jstatic["AdminRoleFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AdminRoleFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -63,6 +72,7 @@
     
 
     function jinit_AdminRoleFactory_0() {
+        if (::AdminRoleFactory.jclinitstate[0] != 3) ::jclinit(::AdminRoleFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AdminRoleFactory();
         local basicUserRoleFactory = ::BasicUserRoleFactory.getInstance_0();

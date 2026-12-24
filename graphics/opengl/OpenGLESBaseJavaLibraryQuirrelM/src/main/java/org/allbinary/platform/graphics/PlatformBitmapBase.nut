@@ -19,6 +19,7 @@
     static jclassname = "PlatformBitmapBase";
     static jpackage = "org.allbinary.platform.graphics";
     static jinterfaces = " ";
+    static jclinitstate = [0, "PlatformBitmapBase"];
     alpha = 0;
     basicColor = null;
 
@@ -28,21 +29,30 @@
     }
 
     function jinit_PlatformBitmapBase_0() {
+        if (::PlatformBitmapBase.jclinitstate[0] != 3) ::jclinit(::PlatformBitmapBase);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_PlatformBitmapBase();
         return this;
     }
     function staticGet_NULL_PLATFORM_BITMAP_BASE() {
-        if (!("PlatformBitmapBase.NULL_PLATFORM_BITMAP_BASE" in ::jstatic)) {
-            ::jstatic["PlatformBitmapBase.NULL_PLATFORM_BITMAP_BASE"] <- null;
-            ::jstatic["PlatformBitmapBase.NULL_PLATFORM_BITMAP_BASE"] <- ::PlatformBitmapBase().jinit_PlatformBitmapBase_0();
+        if (::PlatformBitmapBase.jclinitstate[0] != 3) {
+            ::jclinit(::PlatformBitmapBase);
+            if (!("PlatformBitmapBase.NULL_PLATFORM_BITMAP_BASE" in ::jstatic)) {
+                ::jstatic["PlatformBitmapBase.NULL_PLATFORM_BITMAP_BASE"] <- null;
+                ::jstatic["PlatformBitmapBase.NULL_PLATFORM_BITMAP_BASE"] <- ::PlatformBitmapBase().jinit_PlatformBitmapBase_0();
+            }
         }
         return ::jstatic["PlatformBitmapBase.NULL_PLATFORM_BITMAP_BASE"];
     }
     function staticSet_NULL_PLATFORM_BITMAP_BASE(value) {
+        if (::PlatformBitmapBase.jclinitstate[0] != 3) ::jclinit(::PlatformBitmapBase);
         ::jstatic["PlatformBitmapBase.NULL_PLATFORM_BITMAP_BASE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::PlatformBitmapBase, ["NULL_PLATFORM_BITMAP_BASE"]);
+    }
     
 
     function getWidth_0() {

@@ -19,6 +19,7 @@
     static jclassname = "RemoteHighScores";
     static jpackage = "org.allbinary.game.score.remote";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RemoteHighScores"];
     logUtil = null;
     enumerationUtil = null;
     abeClientInformation = null;
@@ -35,19 +36,28 @@
         this.ASCENDING = "ASCENDING";
     }
     function staticGet_hashTable() {
-        if (!("RemoteHighScores.hashTable" in ::jstatic)) {
-            ::jstatic["RemoteHighScores.hashTable"] <- null;
-            ::jstatic["RemoteHighScores.hashTable"] <- ::StdUtil.getInstance_0().createHashtable_0();
+        if (::RemoteHighScores.jclinitstate[0] != 3) {
+            ::jclinit(::RemoteHighScores);
+            if (!("RemoteHighScores.hashTable" in ::jstatic)) {
+                ::jstatic["RemoteHighScores.hashTable"] <- null;
+                ::jstatic["RemoteHighScores.hashTable"] <- ::StdUtil.getInstance_0().createHashtable_0();
+            }
         }
         return ::jstatic["RemoteHighScores.hashTable"];
     }
     function staticSet_hashTable(value) {
+        if (::RemoteHighScores.jclinitstate[0] != 3) ::jclinit(::RemoteHighScores);
         ::jstatic["RemoteHighScores.hashTable"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RemoteHighScores, ["hashTable"]);
+    }
     
 
     function jinit_RemoteHighScores_7(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, ascending, preload) {
+        if (::RemoteHighScores.jclinitstate[0] != 3) ::jclinit(::RemoteHighScores);
         ::HighScores.jinit_HighScores_3.call(this, ::jcall(gameInfo, "toString_0"), heading, columnTwoHeading);
         this.initFields_RemoteHighScores();
         this.abeClientInformation = abeClientInformation;
@@ -61,11 +71,13 @@
     
 
     function getInstance_6(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending) {
+        if (::RemoteHighScores.jclinitstate[0] != 3) ::jclinit(::RemoteHighScores);
         return ::RemoteHighScores.getInstancePreload_7(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, true);
     }
     
 
     function getInstancePreload_7(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload) {
+        if (::RemoteHighScores.jclinitstate[0] != 3) ::jclinit(::RemoteHighScores);
         local logUtil = ::LogUtil.getInstance_0();
         try {
             local highScores = ::RemoteHighScores.staticGet_hashTable().get_1(gameInfo);

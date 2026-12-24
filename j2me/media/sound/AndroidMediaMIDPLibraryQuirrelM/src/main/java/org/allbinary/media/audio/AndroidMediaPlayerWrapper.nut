@@ -19,6 +19,7 @@
     static jclassname = "AndroidMediaPlayerWrapper";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AndroidMediaPlayerWrapper"];
     logUtil = null;
     mediaPlayer = null;
 
@@ -27,19 +28,28 @@
         this.mediaPlayer = ::NullAndroidCanvas.staticGet_NULL_MEDIA_PLAYER();
     }
     function staticGet_NULL_ANDROID_MEDIA_PLAYER_WRAPPER() {
-        if (!("AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER" in ::jstatic)) {
-            ::jstatic["AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER"] <- null;
-            ::jstatic["AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER"] <- ::AndroidMediaPlayerWrapper.createPlayerWrapper_0();
+        if (::AndroidMediaPlayerWrapper.jclinitstate[0] != 3) {
+            ::jclinit(::AndroidMediaPlayerWrapper);
+            if (!("AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER" in ::jstatic)) {
+                ::jstatic["AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER"] <- null;
+                ::jstatic["AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER"] <- ::AndroidMediaPlayerWrapper.createPlayerWrapper_0();
+            }
         }
         return ::jstatic["AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER"];
     }
     function staticSet_NULL_ANDROID_MEDIA_PLAYER_WRAPPER(value) {
+        if (::AndroidMediaPlayerWrapper.jclinitstate[0] != 3) ::jclinit(::AndroidMediaPlayerWrapper);
         ::jstatic["AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AndroidMediaPlayerWrapper, ["NULL_ANDROID_MEDIA_PLAYER_WRAPPER"]);
+    }
     
 
     function createPlayerWrapper_0() {
+        if (::AndroidMediaPlayerWrapper.jclinitstate[0] != 3) ::jclinit(::AndroidMediaPlayerWrapper);
         try {
             return ::AndroidMediaPlayerWrapper().jinit_AndroidMediaPlayerWrapper_1(::StringUtil.getInstance_0().EMPTY_STRING);
         } catch (jcaught0v) {
@@ -55,6 +65,7 @@
     
 
     function jinit_AndroidMediaPlayerWrapper_1(resource) {
+        if (::AndroidMediaPlayerWrapper.jclinitstate[0] != 3) ::jclinit(::AndroidMediaPlayerWrapper);
         ::BasicPlayer.jinit_BasicPlayer_0.call(this);
         this.initFields_AndroidMediaPlayerWrapper();
         try {

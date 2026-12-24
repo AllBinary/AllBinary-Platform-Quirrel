@@ -18,23 +18,33 @@
     static jclassname = "TechEventHandler";
     static jpackage = "org.allbinary.game.rts.technology.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TechEventHandler"];
 
     function initFields_TechEventHandler() {
     }
     function staticGet_eventHandler() {
-        if (!("TechEventHandler.eventHandler" in ::jstatic)) {
-            ::jstatic["TechEventHandler.eventHandler"] <- null;
-            ::jstatic["TechEventHandler.eventHandler"] <- ::TechEventHandler().jinit_TechEventHandler_0();
+        if (::TechEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::TechEventHandler);
+            if (!("TechEventHandler.eventHandler" in ::jstatic)) {
+                ::jstatic["TechEventHandler.eventHandler"] <- null;
+                ::jstatic["TechEventHandler.eventHandler"] <- ::TechEventHandler().jinit_TechEventHandler_0();
+            }
         }
         return ::jstatic["TechEventHandler.eventHandler"];
     }
     function staticSet_eventHandler(value) {
+        if (::TechEventHandler.jclinitstate[0] != 3) ::jclinit(::TechEventHandler);
         ::jstatic["TechEventHandler.eventHandler"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TechEventHandler, ["eventHandler"]);
+    }
     
 
     function jinit_TechEventHandler_0() {
+        if (::TechEventHandler.jclinitstate[0] != 3) ::jclinit(::TechEventHandler);
         ::BasicEventHandler.jinit_BasicEventHandler_0.call(this);
         this.initFields_TechEventHandler();
         return this;

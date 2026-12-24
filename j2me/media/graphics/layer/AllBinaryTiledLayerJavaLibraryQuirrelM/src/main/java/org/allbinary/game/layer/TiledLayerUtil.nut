@@ -19,26 +19,36 @@
     static jclassname = "TiledLayerUtil";
     static jpackage = "org.allbinary.game.layer";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TiledLayerUtil"];
 
     function initFields_TiledLayerUtil() {
     }
 
     function jinit_TiledLayerUtil_0() {
+        if (::TiledLayerUtil.jclinitstate[0] != 3) ::jclinit(::TiledLayerUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_TiledLayerUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("TiledLayerUtil.instance" in ::jstatic)) {
-            ::jstatic["TiledLayerUtil.instance"] <- null;
-            ::jstatic["TiledLayerUtil.instance"] <- ::TiledLayerUtil().jinit_TiledLayerUtil_0();
+        if (::TiledLayerUtil.jclinitstate[0] != 3) {
+            ::jclinit(::TiledLayerUtil);
+            if (!("TiledLayerUtil.instance" in ::jstatic)) {
+                ::jstatic["TiledLayerUtil.instance"] <- null;
+                ::jstatic["TiledLayerUtil.instance"] <- ::TiledLayerUtil().jinit_TiledLayerUtil_0();
+            }
         }
         return ::jstatic["TiledLayerUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::TiledLayerUtil.jclinitstate[0] != 3) ::jclinit(::TiledLayerUtil);
         ::jstatic["TiledLayerUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TiledLayerUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

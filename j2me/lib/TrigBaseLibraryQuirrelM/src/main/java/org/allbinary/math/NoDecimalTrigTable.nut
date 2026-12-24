@@ -19,6 +19,7 @@
     static jclassname = "NoDecimalTrigTable";
     static jpackage = "org.allbinary.math";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NoDecimalTrigTable"];
     mathUtil = null;
     noDecimalSin = null;
     noDecimalCos = null;
@@ -33,16 +34,24 @@
         this.SCALE = 10000;
     }
     function staticGet_instance() {
-        if (!("NoDecimalTrigTable.instance" in ::jstatic)) {
-            ::jstatic["NoDecimalTrigTable.instance"] <- null;
-            ::jstatic["NoDecimalTrigTable.instance"] <- ::NoDecimalTrigTable().jinit_NoDecimalTrigTable_0();
+        if (::NoDecimalTrigTable.jclinitstate[0] != 3) {
+            ::jclinit(::NoDecimalTrigTable);
+            if (!("NoDecimalTrigTable.instance" in ::jstatic)) {
+                ::jstatic["NoDecimalTrigTable.instance"] <- null;
+                ::jstatic["NoDecimalTrigTable.instance"] <- ::NoDecimalTrigTable().jinit_NoDecimalTrigTable_0();
+            }
         }
         return ::jstatic["NoDecimalTrigTable.instance"];
     }
     function staticSet_instance(value) {
+        if (::NoDecimalTrigTable.jclinitstate[0] != 3) ::jclinit(::NoDecimalTrigTable);
         ::jstatic["NoDecimalTrigTable.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoDecimalTrigTable, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -51,6 +60,7 @@
     
 
     function jinit_NoDecimalTrigTable_0() {
+        if (::NoDecimalTrigTable.jclinitstate[0] != 3) ::jclinit(::NoDecimalTrigTable);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NoDecimalTrigTable();
         local TOTAL_ANGLE = ::jint(::AngleFactory.getInstance_0().TOTAL_ANGLE);

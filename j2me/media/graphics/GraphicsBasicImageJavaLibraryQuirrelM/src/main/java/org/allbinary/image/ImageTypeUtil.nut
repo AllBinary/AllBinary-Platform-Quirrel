@@ -19,6 +19,7 @@
     static jclassname = "ImageTypeUtil";
     static jpackage = "org.allbinary.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageTypeUtil"];
     PNG = null;
     JPG = null;
     GIF = null;
@@ -31,19 +32,28 @@
         this.list = ::BasicArrayListD().jinit_BasicArrayListD_0();
     }
     function staticGet_SINGLETON() {
-        if (!("ImageTypeUtil.SINGLETON" in ::jstatic)) {
-            ::jstatic["ImageTypeUtil.SINGLETON"] <- null;
-            ::jstatic["ImageTypeUtil.SINGLETON"] <- ::ImageTypeUtil().jinit_ImageTypeUtil_0();
+        if (::ImageTypeUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImageTypeUtil);
+            if (!("ImageTypeUtil.SINGLETON" in ::jstatic)) {
+                ::jstatic["ImageTypeUtil.SINGLETON"] <- null;
+                ::jstatic["ImageTypeUtil.SINGLETON"] <- ::ImageTypeUtil().jinit_ImageTypeUtil_0();
+            }
         }
         return ::jstatic["ImageTypeUtil.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::ImageTypeUtil.jclinitstate[0] != 3) ::jclinit(::ImageTypeUtil);
         ::jstatic["ImageTypeUtil.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageTypeUtil, ["SINGLETON"]);
+    }
     
 
     function jinit_ImageTypeUtil_0() {
+        if (::ImageTypeUtil.jclinitstate[0] != 3) ::jclinit(::ImageTypeUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageTypeUtil();
         this.list.add_1(this.JPG);

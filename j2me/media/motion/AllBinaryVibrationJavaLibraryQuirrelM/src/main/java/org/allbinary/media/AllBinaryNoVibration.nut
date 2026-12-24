@@ -19,26 +19,36 @@
     static jclassname = "AllBinaryNoVibration";
     static jpackage = "org.allbinary.media";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AllBinaryNoVibration"];
 
     function initFields_AllBinaryNoVibration() {
     }
 
     function jinit_AllBinaryNoVibration_0() {
+        if (::AllBinaryNoVibration.jclinitstate[0] != 3) ::jclinit(::AllBinaryNoVibration);
         ::AllBinaryVibrationME.jinit_AllBinaryVibrationME_0.call(this);
         this.initFields_AllBinaryNoVibration();
         return this;
     }
     function staticGet_NO_VIBRATION() {
-        if (!("AllBinaryNoVibration.NO_VIBRATION" in ::jstatic)) {
-            ::jstatic["AllBinaryNoVibration.NO_VIBRATION"] <- null;
-            ::jstatic["AllBinaryNoVibration.NO_VIBRATION"] <- ::AllBinaryNoVibration().jinit_AllBinaryNoVibration_0();
+        if (::AllBinaryNoVibration.jclinitstate[0] != 3) {
+            ::jclinit(::AllBinaryNoVibration);
+            if (!("AllBinaryNoVibration.NO_VIBRATION" in ::jstatic)) {
+                ::jstatic["AllBinaryNoVibration.NO_VIBRATION"] <- null;
+                ::jstatic["AllBinaryNoVibration.NO_VIBRATION"] <- ::AllBinaryNoVibration().jinit_AllBinaryNoVibration_0();
+            }
         }
         return ::jstatic["AllBinaryNoVibration.NO_VIBRATION"];
     }
     function staticSet_NO_VIBRATION(value) {
+        if (::AllBinaryNoVibration.jclinitstate[0] != 3) ::jclinit(::AllBinaryNoVibration);
         ::jstatic["AllBinaryNoVibration.NO_VIBRATION"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AllBinaryNoVibration, ["NO_VIBRATION"]);
+    }
     
 
     function vibrate_3(duration, type_, volume) {

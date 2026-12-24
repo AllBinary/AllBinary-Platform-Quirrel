@@ -19,22 +19,31 @@
     static jclassname = "BackgroundColorData";
     static jpackage = "org.allbinary.logic.visual.dhtml.style.css.property.color.background";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BackgroundColorData"];
     VALUE = null;
 
     function initFields_BackgroundColorData() {
         this.VALUE = "background-color";
     }
     function staticGet_instance() {
-        if (!("BackgroundColorData.instance" in ::jstatic)) {
-            ::jstatic["BackgroundColorData.instance"] <- null;
-            ::jstatic["BackgroundColorData.instance"] <- ::BackgroundColorData().jinit_BackgroundColorData_0();
+        if (::BackgroundColorData.jclinitstate[0] != 3) {
+            ::jclinit(::BackgroundColorData);
+            if (!("BackgroundColorData.instance" in ::jstatic)) {
+                ::jstatic["BackgroundColorData.instance"] <- null;
+                ::jstatic["BackgroundColorData.instance"] <- ::BackgroundColorData().jinit_BackgroundColorData_0();
+            }
         }
         return ::jstatic["BackgroundColorData.instance"];
     }
     function staticSet_instance(value) {
+        if (::BackgroundColorData.jclinitstate[0] != 3) ::jclinit(::BackgroundColorData);
         ::jstatic["BackgroundColorData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BackgroundColorData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_BackgroundColorData_0() {
+        if (::BackgroundColorData.jclinitstate[0] != 3) ::jclinit(::BackgroundColorData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BackgroundColorData();
         return this;

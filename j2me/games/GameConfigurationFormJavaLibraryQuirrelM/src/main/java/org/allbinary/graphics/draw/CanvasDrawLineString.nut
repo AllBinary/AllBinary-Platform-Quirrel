@@ -19,6 +19,7 @@
     static jclassname = "CanvasDrawLineString";
     static jpackage = "org.allbinary.graphics.draw";
     static jinterfaces = " UpdateMyFontInterface ";
+    static jclinitstate = [0, "CanvasDrawLineString"];
     drawStringUtil = null;
     myFontProcessor = null;
     x = 0;
@@ -33,19 +34,28 @@
         this.fontHeight = 0;
     }
     function staticGet_NULL_CANVAS_DRAW_LINE_STRING() {
-        if (!("CanvasDrawLineString.NULL_CANVAS_DRAW_LINE_STRING" in ::jstatic)) {
-            ::jstatic["CanvasDrawLineString.NULL_CANVAS_DRAW_LINE_STRING"] <- null;
-            ::jstatic["CanvasDrawLineString.NULL_CANVAS_DRAW_LINE_STRING"] <- ::CanvasDrawLineString().jinit_CanvasDrawLineString_2(0, 0);
+        if (::CanvasDrawLineString.jclinitstate[0] != 3) {
+            ::jclinit(::CanvasDrawLineString);
+            if (!("CanvasDrawLineString.NULL_CANVAS_DRAW_LINE_STRING" in ::jstatic)) {
+                ::jstatic["CanvasDrawLineString.NULL_CANVAS_DRAW_LINE_STRING"] <- null;
+                ::jstatic["CanvasDrawLineString.NULL_CANVAS_DRAW_LINE_STRING"] <- ::CanvasDrawLineString().jinit_CanvasDrawLineString_2(0, 0);
+            }
         }
         return ::jstatic["CanvasDrawLineString.NULL_CANVAS_DRAW_LINE_STRING"];
     }
     function staticSet_NULL_CANVAS_DRAW_LINE_STRING(value) {
+        if (::CanvasDrawLineString.jclinitstate[0] != 3) ::jclinit(::CanvasDrawLineString);
         ::jstatic["CanvasDrawLineString.NULL_CANVAS_DRAW_LINE_STRING"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CanvasDrawLineString, ["NULL_CANVAS_DRAW_LINE_STRING"]);
+    }
     
 
     function jinit_CanvasDrawLineString_2(x, y) {
+        if (::CanvasDrawLineString.jclinitstate[0] != 3) ::jclinit(::CanvasDrawLineString);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CanvasDrawLineString();
         this.x = x;

@@ -19,6 +19,7 @@
     static jclassname = "OrderedIntArrayPermutationUtil";
     static jpackage = "org.allbinary.logic.math.permutations";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OrderedIntArrayPermutationUtil"];
     TOTAL_ITERATIONS_TABLE = null;
     FINISHED = null;
 
@@ -27,16 +28,24 @@
         this.FINISHED = "\nFINISHED";
     }
     function staticGet_instance() {
-        if (!("OrderedIntArrayPermutationUtil.instance" in ::jstatic)) {
-            ::jstatic["OrderedIntArrayPermutationUtil.instance"] <- null;
-            ::jstatic["OrderedIntArrayPermutationUtil.instance"] <- ::OrderedIntArrayPermutationUtil().jinit_OrderedIntArrayPermutationUtil_0();
+        if (::OrderedIntArrayPermutationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::OrderedIntArrayPermutationUtil);
+            if (!("OrderedIntArrayPermutationUtil.instance" in ::jstatic)) {
+                ::jstatic["OrderedIntArrayPermutationUtil.instance"] <- null;
+                ::jstatic["OrderedIntArrayPermutationUtil.instance"] <- ::OrderedIntArrayPermutationUtil().jinit_OrderedIntArrayPermutationUtil_0();
+            }
         }
         return ::jstatic["OrderedIntArrayPermutationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::OrderedIntArrayPermutationUtil.jclinitstate[0] != 3) ::jclinit(::OrderedIntArrayPermutationUtil);
         ::jstatic["OrderedIntArrayPermutationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OrderedIntArrayPermutationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_OrderedIntArrayPermutationUtil_0() {
+        if (::OrderedIntArrayPermutationUtil.jclinitstate[0] != 3) ::jclinit(::OrderedIntArrayPermutationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OrderedIntArrayPermutationUtil();
         return this;
@@ -103,6 +113,7 @@
     
 
     function main_1(args) {
+        if (::OrderedIntArrayPermutationUtil.jclinitstate[0] != 3) ::jclinit(::OrderedIntArrayPermutationUtil);
         local TOTAL = 3;
         local data = ::jnewarray(TOTAL, 0);
         for (local i = 0; (i < TOTAL); i++) {

@@ -19,6 +19,7 @@
     static jclassname = "OrientationMotionGestureFactory";
     static jpackage = "org.allbinary.input.gyro";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OrientationMotionGestureFactory"];
     LEFT = null;
     RIGHT = null;
     UP = null;
@@ -35,19 +36,28 @@
         ;
     }
     function staticGet_instance() {
-        if (!("OrientationMotionGestureFactory.instance" in ::jstatic)) {
-            ::jstatic["OrientationMotionGestureFactory.instance"] <- null;
-            ::jstatic["OrientationMotionGestureFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::OrientationMotionGestureFactory.jclinitstate[0] != 3) {
+            ::jclinit(::OrientationMotionGestureFactory);
+            if (!("OrientationMotionGestureFactory.instance" in ::jstatic)) {
+                ::jstatic["OrientationMotionGestureFactory.instance"] <- null;
+                ::jstatic["OrientationMotionGestureFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["OrientationMotionGestureFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::OrientationMotionGestureFactory.jclinitstate[0] != 3) ::jclinit(::OrientationMotionGestureFactory);
         ::jstatic["OrientationMotionGestureFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OrientationMotionGestureFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::OrientationMotionGestureFactory.jclinitstate[0] != 3) ::jclinit(::OrientationMotionGestureFactory);
         if ((::OrientationMotionGestureFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::OrientationMotionGestureFactory.staticSet_instance(::OrientationMotionGestureFactory().jinit_OrientationMotionGestureFactory_0());
         }
@@ -56,6 +66,7 @@
     
 
     function jinit_OrientationMotionGestureFactory_0() {
+        if (::OrientationMotionGestureFactory.jclinitstate[0] != 3) ::jclinit(::OrientationMotionGestureFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OrientationMotionGestureFactory();
         local MAX = ::InputFactory.getInstance_0().MAX;

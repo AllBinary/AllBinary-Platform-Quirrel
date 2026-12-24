@@ -20,20 +20,29 @@
     static jclassname = "SecondaryThreadPool";
     static jpackage = "org.allbinary.thread";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SecondaryThreadPool"];
 
     function initFields_SecondaryThreadPool() {
     }
     function staticGet_instance() {
-        if (!("SecondaryThreadPool.instance" in ::jstatic)) {
-            ::jstatic["SecondaryThreadPool.instance"] <- null;
-            ::jstatic["SecondaryThreadPool.instance"] <- ::SecondaryThreadPool().jinit_SecondaryThreadPool_3("Secondary", 1, ::ThreadPool.staticGet_NORMAL_PRIORITY());
+        if (::SecondaryThreadPool.jclinitstate[0] != 3) {
+            ::jclinit(::SecondaryThreadPool);
+            if (!("SecondaryThreadPool.instance" in ::jstatic)) {
+                ::jstatic["SecondaryThreadPool.instance"] <- null;
+                ::jstatic["SecondaryThreadPool.instance"] <- ::SecondaryThreadPool().jinit_SecondaryThreadPool_3("Secondary", 1, ::ThreadPool.staticGet_NORMAL_PRIORITY());
+            }
         }
         return ::jstatic["SecondaryThreadPool.instance"];
     }
     function staticSet_instance(value) {
+        if (::SecondaryThreadPool.jclinitstate[0] != 3) ::jclinit(::SecondaryThreadPool);
         ::jstatic["SecondaryThreadPool.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SecondaryThreadPool, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -42,6 +51,7 @@
     
 
     function jinit_SecondaryThreadPool_3(poolName, numThreads, priority) {
+        if (::SecondaryThreadPool.jclinitstate[0] != 3) ::jclinit(::SecondaryThreadPool);
         ::ThreadPool.jinit_ThreadPool_3.call(this, poolName, numThreads, priority);
         this.initFields_SecondaryThreadPool();
         return this;

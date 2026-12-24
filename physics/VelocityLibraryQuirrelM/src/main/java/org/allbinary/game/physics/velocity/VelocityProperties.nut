@@ -19,6 +19,7 @@
     static jclassname = "VelocityProperties";
     static jpackage = "org.allbinary.game.physics.velocity";
     static jinterfaces = " VelocityInterface ";
+    static jclinitstate = [0, "VelocityProperties"];
     maxForwardVelocity = 0;
     maxReverseVelocity = 0;
 
@@ -27,19 +28,28 @@
         ;
     }
     function staticGet_NULL_VELOCITY_PROPERTIES() {
-        if (!("VelocityProperties.NULL_VELOCITY_PROPERTIES" in ::jstatic)) {
-            ::jstatic["VelocityProperties.NULL_VELOCITY_PROPERTIES"] <- null;
-            ::jstatic["VelocityProperties.NULL_VELOCITY_PROPERTIES"] <- ::VelocityProperties().jinit_VelocityProperties_2(0, 0);
+        if (::VelocityProperties.jclinitstate[0] != 3) {
+            ::jclinit(::VelocityProperties);
+            if (!("VelocityProperties.NULL_VELOCITY_PROPERTIES" in ::jstatic)) {
+                ::jstatic["VelocityProperties.NULL_VELOCITY_PROPERTIES"] <- null;
+                ::jstatic["VelocityProperties.NULL_VELOCITY_PROPERTIES"] <- ::VelocityProperties().jinit_VelocityProperties_2(0, 0);
+            }
         }
         return ::jstatic["VelocityProperties.NULL_VELOCITY_PROPERTIES"];
     }
     function staticSet_NULL_VELOCITY_PROPERTIES(value) {
+        if (::VelocityProperties.jclinitstate[0] != 3) ::jclinit(::VelocityProperties);
         ::jstatic["VelocityProperties.NULL_VELOCITY_PROPERTIES"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::VelocityProperties, ["NULL_VELOCITY_PROPERTIES"]);
+    }
     
 
     function jinit_VelocityProperties_2(maxForwardVelocity, maxReverseVelocity) {
+        if (::VelocityProperties.jclinitstate[0] != 3) ::jclinit(::VelocityProperties);
         ::BasicVelocityProperties.jinit_BasicVelocityProperties_0.call(this);
         this.initFields_VelocityProperties();
         this.setMaxForwardVelocity_1(maxForwardVelocity);

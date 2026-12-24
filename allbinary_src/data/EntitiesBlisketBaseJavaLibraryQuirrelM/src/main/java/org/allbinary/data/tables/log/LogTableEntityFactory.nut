@@ -19,22 +19,31 @@
     static jclassname = "LogTableEntityFactory";
     static jpackage = "org.allbinary.data.tables.log";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LogTableEntityFactory"];
     logUtil = null;
 
     function initFields_LogTableEntityFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("LogTableEntityFactory.instance" in ::jstatic)) {
-            ::jstatic["LogTableEntityFactory.instance"] <- null;
-            ::jstatic["LogTableEntityFactory.instance"] <- ::LogTableEntityFactory().jinit_LogTableEntityFactory_0();
+        if (::LogTableEntityFactory.jclinitstate[0] != 3) {
+            ::jclinit(::LogTableEntityFactory);
+            if (!("LogTableEntityFactory.instance" in ::jstatic)) {
+                ::jstatic["LogTableEntityFactory.instance"] <- null;
+                ::jstatic["LogTableEntityFactory.instance"] <- ::LogTableEntityFactory().jinit_LogTableEntityFactory_0();
+            }
         }
         return ::jstatic["LogTableEntityFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::LogTableEntityFactory.jclinitstate[0] != 3) ::jclinit(::LogTableEntityFactory);
         ::jstatic["LogTableEntityFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LogTableEntityFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_LogTableEntityFactory_0() {
+        if (::LogTableEntityFactory.jclinitstate[0] != 3) ::jclinit(::LogTableEntityFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LogTableEntityFactory();
         return this;

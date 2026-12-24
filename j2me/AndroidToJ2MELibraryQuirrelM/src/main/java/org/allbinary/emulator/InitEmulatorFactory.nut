@@ -19,6 +19,7 @@
     static jclassname = "InitEmulatorFactory";
     static jpackage = "org.allbinary.emulator";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InitEmulatorFactory"];
     initEmulator = false;
 
     function initFields_InitEmulatorFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_InitEmulatorFactory_0() {
+        if (::InitEmulatorFactory.jclinitstate[0] != 3) ::jclinit(::InitEmulatorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InitEmulatorFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("InitEmulatorFactory.instance" in ::jstatic)) {
-            ::jstatic["InitEmulatorFactory.instance"] <- null;
-            ::jstatic["InitEmulatorFactory.instance"] <- ::InitEmulatorFactory().jinit_InitEmulatorFactory_0();
+        if (::InitEmulatorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::InitEmulatorFactory);
+            if (!("InitEmulatorFactory.instance" in ::jstatic)) {
+                ::jstatic["InitEmulatorFactory.instance"] <- null;
+                ::jstatic["InitEmulatorFactory.instance"] <- ::InitEmulatorFactory().jinit_InitEmulatorFactory_0();
+            }
         }
         return ::jstatic["InitEmulatorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::InitEmulatorFactory.jclinitstate[0] != 3) ::jclinit(::InitEmulatorFactory);
         ::jstatic["InitEmulatorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InitEmulatorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

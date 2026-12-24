@@ -19,6 +19,7 @@
     static jclassname = "InventorySearchProductUtil";
     static jpackage = "views.generic.inventory";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InventorySearchProductUtil"];
     logUtil = null;
     commonStrings = null;
     ITEM_NOT_FOUND = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_InventorySearchProductUtil_0() {
+        if (::InventorySearchProductUtil.jclinitstate[0] != 3) ::jclinit(::InventorySearchProductUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InventorySearchProductUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("InventorySearchProductUtil.instance" in ::jstatic)) {
-            ::jstatic["InventorySearchProductUtil.instance"] <- null;
-            ::jstatic["InventorySearchProductUtil.instance"] <- ::InventorySearchProductUtil().jinit_InventorySearchProductUtil_0();
+        if (::InventorySearchProductUtil.jclinitstate[0] != 3) {
+            ::jclinit(::InventorySearchProductUtil);
+            if (!("InventorySearchProductUtil.instance" in ::jstatic)) {
+                ::jstatic["InventorySearchProductUtil.instance"] <- null;
+                ::jstatic["InventorySearchProductUtil.instance"] <- ::InventorySearchProductUtil().jinit_InventorySearchProductUtil_0();
+            }
         }
         return ::jstatic["InventorySearchProductUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::InventorySearchProductUtil.jclinitstate[0] != 3) ::jclinit(::InventorySearchProductUtil);
         ::jstatic["InventorySearchProductUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InventorySearchProductUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

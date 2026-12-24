@@ -19,6 +19,7 @@
     static jclassname = "GraphicItemFactory";
     static jpackage = "org.allbinary.graphics.j2me.workarea.tools";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GraphicItemFactory"];
     graphicItems = null;
     DEFAULT = null;
 
@@ -27,16 +28,24 @@
         this.DEFAULT = ::SelectionToolFactory().jinit_SelectionToolFactory_0();
     }
     function staticGet_instance() {
-        if (!("GraphicItemFactory.instance" in ::jstatic)) {
-            ::jstatic["GraphicItemFactory.instance"] <- null;
-            ::jstatic["GraphicItemFactory.instance"] <- ::GraphicItemFactory().jinit_GraphicItemFactory_0();
+        if (::GraphicItemFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GraphicItemFactory);
+            if (!("GraphicItemFactory.instance" in ::jstatic)) {
+                ::jstatic["GraphicItemFactory.instance"] <- null;
+                ::jstatic["GraphicItemFactory.instance"] <- ::GraphicItemFactory().jinit_GraphicItemFactory_0();
+            }
         }
         return ::jstatic["GraphicItemFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GraphicItemFactory.jclinitstate[0] != 3) ::jclinit(::GraphicItemFactory);
         ::jstatic["GraphicItemFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GraphicItemFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_GraphicItemFactory_0() {
+        if (::GraphicItemFactory.jclinitstate[0] != 3) ::jclinit(::GraphicItemFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GraphicItemFactory();
         this.graphicItems = ::StdUtil.getInstance_0().createHashMap_0();

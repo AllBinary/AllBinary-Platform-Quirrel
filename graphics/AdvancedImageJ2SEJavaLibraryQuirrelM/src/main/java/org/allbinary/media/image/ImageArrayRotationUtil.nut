@@ -19,6 +19,7 @@
     static jclassname = "ImageArrayRotationUtil";
     static jpackage = "org.allbinary.media.image";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ImageArrayRotationUtil"];
     logUtil = null;
     commonStrings = null;
     TOTAL_ANGLE = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_ImageArrayRotationUtil_0() {
+        if (::ImageArrayRotationUtil.jclinitstate[0] != 3) ::jclinit(::ImageArrayRotationUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ImageArrayRotationUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ImageArrayRotationUtil.instance" in ::jstatic)) {
-            ::jstatic["ImageArrayRotationUtil.instance"] <- null;
-            ::jstatic["ImageArrayRotationUtil.instance"] <- ::ImageArrayRotationUtil().jinit_ImageArrayRotationUtil_0();
+        if (::ImageArrayRotationUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ImageArrayRotationUtil);
+            if (!("ImageArrayRotationUtil.instance" in ::jstatic)) {
+                ::jstatic["ImageArrayRotationUtil.instance"] <- null;
+                ::jstatic["ImageArrayRotationUtil.instance"] <- ::ImageArrayRotationUtil().jinit_ImageArrayRotationUtil_0();
+            }
         }
         return ::jstatic["ImageArrayRotationUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ImageArrayRotationUtil.jclinitstate[0] != 3) ::jclinit(::ImageArrayRotationUtil);
         ::jstatic["ImageArrayRotationUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ImageArrayRotationUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

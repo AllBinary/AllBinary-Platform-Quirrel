@@ -19,26 +19,36 @@
     static jclassname = "OpenGLESImageTranslate";
     static jpackage = "org.allbinary.image.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "OpenGLESImageTranslate"];
 
     function initFields_OpenGLESImageTranslate() {
     }
 
     function jinit_OpenGLESImageTranslate_0() {
+        if (::OpenGLESImageTranslate.jclinitstate[0] != 3) ::jclinit(::OpenGLESImageTranslate);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_OpenGLESImageTranslate();
         return this;
     }
     function staticGet_instance() {
-        if (!("OpenGLESImageTranslate.instance" in ::jstatic)) {
-            ::jstatic["OpenGLESImageTranslate.instance"] <- null;
-            ::jstatic["OpenGLESImageTranslate.instance"] <- ::OpenGLESImageTranslate().jinit_OpenGLESImageTranslate_0();
+        if (::OpenGLESImageTranslate.jclinitstate[0] != 3) {
+            ::jclinit(::OpenGLESImageTranslate);
+            if (!("OpenGLESImageTranslate.instance" in ::jstatic)) {
+                ::jstatic["OpenGLESImageTranslate.instance"] <- null;
+                ::jstatic["OpenGLESImageTranslate.instance"] <- ::OpenGLESImageTranslate().jinit_OpenGLESImageTranslate_0();
+            }
         }
         return ::jstatic["OpenGLESImageTranslate.instance"];
     }
     function staticSet_instance(value) {
+        if (::OpenGLESImageTranslate.jclinitstate[0] != 3) ::jclinit(::OpenGLESImageTranslate);
         ::jstatic["OpenGLESImageTranslate.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::OpenGLESImageTranslate, ["instance"]);
+    }
     
 
     function getInstance_0() {

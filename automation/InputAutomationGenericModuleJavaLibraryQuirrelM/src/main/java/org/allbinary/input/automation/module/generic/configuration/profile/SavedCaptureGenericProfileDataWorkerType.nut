@@ -19,6 +19,7 @@
     static jclassname = "SavedCaptureGenericProfileDataWorkerType";
     static jpackage = "org.allbinary.input.automation.module.generic.configuration.profile";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SavedCaptureGenericProfileDataWorkerType"];
     path = null;
     lastFrame = 0;
 
@@ -27,19 +28,28 @@
         ;
     }
     function staticGet_SAVED_CAPTURE() {
-        if (!("SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE" in ::jstatic)) {
-            ::jstatic["SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE"] <- null;
-            ::jstatic["SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE"] <- ::SavedCaptureGenericProfileDataWorkerType().jinit_SavedCaptureGenericProfileDataWorkerType_3(("Saved " + ::jcall(::InputImageType.staticGet_CAPTURE(), "getName_0")), "c:\\share\\captures\\2\\", 100);
+        if (::SavedCaptureGenericProfileDataWorkerType.jclinitstate[0] != 3) {
+            ::jclinit(::SavedCaptureGenericProfileDataWorkerType);
+            if (!("SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE" in ::jstatic)) {
+                ::jstatic["SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE"] <- null;
+                ::jstatic["SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE"] <- ::SavedCaptureGenericProfileDataWorkerType().jinit_SavedCaptureGenericProfileDataWorkerType_3(("Saved " + ::jcall(::InputImageType.staticGet_CAPTURE(), "getName_0")), "c:\\share\\captures\\2\\", 100);
+            }
         }
         return ::jstatic["SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE"];
     }
     function staticSet_SAVED_CAPTURE(value) {
+        if (::SavedCaptureGenericProfileDataWorkerType.jclinitstate[0] != 3) ::jclinit(::SavedCaptureGenericProfileDataWorkerType);
         ::jstatic["SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SavedCaptureGenericProfileDataWorkerType, ["SAVED_CAPTURE"]);
+    }
     
 
     function jinit_SavedCaptureGenericProfileDataWorkerType_3(name, path, lastFrame) {
+        if (::SavedCaptureGenericProfileDataWorkerType.jclinitstate[0] != 3) ::jclinit(::SavedCaptureGenericProfileDataWorkerType);
         ::GenericProfileDataWorkerType.jinit_GenericProfileDataWorkerType_1.call(this, name);
         this.initFields_SavedCaptureGenericProfileDataWorkerType();
         this.setPath_1(path);

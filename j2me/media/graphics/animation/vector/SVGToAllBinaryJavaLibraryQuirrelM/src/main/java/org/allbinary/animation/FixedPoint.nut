@@ -5,6 +5,7 @@
     static jclassname = "FixedPoint";
     static jpackage = "org.allbinary.animation";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FixedPoint"];
     ONE = 0;
 
     function initFields_FixedPoint() {
@@ -12,21 +13,30 @@
     }
 
     function jinit_FixedPoint_0() {
+        if (::FixedPoint.jclinitstate[0] != 3) ::jclinit(::FixedPoint);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FixedPoint();
         return this;
     }
     function staticGet_instance() {
-        if (!("FixedPoint.instance" in ::jstatic)) {
-            ::jstatic["FixedPoint.instance"] <- null;
-            ::jstatic["FixedPoint.instance"] <- ::FixedPoint().jinit_FixedPoint_0();
+        if (::FixedPoint.jclinitstate[0] != 3) {
+            ::jclinit(::FixedPoint);
+            if (!("FixedPoint.instance" in ::jstatic)) {
+                ::jstatic["FixedPoint.instance"] <- null;
+                ::jstatic["FixedPoint.instance"] <- ::FixedPoint().jinit_FixedPoint_0();
+            }
         }
         return ::jstatic["FixedPoint.instance"];
     }
     function staticSet_instance(value) {
+        if (::FixedPoint.jclinitstate[0] != 3) ::jclinit(::FixedPoint);
         ::jstatic["FixedPoint.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FixedPoint, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,6 +19,7 @@
     static jclassname = "AcceptableResponseFactory";
     static jpackage = "org.allbinary.logic.communication.http";
     static jinterfaces = " ";
+    static jclinitstate = [0, "AcceptableResponseFactory"];
     HTML = null;
     WML = null;
     VXML = null;
@@ -30,21 +31,30 @@
     }
 
     function jinit_AcceptableResponseFactory_0() {
+        if (::AcceptableResponseFactory.jclinitstate[0] != 3) ::jclinit(::AcceptableResponseFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_AcceptableResponseFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("AcceptableResponseFactory.instance" in ::jstatic)) {
-            ::jstatic["AcceptableResponseFactory.instance"] <- null;
-            ::jstatic["AcceptableResponseFactory.instance"] <- ::AcceptableResponseFactory().jinit_AcceptableResponseFactory_0();
+        if (::AcceptableResponseFactory.jclinitstate[0] != 3) {
+            ::jclinit(::AcceptableResponseFactory);
+            if (!("AcceptableResponseFactory.instance" in ::jstatic)) {
+                ::jstatic["AcceptableResponseFactory.instance"] <- null;
+                ::jstatic["AcceptableResponseFactory.instance"] <- ::AcceptableResponseFactory().jinit_AcceptableResponseFactory_0();
+            }
         }
         return ::jstatic["AcceptableResponseFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::AcceptableResponseFactory.jclinitstate[0] != 3) ::jclinit(::AcceptableResponseFactory);
         ::jstatic["AcceptableResponseFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::AcceptableResponseFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

@@ -19,23 +19,33 @@
     static jclassname = "NoTimeDelayHelper";
     static jpackage = "org.allbinary.time";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NoTimeDelayHelper"];
 
     function initFields_NoTimeDelayHelper() {
     }
     function staticGet_SINGLETON() {
-        if (!("NoTimeDelayHelper.SINGLETON" in ::jstatic)) {
-            ::jstatic["NoTimeDelayHelper.SINGLETON"] <- null;
-            ::jstatic["NoTimeDelayHelper.SINGLETON"] <- ::NoTimeDelayHelper().jinit_NoTimeDelayHelper_0();
+        if (::NoTimeDelayHelper.jclinitstate[0] != 3) {
+            ::jclinit(::NoTimeDelayHelper);
+            if (!("NoTimeDelayHelper.SINGLETON" in ::jstatic)) {
+                ::jstatic["NoTimeDelayHelper.SINGLETON"] <- null;
+                ::jstatic["NoTimeDelayHelper.SINGLETON"] <- ::NoTimeDelayHelper().jinit_NoTimeDelayHelper_0();
+            }
         }
         return ::jstatic["NoTimeDelayHelper.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::NoTimeDelayHelper.jclinitstate[0] != 3) ::jclinit(::NoTimeDelayHelper);
         ::jstatic["NoTimeDelayHelper.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NoTimeDelayHelper, ["SINGLETON"]);
+    }
     
 
     function jinit_NoTimeDelayHelper_0() {
+        if (::NoTimeDelayHelper.jclinitstate[0] != 3) ::jclinit(::NoTimeDelayHelper);
         ::TimeDelayHelper.jinit_TimeDelayHelper_1.call(this, 0);
         this.initFields_NoTimeDelayHelper();
         return this;

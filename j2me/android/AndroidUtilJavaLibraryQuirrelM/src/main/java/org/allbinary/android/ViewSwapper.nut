@@ -5,6 +5,7 @@
     static jclassname = "ViewSwapper";
     static jpackage = "org.allbinary.android";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ViewSwapper"];
     rootViewId = 0;
     activity = null;
     currentMainViewId = 0;
@@ -19,19 +20,28 @@
         this.topViewArray = ::ViewSwapper.staticGet_NULL_VIEW_ARRAY();
     }
     function staticGet_NULL_VIEW_ARRAY() {
-        if (!("ViewSwapper.NULL_VIEW_ARRAY" in ::jstatic)) {
-            ::jstatic["ViewSwapper.NULL_VIEW_ARRAY"] <- null;
-            ::jstatic["ViewSwapper.NULL_VIEW_ARRAY"] <- ::jnewarray(0, null);
+        if (::ViewSwapper.jclinitstate[0] != 3) {
+            ::jclinit(::ViewSwapper);
+            if (!("ViewSwapper.NULL_VIEW_ARRAY" in ::jstatic)) {
+                ::jstatic["ViewSwapper.NULL_VIEW_ARRAY"] <- null;
+                ::jstatic["ViewSwapper.NULL_VIEW_ARRAY"] <- ::jnewarray(0, null);
+            }
         }
         return ::jstatic["ViewSwapper.NULL_VIEW_ARRAY"];
     }
     function staticSet_NULL_VIEW_ARRAY(value) {
+        if (::ViewSwapper.jclinitstate[0] != 3) ::jclinit(::ViewSwapper);
         ::jstatic["ViewSwapper.NULL_VIEW_ARRAY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ViewSwapper, ["NULL_VIEW_ARRAY"]);
+    }
     
 
     function jinit_ViewSwapper_2(activity, rootViewId) {
+        if (::ViewSwapper.jclinitstate[0] != 3) ::jclinit(::ViewSwapper);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ViewSwapper();
         this.activity = activity;

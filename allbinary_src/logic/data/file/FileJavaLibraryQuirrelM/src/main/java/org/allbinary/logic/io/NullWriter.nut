@@ -19,26 +19,36 @@
     static jclassname = "NullWriter";
     static jpackage = "org.allbinary.logic.io";
     static jinterfaces = " ";
+    static jclinitstate = [0, "NullWriter"];
 
     function initFields_NullWriter() {
     }
 
     function jinit_NullWriter_0() {
+        if (::NullWriter.jclinitstate[0] != 3) ::jclinit(::NullWriter);
         ::Writer.jinit_Writer_0.call(this);
         this.initFields_NullWriter();
         return this;
     }
     function staticGet_NULL_WRITER() {
-        if (!("NullWriter.NULL_WRITER" in ::jstatic)) {
-            ::jstatic["NullWriter.NULL_WRITER"] <- null;
-            ::jstatic["NullWriter.NULL_WRITER"] <- ::NullWriter().jinit_NullWriter_0();
+        if (::NullWriter.jclinitstate[0] != 3) {
+            ::jclinit(::NullWriter);
+            if (!("NullWriter.NULL_WRITER" in ::jstatic)) {
+                ::jstatic["NullWriter.NULL_WRITER"] <- null;
+                ::jstatic["NullWriter.NULL_WRITER"] <- ::NullWriter().jinit_NullWriter_0();
+            }
         }
         return ::jstatic["NullWriter.NULL_WRITER"];
     }
     function staticSet_NULL_WRITER(value) {
+        if (::NullWriter.jclinitstate[0] != 3) ::jclinit(::NullWriter);
         ::jstatic["NullWriter.NULL_WRITER"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullWriter, ["NULL_WRITER"]);
+    }
     
 
     // jquirrel overload: int

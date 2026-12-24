@@ -19,6 +19,7 @@
     static jclassname = "ContextConfigurationData";
     static jpackage = "org.allbinary.business.context.configuration";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ContextConfigurationData"];
     NAME = null;
     UNCRYPTED_EXTENSION = null;
     ENCRYPTED_EXTENSION = null;
@@ -29,16 +30,24 @@
         this.ENCRYPTED_EXTENSION = ::CommonDataFileStrings.getInstance_0().ENCRYPTED_EXTENSION;
     }
     function staticGet_instance() {
-        if (!("ContextConfigurationData.instance" in ::jstatic)) {
-            ::jstatic["ContextConfigurationData.instance"] <- null;
-            ::jstatic["ContextConfigurationData.instance"] <- ::ContextConfigurationData().jinit_ContextConfigurationData_0();
+        if (::ContextConfigurationData.jclinitstate[0] != 3) {
+            ::jclinit(::ContextConfigurationData);
+            if (!("ContextConfigurationData.instance" in ::jstatic)) {
+                ::jstatic["ContextConfigurationData.instance"] <- null;
+                ::jstatic["ContextConfigurationData.instance"] <- ::ContextConfigurationData().jinit_ContextConfigurationData_0();
+            }
         }
         return ::jstatic["ContextConfigurationData.instance"];
     }
     function staticSet_instance(value) {
+        if (::ContextConfigurationData.jclinitstate[0] != 3) ::jclinit(::ContextConfigurationData);
         ::jstatic["ContextConfigurationData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ContextConfigurationData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -47,6 +56,7 @@
     
 
     function jinit_ContextConfigurationData_0() {
+        if (::ContextConfigurationData.jclinitstate[0] != 3) ::jclinit(::ContextConfigurationData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ContextConfigurationData();
         return this;

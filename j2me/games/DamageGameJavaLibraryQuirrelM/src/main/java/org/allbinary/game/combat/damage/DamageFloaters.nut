@@ -19,26 +19,36 @@
     static jclassname = "DamageFloaters";
     static jpackage = "org.allbinary.game.combat.damage";
     static jinterfaces = " ";
+    static jclinitstate = [0, "DamageFloaters"];
 
     function initFields_DamageFloaters() {
     }
 
     function jinit_DamageFloaters_0() {
+        if (::DamageFloaters.jclinitstate[0] != 3) ::jclinit(::DamageFloaters);
         ::Paintable.jinit_Paintable_0.call(this);
         this.initFields_DamageFloaters();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("DamageFloaters.SINGLETON" in ::jstatic)) {
-            ::jstatic["DamageFloaters.SINGLETON"] <- null;
-            ::jstatic["DamageFloaters.SINGLETON"] <- ::DamageFloaters().jinit_DamageFloaters_0();
+        if (::DamageFloaters.jclinitstate[0] != 3) {
+            ::jclinit(::DamageFloaters);
+            if (!("DamageFloaters.SINGLETON" in ::jstatic)) {
+                ::jstatic["DamageFloaters.SINGLETON"] <- null;
+                ::jstatic["DamageFloaters.SINGLETON"] <- ::DamageFloaters().jinit_DamageFloaters_0();
+            }
         }
         return ::jstatic["DamageFloaters.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::DamageFloaters.jclinitstate[0] != 3) ::jclinit(::DamageFloaters);
         ::jstatic["DamageFloaters.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::DamageFloaters, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

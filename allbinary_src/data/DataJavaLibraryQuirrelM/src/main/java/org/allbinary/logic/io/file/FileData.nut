@@ -19,6 +19,7 @@
     static jclassname = "FileData";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileData"];
     NAME = null;
     ISFILE = null;
     ISDIRECTORY = null;
@@ -55,16 +56,24 @@
         this.MINDOWNLOADABLEFILESIZE = 1;
     }
     function staticGet_instance() {
-        if (!("FileData.instance" in ::jstatic)) {
-            ::jstatic["FileData.instance"] <- null;
-            ::jstatic["FileData.instance"] <- ::FileData().jinit_FileData_0();
+        if (::FileData.jclinitstate[0] != 3) {
+            ::jclinit(::FileData);
+            if (!("FileData.instance" in ::jstatic)) {
+                ::jstatic["FileData.instance"] <- null;
+                ::jstatic["FileData.instance"] <- ::FileData().jinit_FileData_0();
+            }
         }
         return ::jstatic["FileData.instance"];
     }
     function staticSet_instance(value) {
+        if (::FileData.jclinitstate[0] != 3) ::jclinit(::FileData);
         ::jstatic["FileData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -73,6 +82,7 @@
     
 
     function jinit_FileData_0() {
+        if (::FileData.jclinitstate[0] != 3) ::jclinit(::FileData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileData();
         return this;

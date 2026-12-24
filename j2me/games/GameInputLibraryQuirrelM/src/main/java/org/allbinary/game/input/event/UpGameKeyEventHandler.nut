@@ -19,33 +19,46 @@
     static jclassname = "UpGameKeyEventHandler";
     static jpackage = "org.allbinary.game.input.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "UpGameKeyEventHandler"];
     playerInputIdFactory = null;
 
     function initFields_UpGameKeyEventHandler() {
         this.playerInputIdFactory = ::LocalPlayerInputIdFactory.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("UpGameKeyEventHandler.instance" in ::jstatic)) {
-            ::jstatic["UpGameKeyEventHandler.instance"] <- null;
-            ::jstatic["UpGameKeyEventHandler.instance"] <- ::UpGameKeyEventHandler().jinit_UpGameKeyEventHandler_0();
+        if (::UpGameKeyEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::UpGameKeyEventHandler);
+            if (!("UpGameKeyEventHandler.instance" in ::jstatic)) {
+                ::jstatic["UpGameKeyEventHandler.instance"] <- null;
+                ::jstatic["UpGameKeyEventHandler.instance"] <- ::UpGameKeyEventHandler().jinit_UpGameKeyEventHandler_0();
+            }
         }
         return ::jstatic["UpGameKeyEventHandler.instance"];
     }
     function staticSet_instance(value) {
+        if (::UpGameKeyEventHandler.jclinitstate[0] != 3) ::jclinit(::UpGameKeyEventHandler);
         ::jstatic["UpGameKeyEventHandler.instance"] <- value;
         return value;
     };
     function staticGet_instanceArray() {
-        if (!("UpGameKeyEventHandler.instanceArray" in ::jstatic)) {
-            ::jstatic["UpGameKeyEventHandler.instanceArray"] <- null;
-            ::jstatic["UpGameKeyEventHandler.instanceArray"] <- [::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0(), ::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0(), ::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0(), ::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0(), ::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0(), ::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0()];
+        if (::UpGameKeyEventHandler.jclinitstate[0] != 3) {
+            ::jclinit(::UpGameKeyEventHandler);
+            if (!("UpGameKeyEventHandler.instanceArray" in ::jstatic)) {
+                ::jstatic["UpGameKeyEventHandler.instanceArray"] <- null;
+                ::jstatic["UpGameKeyEventHandler.instanceArray"] <- [::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0(), ::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0(), ::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0(), ::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0(), ::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0(), ::UpGameKeyEventHandlerBase().jinit_UpGameKeyEventHandlerBase_0()];
+            }
         }
         return ::jstatic["UpGameKeyEventHandler.instanceArray"];
     }
     function staticSet_instanceArray(value) {
+        if (::UpGameKeyEventHandler.jclinitstate[0] != 3) ::jclinit(::UpGameKeyEventHandler);
         ::jstatic["UpGameKeyEventHandler.instanceArray"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::UpGameKeyEventHandler, ["instance", "instanceArray"]);
+    }
     
 
     function getInstance_0() {
@@ -65,6 +78,7 @@
     
 
     function jinit_UpGameKeyEventHandler_0() {
+        if (::UpGameKeyEventHandler.jclinitstate[0] != 3) ::jclinit(::UpGameKeyEventHandler);
         ::UpGameKeyEventHandlerBase.jinit_UpGameKeyEventHandlerBase_0.call(this);
         this.initFields_UpGameKeyEventHandler();
         return this;

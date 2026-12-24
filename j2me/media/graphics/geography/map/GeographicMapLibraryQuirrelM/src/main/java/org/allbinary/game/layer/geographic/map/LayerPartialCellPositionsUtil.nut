@@ -19,26 +19,36 @@
     static jclassname = "LayerPartialCellPositionsUtil";
     static jpackage = "org.allbinary.game.layer.geographic.map";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LayerPartialCellPositionsUtil"];
 
     function initFields_LayerPartialCellPositionsUtil() {
     }
 
     function jinit_LayerPartialCellPositionsUtil_0() {
+        if (::LayerPartialCellPositionsUtil.jclinitstate[0] != 3) ::jclinit(::LayerPartialCellPositionsUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LayerPartialCellPositionsUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("LayerPartialCellPositionsUtil.instance" in ::jstatic)) {
-            ::jstatic["LayerPartialCellPositionsUtil.instance"] <- null;
-            ::jstatic["LayerPartialCellPositionsUtil.instance"] <- ::LayerPartialCellPositionsUtil().jinit_LayerPartialCellPositionsUtil_0();
+        if (::LayerPartialCellPositionsUtil.jclinitstate[0] != 3) {
+            ::jclinit(::LayerPartialCellPositionsUtil);
+            if (!("LayerPartialCellPositionsUtil.instance" in ::jstatic)) {
+                ::jstatic["LayerPartialCellPositionsUtil.instance"] <- null;
+                ::jstatic["LayerPartialCellPositionsUtil.instance"] <- ::LayerPartialCellPositionsUtil().jinit_LayerPartialCellPositionsUtil_0();
+            }
         }
         return ::jstatic["LayerPartialCellPositionsUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::LayerPartialCellPositionsUtil.jclinitstate[0] != 3) ::jclinit(::LayerPartialCellPositionsUtil);
         ::jstatic["LayerPartialCellPositionsUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LayerPartialCellPositionsUtil, ["instance"]);
+    }
     
 
     function getAll_3(geographicMapInterface, layerInterface, reusableList) {

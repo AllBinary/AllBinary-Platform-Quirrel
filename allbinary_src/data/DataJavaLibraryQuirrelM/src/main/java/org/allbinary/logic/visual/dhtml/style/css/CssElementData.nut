@@ -19,22 +19,31 @@
     static jclassname = "CssElementData";
     static jpackage = "org.allbinary.logic.visual.dhtml.style.css";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CssElementData"];
     NAME = null;
 
     function initFields_CssElementData() {
         this.NAME = "CSS_ELEMENT_NAME";
     }
     function staticGet_instance() {
-        if (!("CssElementData.instance" in ::jstatic)) {
-            ::jstatic["CssElementData.instance"] <- null;
-            ::jstatic["CssElementData.instance"] <- ::CssElementData().jinit_CssElementData_0();
+        if (::CssElementData.jclinitstate[0] != 3) {
+            ::jclinit(::CssElementData);
+            if (!("CssElementData.instance" in ::jstatic)) {
+                ::jstatic["CssElementData.instance"] <- null;
+                ::jstatic["CssElementData.instance"] <- ::CssElementData().jinit_CssElementData_0();
+            }
         }
         return ::jstatic["CssElementData.instance"];
     }
     function staticSet_instance(value) {
+        if (::CssElementData.jclinitstate[0] != 3) ::jclinit(::CssElementData);
         ::jstatic["CssElementData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CssElementData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_CssElementData_0() {
+        if (::CssElementData.jclinitstate[0] != 3) ::jclinit(::CssElementData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CssElementData();
         return this;

@@ -19,20 +19,29 @@
     static jclassname = "SpecialAnimation";
     static jpackage = "org.allbinary.animation.special";
     static jinterfaces = " SpecialAnimationInterface ";
+    static jclinitstate = [0, "SpecialAnimation"];
 
     function initFields_SpecialAnimation() {
     }
     function staticGet_NULL_SPECIAL_ANIMATION() {
-        if (!("SpecialAnimation.NULL_SPECIAL_ANIMATION" in ::jstatic)) {
-            ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- null;
-            ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- ::SpecialAnimation().jinit_SpecialAnimation_1(::IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250));
+        if (::SpecialAnimation.jclinitstate[0] != 3) {
+            ::jclinit(::SpecialAnimation);
+            if (!("SpecialAnimation.NULL_SPECIAL_ANIMATION" in ::jstatic)) {
+                ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- null;
+                ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- ::SpecialAnimation().jinit_SpecialAnimation_1(::IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250));
+            }
         }
         return ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"];
     }
     function staticSet_NULL_SPECIAL_ANIMATION(value) {
+        if (::SpecialAnimation.jclinitstate[0] != 3) ::jclinit(::SpecialAnimation);
         ::jstatic["SpecialAnimation.NULL_SPECIAL_ANIMATION"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SpecialAnimation, ["NULL_SPECIAL_ANIMATION"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_SpecialAnimation_1(animationBehavior) {
+        if (::SpecialAnimation.jclinitstate[0] != 3) ::jclinit(::SpecialAnimation);
         ::IndexedAnimation.jinit_IndexedAnimation_1.call(this, animationBehavior);
         this.initFields_SpecialAnimation();
         return this;

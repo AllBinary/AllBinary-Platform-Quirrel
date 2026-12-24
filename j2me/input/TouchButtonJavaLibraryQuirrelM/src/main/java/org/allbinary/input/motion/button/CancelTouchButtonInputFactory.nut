@@ -19,25 +19,35 @@
     static jclassname = "CancelTouchButtonInputFactory";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "CancelTouchButtonInputFactory"];
     cancelInputArray = null;
 
     function initFields_CancelTouchButtonInputFactory() {
         this.cancelInputArray = ::jnewarray(::InputFactory.getInstance_0().MAX, null);
     }
     function staticGet_instance() {
-        if (!("CancelTouchButtonInputFactory.instance" in ::jstatic)) {
-            ::jstatic["CancelTouchButtonInputFactory.instance"] <- null;
-            ::jstatic["CancelTouchButtonInputFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::CancelTouchButtonInputFactory.jclinitstate[0] != 3) {
+            ::jclinit(::CancelTouchButtonInputFactory);
+            if (!("CancelTouchButtonInputFactory.instance" in ::jstatic)) {
+                ::jstatic["CancelTouchButtonInputFactory.instance"] <- null;
+                ::jstatic["CancelTouchButtonInputFactory.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["CancelTouchButtonInputFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::CancelTouchButtonInputFactory.jclinitstate[0] != 3) ::jclinit(::CancelTouchButtonInputFactory);
         ::jstatic["CancelTouchButtonInputFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CancelTouchButtonInputFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::CancelTouchButtonInputFactory.jclinitstate[0] != 3) ::jclinit(::CancelTouchButtonInputFactory);
         if ((::CancelTouchButtonInputFactory.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::CancelTouchButtonInputFactory.staticSet_instance(::CancelTouchButtonInputFactory().jinit_CancelTouchButtonInputFactory_0());
         }
@@ -46,6 +56,7 @@
     
 
     function jinit_CancelTouchButtonInputFactory_0() {
+        if (::CancelTouchButtonInputFactory.jclinitstate[0] != 3) ::jclinit(::CancelTouchButtonInputFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CancelTouchButtonInputFactory();
         local basicTouchInputFactory = ::BasicTouchInputFactory.getInstance_0();

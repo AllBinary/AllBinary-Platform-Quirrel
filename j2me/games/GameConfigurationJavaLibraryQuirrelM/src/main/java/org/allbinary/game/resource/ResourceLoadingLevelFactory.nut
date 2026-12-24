@@ -19,6 +19,7 @@
     static jclassname = "ResourceLoadingLevelFactory";
     static jpackage = "org.allbinary.game.resource";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ResourceLoadingLevelFactory"];
     LOAD_EARLY = null;
     LOAD_TOUCH = null;
     LOAD_GAME = null;
@@ -38,21 +39,30 @@
     }
 
     function jinit_ResourceLoadingLevelFactory_0() {
+        if (::ResourceLoadingLevelFactory.jclinitstate[0] != 3) ::jclinit(::ResourceLoadingLevelFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ResourceLoadingLevelFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("ResourceLoadingLevelFactory.instance" in ::jstatic)) {
-            ::jstatic["ResourceLoadingLevelFactory.instance"] <- null;
-            ::jstatic["ResourceLoadingLevelFactory.instance"] <- ::ResourceLoadingLevelFactory().jinit_ResourceLoadingLevelFactory_0();
+        if (::ResourceLoadingLevelFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ResourceLoadingLevelFactory);
+            if (!("ResourceLoadingLevelFactory.instance" in ::jstatic)) {
+                ::jstatic["ResourceLoadingLevelFactory.instance"] <- null;
+                ::jstatic["ResourceLoadingLevelFactory.instance"] <- ::ResourceLoadingLevelFactory().jinit_ResourceLoadingLevelFactory_0();
+            }
         }
         return ::jstatic["ResourceLoadingLevelFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ResourceLoadingLevelFactory.jclinitstate[0] != 3) ::jclinit(::ResourceLoadingLevelFactory);
         ::jstatic["ResourceLoadingLevelFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ResourceLoadingLevelFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

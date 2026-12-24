@@ -19,80 +19,104 @@
     static jclassname = "InstallerInfo";
     static jpackage = "org.allbinary.business.init";
     static jinterfaces = " ";
+    static jclinitstate = [0, "InstallerInfo"];
     logUtil = null;
 
     function initFields_InstallerInfo() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("InstallerInfo.instance" in ::jstatic)) {
-            ::jstatic["InstallerInfo.instance"] <- null;
-            ::jstatic["InstallerInfo.instance"] <- ::InstallerInfo().jinit_InstallerInfo_0();
+        if (::InstallerInfo.jclinitstate[0] != 3) {
+            ::jclinit(::InstallerInfo);
+            if (!("InstallerInfo.instance" in ::jstatic)) {
+                ::jstatic["InstallerInfo.instance"] <- null;
+                ::jstatic["InstallerInfo.instance"] <- ::InstallerInfo().jinit_InstallerInfo_0();
+            }
         }
         return ::jstatic["InstallerInfo.instance"];
     }
     function staticSet_instance(value) {
+        if (::InstallerInfo.jclinitstate[0] != 3) ::jclinit(::InstallerInfo);
         ::jstatic["InstallerInfo.instance"] <- value;
         return value;
     };
     function staticGet_INITFILENAME() {
-        if (!("InstallerInfo.INITFILENAME" in ::jstatic)) {
-            ::jstatic["InstallerInfo.INITFILENAME"] <- null;
-            ::jstatic["InstallerInfo.INITFILENAME"] <- "installerdata.dat";
-        }
+        if (!("InstallerInfo.INITFILENAME" in ::jstatic)) ::jstatic["InstallerInfo.INITFILENAME"] <- "installerdata.dat";
         return ::jstatic["InstallerInfo.INITFILENAME"];
     }
     function staticSet_INITFILENAME(value) {
+        if (::InstallerInfo.jclinitstate[0] != 3) ::jclinit(::InstallerInfo);
         ::jstatic["InstallerInfo.INITFILENAME"] <- value;
         return value;
     };
     function staticGet_PACKAGE() {
-        if (!("InstallerInfo.PACKAGE" in ::jstatic)) {
-            ::jstatic["InstallerInfo.PACKAGE"] <- null;
-            ::jstatic["InstallerInfo.PACKAGE"] <- ::PATH_GLOBALS.getInstance_0().INIT_PATH;
+        if (::InstallerInfo.jclinitstate[0] != 3) {
+            ::jclinit(::InstallerInfo);
+            if (!("InstallerInfo.PACKAGE" in ::jstatic)) {
+                ::jstatic["InstallerInfo.PACKAGE"] <- null;
+                ::jstatic["InstallerInfo.PACKAGE"] <- ::PATH_GLOBALS.getInstance_0().INIT_PATH;
+            }
         }
         return ::jstatic["InstallerInfo.PACKAGE"];
     }
     function staticSet_PACKAGE(value) {
+        if (::InstallerInfo.jclinitstate[0] != 3) ::jclinit(::InstallerInfo);
         ::jstatic["InstallerInfo.PACKAGE"] <- value;
         return value;
     };
     function staticGet_userName() {
-        if (!("InstallerInfo.userName" in ::jstatic)) {
-            ::jstatic["InstallerInfo.userName"] <- null;
-            ::jstatic["InstallerInfo.userName"] <- ::StringUtil.getInstance_0().EMPTY_STRING;
+        if (::InstallerInfo.jclinitstate[0] != 3) {
+            ::jclinit(::InstallerInfo);
+            if (!("InstallerInfo.userName" in ::jstatic)) {
+                ::jstatic["InstallerInfo.userName"] <- null;
+                ::jstatic["InstallerInfo.userName"] <- ::StringUtil.getInstance_0().EMPTY_STRING;
+            }
         }
         return ::jstatic["InstallerInfo.userName"];
     }
     function staticSet_userName(value) {
+        if (::InstallerInfo.jclinitstate[0] != 3) ::jclinit(::InstallerInfo);
         ::jstatic["InstallerInfo.userName"] <- value;
         return value;
     };
     function staticGet_password() {
-        if (!("InstallerInfo.password" in ::jstatic)) {
-            ::jstatic["InstallerInfo.password"] <- null;
-            ::jstatic["InstallerInfo.password"] <- ::StringUtil.getInstance_0().EMPTY_STRING;
+        if (::InstallerInfo.jclinitstate[0] != 3) {
+            ::jclinit(::InstallerInfo);
+            if (!("InstallerInfo.password" in ::jstatic)) {
+                ::jstatic["InstallerInfo.password"] <- null;
+                ::jstatic["InstallerInfo.password"] <- ::StringUtil.getInstance_0().EMPTY_STRING;
+            }
         }
         return ::jstatic["InstallerInfo.password"];
     }
     function staticSet_password(value) {
+        if (::InstallerInfo.jclinitstate[0] != 3) ::jclinit(::InstallerInfo);
         ::jstatic["InstallerInfo.password"] <- value;
         return value;
     };
     function staticGet_hasRead() {
-        if (!("InstallerInfo.hasRead" in ::jstatic)) {
-            ::jstatic["InstallerInfo.hasRead"] <- false;
-            ::jstatic["InstallerInfo.hasRead"] <- false;
+        if (::InstallerInfo.jclinitstate[0] != 3) {
+            ::jclinit(::InstallerInfo);
+            if (!("InstallerInfo.hasRead" in ::jstatic)) {
+                ::jstatic["InstallerInfo.hasRead"] <- false;
+                ::jstatic["InstallerInfo.hasRead"] <- false;
+            }
         }
         return ::jstatic["InstallerInfo.hasRead"];
     }
     function staticSet_hasRead(value) {
+        if (::InstallerInfo.jclinitstate[0] != 3) ::jclinit(::InstallerInfo);
         ::jstatic["InstallerInfo.hasRead"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::InstallerInfo, ["instance", "INITFILENAME", "PACKAGE", "userName", "password", "hasRead"]);
+    }
     
 
     function jinit_InstallerInfo_0() {
+        if (::InstallerInfo.jclinitstate[0] != 3) ::jclinit(::InstallerInfo);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_InstallerInfo();
         return this;
@@ -156,6 +180,7 @@
     
 
     function setHasRead_1(value) {
+        if (::InstallerInfo.jclinitstate[0] != 3) ::jclinit(::InstallerInfo);
         ::InstallerInfo.staticSet_hasRead(value);
     }
     

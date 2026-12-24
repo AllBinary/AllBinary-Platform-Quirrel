@@ -20,23 +20,33 @@
     static jclassname = "GameYouWinSound";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameYouWinSound"];
 
     function initFields_GameYouWinSound() {
     }
     function staticGet_soundInterface() {
-        if (!("GameYouWinSound.soundInterface" in ::jstatic)) {
-            ::jstatic["GameYouWinSound.soundInterface"] <- null;
-            ::jstatic["GameYouWinSound.soundInterface"] <- ::GameYouWinSound().jinit_GameYouWinSound_0();
+        if (::GameYouWinSound.jclinitstate[0] != 3) {
+            ::jclinit(::GameYouWinSound);
+            if (!("GameYouWinSound.soundInterface" in ::jstatic)) {
+                ::jstatic["GameYouWinSound.soundInterface"] <- null;
+                ::jstatic["GameYouWinSound.soundInterface"] <- ::GameYouWinSound().jinit_GameYouWinSound_0();
+            }
         }
         return ::jstatic["GameYouWinSound.soundInterface"];
     }
     function staticSet_soundInterface(value) {
+        if (::GameYouWinSound.jclinitstate[0] != 3) ::jclinit(::GameYouWinSound);
         ::jstatic["GameYouWinSound.soundInterface"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameYouWinSound, ["soundInterface"]);
+    }
     
 
     function jinit_GameYouWinSound_0() {
+        if (::GameYouWinSound.jclinitstate[0] != 3) ::jclinit(::GameYouWinSound);
         ::CompositeSound.jinit_CompositeSound_1.call(this, "resource:/wav/youwin.wav");
         this.initFields_GameYouWinSound();
         return this;

@@ -19,6 +19,7 @@
     static jclassname = "CountedLayerInterfaceFactoryPart";
     static jpackage = "org.allbinary.game.part";
     static jinterfaces = " PartInterface UpdateMyFontInterface ";
+    static jclinitstate = [0, "CountedLayerInterfaceFactoryPart"];
     updateMyFontProcessor = null;
     myFontProcessor = null;
     animationInterface = null;
@@ -39,19 +40,28 @@
         ;
     }
     function staticGet_NULL_COUNTED_LAYER_INTERFACE_FACTORY() {
-        if (!("CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY" in ::jstatic)) {
-            ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"] <- null;
-            ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"] <- ::CountedLayerInterfaceFactoryPart().jinit_CountedLayerInterfaceFactoryPart_2(0, ::CountedPickedUpLayerInterfaceFactory.staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY());
+        if (::CountedLayerInterfaceFactoryPart.jclinitstate[0] != 3) {
+            ::jclinit(::CountedLayerInterfaceFactoryPart);
+            if (!("CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY" in ::jstatic)) {
+                ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"] <- null;
+                ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"] <- ::CountedLayerInterfaceFactoryPart().jinit_CountedLayerInterfaceFactoryPart_2(0, ::CountedPickedUpLayerInterfaceFactory.staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY());
+            }
         }
         return ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"];
     }
     function staticSet_NULL_COUNTED_LAYER_INTERFACE_FACTORY(value) {
+        if (::CountedLayerInterfaceFactoryPart.jclinitstate[0] != 3) ::jclinit(::CountedLayerInterfaceFactoryPart);
         ::jstatic["CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::CountedLayerInterfaceFactoryPart, ["NULL_COUNTED_LAYER_INTERFACE_FACTORY"]);
+    }
     
 
     function jinit_CountedLayerInterfaceFactoryPart_2(total, countedPickedUpLayerInterfaceFactory) {
+        if (::CountedLayerInterfaceFactoryPart.jclinitstate[0] != 3) ::jclinit(::CountedLayerInterfaceFactoryPart);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_CountedLayerInterfaceFactoryPart();
         this.primitiveLongUtil = ::PrimitiveLongUtil.createPowerOfTen_1(1000);

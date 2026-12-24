@@ -19,26 +19,36 @@
     static jclassname = "NullProgressActivity";
     static jpackage = "org.allbinary.android.activity";
     static jinterfaces = " ProgressActivityInterface ";
+    static jclinitstate = [0, "NullProgressActivity"];
 
     function initFields_NullProgressActivity() {
     }
 
     function jinit_NullProgressActivity_0() {
+        if (::NullProgressActivity.jclinitstate[0] != 3) ::jclinit(::NullProgressActivity);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_NullProgressActivity();
         return this;
     }
     function staticGet_NULL_PROGRESS_ACTIVITY() {
-        if (!("NullProgressActivity.NULL_PROGRESS_ACTIVITY" in ::jstatic)) {
-            ::jstatic["NullProgressActivity.NULL_PROGRESS_ACTIVITY"] <- null;
-            ::jstatic["NullProgressActivity.NULL_PROGRESS_ACTIVITY"] <- ::NullProgressActivity().jinit_NullProgressActivity_0();
+        if (::NullProgressActivity.jclinitstate[0] != 3) {
+            ::jclinit(::NullProgressActivity);
+            if (!("NullProgressActivity.NULL_PROGRESS_ACTIVITY" in ::jstatic)) {
+                ::jstatic["NullProgressActivity.NULL_PROGRESS_ACTIVITY"] <- null;
+                ::jstatic["NullProgressActivity.NULL_PROGRESS_ACTIVITY"] <- ::NullProgressActivity().jinit_NullProgressActivity_0();
+            }
         }
         return ::jstatic["NullProgressActivity.NULL_PROGRESS_ACTIVITY"];
     }
     function staticSet_NULL_PROGRESS_ACTIVITY(value) {
+        if (::NullProgressActivity.jclinitstate[0] != 3) ::jclinit(::NullProgressActivity);
         ::jstatic["NullProgressActivity.NULL_PROGRESS_ACTIVITY"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::NullProgressActivity, ["NULL_PROGRESS_ACTIVITY"]);
+    }
     
 
     function runOnUiThread_1(action) {

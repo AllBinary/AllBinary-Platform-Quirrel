@@ -19,26 +19,36 @@
     static jclassname = "EarlySoundsFactory";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "EarlySoundsFactory"];
 
     function initFields_EarlySoundsFactory() {
     }
 
     function jinit_EarlySoundsFactory_0() {
+        if (::EarlySoundsFactory.jclinitstate[0] != 3) ::jclinit(::EarlySoundsFactory);
         ::BaseSoundsFactory.jinit_BaseSoundsFactory_0.call(this);
         this.initFields_EarlySoundsFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("EarlySoundsFactory.instance" in ::jstatic)) {
-            ::jstatic["EarlySoundsFactory.instance"] <- null;
-            ::jstatic["EarlySoundsFactory.instance"] <- ::EarlySoundsFactory().jinit_EarlySoundsFactory_0();
+        if (::EarlySoundsFactory.jclinitstate[0] != 3) {
+            ::jclinit(::EarlySoundsFactory);
+            if (!("EarlySoundsFactory.instance" in ::jstatic)) {
+                ::jstatic["EarlySoundsFactory.instance"] <- null;
+                ::jstatic["EarlySoundsFactory.instance"] <- ::EarlySoundsFactory().jinit_EarlySoundsFactory_0();
+            }
         }
         return ::jstatic["EarlySoundsFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::EarlySoundsFactory.jclinitstate[0] != 3) ::jclinit(::EarlySoundsFactory);
         ::jstatic["EarlySoundsFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::EarlySoundsFactory, ["instance"]);
+    }
     
 
     function getSoundInterfaceArray_0() {

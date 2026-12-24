@@ -19,6 +19,7 @@
     static jclassname = "ColorTemperatureUtil";
     static jpackage = "org.allbinary.graphics.color";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ColorTemperatureUtil"];
     basicColorFactory = null;
 
     function initFields_ColorTemperatureUtil() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_ColorTemperatureUtil_0() {
+        if (::ColorTemperatureUtil.jclinitstate[0] != 3) ::jclinit(::ColorTemperatureUtil);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ColorTemperatureUtil();
         return this;
     }
     function staticGet_instance() {
-        if (!("ColorTemperatureUtil.instance" in ::jstatic)) {
-            ::jstatic["ColorTemperatureUtil.instance"] <- null;
-            ::jstatic["ColorTemperatureUtil.instance"] <- ::ColorTemperatureUtil().jinit_ColorTemperatureUtil_0();
+        if (::ColorTemperatureUtil.jclinitstate[0] != 3) {
+            ::jclinit(::ColorTemperatureUtil);
+            if (!("ColorTemperatureUtil.instance" in ::jstatic)) {
+                ::jstatic["ColorTemperatureUtil.instance"] <- null;
+                ::jstatic["ColorTemperatureUtil.instance"] <- ::ColorTemperatureUtil().jinit_ColorTemperatureUtil_0();
+            }
         }
         return ::jstatic["ColorTemperatureUtil.instance"];
     }
     function staticSet_instance(value) {
+        if (::ColorTemperatureUtil.jclinitstate[0] != 3) ::jclinit(::ColorTemperatureUtil);
         ::jstatic["ColorTemperatureUtil.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ColorTemperatureUtil, ["instance"]);
+    }
     
 
     function getInstance_0() {

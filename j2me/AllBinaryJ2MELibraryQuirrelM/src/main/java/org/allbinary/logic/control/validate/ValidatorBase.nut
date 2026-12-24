@@ -19,20 +19,29 @@
     static jclassname = "ValidatorBase";
     static jpackage = "org.allbinary.logic.control.validate";
     static jinterfaces = " ValidatorBaseInterface ";
+    static jclinitstate = [0, "ValidatorBase"];
 
     function initFields_ValidatorBase() {
     }
     function staticGet_instance() {
-        if (!("ValidatorBase.instance" in ::jstatic)) {
-            ::jstatic["ValidatorBase.instance"] <- null;
-            ::jstatic["ValidatorBase.instance"] <- ::ValidatorBase().jinit_ValidatorBase_0();
+        if (::ValidatorBase.jclinitstate[0] != 3) {
+            ::jclinit(::ValidatorBase);
+            if (!("ValidatorBase.instance" in ::jstatic)) {
+                ::jstatic["ValidatorBase.instance"] <- null;
+                ::jstatic["ValidatorBase.instance"] <- ::ValidatorBase().jinit_ValidatorBase_0();
+            }
         }
         return ::jstatic["ValidatorBase.instance"];
     }
     function staticSet_instance(value) {
+        if (::ValidatorBase.jclinitstate[0] != 3) ::jclinit(::ValidatorBase);
         ::jstatic["ValidatorBase.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ValidatorBase, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_ValidatorBase_0() {
+        if (::ValidatorBase.jclinitstate[0] != 3) ::jclinit(::ValidatorBase);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ValidatorBase();
         return this;

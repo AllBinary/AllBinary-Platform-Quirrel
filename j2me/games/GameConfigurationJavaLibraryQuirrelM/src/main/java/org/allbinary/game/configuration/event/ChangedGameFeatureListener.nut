@@ -19,26 +19,36 @@
     static jclassname = "ChangedGameFeatureListener";
     static jpackage = "org.allbinary.game.configuration.event";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ChangedGameFeatureListener"];
 
     function initFields_ChangedGameFeatureListener() {
     }
 
     function jinit_ChangedGameFeatureListener_0() {
+        if (::ChangedGameFeatureListener.jclinitstate[0] != 3) ::jclinit(::ChangedGameFeatureListener);
         ::BaseChangedGameFeatureListener.jinit_BaseChangedGameFeatureListener_0.call(this);
         this.initFields_ChangedGameFeatureListener();
         return this;
     }
     function staticGet_gameFeatureListener() {
-        if (!("ChangedGameFeatureListener.gameFeatureListener" in ::jstatic)) {
-            ::jstatic["ChangedGameFeatureListener.gameFeatureListener"] <- null;
-            ::jstatic["ChangedGameFeatureListener.gameFeatureListener"] <- ::ChangedGameFeatureListener().jinit_ChangedGameFeatureListener_0();
+        if (::ChangedGameFeatureListener.jclinitstate[0] != 3) {
+            ::jclinit(::ChangedGameFeatureListener);
+            if (!("ChangedGameFeatureListener.gameFeatureListener" in ::jstatic)) {
+                ::jstatic["ChangedGameFeatureListener.gameFeatureListener"] <- null;
+                ::jstatic["ChangedGameFeatureListener.gameFeatureListener"] <- ::ChangedGameFeatureListener().jinit_ChangedGameFeatureListener_0();
+            }
         }
         return ::jstatic["ChangedGameFeatureListener.gameFeatureListener"];
     }
     function staticSet_gameFeatureListener(value) {
+        if (::ChangedGameFeatureListener.jclinitstate[0] != 3) ::jclinit(::ChangedGameFeatureListener);
         ::jstatic["ChangedGameFeatureListener.gameFeatureListener"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ChangedGameFeatureListener, ["gameFeatureListener"]);
+    }
     
 
     function getInstance_0() {

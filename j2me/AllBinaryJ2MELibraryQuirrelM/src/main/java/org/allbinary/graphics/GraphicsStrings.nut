@@ -19,6 +19,7 @@
     static jclassname = "GraphicsStrings";
     static jpackage = "org.allbinary.graphics";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GraphicsStrings"];
     ANIMATION = null;
     ANGLE = null;
     MOVEMENT_ANGLE = null;
@@ -40,21 +41,30 @@
     }
 
     function jinit_GraphicsStrings_0() {
+        if (::GraphicsStrings.jclinitstate[0] != 3) ::jclinit(::GraphicsStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GraphicsStrings();
         return this;
     }
     function staticGet_instance() {
-        if (!("GraphicsStrings.instance" in ::jstatic)) {
-            ::jstatic["GraphicsStrings.instance"] <- null;
-            ::jstatic["GraphicsStrings.instance"] <- ::GraphicsStrings().jinit_GraphicsStrings_0();
+        if (::GraphicsStrings.jclinitstate[0] != 3) {
+            ::jclinit(::GraphicsStrings);
+            if (!("GraphicsStrings.instance" in ::jstatic)) {
+                ::jstatic["GraphicsStrings.instance"] <- null;
+                ::jstatic["GraphicsStrings.instance"] <- ::GraphicsStrings().jinit_GraphicsStrings_0();
+            }
         }
         return ::jstatic["GraphicsStrings.instance"];
     }
     function staticSet_instance(value) {
+        if (::GraphicsStrings.jclinitstate[0] != 3) ::jclinit(::GraphicsStrings);
         ::jstatic["GraphicsStrings.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GraphicsStrings, ["instance"]);
+    }
     
 
     function getInstance_0() {

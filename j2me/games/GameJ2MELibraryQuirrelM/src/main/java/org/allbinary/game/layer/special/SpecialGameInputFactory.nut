@@ -19,26 +19,36 @@
     static jclassname = "SpecialGameInputFactory";
     static jpackage = "org.allbinary.game.layer.special";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SpecialGameInputFactory"];
 
     function initFields_SpecialGameInputFactory() {
     }
 
     function jinit_SpecialGameInputFactory_0() {
+        if (::SpecialGameInputFactory.jclinitstate[0] != 3) ::jclinit(::SpecialGameInputFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SpecialGameInputFactory();
         return this;
     }
     function staticGet_NO_SPECIAL_GAME_INPUT() {
-        if (!("SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT" in ::jstatic)) {
-            ::jstatic["SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT"] <- null;
-            ::jstatic["SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT"] <- ::SpecialGameInput().jinit_SpecialGameInput_0();
+        if (::SpecialGameInputFactory.jclinitstate[0] != 3) {
+            ::jclinit(::SpecialGameInputFactory);
+            if (!("SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT" in ::jstatic)) {
+                ::jstatic["SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT"] <- null;
+                ::jstatic["SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT"] <- ::SpecialGameInput().jinit_SpecialGameInput_0();
+            }
         }
         return ::jstatic["SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT"];
     }
     function staticSet_NO_SPECIAL_GAME_INPUT(value) {
+        if (::SpecialGameInputFactory.jclinitstate[0] != 3) ::jclinit(::SpecialGameInputFactory);
         ::jstatic["SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SpecialGameInputFactory, ["NO_SPECIAL_GAME_INPUT"]);
+    }
 }
 
 

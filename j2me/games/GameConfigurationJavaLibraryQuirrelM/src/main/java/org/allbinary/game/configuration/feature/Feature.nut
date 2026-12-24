@@ -19,25 +19,35 @@
     static jclassname = "Feature";
     static jpackage = "org.allbinary.game.configuration.feature";
     static jinterfaces = " ";
+    static jclinitstate = [0, "Feature"];
     name = null;
 
     function initFields_Feature() {
         ;
     }
     function staticGet_hashtable() {
-        if (!("Feature.hashtable" in ::jstatic)) {
-            ::jstatic["Feature.hashtable"] <- null;
-            ::jstatic["Feature.hashtable"] <- ::StdUtil.getInstance_0().createHashtable_0();
+        if (::Feature.jclinitstate[0] != 3) {
+            ::jclinit(::Feature);
+            if (!("Feature.hashtable" in ::jstatic)) {
+                ::jstatic["Feature.hashtable"] <- null;
+                ::jstatic["Feature.hashtable"] <- ::StdUtil.getInstance_0().createHashtable_0();
+            }
         }
         return ::jstatic["Feature.hashtable"];
     }
     function staticSet_hashtable(value) {
+        if (::Feature.jclinitstate[0] != 3) ::jclinit(::Feature);
         ::jstatic["Feature.hashtable"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::Feature, ["hashtable"]);
+    }
     
 
     function jinit_Feature_1(name) {
+        if (::Feature.jclinitstate[0] != 3) ::jclinit(::Feature);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_Feature();
         this.name = name;
@@ -48,11 +58,13 @@
     
 
     function getInstance_1(name) {
+        if (::Feature.jclinitstate[0] != 3) ::jclinit(::Feature);
         return ::Feature.staticGet_hashtable().get_1(name);
     }
     
 
     function add_2(name, gameFeature) {
+        if (::Feature.jclinitstate[0] != 3) ::jclinit(::Feature);
         ::Feature.staticGet_hashtable().put_2(name, gameFeature);
     }
     

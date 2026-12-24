@@ -19,26 +19,36 @@
     static jclassname = "LastKeyAIVisitorFactory";
     static jpackage = "org.allbinary.game.ag.ai";
     static jinterfaces = " ";
+    static jclinitstate = [0, "LastKeyAIVisitorFactory"];
 
     function initFields_LastKeyAIVisitorFactory() {
     }
 
     function jinit_LastKeyAIVisitorFactory_0() {
+        if (::LastKeyAIVisitorFactory.jclinitstate[0] != 3) ::jclinit(::LastKeyAIVisitorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_LastKeyAIVisitorFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("LastKeyAIVisitorFactory.instance" in ::jstatic)) {
-            ::jstatic["LastKeyAIVisitorFactory.instance"] <- null;
-            ::jstatic["LastKeyAIVisitorFactory.instance"] <- ::LastKeyAIVisitor().jinit_LastKeyAIVisitor_0();
+        if (::LastKeyAIVisitorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::LastKeyAIVisitorFactory);
+            if (!("LastKeyAIVisitorFactory.instance" in ::jstatic)) {
+                ::jstatic["LastKeyAIVisitorFactory.instance"] <- null;
+                ::jstatic["LastKeyAIVisitorFactory.instance"] <- ::LastKeyAIVisitor().jinit_LastKeyAIVisitor_0();
+            }
         }
         return ::jstatic["LastKeyAIVisitorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::LastKeyAIVisitorFactory.jclinitstate[0] != 3) ::jclinit(::LastKeyAIVisitorFactory);
         ::jstatic["LastKeyAIVisitorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::LastKeyAIVisitorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

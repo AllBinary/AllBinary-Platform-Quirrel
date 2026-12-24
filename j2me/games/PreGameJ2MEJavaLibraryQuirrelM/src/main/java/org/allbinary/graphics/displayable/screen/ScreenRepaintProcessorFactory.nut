@@ -19,20 +19,29 @@
     static jclassname = "ScreenRepaintProcessorFactory";
     static jpackage = "org.allbinary.graphics.displayable.screen";
     static jinterfaces = " ";
+    static jclinitstate = [0, "ScreenRepaintProcessorFactory"];
 
     function initFields_ScreenRepaintProcessorFactory() {
     }
     function staticGet_instance() {
-        if (!("ScreenRepaintProcessorFactory.instance" in ::jstatic)) {
-            ::jstatic["ScreenRepaintProcessorFactory.instance"] <- null;
-            ::jstatic["ScreenRepaintProcessorFactory.instance"] <- ::ScreenRepaintProcessorFactory().jinit_ScreenRepaintProcessorFactory_0();
+        if (::ScreenRepaintProcessorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::ScreenRepaintProcessorFactory);
+            if (!("ScreenRepaintProcessorFactory.instance" in ::jstatic)) {
+                ::jstatic["ScreenRepaintProcessorFactory.instance"] <- null;
+                ::jstatic["ScreenRepaintProcessorFactory.instance"] <- ::ScreenRepaintProcessorFactory().jinit_ScreenRepaintProcessorFactory_0();
+            }
         }
         return ::jstatic["ScreenRepaintProcessorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::ScreenRepaintProcessorFactory.jclinitstate[0] != 3) ::jclinit(::ScreenRepaintProcessorFactory);
         ::jstatic["ScreenRepaintProcessorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::ScreenRepaintProcessorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_ScreenRepaintProcessorFactory_0() {
+        if (::ScreenRepaintProcessorFactory.jclinitstate[0] != 3) ::jclinit(::ScreenRepaintProcessorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_ScreenRepaintProcessorFactory();
         return this;

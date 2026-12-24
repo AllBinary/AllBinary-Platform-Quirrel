@@ -19,6 +19,7 @@
     static jclassname = "BasicGameResources";
     static jpackage = "org.allbinary.game.layer.resources";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicGameResources"];
     logUtil = null;
     RESOURCE = null;
     RESOURCE_DESTROY = null;
@@ -29,19 +30,28 @@
         this.RESOURCE_DESTROY = ::StringUtil.getInstance_0().EMPTY_STRING;
     }
     function staticGet_stringBuffer() {
-        if (!("BasicGameResources.stringBuffer" in ::jstatic)) {
-            ::jstatic["BasicGameResources.stringBuffer"] <- null;
-            ::jstatic["BasicGameResources.stringBuffer"] <- ::StringMaker().jinit_StringMaker_0();
+        if (::BasicGameResources.jclinitstate[0] != 3) {
+            ::jclinit(::BasicGameResources);
+            if (!("BasicGameResources.stringBuffer" in ::jstatic)) {
+                ::jstatic["BasicGameResources.stringBuffer"] <- null;
+                ::jstatic["BasicGameResources.stringBuffer"] <- ::StringMaker().jinit_StringMaker_0();
+            }
         }
         return ::jstatic["BasicGameResources.stringBuffer"];
     }
     function staticSet_stringBuffer(value) {
+        if (::BasicGameResources.jclinitstate[0] != 3) ::jclinit(::BasicGameResources);
         ::jstatic["BasicGameResources.stringBuffer"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicGameResources, ["stringBuffer"]);
+    }
     
 
     function jinit_BasicGameResources_0() {
+        if (::BasicGameResources.jclinitstate[0] != 3) ::jclinit(::BasicGameResources);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicGameResources();
         return this;

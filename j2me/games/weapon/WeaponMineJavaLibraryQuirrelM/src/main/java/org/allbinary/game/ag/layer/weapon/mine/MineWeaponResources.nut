@@ -19,6 +19,7 @@
     static jclassname = "MineWeaponResources";
     static jpackage = "org.allbinary.game.ag.layer.weapon.mine";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MineWeaponResources"];
     DROP_TEXT_RESOURCE = null;
     DROP_RESOURCE = null;
     DROP_ICON_RESOURCE = null;
@@ -29,19 +30,28 @@
         this.DROP_ICON_RESOURCE = "/mine_drop_icon_20_by_20.png";
     }
     function staticGet_instance() {
-        if (!("MineWeaponResources.instance" in ::jstatic)) {
-            ::jstatic["MineWeaponResources.instance"] <- null;
-            ::jstatic["MineWeaponResources.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::MineWeaponResources.jclinitstate[0] != 3) {
+            ::jclinit(::MineWeaponResources);
+            if (!("MineWeaponResources.instance" in ::jstatic)) {
+                ::jstatic["MineWeaponResources.instance"] <- null;
+                ::jstatic["MineWeaponResources.instance"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["MineWeaponResources.instance"];
     }
     function staticSet_instance(value) {
+        if (::MineWeaponResources.jclinitstate[0] != 3) ::jclinit(::MineWeaponResources);
         ::jstatic["MineWeaponResources.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MineWeaponResources, ["instance"]);
+    }
     
 
     function getInstance_0() {
+        if (::MineWeaponResources.jclinitstate[0] != 3) ::jclinit(::MineWeaponResources);
         if ((::MineWeaponResources.staticGet_instance() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::MineWeaponResources.staticSet_instance(::MineWeaponResources().jinit_MineWeaponResources_0());
         }
@@ -50,6 +60,7 @@
     
 
     function jinit_MineWeaponResources_0() {
+        if (::MineWeaponResources.jclinitstate[0] != 3) ::jclinit(::MineWeaponResources);
         ::BasicGameResources.jinit_BasicGameResources_0.call(this);
         this.initFields_MineWeaponResources();
         local ROOT = "/mine";

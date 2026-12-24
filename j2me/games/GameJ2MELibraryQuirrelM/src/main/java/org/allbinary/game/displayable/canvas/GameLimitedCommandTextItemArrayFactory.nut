@@ -19,6 +19,7 @@
     static jclassname = "GameLimitedCommandTextItemArrayFactory";
     static jpackage = "org.allbinary.game.displayable.canvas";
     static jinterfaces = " ";
+    static jclinitstate = [0, "GameLimitedCommandTextItemArrayFactory"];
     commandTextItemArrayFactory = null;
 
     function initFields_GameLimitedCommandTextItemArrayFactory() {
@@ -26,21 +27,30 @@
     }
 
     function jinit_GameLimitedCommandTextItemArrayFactory_0() {
+        if (::GameLimitedCommandTextItemArrayFactory.jclinitstate[0] != 3) ::jclinit(::GameLimitedCommandTextItemArrayFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_GameLimitedCommandTextItemArrayFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("GameLimitedCommandTextItemArrayFactory.instance" in ::jstatic)) {
-            ::jstatic["GameLimitedCommandTextItemArrayFactory.instance"] <- null;
-            ::jstatic["GameLimitedCommandTextItemArrayFactory.instance"] <- ::GameLimitedCommandTextItemArrayFactory().jinit_GameLimitedCommandTextItemArrayFactory_0();
+        if (::GameLimitedCommandTextItemArrayFactory.jclinitstate[0] != 3) {
+            ::jclinit(::GameLimitedCommandTextItemArrayFactory);
+            if (!("GameLimitedCommandTextItemArrayFactory.instance" in ::jstatic)) {
+                ::jstatic["GameLimitedCommandTextItemArrayFactory.instance"] <- null;
+                ::jstatic["GameLimitedCommandTextItemArrayFactory.instance"] <- ::GameLimitedCommandTextItemArrayFactory().jinit_GameLimitedCommandTextItemArrayFactory_0();
+            }
         }
         return ::jstatic["GameLimitedCommandTextItemArrayFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::GameLimitedCommandTextItemArrayFactory.jclinitstate[0] != 3) ::jclinit(::GameLimitedCommandTextItemArrayFactory);
         ::jstatic["GameLimitedCommandTextItemArrayFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameLimitedCommandTextItemArrayFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

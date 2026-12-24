@@ -5,6 +5,7 @@
     static jclassname = "RenderQualityStrings";
     static jpackage = "org.allbinary.graphics.opengles";
     static jinterfaces = " ";
+    static jclinitstate = [0, "RenderQualityStrings"];
     JOGL = null;
     DETAIL = null;
     CAMERA_BACK = null;
@@ -43,19 +44,28 @@
         this.AUTOMATIC_METHOD = "automatic";
     }
     function staticGet_INSTANCE() {
-        if (!("RenderQualityStrings.INSTANCE" in ::jstatic)) {
-            ::jstatic["RenderQualityStrings.INSTANCE"] <- null;
-            ::jstatic["RenderQualityStrings.INSTANCE"] <- ::RenderQualityStrings().jinit_RenderQualityStrings_0();
+        if (::RenderQualityStrings.jclinitstate[0] != 3) {
+            ::jclinit(::RenderQualityStrings);
+            if (!("RenderQualityStrings.INSTANCE" in ::jstatic)) {
+                ::jstatic["RenderQualityStrings.INSTANCE"] <- null;
+                ::jstatic["RenderQualityStrings.INSTANCE"] <- ::RenderQualityStrings().jinit_RenderQualityStrings_0();
+            }
         }
         return ::jstatic["RenderQualityStrings.INSTANCE"];
     }
     function staticSet_INSTANCE(value) {
+        if (::RenderQualityStrings.jclinitstate[0] != 3) ::jclinit(::RenderQualityStrings);
         ::jstatic["RenderQualityStrings.INSTANCE"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::RenderQualityStrings, ["INSTANCE"]);
+    }
     
 
     function jinit_RenderQualityStrings_0() {
+        if (::RenderQualityStrings.jclinitstate[0] != 3) ::jclinit(::RenderQualityStrings);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_RenderQualityStrings();
         return this;

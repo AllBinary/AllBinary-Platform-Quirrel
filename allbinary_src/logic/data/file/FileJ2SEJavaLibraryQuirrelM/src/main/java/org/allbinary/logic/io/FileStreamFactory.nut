@@ -19,23 +19,33 @@
     static jclassname = "FileStreamFactory";
     static jpackage = "org.allbinary.logic.io";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FileStreamFactory"];
 
     function initFields_FileStreamFactory() {
     }
     function staticGet_SINGLETON() {
-        if (!("FileStreamFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["FileStreamFactory.SINGLETON"] <- null;
-            ::jstatic["FileStreamFactory.SINGLETON"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+        if (::FileStreamFactory.jclinitstate[0] != 3) {
+            ::jclinit(::FileStreamFactory);
+            if (!("FileStreamFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["FileStreamFactory.SINGLETON"] <- null;
+                ::jstatic["FileStreamFactory.SINGLETON"] <- ::NullUtil.getInstance_0().NULL_OBJECT;
+            }
         }
         return ::jstatic["FileStreamFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::FileStreamFactory.jclinitstate[0] != 3) ::jclinit(::FileStreamFactory);
         ::jstatic["FileStreamFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FileStreamFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {
+        if (::FileStreamFactory.jclinitstate[0] != 3) ::jclinit(::FileStreamFactory);
         if ((::FileStreamFactory.staticGet_SINGLETON() == ::NullUtil.getInstance_0().NULL_OBJECT)) {
             ::FileStreamFactory.staticSet_SINGLETON(::FileStreamFactory().jinit_FileStreamFactory_0());
         }
@@ -44,6 +54,7 @@
     
 
     function jinit_FileStreamFactory_0() {
+        if (::FileStreamFactory.jclinitstate[0] != 3) ::jclinit(::FileStreamFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FileStreamFactory();
         return this;

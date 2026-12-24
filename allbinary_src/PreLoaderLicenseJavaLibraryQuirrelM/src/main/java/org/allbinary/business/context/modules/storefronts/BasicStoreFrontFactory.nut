@@ -19,22 +19,31 @@
     static jclassname = "BasicStoreFrontFactory";
     static jpackage = "org.allbinary.business.context.modules.storefronts";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BasicStoreFrontFactory"];
     logUtil = null;
 
     function initFields_BasicStoreFrontFactory() {
         this.logUtil = ::LogUtil.getInstance_0();
     }
     function staticGet_instance() {
-        if (!("BasicStoreFrontFactory.instance" in ::jstatic)) {
-            ::jstatic["BasicStoreFrontFactory.instance"] <- null;
-            ::jstatic["BasicStoreFrontFactory.instance"] <- ::BasicStoreFrontFactory().jinit_BasicStoreFrontFactory_0();
+        if (::BasicStoreFrontFactory.jclinitstate[0] != 3) {
+            ::jclinit(::BasicStoreFrontFactory);
+            if (!("BasicStoreFrontFactory.instance" in ::jstatic)) {
+                ::jstatic["BasicStoreFrontFactory.instance"] <- null;
+                ::jstatic["BasicStoreFrontFactory.instance"] <- ::BasicStoreFrontFactory().jinit_BasicStoreFrontFactory_0();
+            }
         }
         return ::jstatic["BasicStoreFrontFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::BasicStoreFrontFactory.jclinitstate[0] != 3) ::jclinit(::BasicStoreFrontFactory);
         ::jstatic["BasicStoreFrontFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BasicStoreFrontFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -43,6 +52,7 @@
     
 
     function jinit_BasicStoreFrontFactory_0() {
+        if (::BasicStoreFrontFactory.jclinitstate[0] != 3) ::jclinit(::BasicStoreFrontFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BasicStoreFrontFactory();
         return this;

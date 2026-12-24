@@ -19,6 +19,7 @@
     static jclassname = "FilePathData";
     static jpackage = "org.allbinary.logic.io.file";
     static jinterfaces = " ";
+    static jclinitstate = [0, "FilePathData"];
     SEPARATORCHAR = 0;
     PATH_START = null;
 
@@ -27,16 +28,24 @@
         this.PATH_START = "\\\\";
     }
     function staticGet_instance() {
-        if (!("FilePathData.instance" in ::jstatic)) {
-            ::jstatic["FilePathData.instance"] <- null;
-            ::jstatic["FilePathData.instance"] <- ::FilePathData().jinit_FilePathData_0();
+        if (::FilePathData.jclinitstate[0] != 3) {
+            ::jclinit(::FilePathData);
+            if (!("FilePathData.instance" in ::jstatic)) {
+                ::jstatic["FilePathData.instance"] <- null;
+                ::jstatic["FilePathData.instance"] <- ::FilePathData().jinit_FilePathData_0();
+            }
         }
         return ::jstatic["FilePathData.instance"];
     }
     function staticSet_instance(value) {
+        if (::FilePathData.jclinitstate[0] != 3) ::jclinit(::FilePathData);
         ::jstatic["FilePathData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::FilePathData, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -45,6 +54,7 @@
     
 
     function jinit_FilePathData_0() {
+        if (::FilePathData.jclinitstate[0] != 3) ::jclinit(::FilePathData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_FilePathData();
         return this;

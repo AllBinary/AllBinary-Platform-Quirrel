@@ -19,20 +19,29 @@
     static jclassname = "TouchButtonStartResource";
     static jpackage = "org.allbinary.input.motion.button";
     static jinterfaces = " ";
+    static jclinitstate = [0, "TouchButtonStartResource"];
 
     function initFields_TouchButtonStartResource() {
     }
     function staticGet_instance() {
-        if (!("TouchButtonStartResource.instance" in ::jstatic)) {
-            ::jstatic["TouchButtonStartResource.instance"] <- null;
-            ::jstatic["TouchButtonStartResource.instance"] <- ::TouchButtonStartResource().jinit_TouchButtonStartResource_0();
+        if (::TouchButtonStartResource.jclinitstate[0] != 3) {
+            ::jclinit(::TouchButtonStartResource);
+            if (!("TouchButtonStartResource.instance" in ::jstatic)) {
+                ::jstatic["TouchButtonStartResource.instance"] <- null;
+                ::jstatic["TouchButtonStartResource.instance"] <- ::TouchButtonStartResource().jinit_TouchButtonStartResource_0();
+            }
         }
         return ::jstatic["TouchButtonStartResource.instance"];
     }
     function staticSet_instance(value) {
+        if (::TouchButtonStartResource.jclinitstate[0] != 3) ::jclinit(::TouchButtonStartResource);
         ::jstatic["TouchButtonStartResource.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::TouchButtonStartResource, ["instance"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_TouchButtonStartResource_0() {
+        if (::TouchButtonStartResource.jclinitstate[0] != 3) ::jclinit(::TouchButtonStartResource);
         ::TouchButtonResource.jinit_TouchButtonResource_2.call(this, "/touch_button_start_64_by_64.png", "/touch_button_start_hint_64_by_64.png");
         this.initFields_TouchButtonStartResource();
         return this;

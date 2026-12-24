@@ -19,6 +19,7 @@
     static jclassname = "GameNotificationHud";
     static jpackage = "org.allbinary.game.ag.layer.hud.basic.notification";
     static jinterfaces = " GameNotificationListenerInterface ";
+    static jclinitstate = [0, "GameNotificationHud"];
     METHOD_NAME = null;
     lastGameNotificationEvent = null;
 
@@ -27,19 +28,28 @@
         this.lastGameNotificationEvent = ::GameNotification.staticGet_NULL_GAME_NOTIFICATION_EVENT();
     }
     function staticGet_NULL_GAME_NOTIFICATION() {
-        if (!("GameNotificationHud.NULL_GAME_NOTIFICATION" in ::jstatic)) {
-            ::jstatic["GameNotificationHud.NULL_GAME_NOTIFICATION"] <- null;
-            ::jstatic["GameNotificationHud.NULL_GAME_NOTIFICATION"] <- ::GameNotificationHud().jinit_GameNotificationHud_4(::BasicHudFactory.getInstance_0().TOPCENTER, ::BasicHudFactory.getInstance_0().HORIZONTAL, 0, ::BasicColorFactory.getInstance_0().RED);
+        if (::GameNotificationHud.jclinitstate[0] != 3) {
+            ::jclinit(::GameNotificationHud);
+            if (!("GameNotificationHud.NULL_GAME_NOTIFICATION" in ::jstatic)) {
+                ::jstatic["GameNotificationHud.NULL_GAME_NOTIFICATION"] <- null;
+                ::jstatic["GameNotificationHud.NULL_GAME_NOTIFICATION"] <- ::GameNotificationHud().jinit_GameNotificationHud_4(::BasicHudFactory.getInstance_0().TOPCENTER, ::BasicHudFactory.getInstance_0().HORIZONTAL, 0, ::BasicColorFactory.getInstance_0().RED);
+            }
         }
         return ::jstatic["GameNotificationHud.NULL_GAME_NOTIFICATION"];
     }
     function staticSet_NULL_GAME_NOTIFICATION(value) {
+        if (::GameNotificationHud.jclinitstate[0] != 3) ::jclinit(::GameNotificationHud);
         ::jstatic["GameNotificationHud.NULL_GAME_NOTIFICATION"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::GameNotificationHud, ["NULL_GAME_NOTIFICATION"]);
+    }
     
 
     function jinit_GameNotificationHud_4(location, direction, bufferZone, basicColor) {
+        if (::GameNotificationHud.jclinitstate[0] != 3) ::jclinit(::GameNotificationHud);
         ::BasicHud.jinit_BasicHud_4.call(this, location, direction, bufferZone, basicColor);
         this.initFields_GameNotificationHud();
         return this;

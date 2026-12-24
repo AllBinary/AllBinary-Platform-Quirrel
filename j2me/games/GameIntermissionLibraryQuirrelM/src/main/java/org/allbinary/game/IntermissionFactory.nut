@@ -19,6 +19,7 @@
     static jclassname = "IntermissionFactory";
     static jpackage = "org.allbinary.game";
     static jinterfaces = " ";
+    static jclinitstate = [0, "IntermissionFactory"];
     START_LEVEL_INTERMISSION_GAME_STATE = null;
     WAIT_LEVEL_INTERMISSION_GAME_STATE = null;
     SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE = null;
@@ -32,21 +33,30 @@
     }
 
     function jinit_IntermissionFactory_0() {
+        if (::IntermissionFactory.jclinitstate[0] != 3) ::jclinit(::IntermissionFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_IntermissionFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("IntermissionFactory.instance" in ::jstatic)) {
-            ::jstatic["IntermissionFactory.instance"] <- null;
-            ::jstatic["IntermissionFactory.instance"] <- ::IntermissionFactory().jinit_IntermissionFactory_0();
+        if (::IntermissionFactory.jclinitstate[0] != 3) {
+            ::jclinit(::IntermissionFactory);
+            if (!("IntermissionFactory.instance" in ::jstatic)) {
+                ::jstatic["IntermissionFactory.instance"] <- null;
+                ::jstatic["IntermissionFactory.instance"] <- ::IntermissionFactory().jinit_IntermissionFactory_0();
+            }
         }
         return ::jstatic["IntermissionFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::IntermissionFactory.jclinitstate[0] != 3) ::jclinit(::IntermissionFactory);
         ::jstatic["IntermissionFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::IntermissionFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

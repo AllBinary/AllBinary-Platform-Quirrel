@@ -19,6 +19,7 @@
     static jclassname = "BodyData";
     static jpackage = "org.allbinary.logic.visual.transform.template.customizer.bodies";
     static jinterfaces = " ";
+    static jclinitstate = [0, "BodyData"];
     NAME = null;
     VIEWNAMEKEY = null;
     MIN = 0;
@@ -29,19 +30,28 @@
         this.MIN = 0;
     }
     function staticGet_instance() {
-        if (!("BodyData.instance" in ::jstatic)) {
-            ::jstatic["BodyData.instance"] <- null;
-            ::jstatic["BodyData.instance"] <- ::BodyData().jinit_BodyData_0();
+        if (::BodyData.jclinitstate[0] != 3) {
+            ::jclinit(::BodyData);
+            if (!("BodyData.instance" in ::jstatic)) {
+                ::jstatic["BodyData.instance"] <- null;
+                ::jstatic["BodyData.instance"] <- ::BodyData().jinit_BodyData_0();
+            }
         }
         return ::jstatic["BodyData.instance"];
     }
     function staticSet_instance(value) {
+        if (::BodyData.jclinitstate[0] != 3) ::jclinit(::BodyData);
         ::jstatic["BodyData.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::BodyData, ["instance"]);
+    }
     
 
     function jinit_BodyData_0() {
+        if (::BodyData.jclinitstate[0] != 3) ::jclinit(::BodyData);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_BodyData();
         return this;

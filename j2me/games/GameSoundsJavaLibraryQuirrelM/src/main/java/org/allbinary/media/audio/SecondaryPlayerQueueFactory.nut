@@ -19,26 +19,36 @@
     static jclassname = "SecondaryPlayerQueueFactory";
     static jpackage = "org.allbinary.media.audio";
     static jinterfaces = " ";
+    static jclinitstate = [0, "SecondaryPlayerQueueFactory"];
 
     function initFields_SecondaryPlayerQueueFactory() {
     }
 
     function jinit_SecondaryPlayerQueueFactory_0() {
+        if (::SecondaryPlayerQueueFactory.jclinitstate[0] != 3) ::jclinit(::SecondaryPlayerQueueFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_SecondaryPlayerQueueFactory();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("SecondaryPlayerQueueFactory.SINGLETON" in ::jstatic)) {
-            ::jstatic["SecondaryPlayerQueueFactory.SINGLETON"] <- null;
-            ::jstatic["SecondaryPlayerQueueFactory.SINGLETON"] <- ::PlayerQueue().jinit_PlayerQueue_1(4);
+        if (::SecondaryPlayerQueueFactory.jclinitstate[0] != 3) {
+            ::jclinit(::SecondaryPlayerQueueFactory);
+            if (!("SecondaryPlayerQueueFactory.SINGLETON" in ::jstatic)) {
+                ::jstatic["SecondaryPlayerQueueFactory.SINGLETON"] <- null;
+                ::jstatic["SecondaryPlayerQueueFactory.SINGLETON"] <- ::PlayerQueue().jinit_PlayerQueue_1(4);
+            }
         }
         return ::jstatic["SecondaryPlayerQueueFactory.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::SecondaryPlayerQueueFactory.jclinitstate[0] != 3) ::jclinit(::SecondaryPlayerQueueFactory);
         ::jstatic["SecondaryPlayerQueueFactory.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::SecondaryPlayerQueueFactory, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

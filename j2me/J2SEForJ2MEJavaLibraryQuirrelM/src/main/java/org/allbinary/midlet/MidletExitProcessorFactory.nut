@@ -19,26 +19,36 @@
     static jclassname = "MidletExitProcessorFactory";
     static jpackage = "org.allbinary.midlet";
     static jinterfaces = " ";
+    static jclinitstate = [0, "MidletExitProcessorFactory"];
 
     function initFields_MidletExitProcessorFactory() {
     }
 
     function jinit_MidletExitProcessorFactory_0() {
+        if (::MidletExitProcessorFactory.jclinitstate[0] != 3) ::jclinit(::MidletExitProcessorFactory);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_MidletExitProcessorFactory();
         return this;
     }
     function staticGet_instance() {
-        if (!("MidletExitProcessorFactory.instance" in ::jstatic)) {
-            ::jstatic["MidletExitProcessorFactory.instance"] <- null;
-            ::jstatic["MidletExitProcessorFactory.instance"] <- ::MidletExitProcessorFactory().jinit_MidletExitProcessorFactory_0();
+        if (::MidletExitProcessorFactory.jclinitstate[0] != 3) {
+            ::jclinit(::MidletExitProcessorFactory);
+            if (!("MidletExitProcessorFactory.instance" in ::jstatic)) {
+                ::jstatic["MidletExitProcessorFactory.instance"] <- null;
+                ::jstatic["MidletExitProcessorFactory.instance"] <- ::MidletExitProcessorFactory().jinit_MidletExitProcessorFactory_0();
+            }
         }
         return ::jstatic["MidletExitProcessorFactory.instance"];
     }
     function staticSet_instance(value) {
+        if (::MidletExitProcessorFactory.jclinitstate[0] != 3) ::jclinit(::MidletExitProcessorFactory);
         ::jstatic["MidletExitProcessorFactory.instance"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::MidletExitProcessorFactory, ["instance"]);
+    }
     
 
     function getInstance_0() {

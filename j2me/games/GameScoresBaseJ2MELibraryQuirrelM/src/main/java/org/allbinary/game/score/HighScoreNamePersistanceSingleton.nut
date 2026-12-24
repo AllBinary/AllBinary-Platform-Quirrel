@@ -19,6 +19,7 @@
     static jclassname = "HighScoreNamePersistanceSingleton";
     static jpackage = "org.allbinary.game.score";
     static jinterfaces = " ";
+    static jclinitstate = [0, "HighScoreNamePersistanceSingleton"];
     logUtil = null;
     tsUtil = null;
     commonStrings = null;
@@ -38,21 +39,30 @@
     }
 
     function jinit_HighScoreNamePersistanceSingleton_0() {
+        if (::HighScoreNamePersistanceSingleton.jclinitstate[0] != 3) ::jclinit(::HighScoreNamePersistanceSingleton);
         ::JObject.jinit_JObject_0.call(this);
         this.initFields_HighScoreNamePersistanceSingleton();
         return this;
     }
     function staticGet_SINGLETON() {
-        if (!("HighScoreNamePersistanceSingleton.SINGLETON" in ::jstatic)) {
-            ::jstatic["HighScoreNamePersistanceSingleton.SINGLETON"] <- null;
-            ::jstatic["HighScoreNamePersistanceSingleton.SINGLETON"] <- ::HighScoreNamePersistanceSingleton().jinit_HighScoreNamePersistanceSingleton_0();
+        if (::HighScoreNamePersistanceSingleton.jclinitstate[0] != 3) {
+            ::jclinit(::HighScoreNamePersistanceSingleton);
+            if (!("HighScoreNamePersistanceSingleton.SINGLETON" in ::jstatic)) {
+                ::jstatic["HighScoreNamePersistanceSingleton.SINGLETON"] <- null;
+                ::jstatic["HighScoreNamePersistanceSingleton.SINGLETON"] <- ::HighScoreNamePersistanceSingleton().jinit_HighScoreNamePersistanceSingleton_0();
+            }
         }
         return ::jstatic["HighScoreNamePersistanceSingleton.SINGLETON"];
     }
     function staticSet_SINGLETON(value) {
+        if (::HighScoreNamePersistanceSingleton.jclinitstate[0] != 3) ::jclinit(::HighScoreNamePersistanceSingleton);
         ::jstatic["HighScoreNamePersistanceSingleton.SINGLETON"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::HighScoreNamePersistanceSingleton, ["SINGLETON"]);
+    }
     
 
     function getInstance_0() {

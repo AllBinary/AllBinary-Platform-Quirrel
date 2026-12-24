@@ -19,20 +19,29 @@
     static jclassname = "EmptyRaceRaceTrackGeographicMapCellTypeFactory";
     static jpackage = "org.allbinary.media.graphics.geography.map.racetrack";
     static jinterfaces = " ";
+    static jclinitstate = [0, "EmptyRaceRaceTrackGeographicMapCellTypeFactory"];
 
     function initFields_EmptyRaceRaceTrackGeographicMapCellTypeFactory() {
     }
     function staticGet_instanceC() {
-        if (!("EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC" in ::jstatic)) {
-            ::jstatic["EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC"] <- null;
-            ::jstatic["EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC"] <- ::EmptyRaceRaceTrackGeographicMapCellTypeFactory().jinit_EmptyRaceRaceTrackGeographicMapCellTypeFactory_0();
+        if (::EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinitstate[0] != 3) {
+            ::jclinit(::EmptyRaceRaceTrackGeographicMapCellTypeFactory);
+            if (!("EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC" in ::jstatic)) {
+                ::jstatic["EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC"] <- null;
+                ::jstatic["EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC"] <- ::EmptyRaceRaceTrackGeographicMapCellTypeFactory().jinit_EmptyRaceRaceTrackGeographicMapCellTypeFactory_0();
+            }
         }
         return ::jstatic["EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC"];
     }
     function staticSet_instanceC(value) {
+        if (::EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinitstate[0] != 3) ::jclinit(::EmptyRaceRaceTrackGeographicMapCellTypeFactory);
         ::jstatic["EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC"] <- value;
         return value;
     };
+
+    function jstaticinit() {
+        ::jstaticfields(::EmptyRaceRaceTrackGeographicMapCellTypeFactory, ["instanceC"]);
+    }
     
 
     function getInstance_0() {
@@ -41,6 +50,7 @@
     
 
     function jinit_EmptyRaceRaceTrackGeographicMapCellTypeFactory_0() {
+        if (::EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinitstate[0] != 3) ::jclinit(::EmptyRaceRaceTrackGeographicMapCellTypeFactory);
         ::RaceTrackGeographicMapCellTypeFactory.jinit_RaceTrackGeographicMapCellTypeFactory_0.call(this);
         this.initFields_EmptyRaceRaceTrackGeographicMapCellTypeFactory();
         local commonStrings = ::CommonStrings.getInstance_0();
