@@ -64,7 +64,7 @@
                 list = ::BasicArrayListD().jinit_BasicArrayListD_0();
                 local smallIntegerSingletonFactory = ::SmallIntegerSingletonFactory.getInstance_0();
                 local geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory_0();
-                local id = ::jint(::PathData.getInstance_0().OFFSET + ::jcall(mapIdInteger, "intValue_0"));
+                local id = (::GeographicPathData.getInstance_0().OFFSET + ::jcall(mapIdInteger, "intValue_0"));
                 local basicList = pathCacheFactory.getOrCreate_1(smallIntegerSingletonFactory.getAt_1(id));
                 local size = basicList.size_0();
                 local pathList = null;
