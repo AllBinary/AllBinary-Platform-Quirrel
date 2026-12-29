@@ -21,7 +21,7 @@
     static jinterfaces = " ";
     static jclinitstate = [0, "UnitWaypointBehavior2"];
     logUtil = null;
-    unitWaypointStrings = null;
+    unitWaypointStrings_pUnitWaypointBehavior2 = null;
     basicColorFactory = null;
     layerDistanceUtil = null;
     pathFindingThreadPool = null;
@@ -39,7 +39,7 @@
 
     function initFields_UnitWaypointBehavior2() {
         this.logUtil = ::LogUtil.getInstance_0();
-        this.unitWaypointStrings = ::UnitWaypointStrings.getInstance_0();
+        this.unitWaypointStrings_pUnitWaypointBehavior2 = ::UnitWaypointStrings.getInstance_0();
         this.basicColorFactory = ::BasicColorFactory.getInstance_0();
         this.layerDistanceUtil = ::LayerDistanceUtil.getInstance_0();
         this.pathFindingThreadPool = ::PathFindingThreadPool.getInstance_0();
@@ -192,7 +192,7 @@
                 this.associatedAdvancedRTSGameLayer.teleportTo_1(this.nextUnvisitedPathGeographicMapCellPosition);
             }
             if (this.getCompleteTimeDelayHelper_0().isTimeTNT_0()) {
-                local geographicMapCellPosition = this.currentGeographicMapCellHistoryP.getTracked_0().get_1(::jint(this.currentGeographicMapCellHistoryP.getSize_0() - 1));
+                local geographicMapCellPosition = this.currentGeographicMapCellHistoryP.getTracked_0().get_1((this.currentGeographicMapCellHistoryP.getSize_0() - 1));
                 this.associatedAdvancedRTSGameLayer.teleportTo_1(geographicMapCellPosition);
             }
         }
@@ -201,7 +201,7 @@
 
     function setTarget_2(layerInterface, anotherTargetDistance) {
         this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTarget_4(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
-        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings.TARGET, ::BasicColorFactory.getInstance_0().GREEN);
+        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings_pUnitWaypointBehavior2.TARGET, ::BasicColorFactory.getInstance_0().GREEN);
         this.associatedAdvancedRTSGameLayer.setLoad_1(0);
         this.setCurrentTargetDistance_1(anotherTargetDistance);
         this.setCurrentTargetLayerInterface_1(layerInterface);
@@ -226,7 +226,7 @@
         if ((this.currentTargetLayerInterfaceP != ::CollidableDestroyableDamageableLayer.getNullInstance_0())) {
             if (this.currentTargetLayerInterfaceP.isDestroyed_0()) {
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTargetPath_1(this.associatedAdvancedRTSGameLayer);
-                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings.KILL, this.basicColorFactory.ORANGE);
+                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings_pUnitWaypointBehavior2.KILL, this.basicColorFactory.ORANGE);
                 this.clearTarget_0();
                 return;
             }
@@ -252,8 +252,8 @@
             local targetLayer = this.targetList.get_1(0);
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processWaypoint_4(this.associatedAdvancedRTSGameLayer, this, targetLayer, size);
             if (targetLayer.isDestroyed_0()) {
-                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings.WAYPOINT_DESTROYED_SHORT, this.basicColorFactory.YELLOW);
-                this.removeWaypoint_2(targetLayer, this.unitWaypointStrings.WAYPOINT_DESTROYED);
+                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings_pUnitWaypointBehavior2.WAYPOINT_DESTROYED_SHORT, this.basicColorFactory.YELLOW);
+                this.removeWaypoint_2(targetLayer, this.unitWaypointStrings_pUnitWaypointBehavior2.WAYPOINT_DESTROYED);
             } else {
                 local geographicMapCellPosition = this.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition_0();
                 if (this.isTrackingWaypoint_0()) {
@@ -264,15 +264,15 @@
                     if ((this.currentGeographicMapCellHistoryP.isAllVisited2_0() && (this.currentTargetLayerInterfaceP != ::CollidableDestroyableDamageableLayer.getNullInstance_0()))) {
                         local oldWaypointLayer = this.currentTargetLayerInterfaceP;
                         oldWaypointLayer.getWaypointBehavior_0().getWaypoint_0().visit_1(this.associatedAdvancedRTSGameLayer);
-                        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings.ALL_VISITED_SHORT, this.basicColorFactory.GREEN);
-                        this.removeWaypoint_2(this.currentTargetLayerInterfaceP, this.unitWaypointStrings.ALL_VISITED);
+                        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings_pUnitWaypointBehavior2.ALL_VISITED_SHORT, this.basicColorFactory.GREEN);
+                        this.removeWaypoint_2(this.currentTargetLayerInterfaceP, this.unitWaypointStrings_pUnitWaypointBehavior2.ALL_VISITED);
                     }
                 } else if (((this.currentTargetLayerInterfaceP == null) || this.waypointOverridesAttacking)) {
                     local list = targetLayer.getWaypointBehavior_0().getWaypoint_0().getPathsListFromCacheOnly_1(geographicMapCellPosition);
                     this.setWaypointPathsList_1(list);
                     if ((this.waypointPathsListP == null)) {
                         this.waitingOnWaypointPath = true;
-                        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings.THINKING, this.basicColorFactory.GREEN);
+                        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings_pUnitWaypointBehavior2.THINKING, this.basicColorFactory.GREEN);
                         this.runWaypointPathTask_1(targetLayer);
                         return;
                     }
@@ -286,14 +286,14 @@
     function wander_0() {
         if (this.currentGeographicMapCellHistoryP.isAllVisited2_0()) {
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.wander_1(this.associatedAdvancedRTSGameLayer);
-            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings.WANDERING, this.basicColorFactory.RED);
+            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings_pUnitWaypointBehavior2.WANDERING, this.basicColorFactory.RED);
             this.wanderPathsList.clear_0();
             this.wanderPathsList.add_1(this.associatedAdvancedRTSGameLayer.getSurroundingGeographicMapCellPositionList_0());
             this.setRandomGeographicMapCellHistory_1(this.wanderPathsList);
         }
         this.visitIfAtMidPoint_1(this.getCurrentPathGeographicMapCellPosition_0());
         this.updateCurrentPathGeographicMapCellPosition_0();
-        this.associatedAdvancedRTSGameLayer.trackTo_1(this.unitWaypointStrings.NEXT_PATH_NODE);
+        this.associatedAdvancedRTSGameLayer.trackTo_1(this.unitWaypointStrings_pUnitWaypointBehavior2.NEXT_PATH_NODE);
     }
     
 
@@ -305,21 +305,21 @@
             local beyondMidPoint = true;
             if ((geographicMapCellPosition.getColumn_0() == this.afterNextUnvisitedPathGeographicMapCellPosition.getColumn_0())) {
             } else if ((point.getX_0() < afterNextPoint.getX_0())) {
-                if ((::jint(unitLayer.getXP_0() + unitLayer.getHalfWidth_0()) < point.getX_0())) {
+                if (((unitLayer.getXP_0() + unitLayer.getHalfWidth_0()) < point.getX_0())) {
                     beyondMidPoint = false;
                 }
             } else {
-                if ((::jint(unitLayer.getXP_0() + unitLayer.getHalfWidth_0()) > point.getX_0())) {
+                if (((unitLayer.getXP_0() + unitLayer.getHalfWidth_0()) > point.getX_0())) {
                     beyondMidPoint = false;
                 }
             }
             if ((geographicMapCellPosition.getRow_0() == this.afterNextUnvisitedPathGeographicMapCellPosition.getRow_0())) {
             } else if ((point.getY_0() < afterNextPoint.getY_0())) {
-                if ((::jint(unitLayer.getYP_0() + unitLayer.getHalfHeight_0()) < point.getY_0())) {
+                if (((unitLayer.getYP_0() + unitLayer.getHalfHeight_0()) < point.getY_0())) {
                     beyondMidPoint = false;
                 }
             } else {
-                if ((::jint(unitLayer.getYP_0() + unitLayer.getHalfHeight_0()) > point.getY_0())) {
+                if (((unitLayer.getYP_0() + unitLayer.getHalfHeight_0()) > point.getY_0())) {
                     beyondMidPoint = false;
                 }
             }
@@ -343,7 +343,7 @@
         }
         if ((this.targetWithoutCachedPathLayerInterface != ::CollidableDestroyableDamageableLayer.getNullInstance_0())) {
             this.waitingOnTargetPath = true;
-            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings.THINKING_ABOUT_TARGET, this.basicColorFactory.GREEN);
+            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings_pUnitWaypointBehavior2.THINKING_ABOUT_TARGET, this.basicColorFactory.GREEN);
             this.runWaypointPathTask_1(this.currentTargetLayerInterfaceP);
         }
         this.getPossibleTargetList_0().clear_0();
@@ -354,7 +354,7 @@
         if (((this.currentTargetLayerInterfaceP != ::CollidableDestroyableDamageableLayer.getNullInstance_0()) && ((this.isInSensorRange_2(this.currentTargetLayerInterfaceP, this.getCurrentTargetDistance_0()) || this.isTrackingWaypoint_0())))) {
             if (this.currentTargetLayerInterfaceP.isDestroyed_0()) {
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.targetDestroyed_1(this.associatedAdvancedRTSGameLayer);
-                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings.KILL, this.basicColorFactory.ORANGE);
+                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings_pUnitWaypointBehavior2.KILL, this.basicColorFactory.ORANGE);
                 this.clearTarget_0();
                 return;
             }
@@ -363,13 +363,13 @@
             if (this.isTrackingWaypoint_0()) {
                 this.updateCurrentPathGeographicMapCellPosition_0();
                 local point = this.nextUnvisitedPathGeographicMapCellPosition.getMidPoint_0();
-                dx = ::jint(::jint(this.associatedAdvancedRTSGameLayer.getXP_0() + this.associatedAdvancedRTSGameLayer.getHalfWidth_0()) - point.getX_0());
-                dy = ::jint(::jint(this.associatedAdvancedRTSGameLayer.getYP_0() + this.associatedAdvancedRTSGameLayer.getHalfHeight_0()) - point.getY_0());
+                dx = ((this.associatedAdvancedRTSGameLayer.getXP_0() + this.associatedAdvancedRTSGameLayer.getHalfWidth_0()) - point.getX_0());
+                dy = ((this.associatedAdvancedRTSGameLayer.getYP_0() + this.associatedAdvancedRTSGameLayer.getHalfHeight_0()) - point.getY_0());
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processTargeting_3(this.associatedAdvancedRTSGameLayer, dx, dy);
             } else {
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processTargetingNonWayPoint_3(this.associatedAdvancedRTSGameLayer, dx, dy);
-                dx = ::jint((::jint(this.associatedAdvancedRTSGameLayer.getXP_0() + this.associatedAdvancedRTSGameLayer.getHalfWidth_0())) - (::jint(this.currentTargetLayerInterfaceP.getXP_0() + this.currentTargetLayerInterfaceP.getHalfWidth_0())));
-                dy = ::jint((::jint(this.associatedAdvancedRTSGameLayer.getYP_0() + this.associatedAdvancedRTSGameLayer.getHalfHeight_0())) - (::jint(this.currentTargetLayerInterfaceP.getYP_0() + this.currentTargetLayerInterfaceP.getHalfHeight_0())));
+                dx = (((this.associatedAdvancedRTSGameLayer.getXP_0() + this.associatedAdvancedRTSGameLayer.getHalfWidth_0())) - ((this.currentTargetLayerInterfaceP.getXP_0() + this.currentTargetLayerInterfaceP.getHalfWidth_0())));
+                dy = (((this.associatedAdvancedRTSGameLayer.getYP_0() + this.associatedAdvancedRTSGameLayer.getHalfHeight_0())) - ((this.currentTargetLayerInterfaceP.getYP_0() + this.currentTargetLayerInterfaceP.getHalfHeight_0())));
             }
             this.associatedAdvancedRTSGameLayer.trackToDXY_2(dx, dy);
         } else {
@@ -377,7 +377,7 @@
                 this.wander_0();
             } else {
                 if (this.associatedAdvancedRTSGameLayer.showMoreCaptionStates) {
-                    this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings.STOP, this.basicColorFactory.YELLOW);
+                    this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings_pUnitWaypointBehavior2.STOP, this.basicColorFactory.YELLOW);
                 }
                 this.associatedAdvancedRTSGameLayer.allStop_0();
             }
@@ -404,8 +404,8 @@
             this.setRandomGeographicMapCellHistory_1(this.waypointPathsListP);
         } else {
             waypointLayer.getWaypointBehavior_0().getWaypoint_0().visit_1(this.associatedAdvancedRTSGameLayer);
-            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings.ALREADY_THERE_SHORT, this.basicColorFactory.YELLOW);
-            this.removeWaypoint_2(waypointLayer, this.unitWaypointStrings.ALREADY_THERE);
+            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(this.unitWaypointStrings_pUnitWaypointBehavior2.ALREADY_THERE_SHORT, this.basicColorFactory.YELLOW);
+            this.removeWaypoint_2(waypointLayer, this.unitWaypointStrings_pUnitWaypointBehavior2.ALREADY_THERE);
         }
     }
     
@@ -459,12 +459,12 @@
     
 
     function isCloseRange_2(layerInterface, targetDistance) {
-        return (targetDistance < ::jint(this.closeRange + layerInterface.getHalfHeight_0()));
+        return (targetDistance < (this.closeRange + layerInterface.getHalfHeight_0()));
     }
     
 
     function isInSensorRange_2(layerInterface, targetDistance) {
-        return (targetDistance < ::jint(this.sensorRange + layerInterface.getHalfHeight_0()));
+        return (targetDistance < (this.sensorRange + layerInterface.getHalfHeight_0()));
     }
     
 
@@ -477,7 +477,7 @@
             stringBuffer.append_1(" with ");
             stringBuffer.append_1(::UnitWaypointBehavior2.staticGet_TARGET_DISTANCE());
             stringBuffer.append_1(this.commonSeps.SPACE);
-            stringBuffer.appendint_1(this.getCurrentTargetDistance_0());
+            stringBuffer.appendint_1(::jint(this.getCurrentTargetDistance_0()));
         }
         return ::jcall(stringBuffer, "toString_0");
     }

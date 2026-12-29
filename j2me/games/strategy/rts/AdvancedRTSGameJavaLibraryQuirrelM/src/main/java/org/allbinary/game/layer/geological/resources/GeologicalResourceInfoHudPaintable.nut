@@ -19,7 +19,7 @@
     static jclassname = "GeologicalResourceInfoHudPaintable";
     static jpackage = "org.allbinary.game.layer.geological.resources";
     static jinterfaces = " ";
-    keyvalueDrawString = null;
+    keyvalueDrawString_pGeologicalResourceInfoHudPaintable = null;
     fontHeight = 0;
 
     function initFields_GeologicalResourceInfoHudPaintable() {
@@ -42,7 +42,7 @@
     function jinit_GeologicalResourceInfoHudPaintable_0() {
         ::WaypointInfoHudPaintable.jinit_WaypointInfoHudPaintable_0.call(this);
         this.initFields_GeologicalResourceInfoHudPaintable();
-        this.keyvalueDrawString = ::KeyValueDrawCharArray().jinit_KeyValueDrawCharArray_2(::GeologicalResourceInfoHudPaintable.staticGet_RESOURCES(), this.textX);
+        this.keyvalueDrawString_pGeologicalResourceInfoHudPaintable = ::KeyValueDrawCharArray().jinit_KeyValueDrawCharArray_2(::GeologicalResourceInfoHudPaintable.staticGet_RESOURCES(), this.textX);
         return this;
     }
     
@@ -50,7 +50,7 @@
     function updateMeasurement_1(graphics) {
         ::WaypointInfoHudPaintable.updateMeasurement_1.call(this, graphics);
         local font = graphics.getFont_0();
-        this.fontHeight = (::jint(2 * font.getHeight_0()));
+        this.fontHeight = ((2 * font.getHeight_0()));
     }
     
 
@@ -63,13 +63,13 @@
             local geographicMapCellPosition = list.get_1(index);
             total = ::jint(total + geographicMapCellPosition.getGeologicalResource_0().getTotal_0());
         }
-        this.keyvalueDrawString.update_2(this.getPrimitiveLongUtil_0().getCharArray_1(total), this.getPrimitiveLongUtil_0().getCurrentTotalDigits_0());
+        this.keyvalueDrawString_pGeologicalResourceInfoHudPaintable.update_2(this.getPrimitiveLongUtil_0().getCharArray_1(total), this.getPrimitiveLongUtil_0().getCurrentTotalDigits_0());
     }
     
 
     function paint_1(graphics) {
         ::WaypointInfoHudPaintable.paint_1.call(this, graphics);
-        this.keyvalueDrawString.paint_2(graphics, ((this.y + this.fontHeight)));
+        this.keyvalueDrawString_pGeologicalResourceInfoHudPaintable.paint_2(graphics, ((this.y + this.fontHeight)));
     }
 }
 

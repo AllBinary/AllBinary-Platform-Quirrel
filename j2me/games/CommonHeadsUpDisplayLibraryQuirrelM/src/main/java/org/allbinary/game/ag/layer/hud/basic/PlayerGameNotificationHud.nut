@@ -21,7 +21,7 @@
     static jinterfaces = " UpdateMyFontInterface ";
     gameTickTimeDelayHelper = null;
     EMPTY_STRING = null;
-    displayInfo = null;
+    displayInfo_pPlayerGameNotificationHud = null;
     timeDelayHelper = null;
     circularIndexUtil = null;
     gameNotification = null;
@@ -38,7 +38,7 @@
     function initFields_PlayerGameNotificationHud() {
         this.gameTickTimeDelayHelper = ::GameTickTimeDelayHelperFactory.getInstance_0();
         this.EMPTY_STRING = ::StringUtil.getInstance_0().EMPTY_STRING;
-        this.displayInfo = ::DisplayInfoSingleton.getInstance_0();
+        this.displayInfo_pPlayerGameNotificationHud = ::DisplayInfoSingleton.getInstance_0();
         this.timeDelayHelper = ::TimeDelayHelper().jinit_TimeDelayHelper_1(0);
         ;
         this.gameNotification = ::GameNotification().jinit_GameNotification_0();
@@ -135,11 +135,11 @@
     
 
     function setAndRemoveProcess_0() {
-        this.setX_1(((::jint(this.displayInfo.getLastWidth_0() - this.width)) >> (1 & 31)));
+        this.setX_1((((this.displayInfo_pPlayerGameNotificationHud.getLastWidth_0() - this.width)) >> 1));
         this.point.setX_1(this.getX_0());
         this.point.setY_1(this.getY_0());
         local time = this.gameNotification.timeList.removeAt_1(0);
-        local iTime = ::jint(::jcall(time, "intValue_0") * 1000);
+        local iTime = (::jcall(time, "intValue_0") * 1000);
         if ((iTime == 0)) {
             iTime = 500;
         }
@@ -158,11 +158,11 @@
 
     function setNextUnremoveableProcess_0() {
         local index = this.circularIndexUtil.getIndex_0();
-        this.setX_1(((::jint(this.displayInfo.getLastWidth_0() - this.width)) >> (1 & 31)));
+        this.setX_1((((this.displayInfo_pPlayerGameNotificationHud.getLastWidth_0() - this.width)) >> 1));
         this.point.setX_1(this.getX_0());
         this.point.setY_1(this.getY_0());
         local time = this.permanentGameNotification.timeList.objectArray[index];
-        { let jso1 = this.timeDelayHelper; jso1.delay = ::jint(::jcall(time, "intValue_0") * 1000) };
+        { let jso1 = this.timeDelayHelper; jso1.delay = (::jcall(time, "intValue_0") * 1000) };
         this.setBasicColorP_1(this.permanentGameNotification.colorList.objectArray[index]);
         this.circularIndexUtil.next_0();
     }

@@ -20,12 +20,12 @@
     static jpackage = "org.allbinary.game.health";
     static jinterfaces = " ";
     rectangle = null;
-    basicColorFactory = null;
+    basicColorFactory_pHealthBarThreedAnimation = null;
     object3dProcessor = null;
 
     function initFields_HealthBarThreedAnimation() {
         ;
-        this.basicColorFactory = ::BasicColorFactory.getInstance_0();
+        this.basicColorFactory_pHealthBarThreedAnimation = ::BasicColorFactory.getInstance_0();
         this.object3dProcessor = ::Object3dProcessorUtil.getInstance_0().getInstanceObject3dProcessor_0();
     }
     
@@ -33,7 +33,7 @@
     function jinit_HealthBarThreedAnimation_2(layerInterface, location) {
         ::HealthBarAnimation.jinit_HealthBarAnimation_2.call(this, layerInterface, location);
         this.initFields_HealthBarThreedAnimation();
-        this.basicColor = this.basicColorFactory.GREEN;
+        this.basicColor = this.basicColorFactory_pHealthBarThreedAnimation.GREEN;
         this.colorP = ::jcall(this.basicColor, "intValue_0");
         this.rectangle = ::Rectangle().jinit_Rectangle_5(0, 0, 1, 1, this.basicColor);
         this.rectangle.setDoubleSidedEnabled_1(true);
@@ -87,7 +87,7 @@
         local positionNumber3d = this.rectangle.getPosition_0();
         positionNumber3d.x = -(::jtofloat(viewPosition.getX_0()));
         positionNumber3d.z = -(::jtofloat(viewPosition.getY_0()));
-        positionNumber3d.y = ::jtofloat(::jint(viewPosition.getZ_0() + this.allbinaryLayer.getHeight_0()));
+        positionNumber3d.y = (viewPosition.getZ_0() + this.allbinaryLayer.getHeight_0());
         this.object3dProcessor.drawObject_2(gl, this.rectangle);
     }
 }

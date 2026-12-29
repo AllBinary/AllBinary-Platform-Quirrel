@@ -21,19 +21,19 @@
     static jinterfaces = " ";
     startWidth = 0;
     currentWidth = 0;
-    anchor = 0;
+    anchor_pRightToLeftImageAnimation = 0;
 
     function initFields_RightToLeftImageAnimation() {
         ;
         ;
-        this.anchor = ::Anchor.staticGet_TOP_LEFT();
+        this.anchor_pRightToLeftImageAnimation = ::Anchor.staticGet_TOP_LEFT();
     }
     
 
     function jinit_RightToLeftImageAnimation_2(image, animationBehavior) {
         ::ImageSegmentAnimation.jinit_ImageSegmentAnimation_3.call(this, image, ::PrimitiveIntUtil.getArrayInstance_0(), animationBehavior);
         this.initFields_RightToLeftImageAnimation();
-        this.setFrame_1(::jint(this.getSize_0() - 1));
+        this.setFrame_1((this.getSize_0() - 1));
         return this;
     }
     
@@ -57,13 +57,13 @@
     
 
     function update_0() {
-        this.startWidth = ::jint(::jint(this.getDrawWidth_0() * this.getFrame_0()) / this.getSize_0());
-        this.currentWidth = ::jint(this.getDrawWidth_0() - this.startWidth);
+        this.startWidth = ((this.getDrawWidth_0() * this.getFrame_0()) / this.getSize_0());
+        this.currentWidth = (this.getDrawWidth_0() - this.startWidth);
     }
     
 
     function paintXY_3(graphics, x, y) {
-        graphics.drawRegion_9(this.getImage_0(), this.startWidth, this.getStartY_0(), this.currentWidth, this.getDrawHeight_0(), ::Sprite.staticGet_TRANS_NONE(), ::jint(x + this.startWidth), y, this.anchor);
+        graphics.drawRegion_9(this.getImage_0(), this.startWidth, this.getStartY_0(), this.currentWidth, this.getDrawHeight_0(), ::Sprite.staticGet_TRANS_NONE(), ::jint(x + this.startWidth), y, this.anchor_pRightToLeftImageAnimation);
     }
 }
 

@@ -21,19 +21,19 @@
     static jinterfaces = " ";
     startHeight = 0;
     currentHeight = 0;
-    anchor = 0;
+    anchor_pBottomToTopImageAnimation = 0;
 
     function initFields_BottomToTopImageAnimation() {
         ;
         ;
-        this.anchor = ::Anchor.staticGet_TOP_LEFT();
+        this.anchor_pBottomToTopImageAnimation = ::Anchor.staticGet_TOP_LEFT();
     }
     
 
     function jinit_BottomToTopImageAnimation_2(image, animationBehavior) {
         ::ImageSegmentAnimation.jinit_ImageSegmentAnimation_3.call(this, image, ::PrimitiveIntUtil.getArrayInstance_0(), animationBehavior);
         this.initFields_BottomToTopImageAnimation();
-        this.setFrame_1(::jint(this.getSize_0() - 1));
+        this.setFrame_1((this.getSize_0() - 1));
         return this;
     }
     
@@ -57,13 +57,13 @@
     
 
     function update_0() {
-        this.startHeight = ::jint(::jint(this.getDrawHeight_0() * this.getFrame_0()) / this.getSize_0());
-        this.currentHeight = ::jint(this.getDrawHeight_0() - this.startHeight);
+        this.startHeight = ((this.getDrawHeight_0() * this.getFrame_0()) / this.getSize_0());
+        this.currentHeight = (this.getDrawHeight_0() - this.startHeight);
     }
     
 
     function paintXY_3(graphics, x, y) {
-        graphics.drawRegion_9(this.getImage_0(), this.getStartX_0(), this.startHeight, this.getDrawWidth_0(), this.currentHeight, ::Sprite.staticGet_TRANS_NONE(), x, ::jint(y + this.startHeight), this.anchor);
+        graphics.drawRegion_9(this.getImage_0(), this.getStartX_0(), this.startHeight, this.getDrawWidth_0(), this.currentHeight, ::Sprite.staticGet_TRANS_NONE(), x, ::jint(y + this.startHeight), this.anchor_pBottomToTopImageAnimation);
     }
 }
 

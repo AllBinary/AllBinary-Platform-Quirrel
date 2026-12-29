@@ -23,7 +23,7 @@
     totalCharArray = null;
     rootNamesString = null;
     TOTAL = null;
-    backgroundColor = 0;
+    backgroundColor_pMultiSelectPaintable = 0;
     totalWidth = 0;
     textLine2Y = 0;
 
@@ -32,7 +32,7 @@
         this.totalCharArray = ::NullUtil.getInstance_0().NULL_CHAR_ARRAY;
         this.rootNamesString = ::StringUtil.getInstance_0().EMPTY_STRING;
         this.TOTAL = "Total Selected: ";
-        this.backgroundColor = ::jcall(::BasicColorFactory.getInstance_0().GREY, "intValue_0");
+        this.backgroundColor_pMultiSelectPaintable = ::jcall(::BasicColorFactory.getInstance_0().GREY, "intValue_0");
         ;
         ;
     }
@@ -82,7 +82,7 @@
     
 
     function paint_1(graphics) {
-        graphics.setColor_1(this.backgroundColor);
+        graphics.setColor_1(this.backgroundColor_pMultiSelectPaintable);
         graphics.drawRect_4(this.getX_0(), this.y, this.getWidth_0(), this.getHeight_0());
         graphics.setColor_1(this.getColor_0());
         graphics.drawString_4(this.TOTAL, this.textX, this.y, 0);

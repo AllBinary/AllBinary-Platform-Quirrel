@@ -20,11 +20,11 @@
     static jpackage = "org.allbinary.animation.image";
     static jinterfaces = " ";
     currentWidth = 0;
-    anchor = 0;
+    anchor_pLeftToRightImageAnimation = 0;
 
     function initFields_LeftToRightImageAnimation() {
         ;
-        this.anchor = ::Anchor.staticGet_TOP_LEFT();
+        this.anchor_pLeftToRightImageAnimation = ::Anchor.staticGet_TOP_LEFT();
     }
     
 
@@ -33,7 +33,7 @@
         this.initFields_LeftToRightImageAnimation();
         this.currentWidth = 0;
         if ((this.getSequence_0()[0] == ::jint(-1))) {
-            this.setFrame_1(::jint(this.getSize_0() - 1));
+            this.setFrame_1((this.getSize_0() - 1));
         }
         return this;
     }
@@ -66,12 +66,12 @@
     
 
     function update_0() {
-        this.currentWidth = ::jint(::jint(this.getDrawWidth_0() * this.getFrame_0()) / this.getSize_0());
+        this.currentWidth = ((this.getDrawWidth_0() * this.getFrame_0()) / this.getSize_0());
     }
     
 
     function paintXY_3(graphics, x, y) {
-        graphics.drawRegion_9(this.getImage_0(), this.getStartX_0(), this.getStartY_0(), this.currentWidth, this.getDrawHeight_0(), ::Sprite.staticGet_TRANS_NONE(), x, y, this.anchor);
+        graphics.drawRegion_9(this.getImage_0(), this.getStartX_0(), this.getStartY_0(), this.currentWidth, this.getDrawHeight_0(), ::Sprite.staticGet_TRANS_NONE(), x, y, this.anchor_pLeftToRightImageAnimation);
     }
 }
 

@@ -20,10 +20,10 @@
     static jpackage = "org.allbinary.game.displayable";
     static jinterfaces = " ";
     static jclinitstate = [0, "AlwaysRepaintBehavior"];
-    NAME = null;
+    NAME_pAlwaysRepaintBehavior = null;
 
     function initFields_AlwaysRepaintBehavior() {
-        this.NAME = "AlwaysRepaintBehavior";
+        this.NAME_pAlwaysRepaintBehavior = "AlwaysRepaintBehavior";
     }
 
     function jinit_AlwaysRepaintBehavior_0() {
@@ -64,7 +64,7 @@
         if (features.isFeature_1(openGLFeatureFactory.OPENGL)) {
             ::DisplayInfoSingleton.getInstance_0().process_0();
         } else {
-            local thread = ::Thread().jinit_Thread_2(::RepaintRunnable().jinit_RepaintRunnable_1(canvas), this.NAME);
+            local thread = ::Thread().jinit_Thread_2(::RepaintRunnable().jinit_RepaintRunnable_1(canvas), this.NAME_pAlwaysRepaintBehavior);
             thread.start_0();
         }
     }
